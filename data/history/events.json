@@ -50586,32 +50586,5 @@
   "id": "a1ff195488fb46dc",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2025-11-28T20:54:27Z",
-  "title": "Merged: Add enable_brave_wallet gn var and build flag",
-  "impact": "Merged into brave-core master on 2025-11-28. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#32484"
-  ],
-  "topic": "testing",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#32484",
-    "url": "https://github.com/brave/brave-core/pull/32484"
-   }
-  ],
-  "evidence": [
-   "merged 2025-11-28T20:54:27Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "5cd1b3d34931c6e5",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
  }
 ]

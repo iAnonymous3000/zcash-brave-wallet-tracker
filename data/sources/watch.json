@@ -1,7 +1,7 @@
 {
  "sourceId": "watch",
  "schema": 1,
- "retrievedAt": "2026-11-28T07:51:18.143Z",
+ "retrievedAt": "2026-11-28T23:42:46.381Z",
  "data": {
   "items": [
    {
@@ -17,22 +17,22 @@
      "No zakura packages in brave-core Cargo.lock or DEPS (master); 0 brave-browser/brave-core issue or PR search hit(s) for \"zakura\"."
     ],
     "latest": " Latest release: v1.9.0.",
-    "metadataReadAt": "2026-11-28T07:51:18.143Z"
+    "metadataReadAt": "2026-11-28T23:42:46.381Z"
    },
    {
     "id": "watch-wallet-libraries",
     "topic": "wallet-libraries",
     "title": "zakura-core/wallet-libraries (pczt, client backend, client sqlite forks)",
     "url": "https://github.com/zakura-core/wallet-libraries",
-    "updatedAt": "2026-11-27T17:10:31Z",
-    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: perf(sqlite): cache hot SQL queries and raise cache size to 128.",
+    "updatedAt": "2026-11-28T16:15:46Z",
+    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: fix(sqlite): make empty-db auto_vacuum best-effort, verify fk restore, and add….",
     "attribution": "Description from the repository README.",
     "braveAdoption": "none-found",
     "braveEvidence": [
      "No wallet-libraries packages in brave-core Cargo.lock or DEPS (master); 5 brave-browser/brave-core issue or PR search hit(s) for \"wallet-libraries\"."
     ],
-    "latest": " Last commit: perf(sqlite): cache hot SQL queries and raise cache size to 128.",
-    "metadataReadAt": "2026-11-28T07:51:18.143Z"
+    "latest": " Last commit: fix(sqlite): make empty-db auto_vacuum best-effort, verify fk restore, and add….",
+    "metadataReadAt": "2026-11-28T23:42:46.381Z"
    },
    {
     "id": "watch-zkdragon",
@@ -55,8 +55,8 @@
     "depsHits": false,
     "issueHits": 0,
     "prHits": 0,
-    "checkedAt": "2026-11-28T07:51:18.143Z",
-    "searchCheckedAt": "2026-11-28T07:51:18.143Z"
+    "checkedAt": "2026-11-28T23:42:46.381Z",
+    "searchCheckedAt": "2026-11-28T23:42:46.381Z"
    },
    {
     "term": "wallet-libraries",
@@ -64,8 +64,8 @@
     "depsHits": false,
     "issueHits": 3,
     "prHits": 2,
-    "checkedAt": "2026-11-28T07:51:18.143Z",
-    "searchCheckedAt": "2026-11-28T07:51:18.143Z"
+    "checkedAt": "2026-11-28T23:42:46.381Z",
+    "searchCheckedAt": "2026-11-28T23:42:46.381Z"
    },
    {
     "term": "zkdragon",
@@ -73,10 +73,10 @@
     "depsHits": false,
     "issueHits": 0,
     "prHits": 0,
-    "checkedAt": "2026-11-28T07:51:18.143Z",
-    "searchCheckedAt": "2026-11-28T07:51:18.143Z"
+    "checkedAt": "2026-11-28T23:42:46.381Z",
+    "searchCheckedAt": "2026-11-28T23:42:46.381Z"
    }
   ]
  },
- "completeAt": "2026-11-28T07:51:18.143Z"
+ "completeAt": "2026-11-28T23:42:46.381Z"
 }
