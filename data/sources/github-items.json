@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-11-28T23:42:46.381Z",
+ "retrievedAt": "2026-11-29T07:29:51.802Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -27107,6 +27107,123 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#61217": {
+    "id": "brave/brave-browser#61217",
+    "repo": "brave/brave-browser",
+    "number": 61217,
+    "kind": "issue",
+    "title": "Test best-practice violations in zcash_transaction_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61217",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-11-05T15:35:28Z",
+    "updatedAt": "2026-11-26T18:29:58Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Unit tests in components/brave_wallet/browser/zcash/zcash_transaction_unittest.cc break test best practices documented in docs/best-practices. ZCashTransaction.FromValue_OldFormatOrchardOnlyParsesAsV5 (medium severity) L783 - Rule: TI-025: Use ASSERT_TRUE Before Accessing Optional Values - Problem: FromValue_OldFormatOrchardOnlyParsesAsV5 dereferences the std::optional anchor_block_height at line 783 without first asserting it has a value, so a parser regression would crash…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:29Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:29Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:29Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:30Z",
+      "actor": "netzenbot",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:30Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:35:30Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-26T04:01:05Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42088",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:orchard wallet",
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash_transaction_unittest",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-11-26T21:34:05.789Z"
+   },
    "brave/brave-browser#61221": {
     "id": "brave/brave-browser#61221",
     "repo": "brave/brave-browser",
@@ -27240,123 +27357,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-11-27T22:44:00.870Z"
-   },
-   "brave/brave-browser#61217": {
-    "id": "brave/brave-browser#61217",
-    "repo": "brave/brave-browser",
-    "number": 61217,
-    "kind": "issue",
-    "title": "Test best-practice violations in zcash_transaction_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61217",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-11-05T15:35:28Z",
-    "updatedAt": "2026-11-26T18:29:58Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/web3/wallet",
-     "OS/Android",
-     "OS/Desktop",
-     "OS/iOS",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "Unit tests in components/brave_wallet/browser/zcash/zcash_transaction_unittest.cc break test best practices documented in docs/best-practices. ZCashTransaction.FromValue_OldFormatOrchardOnlyParsesAsV5 (medium severity) L783 - Rule: TI-025: Use ASSERT_TRUE Before Accessing Optional Values - Problem: FromValue_OldFormatOrchardOnlyParsesAsV5 dereferences the std::optional anchor_block_height at line 783 without first asserting it has a value, so a parser regression would crash…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:29Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:29Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:29Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:30Z",
-      "actor": "netzenbot",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:30Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:35:30Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-26T04:01:05Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42088",
-      "willClose": false
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Android"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Desktop"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/iOS"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:orchard wallet",
-     "search:zcash"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash_transaction_unittest",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-11-26T21:34:05.789Z"
    },
    "brave/brave-browser#61395": {
     "id": "brave/brave-browser#61395",
