@@ -1,7 +1,7 @@
 {
  "sourceId": "advisories",
  "schema": 1,
- "retrievedAt": "2026-11-30T11:37:20.293Z",
+ "retrievedAt": "2026-12-01T02:06:23.089Z",
  "data": {
   "advisories": [
    {
@@ -48,13 +48,16 @@
     "summary": "sighash computation has quadratic complexity",
     "severity": "low",
     "packages": [
-     "rust:zcash_primitives"
+     "rust:zcash_primitives",
+     "rust:zebra"
     ],
     "vulnerableRanges": [
-     "zcash_primitives <=0.30.1"
+     "zcash_primitives <=0.30.1",
+     "zebra <7.0.0"
     ],
     "patched": [
-     "zcash_primitives 0.31.0"
+     "zcash_primitives 0.31.0",
+     "zebra 7.0.0"
     ],
     "publishedAt": "2026-11-18T23:35:48Z",
     "updatedAt": "2026-11-18T23:35:48Z",
@@ -707,5 +710,5 @@
   ],
   "rustsecCrates": []
  },
- "completeAt": "2026-11-30T11:37:20.293Z"
+ "completeAt": "2026-12-01T02:06:23.089Z"
 }

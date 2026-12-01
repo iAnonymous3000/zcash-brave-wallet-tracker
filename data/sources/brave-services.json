@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-11-30T11:37:20.293Z",
+ "retrievedAt": "2026-12-01T02:06:23.089Z",
  "data": {
   "gate3": {
    "commitSha": "35cb43b85901f661a9da015f1a4642716cf6c9d5",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/35cb43b85901f661a9da015f1a4642716cf6c9d5/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-11-30T11:37:20.293Z"
+   "checkedAt": "2026-12-01T02:06:23.089Z"
   },
   "studies": [
    {
@@ -112,7 +112,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range 139.1.81.129 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -150,8 +150,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-11-25T02:31:15.349Z",
-    "verifiedAt": "2026-11-30T11:37:20.293Z"
+    "readAt": "2026-12-01T02:06:23.089Z",
+    "verifiedAt": "2026-12-01T02:06:23.089Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -251,7 +251,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range any – 139.1.81.128"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "Disabled",
@@ -286,8 +286,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-11-25T02:31:15.349Z",
-    "verifiedAt": "2026-11-30T11:37:20.293Z"
+    "readAt": "2026-12-01T02:06:23.089Z",
+    "verifiedAt": "2026-12-01T02:06:23.089Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -385,7 +385,7 @@
       "reason": "159.1.102.46 is outside the version range 146.1.89.116 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -419,8 +419,8 @@
       "IOS"
      ]
     },
-    "readAt": "2026-11-25T02:31:15.349Z",
-    "verifiedAt": "2026-11-30T11:37:20.293Z"
+    "readAt": "2026-12-01T02:06:23.089Z",
+    "verifiedAt": "2026-12-01T02:06:23.089Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -509,7 +509,16 @@
       "reason": "channel filter (RELEASE) excludes nightly; 159.1.102.46 is outside the version range 147.1.89.144 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/iOSWalletWebUIStudy.json5",
+    "appliesUnknown": [
+     {
+      "build": "iOS release 1.99",
+      "platform": "ios",
+      "channel": "release",
+      "version": "1.99",
+      "reason": "the Chromium-based version of 1.99 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
+     }
+    ],
+    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -542,22 +551,13 @@
       "IOS"
      ]
     },
-    "readAt": "2026-11-25T02:31:15.349Z",
-    "verifiedAt": "2026-11-30T11:37:20.293Z",
-    "appliesUnknown": [
-     {
-      "build": "iOS release 1.99",
-      "platform": "ios",
-      "channel": "release",
-      "version": "1.99",
-      "reason": "the Chromium-based version of 1.99 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
-     }
-    ]
+    "readAt": "2026-12-01T02:06:23.089Z",
+    "verifiedAt": "2026-12-01T02:06:23.089Z"
    }
   ],
-  "studiesCommit": "62d7930502bef4bc4c85ab7cc557bc7b54817d1e",
-  "studiesReadAt": "2026-11-30T11:37:20.293Z",
-  "studiesDigest": "34ebb4235e99322a6bfb3b2414f312fb15a651732fe88deaec9dc111f93613c0"
+  "studiesCommit": "89609a0491e7a4b617dee66646c6f2620fe96e73",
+  "studiesReadAt": "2026-12-01T02:06:23.089Z",
+  "studiesDigest": "e98f6d002b063b4b9d24f23026073c91b6e6bf1e1b1044719d555e58ccc8e619"
  },
- "completeAt": "2026-11-30T11:37:20.293Z"
+ "completeAt": "2026-12-01T02:06:23.089Z"
 }

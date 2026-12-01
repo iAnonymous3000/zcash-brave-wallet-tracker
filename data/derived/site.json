@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-11-30T11:37:20.293Z",
+ "generatedAt": "2026-12-01T02:06:23.089Z",
  "mode": "live",
  "site": {
   "title": "Zcash × Brave Wallet Tracker",
@@ -145,10 +145,1322 @@
  },
  "groups": [
   {
-   "id": "brave/brave-browser#61869",
-   "lead": "brave/brave-browser#61869",
-   "title": "[Wallet] Resolve ENS multichain addresses (ENSIP-9/11)",
-   "url": "https://github.com/brave/brave-browser/issues/61869",
+   "id": "brave/brave-browser#61077",
+   "lead": "brave/brave-browser#61077",
+   "title": "Test best-practice violations in customization_settings_handler_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61077",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61077"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [
+     "brave/brave-core#42088"
+    ],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [
+     "android",
+     "desktop",
+     "ios"
+    ],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61222",
+   "lead": "brave/brave-browser#61222",
+   "title": "Test best-practice violations in common_utils_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61222",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61222"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [
+     "brave/brave-core#42088"
+    ],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [
+     "android",
+     "desktop",
+     "ios"
+    ],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61313",
+   "lead": "brave/brave-browser#61313",
+   "title": "Test best-practice violations in brave_origin_startup_handler_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61313",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61313"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61339",
+   "lead": "brave/brave-browser#61339",
+   "title": "Test best-practice violations in legacy_client_migration_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61339",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61339"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61340",
+   "lead": "brave/brave-browser#61340",
+   "title": "Test best-practice violations in legacy_confirmation_migration_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61340",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61340"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61440",
+   "lead": "brave/brave-browser#61440",
+   "title": "Test best-practice violations in solana_provider_renderer_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61440",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61440"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61452",
+   "lead": "brave/brave-browser#61452",
+   "title": "Test best-practice violations in direct_feed_fetcher_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61452",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61452"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61527",
+   "lead": "brave/brave-browser#61527",
+   "title": "Test best-practice violations in brave_download_manager_delegate_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61527",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61527"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61536",
+   "lead": "brave/brave-browser#61536",
+   "title": "Test best-practice violations in brave_network_delegate_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61536",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61536"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#61558",
+   "lead": "brave/brave-browser#61558",
+   "title": "Test best-practice violations in brave_tor_snowflake_extension_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61558",
+   "topic": {
+    "id": "testing",
+    "name": "Testnet, tests & tooling"
+   },
+   "relevance": "direct",
+   "mobileOnly": false,
+   "members": {
+    "issues": [
+     "brave/brave-browser#61558"
+    ],
+    "masterPrs": [
+     "brave/brave-core#42171"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "issue",
+    "issueState": {
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
+    },
+    "duplicate": null,
+    "implementation": {
+     "state": "merged",
+     "mergedAt": "2026-11-30T17:37:48Z",
+     "prs": [
+      "brave/brave-core#42171"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "not in v1.102.46 (merged 2026-11-30T17:37Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42171",
+      "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [],
+    "owners": [],
+    "authors": [
+     "netzenbot"
+    ],
+    "lastUpdated": "2026-12-01T00:06:23Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-browser#62307",
+   "lead": "brave/brave-browser#62307",
+   "title": "[Wallet]: Build out new Onboarding Select Hardware Wallet Account Type page",
+   "url": "https://github.com/brave/brave-browser/issues/62307",
    "topic": {
     "id": "addresses",
     "name": "Addresses, accounts & memos"
@@ -157,32 +1469,158 @@
    "mobileOnly": false,
    "members": {
     "issues": [
-     "brave/brave-browser#61869"
+     "brave/brave-browser#62307"
     ],
     "masterPrs": [
-     "brave/brave-core#41826"
+     "brave/brave-core#42197"
     ],
     "uplifts": [],
     "duplicates": [],
-    "mentions": [
-     "brave/brave-core#41748"
-    ],
+    "mentions": [],
     "children": [],
     "epic": null
    },
    "status": {
     "kind": "feature",
     "issueState": {
-     "state": "open",
-     "reason": null,
-     "label": "Open"
+     "state": "closed",
+     "reason": "completed",
+     "label": "Closed (completed)"
     },
     "duplicate": null,
     "implementation": {
-     "state": "draft",
+     "state": "merged",
+     "mergedAt": "2026-11-30T19:39:36Z",
+     "prs": [
+      "brave/brave-core#42197"
+     ]
+    },
+    "uplifts": [],
+    "builds": [
+     {
+      "platform": "desktop",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "release",
+      "version": "1.100.59",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "android",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "beta",
+      "version": "1.101.57",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "desktop",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "merged 2026-11-30T19:39Z, after v1.102.46 was published"
+     },
+     {
+      "platform": "android",
+      "channel": "nightly",
+      "version": "1.102.43",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "not in v1.102.46 (merged 2026-11-30T19:39Z, after v1.102.46 was published); earlier builds cannot include it"
+     },
+     {
+      "platform": "ios",
+      "channel": "nightly",
+      "version": "1.102.46",
+      "included": false,
+      "via": "brave/brave-core#42197",
+      "basis": "merged 2026-11-30T19:39Z, after v1.102.46 was published"
+     }
+    ],
+    "releaseNotes": [],
+    "qa": {
+     "required": false,
+     "passed": [],
+     "failed": [],
+     "blocked": false
+    },
+    "milestone": {
+     "title": "1.102.x - Nightly",
+     "line": "1.102",
+     "note": "For closed issues Brave sets the milestone to the earliest version line it believes the change landed in, and renames milestones as branches move from Nightly to Beta to Release. This tracker shows it but relies on build ancestry and release notes for availability."
+    },
+    "platforms": [
+     "desktop"
+    ],
+    "owners": [
+     "Douglashdaniel"
+    ],
+    "authors": [
+     "Douglashdaniel"
+    ],
+    "lastUpdated": "2026-12-01T00:05:24Z",
+    "regression": false,
+    "security": false,
+    "stage": "merged",
+    "stageLabel": "Merged, not yet in a checked build"
+   }
+  },
+  {
+   "id": "brave/brave-core#41748",
+   "lead": "brave/brave-core#41748",
+   "title": "[Wallet] Add ENS multichain coin type and address record helpers",
+   "url": "https://github.com/brave/brave-core/pull/41748",
+   "topic": {
+    "id": "addresses",
+    "name": "Addresses, accounts & memos"
+   },
+   "relevance": "mention",
+   "mobileOnly": false,
+   "members": {
+    "issues": [],
+    "masterPrs": [
+     "brave/brave-core#41748"
+    ],
+    "uplifts": [],
+    "duplicates": [],
+    "mentions": [],
+    "children": [],
+    "epic": null
+   },
+   "status": {
+    "kind": "pr",
+    "issueState": null,
+    "duplicate": null,
+    "implementation": {
+     "state": "open",
      "mergedAt": null,
      "prs": [
-      "brave/brave-core#41826"
+      "brave/brave-core#41748"
      ]
     },
     "uplifts": [],
@@ -265,7 +1703,7 @@
     "authors": [
      "arbuthnot-eth"
     ],
-    "lastUpdated": "2026-11-27T05:44:32Z",
+    "lastUpdated": "2026-11-30T22:42:55Z",
     "regression": false,
     "security": false,
     "stage": "in-progress",
@@ -273,10 +1711,10 @@
    }
   },
   {
-   "id": "brave/brave-core#41748",
-   "lead": "brave/brave-core#41748",
-   "title": "[Wallet] Add ENS multichain coin type and address record helpers",
-   "url": "https://github.com/brave/brave-core/pull/41748",
+   "id": "brave/brave-browser#61869",
+   "lead": "brave/brave-browser#61869",
+   "title": "[Wallet] Resolve ENS multichain addresses (ENSIP-9/11)",
+   "url": "https://github.com/brave/brave-browser/issues/61869",
    "topic": {
     "id": "addresses",
     "name": "Addresses, accounts & memos"
@@ -284,25 +1722,33 @@
    "relevance": "mention",
    "mobileOnly": false,
    "members": {
-    "issues": [],
+    "issues": [
+     "brave/brave-browser#61869"
+    ],
     "masterPrs": [
-     "brave/brave-core#41748"
+     "brave/brave-core#41826"
     ],
     "uplifts": [],
     "duplicates": [],
-    "mentions": [],
+    "mentions": [
+     "brave/brave-core#41748"
+    ],
     "children": [],
     "epic": null
    },
    "status": {
-    "kind": "pr",
-    "issueState": null,
+    "kind": "feature",
+    "issueState": {
+     "state": "open",
+     "reason": null,
+     "label": "Open"
+    },
     "duplicate": null,
     "implementation": {
-     "state": "open",
+     "state": "draft",
      "mergedAt": null,
      "prs": [
-      "brave/brave-core#41748"
+      "brave/brave-core#41826"
      ]
     },
     "uplifts": [],
@@ -2099,7 +3545,8 @@
     "uplifts": [],
     "duplicates": [],
     "mentions": [
-     "brave/brave-core#42088"
+     "brave/brave-core#42088",
+     "brave/brave-core#42171"
     ],
     "children": [],
     "epic": null
@@ -2351,7 +3798,8 @@
     "uplifts": [],
     "duplicates": [],
     "mentions": [
-     "brave/brave-core#42088"
+     "brave/brave-core#42088",
+     "brave/brave-core#42171"
     ],
     "children": [],
     "epic": null
@@ -116618,6 +118066,159 @@
    "retrievedAt": "2026-10-08T15:20:14.214Z",
    "timelineCount": 17
   },
+  "brave/brave-core#42171": {
+   "id": "brave/brave-core#42171",
+   "repo": "brave/brave-core",
+   "number": 42171,
+   "kind": "pr",
+   "title": "Fix test best-practice violations (TI-034/042/037/008/021, TA-009/005)",
+   "url": "https://github.com/brave/brave-core/pull/42171",
+   "state": "merged",
+   "stateReason": null,
+   "isDraft": false,
+   "createdAt": "2026-11-27T22:02:58Z",
+   "updatedAt": "2026-12-01T00:06:23Z",
+   "closedAt": "2026-11-30T17:37:48Z",
+   "mergedAt": "2026-11-30T17:37:48Z",
+   "mergeCommitSha": "0ba4d02be662fb195151c6958b288e93091c2947",
+   "baseRef": "master",
+   "headRef": "netzenbot/test-bp-asserts-flags-mocks",
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Fixes test best-practice violations from the tests/best-practice-violation backlog, limited to seven rules so it is easier to review. There is one commit per issue. | Rule | Issues | |---|---| | TI-034 Use ASSERT for preconditions that later code depends on | 61039, 61442, 61502 | | TI-042 Don't rely on a feature flag's default | 61115, 61173, 61176, 61221, 61222, 61490, 61502, 61505 | | TI-037 Fail loudly on unhandled mock-server requests | 61039, 61452, 61502, 61512,…",
+   "bodyRefs": [
+    "brave/brave-browser#61222",
+    "brave/brave-browser#61440",
+    "brave/brave-browser#61452",
+    "brave/brave-browser#61527",
+    "brave/brave-browser#61536",
+    "brave/brave-browser#61558",
+    "brave/brave-browser#61077",
+    "brave/brave-browser#61313",
+    "brave/brave-browser#61339",
+    "brave/brave-browser#61340",
+    "brave/brave-browser#61039",
+    "brave/brave-browser#61115",
+    "brave/brave-browser#61173",
+    "brave/brave-browser#61176",
+    "brave/brave-browser#61221",
+    "brave/brave-browser#61442",
+    "brave/brave-browser#61490",
+    "brave/brave-browser#61502",
+    "brave/brave-browser#61505",
+    "brave/brave-browser#61512",
+    "brave/brave-browser#61557",
+    "brave/brave-browser#61098",
+    "brave/brave-browser#61225",
+    "brave/brave-browser#61154",
+    "brave/brave-core#42178",
+    "brave/brave-core#42088",
+    "brave/brave-core#42111"
+   ],
+   "resolvesRefs": [
+    "brave/brave-browser#61222",
+    "brave/brave-browser#61440",
+    "brave/brave-browser#61452",
+    "brave/brave-browser#61527",
+    "brave/brave-browser#61536",
+    "brave/brave-browser#61558",
+    "brave/brave-browser#61077",
+    "brave/brave-browser#61313",
+    "brave/brave-browser#61339",
+    "brave/brave-browser#61340"
+   ],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [
+    "brave/brave-browser#61077",
+    "brave/brave-browser#61222",
+    "brave/brave-browser#61313",
+    "brave/brave-browser#61339",
+    "brave/brave-browser#61340",
+    "brave/brave-browser#61440",
+    "brave/brave-browser#61452",
+    "brave/brave-browser#61527",
+    "brave/brave-browser#61536",
+    "brave/brave-browser#61558"
+   ],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "path:components/brave_wallet/browser/zcash",
+    "search:orchard is:pr",
+    "search:zcash is:pr"
+   ],
+   "relevance": "direct",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 5
+  },
+  "brave/brave-core#42197": {
+   "id": "brave/brave-core#42197",
+   "repo": "brave/brave-core",
+   "number": 42197,
+   "kind": "pr",
+   "title": "[Wallet]: Built out new Onboarding Select Hardware Wallet Account Type page",
+   "url": "https://github.com/brave/brave-core/pull/42197",
+   "state": "merged",
+   "stateReason": null,
+   "isDraft": false,
+   "createdAt": "2026-11-30T17:02:02Z",
+   "updatedAt": "2026-12-01T00:05:24Z",
+   "closedAt": "2026-11-30T19:39:36Z",
+   "mergedAt": "2026-11-30T19:39:36Z",
+   "mergeCommitSha": "cf32bfc7a50171ac80746107de55b3956afd2976",
+   "baseRef": "master",
+   "headRef": "wallet-built-out-new-onboarding-select-hardware-wallet-account-type-page",
+   "author": "Douglashdaniel",
+   "assignees": [
+    "Douglashdaniel"
+   ],
+   "labels": [
+    "CI/storybook-url",
+    "feature/web3/wallet"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Description - Adds a Storybook-only onboarding v2 screen for choosing a hardware-wallet account type. It is not linked to live onboarding. - Each row shows the account name, description, overlapping network icons, and an orange arrow. The list comes from the existing create-account options. Filecoin and Bitcoin appear only when their Ledger flags are on. Zcash, Cardano, and Polkadot hardware accounts stay off. - Choosing a row opens the hardware-wallet device screen for…",
+   "bodyRefs": [
+    "brave/brave-browser#62307"
+   ],
+   "resolvesRefs": [
+    "brave/brave-browser#62307"
+   ],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [
+    "brave/brave-browser#62307"
+   ],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "search:zcash is:pr"
+   ],
+   "relevance": "mention",
+   "matchedTerms": [
+    "body:zcash"
+   ],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 5
+  },
   "brave/brave-core#41826": {
    "id": "brave/brave-core#41826",
    "repo": "brave/brave-core",
@@ -117723,13 +119324,14 @@
    "timelineTruncated": false,
    "discovery": [
     "search:ironwood is:pr",
-    "search:zcash is:pr"
+    "search:zcash is:pr",
+    "search:zec is:pr"
    ],
    "relevance": "direct",
    "matchedTerms": [
     "title:zcash"
    ],
-   "retrievedAt": "2026-10-08T15:20:14.214Z",
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
    "timelineCount": 4
   },
   "brave/brave-core#39998": {
@@ -132851,7 +134453,7 @@
    "stateReason": null,
    "isDraft": false,
    "createdAt": "2026-11-17T06:39:24Z",
-   "updatedAt": "2026-11-27T05:44:32Z",
+   "updatedAt": "2026-11-30T22:42:55Z",
    "closedAt": null,
    "mergedAt": null,
    "mergeCommitSha": null,
@@ -132881,7 +134483,7 @@
    "matchedTerms": [
     "body:zec"
    ],
-   "retrievedAt": "2026-11-27T13:58:21.796Z",
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
    "timelineCount": 3
   },
   "brave/brave-core#35523": {
@@ -140160,6 +141762,570 @@
    "matchedTerms": [],
    "retrievedAt": "2026-11-23T20:15:02.998Z",
    "timelineCount": 7
+  },
+  "brave/brave-browser#61077": {
+   "id": "brave/brave-browser#61077",
+   "repo": "brave/brave-browser",
+   "number": 61077,
+   "kind": "issue",
+   "title": "Test best-practice violations in customization_settings_handler_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61077",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T14:29:12Z",
+   "updatedAt": "2026-11-30T17:38:03Z",
+   "closedAt": "2026-11-30T17:37:54Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "OS/Android",
+    "OS/Desktop",
+    "OS/iOS",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Unit tests in components/ai_chat/core/browser/customization_settings_handler_unittest.cc break test best practices documented in docs/best-practices. CustomizationSettingsHandlerTest.SetCustomizations_InvalidLength, CustomizationSettingsHandlerTest.AddMemory_Empty, CustomizationSettingsHandlerTest.AddMemory_TooLong, CustomizationSettingsHandlerTest.EditMemory_NotFound, CustomizationSettingsHandlerTest.EditMemory_EmptyNewMemory,…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 12
+  },
+  "brave/brave-browser#61222": {
+   "id": "brave/brave-browser#61222",
+   "repo": "brave/brave-browser",
+   "number": 61222,
+   "kind": "issue",
+   "title": "Test best-practice violations in common_utils_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61222",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T15:37:50Z",
+   "updatedAt": "2026-11-30T17:38:07Z",
+   "closedAt": "2026-11-30T17:37:50Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "feature/web3/wallet",
+    "OS/Android",
+    "OS/Desktop",
+    "OS/iOS",
+    "tests/test-quality",
+    "tests/best-practice-violation",
+    "tests/flaky-risk"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Unit tests in components/brave_wallet/common/common_utils_unittest.cc break test best practices documented in docs/best-practices. CommonUtils.CoinSupportsDapps (medium severity) L874 - Rule: TI-042: Don't Let Tests Depend on a Feature Flag's Current Default - Problem: The first half of CommonUtils.CoinSupportsDapps expects DOT to not support dapps without pinning kBraveWalletPolkadotFeature or its polkadot_dapp_support param, so it relies on the param defaulting to false…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 14
+  },
+  "brave/brave-browser#61313": {
+   "id": "brave/brave-browser#61313",
+   "repo": "brave/brave-browser",
+   "number": 61313,
+   "kind": "issue",
+   "title": "Test best-practice violations in brave_origin_startup_handler_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61313",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T16:32:25Z",
+   "updatedAt": "2026-11-30T17:38:10Z",
+   "closedAt": "2026-11-30T17:37:55Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Unit tests in browser/ui/webui/brave_origin_startup/brave_origin_startup_handler_unittest.cc break test best practices documented in docs/best-practices. BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.VerifyPurchaseIdReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWithEmptyResponse, BraveOriginStartupHandlerTest.VerifyPurchaseIdFailsWithEmptyPurchaseId,…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 8
+  },
+  "brave/brave-browser#61339": {
+   "id": "brave/brave-browser#61339",
+   "repo": "brave/brave-browser",
+   "number": 61339,
+   "kind": "issue",
+   "title": "Test best-practice violations in legacy_client_migration_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61339",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T16:46:06Z",
+   "updatedAt": "2026-11-30T17:38:13Z",
+   "closedAt": "2026-11-30T17:37:55Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "feature/ads",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/client/legacy_client_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyClientMigrationTest.MigrateWhenClientStateIsMalformed (low severity) L127 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenClientStateIsMalformed checks only that migration reports success and removes the corrupted file; it does not check that no purchase-intent or…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 9
+  },
+  "brave/brave-browser#61340": {
+   "id": "brave/brave-browser#61340",
+   "repo": "brave/brave-browser",
+   "number": 61340,
+   "kind": "issue",
+   "title": "Test best-practice violations in legacy_confirmation_migration_unittest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61340",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T16:46:25Z",
+   "updatedAt": "2026-11-30T17:38:16Z",
+   "closedAt": "2026-11-30T17:37:56Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "feature/ads",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/confirmations/legacy_confirmation_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyConfirmationMigrationTest.MigrateWhenConfirmationStateIsMalformed (low severity) L149 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenConfirmationStateIsMalformed only checks that the migration callback reports success. It does not verify that no…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 9
+  },
+  "brave/brave-browser#61440": {
+   "id": "brave/brave-browser#61440",
+   "repo": "brave/brave-browser",
+   "number": 61440,
+   "kind": "issue",
+   "title": "Test best-practice violations in solana_provider_renderer_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61440",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T20:48:00Z",
+   "updatedAt": "2026-11-30T17:38:19Z",
+   "closedAt": "2026-11-30T17:37:50Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "feature/web3/wallet",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Browser tests in browser/brave_wallet/solana_provider_renderer_browsertest.cc break test best practices documented in docs/best-practices. SolanaProviderRendererTest.Request (high severity) L1021 - Rule: TI-008: Always Check EvalJs Results - Problem: In SolanaProviderRendererTest.Request, the 'allow extra parameters' call stores its EvalJs result in result3, but the next line asserts result2 again. That sub-case is never verified and cannot fail. - Code: auto result3 =…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 9
+  },
+  "brave/brave-browser#61452": {
+   "id": "brave/brave-browser#61452",
+   "repo": "brave/brave-browser",
+   "number": 61452,
+   "kind": "issue",
+   "title": "Test best-practice violations in direct_feed_fetcher_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61452",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T21:10:14Z",
+   "updatedAt": "2026-11-30T17:38:21Z",
+   "closedAt": "2026-11-30T17:37:51Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Browser tests in browser/brave_news/direct_feed_fetcher_browsertest.cc break test best practices documented in docs/best-practices. DirectFeedFetcherBrowserTest.RedirectToFeed (medium severity) L164 - Rule: TA-009: ALWAYS Use base::test::TestFuture Over RunLoop for Callbacks - Problem: RedirectToFeed wraps DownloadFeed's one-shot callback in RunLoop + BindLambdaForTesting + Quit(), with an ASSERT_EQ inside the lambda; if that assertion fails the lambda returns before Quit()…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 9
+  },
+  "brave/brave-browser#61527": {
+   "id": "brave/brave-browser#61527",
+   "repo": "brave/brave-browser",
+   "number": 61527,
+   "kind": "issue",
+   "title": "Test best-practice violations in brave_download_manager_delegate_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61527",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T21:43:51Z",
+   "updatedAt": "2026-11-30T17:38:23Z",
+   "closedAt": "2026-11-30T17:37:52Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Browser tests in browser/download/brave_download_manager_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveDownloadManagerDelegateBrowserTest.RemovesFbmdMetadataFromDownloadedJpegImage, BraveDownloadManagerDelegateBrowserTest.InvokesStrippingForJpegExtWithNonJpegMime, BraveDownloadManagerDelegateBrowserTest.DoesNotInvokeStrippingForNonJpegExtWithJpegMime,…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 8
+  },
+  "brave/brave-browser#61536": {
+   "id": "brave/brave-browser#61536",
+   "repo": "brave/brave-browser",
+   "number": 61536,
+   "kind": "issue",
+   "title": "Test best-practice violations in brave_network_delegate_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61536",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T21:47:51Z",
+   "updatedAt": "2026-11-30T17:38:26Z",
+   "closedAt": "2026-11-30T17:37:53Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Browser tests in browser/net/brave_network_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveNetworkDelegateBrowserTest.ThirdPartyCookiesBlockedNestedFirstPartyIframe (low severity) L319 - Rule: TI-008: Always Check EvalJs Results - Problem: ThirdPartyCookiesBlockedNestedFirstPartyIframe drops the bool returned by NavigateRenderFrameToURL(), which wraps ExecJs and the navigation wait. If the script or navigation fails, the test goes…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 8
+  },
+  "brave/brave-browser#61558": {
+   "id": "brave/brave-browser#61558",
+   "repo": "brave/brave-browser",
+   "number": 61558,
+   "kind": "issue",
+   "title": "Test best-practice violations in brave_tor_snowflake_extension_browsertest.cc",
+   "url": "https://github.com/brave/brave-browser/issues/61558",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-05T21:58:26Z",
+   "updatedAt": "2026-11-30T17:38:28Z",
+   "closedAt": "2026-11-30T17:37:54Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "netzenbot",
+   "assignees": [],
+   "labels": [
+    "tests",
+    "QA/No",
+    "release-notes/exclude",
+    "tests/test-quality",
+    "tests/best-practice-violation"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Browser tests in browser/ui/webui/settings/brave_tor_snowflake_extension_browsertest.cc break test best practices documented in docs/best-practices. TorSnowflakeExtensionBrowserTest.InstallFail, TorSnowflakeExtensionBrowserTest.InstallDisableEnableUninstall (low severity) L108 - Rule: TI-008: Always Check EvalJs Results - Problem: ClickSnowflakeToggle() returns whether the click script ran without error, but InstallFail and InstallDisableEnableUninstall discard the result.…",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": null,
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42171"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 8
+  },
+  "brave/brave-browser#62307": {
+   "id": "brave/brave-browser#62307",
+   "repo": "brave/brave-browser",
+   "number": 62307,
+   "kind": "issue",
+   "title": "[Wallet]: Build out new Onboarding Select Hardware Wallet Account Type page",
+   "url": "https://github.com/brave/brave-browser/issues/62307",
+   "state": "closed",
+   "stateReason": "completed",
+   "isDraft": null,
+   "createdAt": "2026-11-30T16:54:20Z",
+   "updatedAt": "2026-11-30T19:39:51Z",
+   "closedAt": "2026-11-30T19:39:38Z",
+   "mergedAt": null,
+   "mergeCommitSha": null,
+   "baseRef": null,
+   "headRef": null,
+   "author": "Douglashdaniel",
+   "assignees": [
+    "Douglashdaniel"
+   ],
+   "labels": [
+    "QA/No",
+    "release-notes/exclude",
+    "feature-request",
+    "feature/web3/wallet",
+    "OS/Desktop",
+    "front-end-change"
+   ],
+   "milestone": {
+    "title": "1.102.x - Nightly",
+    "dueOn": "2027-01-05T00:00:00Z",
+    "state": "OPEN"
+   },
+   "bodyExcerpt": "Platforms Windows, macOS, Linux Description We need to build out the new Onboarding Select Hardware Wallet Account Type page. [image]",
+   "bodyRefs": [],
+   "resolvesRefs": [],
+   "upliftOfRefs": [],
+   "issueType": "Task",
+   "branchRefs": [],
+   "commentDuplicateOf": null,
+   "closingRefs": [],
+   "subIssues": [],
+   "parent": null,
+   "timelineTruncated": false,
+   "discovery": [
+    "linked:brave/brave-core#42197"
+   ],
+   "relevance": "linked",
+   "matchedTerms": [],
+   "retrievedAt": "2026-12-01T02:06:23.089Z",
+   "timelineCount": 9
   },
   "brave/brave-browser#61070": {
    "id": "brave/brave-browser#61070",
@@ -180920,6 +183086,76 @@
      "detail": "Dupe / Invalid / Not actionable"
     }
    ],
+   "brave/brave-core#42171": [
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-28T15:52:58Z",
+     "actor": "brave-builds",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42178",
+     "willClose": false
+    },
+    {
+     "type": "merged",
+     "at": "2026-11-30T17:37:48Z",
+     "actor": "brian-brave",
+     "detail": "master"
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:48Z",
+     "actor": "brian-brave",
+     "detail": null,
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:37:59Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-30T19:21:25Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42203",
+     "willClose": false
+    }
+   ],
+   "brave/brave-core#42197": [
+    {
+     "type": "labeled",
+     "at": "2026-11-30T17:02:20Z",
+     "actor": "github-actions",
+     "detail": "CI/storybook-url"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T17:02:20Z",
+     "actor": "github-actions",
+     "detail": "feature/web3/wallet"
+    },
+    {
+     "type": "merged",
+     "at": "2026-11-30T19:39:36Z",
+     "actor": "Douglashdaniel",
+     "detail": "master"
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T19:39:36Z",
+     "actor": "Douglashdaniel",
+     "detail": null,
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T19:39:48Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
    "brave/brave-core#41826": [
     {
      "type": "cross_referenced",
@@ -199376,6 +201612,685 @@
      "at": "2026-11-23T15:10:51Z",
      "actor": "netzenbot",
      "detail": "release-notes/exclude"
+    }
+   ],
+   "brave/brave-browser#61077": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T14:29:13Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T14:29:13Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T14:29:13Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T14:29:14Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T14:29:14Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-26T04:01:05Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42088",
+     "willClose": false
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/Android"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/Desktop"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/iOS"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:54Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:03Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61222": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:51Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:52Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:52Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:52Z",
+     "actor": "netzenbot",
+     "detail": "feature/web3/wallet"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T15:37:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/flaky-risk"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-26T04:01:05Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42088",
+     "willClose": false
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/Android"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/Desktop"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-26T18:29:58Z",
+     "actor": "netzenbot",
+     "detail": "OS/iOS"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:51Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": "brave/brave-core#42171"
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:07Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61313": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:32:26Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:32:26Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:32:26Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:32:27Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:32:27Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:55Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:10Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61339": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:08Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:08Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:08Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:09Z",
+     "actor": "netzenbot",
+     "detail": "feature/ads"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:09Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:09Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:56Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:13Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61340": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:27Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:27Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:27Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:28Z",
+     "actor": "netzenbot",
+     "detail": "feature/ads"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:28Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T16:46:28Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:57Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": "brave/brave-core#42171"
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:16Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61440": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:01Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:01Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:01Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:02Z",
+     "actor": "netzenbot",
+     "detail": "feature/web3/wallet"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:02Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T20:48:02Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:51Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:19Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61452": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:10:15Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:10:15Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:10:16Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:10:16Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:10:16Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-15T22:25:31Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#41702",
+     "willClose": false
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:52Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:21Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61527": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:43:52Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:43:52Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:43:53Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:43:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:43:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:53Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": "brave/brave-core#42171"
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:23Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61536": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:47:53Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:47:53Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:47:53Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:47:53Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:47:54Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:54Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": null
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:26Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#61558": [
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:58:28Z",
+     "actor": "netzenbot",
+     "detail": "tests"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:58:28Z",
+     "actor": "netzenbot",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:58:28Z",
+     "actor": "netzenbot",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:58:29Z",
+     "actor": "netzenbot",
+     "detail": "tests/test-quality"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-05T21:58:29Z",
+     "actor": "netzenbot",
+     "detail": "tests/best-practice-violation"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-27T22:03:00Z",
+     "actor": "netzenbot",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42171",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T17:37:55Z",
+     "actor": "brian-brave",
+     "detail": "completed",
+     "ref": "brave/brave-core#42171"
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T17:38:28Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
+    }
+   ],
+   "brave/brave-browser#62307": [
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:23Z",
+     "actor": "Douglashdaniel",
+     "detail": "QA/No"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:23Z",
+     "actor": "Douglashdaniel",
+     "detail": "release-notes/exclude"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:24Z",
+     "actor": "Douglashdaniel",
+     "detail": "feature-request"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:24Z",
+     "actor": "Douglashdaniel",
+     "detail": "feature/web3/wallet"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:24Z",
+     "actor": "Douglashdaniel",
+     "detail": "OS/Desktop"
+    },
+    {
+     "type": "labeled",
+     "at": "2026-11-30T16:54:25Z",
+     "actor": "Douglashdaniel",
+     "detail": "front-end-change"
+    },
+    {
+     "type": "cross_referenced",
+     "at": "2026-11-30T17:02:03Z",
+     "actor": "Douglashdaniel",
+     "detail": "PullRequest",
+     "ref": "brave/brave-core#42197",
+     "willClose": false
+    },
+    {
+     "type": "closed",
+     "at": "2026-11-30T19:39:40Z",
+     "actor": "Douglashdaniel",
+     "detail": "completed",
+     "ref": "brave/brave-core#42197"
+    },
+    {
+     "type": "milestoned",
+     "at": "2026-11-30T19:39:52Z",
+     "actor": "brave-builds",
+     "detail": "1.102.x - Nightly"
     }
    ],
    "brave/brave-browser#61070": [
@@ -220589,7 +223504,7 @@
      "text": "Updated UI for \"Confirm Send\" panel. (#49235)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L747",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220601,7 +223516,7 @@
      "text": "Enabled Zcash by default. (#48171)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L770",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220613,7 +223528,7 @@
      "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L494",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220625,7 +223540,7 @@
      "text": "Fixed token visibility changes between the \"Portfolio\" page and panel views. (#51540)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L672",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220637,7 +223552,7 @@
      "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L885",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220649,7 +223564,7 @@
      "text": "Added \"Out of sync\" alert and \"Sync Account Status\" warning to allow users to sync their shielded Zcash account. (#42851)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1259",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220661,7 +223576,7 @@
      "text": "Added Zcash shielded support on the \"Deposit\" screen. (#45185)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1103",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220673,7 +223588,7 @@
      "text": "Fixed issue where disabling the Zcash flag disabled Cardano account creation in the \"Create Account\" modal. (#50001)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L696",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220685,7 +223600,7 @@
      "text": "Updated ZCash endpoint URL. (#38782)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1782",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220697,7 +223612,7 @@
      "text": "Updated \"Confirm Shield\" panel UI for ZEC Shield transactions. (#49621)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L751",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220709,7 +223624,7 @@
      "text": "Added support for Zcash Testnet. (#50116)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L634",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220721,7 +223636,7 @@
      "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1717",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220733,7 +223648,7 @@
      "text": "Updated wallet to reject negative Zcash \"Send\" amounts before review. (#58755)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L9",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220745,7 +223660,7 @@
      "text": "Added an \"Unshield funds\" button on the token menu. (#53718)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L430",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220757,7 +223672,7 @@
      "text": "Added a \"Memo\" field to the Zcash transaction's \"Send\" screen. (#41986)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1312",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220769,7 +223684,7 @@
      "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
      "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L304",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220781,7 +223696,7 @@
      "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L408",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220793,7 +223708,7 @@
      "text": "Added support for BTC Ledger hardware accounts. (#38447)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1379",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220805,7 +223720,7 @@
      "text": "Improved display of ZEC addresses and additional details when using dark theme. (#35827)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1638",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220817,7 +223732,7 @@
      "text": "Enabled ZCash feature flag by default. (#48171)",
      "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L305",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220829,7 +223744,7 @@
      "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L790",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220841,7 +223756,7 @@
      "text": "Added a \"Shield Funds\" button to the token list item dropdown for ZEC tokens. (#46596)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L972",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220853,7 +223768,7 @@
      "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L669",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220865,7 +223780,7 @@
      "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L460",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220877,7 +223792,7 @@
      "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L973",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220889,7 +223804,7 @@
      "text": "Fixed casing for Zcash on the \"Accounts\" page. (#43278)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1261",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220901,7 +223816,7 @@
      "text": "Added Zcash Ironwood migration banner. (#58493)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L66",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220913,7 +223828,7 @@
      "text": "Implemented status checks for \"Gate3\" swaps. (#52229)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L498",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220925,7 +223840,7 @@
      "text": "Implemented ZCash Shielded account modal. (#41780)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1384",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220937,7 +223852,7 @@
      "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L798",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220949,7 +223864,7 @@
      "text": "Updated Zcash library to 0.14. (#56404)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L302",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220961,7 +223876,7 @@
      "text": "Added Zcash Ironwood migration banner. (#58493)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L79",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220973,7 +223888,7 @@
      "text": "Added a \"Memo\" field to the Zcash transaction's \"Confirm Transaction\" screen. (#42078)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1311",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220985,7 +223900,7 @@
      "text": "Updated wallet to reject incorrect Zcash account birthday height. (#58757)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L8",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -220997,7 +223912,7 @@
      "text": "Added Zcash shielded support. (#44432)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1198",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221009,7 +223924,7 @@
      "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
      "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L139",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221021,7 +223936,7 @@
      "text": "Added \"Shielded\" label to all shielded ZEC tokens in Brave Wallet. (#42285)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1308",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221033,7 +223948,7 @@
      "text": "Removed the \"Edit\" gas button for Zcash transactions. (#45748)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1040",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221045,7 +223960,7 @@
      "text": "Removed \"NFT\" tab for Filecoin account view. (#33992)",
      "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L367",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221057,7 +223972,7 @@
      "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L792",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221069,7 +223984,7 @@
      "text": "Fixed issue where transactions could be stuck in pending state in certain cases. (#56490)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L250",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221081,7 +223996,7 @@
      "text": "Fixed ZCash balance resolution issue. (#40635)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1606",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221093,7 +224008,7 @@
      "text": "Added \"SafeSign\" for \"Gate3\" swaps. (#51936)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L495",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221105,7 +224020,7 @@
      "text": "Enabled Zcash support by default. (#36613)",
      "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L169",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221117,7 +224032,7 @@
      "text": "Fixed unnecessary \"Shield\" and \"Unshield\" warnings. (#51762)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L569",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221129,7 +224044,7 @@
      "text": "Added support for \"NEAR Intents\" swap provider via \"Gate3\". (#51720)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L492",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221141,7 +224056,7 @@
      "text": "Enabled Zcash Ironwood support by default. (#56872)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L7",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221165,7 +224080,7 @@
      "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L974",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221177,7 +224092,7 @@
      "text": "Removed \"Export\" option for both Zcash and BTC accounts. (#35849)",
      "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L248",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221189,7 +224104,7 @@
      "text": "Added \"Reset ZCash sync state\" setting under brave://settings/web3. (#44782)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1102",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221201,7 +224116,7 @@
      "text": "Fixed panel crash which occurred when attempting to lookup EIP1159 estimates for non EVM or FIL transactions. (#38970)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1646",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221213,7 +224128,7 @@
      "text": "Added Zcash \"Deposit\" modal. (#42221)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1307",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221225,7 +224140,7 @@
      "text": "Added the ability to \"Reset account birthday\" for Zcash Shielded account. (#55611)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L125",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221237,7 +224152,7 @@
      "text": "Added \"View on block explorer\" option to the \"Account Details\" menu. (#39655)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1624",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221249,7 +224164,7 @@
      "text": "Fixed \"Send\" transactions not working for transparent address in certain scenarios. (#42951)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1406",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221261,7 +224176,7 @@
      "text": "Updated Zcash to work in multiple profiles. (#44991 & #55374)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L357",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221273,7 +224188,7 @@
      "text": "Fixed clicking on the Zcash address loading the transaction page instead of address page on the block explorer. (#51964)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L501",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221285,7 +224200,7 @@
      "text": "Fixed missing header for BTC and Zcash on the \"Deposit\" screen. (#41315)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1145",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221297,7 +224212,7 @@
      "text": "Added a loading spinner to the \"Select account\" prompt when address is being generated for BTC or ZCash. (#38931)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1626",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221309,7 +224224,7 @@
      "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1106",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221321,7 +224236,7 @@
      "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
      "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L1281",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221333,7 +224248,7 @@
      "text": "Fixed missing \"Memo\" field on the \"Confirm Send\" screen for Zcash. (#52303)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L607",
      "firstSeenAt": "2026-10-08T14:35:45.102Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221345,7 +224260,7 @@
      "text": "Added support for Zcash deshielding (Shielded -> Transparent) transactions. (#45875)",
      "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L556",
      "firstSeenAt": "2026-10-08T14:46:50.765Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     },
     {
@@ -221369,7 +224284,7 @@
      "text": "Added Zcash Ironwood migration banner. (#58493)",
      "permalink": "https://github.com/brave/brave-browser/blob/464668bb1f02ac7d0414e639ec98e61df2bf3892/CHANGELOG_iOS.md#L26",
      "firstSeenAt": "2026-10-14T23:16:08.055Z",
-     "lastSeenAt": "2026-11-30T11:37:20.293Z",
+     "lastSeenAt": "2026-12-01T02:06:23.089Z",
      "goneSince": null
     }
    ],
@@ -221489,18 +224404,18 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Private transactions with Zcash"
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -221760,18 +224675,18 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Private transactions with Zcash"
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -222031,18 +224946,18 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Private transactions with Zcash” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Private transactions with Zcash"
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -222444,10 +225359,10 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -222585,10 +225500,10 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -222726,10 +225641,10 @@
       },
       {
        "kind": "doc",
-       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-26)",
+       "text": "Brave Wallet - Secure Crypto Wallet | Brave: “Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy.” (edited 2026-11-30)",
        "url": "https://brave.com/wallet/",
        "contrary": false,
-       "date": "2026-11-26",
+       "date": "2026-11-30",
        "quote": "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
       },
       {
@@ -227434,7 +230349,7 @@
    "id": "addresses",
    "name": "Addresses, accounts & memos",
    "description": "Unified/transparent/shielded addresses, account creation and recovery, memos.",
-   "count": 70,
+   "count": 71,
    "open": 16
   },
   {
@@ -227462,7 +230377,7 @@
    "id": "testing",
    "name": "Testnet, tests & tooling",
    "description": "Zcash testnet support, unit/browser tests, CI and developer tooling.",
-   "count": 262,
+   "count": 272,
    "open": 19
   },
   {
@@ -227502,7 +230417,7 @@
    "id": "merged",
    "label": "Merged, not confirmed in a current build",
    "help": "A linked PR is merged, but no current build is confirmed to include it. A group reads “Merged, build presence unknown” when its presence could not be determined in any current build, “Merged, not confirmed in a current build” when some builds were confirmed not to include it and the rest could not be checked, and “Merged, not yet in a checked build” only when every checked build was confirmed not to include it.",
-   "count": 1
+   "count": 12
   },
   {
    "id": "service-change",
@@ -227610,10 +230525,6 @@
       "version": "0.15.0",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.15.0",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.15.0",
       "source": "crates.io"
@@ -227630,7 +230541,11 @@
       "version": "0.15.0",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.15.0",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.15.0",
       "source": "crates.io"
      }
@@ -227655,10 +230570,6 @@
       "version": "0.29.0",
       "source": "path"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.29.0",
-      "source": "path"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.29.0",
       "source": "path"
@@ -227675,7 +230586,11 @@
       "version": "0.29.0",
       "source": "path"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.29.0",
+      "source": "path"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.29.0",
       "source": "path"
      }
@@ -227700,10 +230615,6 @@
       "version": "0.10.0",
       "source": "path"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.10.0",
-      "source": "path"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.10.0",
       "source": "path"
@@ -227720,7 +230631,11 @@
       "version": "0.10.0",
       "source": "path"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.10.0",
+      "source": "path"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.10.0",
       "source": "path"
      }
@@ -227745,10 +230660,6 @@
       "version": "0.24.0-rc.1",
       "source": "path"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.24.0-rc.1",
-      "source": "path"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.24.0-rc.1",
       "source": "path"
@@ -227765,7 +230676,11 @@
       "version": "0.24.0-rc.1",
       "source": "path"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.24.0-rc.1",
+      "source": "path"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.24.0-rc.1",
       "source": "path"
      }
@@ -227790,10 +230705,6 @@
       "version": "0.4.0",
       "source": "path"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.4.0",
-      "source": "path"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.4.0",
       "source": "path"
@@ -227810,7 +230721,11 @@
       "version": "0.4.0",
       "source": "path"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.4.0",
+      "source": "path"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.4.0",
       "source": "path"
      }
@@ -227835,10 +230750,6 @@
       "version": "0.4.1",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.4.1",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.4.1",
       "source": "crates.io"
@@ -227855,7 +230766,11 @@
       "version": "0.4.1",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.4.1",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.4.1",
       "source": "crates.io"
      }
@@ -227880,10 +230795,6 @@
       "version": "0.7.0",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.7.0",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.7.0",
       "source": "crates.io"
@@ -227900,7 +230811,11 @@
       "version": "0.7.0",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.7.0",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.7.0",
       "source": "crates.io"
      }
@@ -227925,10 +230840,6 @@
       "version": "0.8.2",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.8.2",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.8.2",
       "source": "crates.io"
@@ -227945,7 +230856,11 @@
       "version": "0.8.2",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.8.2",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.8.2",
       "source": "crates.io"
      }
@@ -227970,10 +230885,6 @@
       "version": "0.2.1",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.2.1",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.2.1",
       "source": "crates.io"
@@ -227990,7 +230901,11 @@
       "version": "0.2.1",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.2.1",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.2.1",
       "source": "crates.io"
      }
@@ -228015,10 +230930,6 @@
       "version": "0.3.2",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.3.2",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.3.2",
       "source": "crates.io"
@@ -228035,7 +230946,11 @@
       "version": "0.3.2",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.3.2",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.3.2",
       "source": "crates.io"
      }
@@ -228060,10 +230975,6 @@
       "version": "0.5.0",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.5.0",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.5.0",
       "source": "crates.io"
@@ -228080,7 +230991,11 @@
       "version": "0.5.0",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.5.0",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.5.0",
       "source": "crates.io"
      }
@@ -228105,10 +231020,6 @@
       "version": "0.5.1",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.5.1",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.5.1",
       "source": "crates.io"
@@ -228125,7 +231036,11 @@
       "version": "0.5.1",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.5.1",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.5.1",
       "source": "crates.io"
      }
@@ -228150,10 +231065,6 @@
       "version": "0.5.1",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.5.1",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.5.1",
       "source": "crates.io"
@@ -228170,7 +231081,11 @@
       "version": "0.5.1",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.5.1",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.5.1",
       "source": "crates.io"
      }
@@ -228195,10 +231110,6 @@
       "version": "0.1.0",
       "source": "crates.io"
      },
-     "v1.100.60 (github/release)": {
-      "version": "0.1.0",
-      "source": "crates.io"
-     },
      "v1.101.57 (desktop/beta, android/beta, ios/beta)": {
       "version": "0.1.0",
       "source": "crates.io"
@@ -228215,7 +231126,11 @@
       "version": "0.1.0",
       "source": "crates.io"
      },
-     "v1.102.49 (github/nightly)": {
+     "v1.100.61 (github/release)": {
+      "version": "0.1.0",
+      "source": "crates.io"
+     },
+     "v1.102.53 (github/nightly)": {
       "version": "0.1.0",
       "source": "crates.io"
      }
@@ -228231,11 +231146,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1262,
+   "behindBy": 1264,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-11-30T11:37:20.293Z"
+   "checkedAt": "2026-12-01T02:06:23.089Z"
   },
   "forkPin": {
    "repo": "brave/librustzcash",
@@ -229698,28 +232613,32 @@
     "summary": "sighash computation has quadratic complexity",
     "severity": "low",
     "packages": [
-     "rust:zcash_primitives"
+     "rust:zcash_primitives",
+     "rust:zebra"
     ],
     "vulnerableRanges": [
-     "zcash_primitives <=0.30.1"
+     "zcash_primitives <=0.30.1",
+     "zebra <7.0.0"
     ],
     "patched": [
-     "zcash_primitives 0.31.0"
+     "zcash_primitives 0.31.0",
+     "zebra 7.0.0"
     ],
     "publishedAt": "2026-11-18T23:35:48Z",
     "updatedAt": "2026-11-18T23:35:48Z",
     "withdrawnAt": null,
     "url": "https://github.com/zcash/librustzcash/security/advisories/GHSA-4q7w-cx94-55pc",
-    "verdict": "Affects rust:zcash_primitives. At least one checked Brave build resolves a version inside the vulnerable range (master, v1.100.59, v1.100.60, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.102.49) — see details. Not everything could be checked: iOS Release 1.99 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
+    "verdict": "Affects rust:zcash_primitives, rust:zebra. At least one checked Brave build resolves a version inside the vulnerable range (master, v1.100.59, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.100.61, v1.102.53) — see details. Not everything could be checked: iOS Release 1.99 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
     "verdictDetails": [
      "master: zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
      "v1.100.59 (desktop/release, android/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
-     "v1.100.60 (github/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
      "v1.101.57 (desktop/beta, android/beta, ios/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
      "v1.102.43 (android/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
      "v1.102.46 (desktop/nightly, ios/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
      "v1.101.59 (github/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
-     "v1.102.49 (github/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1"
+     "v1.100.61 (github/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
+     "v1.102.53 (github/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
+     "zebra: not present in Brave's Cargo.lock at master; v1.100.59 (desktop/release, android/release); v1.101.57 (desktop/beta, android/beta, ios/beta); v1.102.43 (android/nightly); v1.102.46 (desktop/nightly, ios/nightly); v1.101.59 (github/beta); v1.100.61 (github/release); v1.102.53 (github/nightly)"
     ],
     "affected": true
    },
@@ -230378,7 +233297,7 @@
     "updatedAt": "2026-07-06T21:23:42Z",
     "withdrawnAt": null,
     "url": "https://github.com/advisories/GHSA-ww9q-8r59-xv46",
-    "verdict": "Affects rust:zebrad, rust:halo2_gadgets, rust:orchard, rust:zcash_primitives. Brave's pins of halo2_gadgets, orchard, zcash_primitives are outside the vulnerable ranges at every checked build (master and 7 channel builds (v1.100.59, v1.100.60, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.102.49)); zebrad is not present in Brave's Cargo.lock at any checked build (master and 7 channel builds (v1.100.59, v1.100.60, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.102.49)), but the assessment is incomplete: iOS Release 1.99 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. Whether Brave is exposed is unknown. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
+    "verdict": "Affects rust:zebrad, rust:halo2_gadgets, rust:orchard, rust:zcash_primitives. Brave's pins of halo2_gadgets, orchard, zcash_primitives are outside the vulnerable ranges at every checked build (master and 7 channel builds (v1.100.59, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.100.61, v1.102.53)); zebrad is not present in Brave's Cargo.lock at any checked build (master and 7 channel builds (v1.100.59, v1.101.57, v1.102.43, v1.102.46, v1.101.59, v1.100.61, v1.102.53)), but the assessment is incomplete: iOS Release 1.99 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. Whether Brave is exposed is unknown. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
     "verdictDetails": [
      "master: halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
      "master: orchard 0.15.0 is outside the vulnerable range < 0.14.0",
@@ -230386,9 +233305,6 @@
      "v1.100.59 (desktop/release, android/release): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
      "v1.100.59 (desktop/release, android/release): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
      "v1.100.59 (desktop/release, android/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
-     "v1.100.60 (github/release): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
-     "v1.100.60 (github/release): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
-     "v1.100.60 (github/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
      "v1.101.57 (desktop/beta, android/beta, ios/beta): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
      "v1.101.57 (desktop/beta, android/beta, ios/beta): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
      "v1.101.57 (desktop/beta, android/beta, ios/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
@@ -230401,10 +233317,13 @@
      "v1.101.59 (github/beta): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
      "v1.101.59 (github/beta): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
      "v1.101.59 (github/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
-     "v1.102.49 (github/nightly): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
-     "v1.102.49 (github/nightly): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
-     "v1.102.49 (github/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
-     "zebrad: not present in Brave's Cargo.lock at master; v1.100.59 (desktop/release, android/release); v1.100.60 (github/release); v1.101.57 (desktop/beta, android/beta, ios/beta); v1.102.43 (android/nightly); v1.102.46 (desktop/nightly, ios/nightly); v1.101.59 (github/beta); v1.102.49 (github/nightly)"
+     "v1.100.61 (github/release): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
+     "v1.100.61 (github/release): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
+     "v1.100.61 (github/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
+     "v1.102.53 (github/nightly): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
+     "v1.102.53 (github/nightly): orchard 0.15.0 is outside the vulnerable range < 0.14.0",
+     "v1.102.53 (github/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
+     "zebrad: not present in Brave's Cargo.lock at master; v1.100.59 (desktop/release, android/release); v1.101.57 (desktop/beta, android/beta, ios/beta); v1.102.43 (android/nightly); v1.102.46 (desktop/nightly, ios/nightly); v1.101.59 (github/beta); v1.100.61 (github/release); v1.102.53 (github/nightly)"
     ],
     "affected": null
    },
@@ -230515,22 +233434,22 @@
      "No zakura packages in brave-core Cargo.lock or DEPS (master); 0 brave-browser/brave-core issue or PR search hit(s) for \"zakura\"."
     ],
     "latest": " Latest release: v1.9.0.",
-    "metadataReadAt": "2026-11-30T11:37:20.293Z"
+    "metadataReadAt": "2026-12-01T02:06:23.089Z"
    },
    {
     "id": "watch-wallet-libraries",
     "topic": "wallet-libraries",
     "title": "zakura-core/wallet-libraries (pczt, client backend, client sqlite forks)",
     "url": "https://github.com/zakura-core/wallet-libraries",
-    "updatedAt": "2026-11-28T16:15:46Z",
-    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: fix(sqlite): make empty-db auto_vacuum best-effort, verify fk restore, and add….",
+    "updatedAt": "2026-11-30T17:53:35Z",
+    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: perf(backend): borrow compact blocks in BlockSource::with_blocks.",
     "attribution": "Description from the repository README.",
     "braveAdoption": "none-found",
     "braveEvidence": [
      "No wallet-libraries packages in brave-core Cargo.lock or DEPS (master); 5 brave-browser/brave-core issue or PR search hit(s) for \"wallet-libraries\"."
     ],
-    "latest": " Last commit: fix(sqlite): make empty-db auto_vacuum best-effort, verify fk restore, and add….",
-    "metadataReadAt": "2026-11-30T11:37:20.293Z"
+    "latest": " Last commit: perf(backend): borrow compact blocks in BlockSource::with_blocks.",
+    "metadataReadAt": "2026-12-01T02:06:23.089Z"
    },
    {
     "id": "watch-zkdragon",
@@ -230576,7 +233495,7 @@
     "zcashDisabled": false,
     "line": 11,
     "url": "https://github.com/brave/gate3/blob/35cb43b85901f661a9da015f1a4642716cf6c9d5/app/api/swap/constants.py#L11",
-    "checkedAt": "2026-11-30T11:37:20.293Z"
+    "checkedAt": "2026-12-01T02:06:23.089Z"
    },
    "studies": [
     {
@@ -230679,7 +233598,7 @@
        "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range 139.1.81.129 – 152.*"
       }
      ],
-     "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/ZCashStudy.json5",
+     "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
      "experiments": [
       {
        "name": "EnabledWithShielding",
@@ -230717,8 +233636,8 @@
        "ANDROID"
       ]
      },
-     "readAt": "2026-11-25T02:31:15.349Z",
-     "verifiedAt": "2026-11-30T11:37:20.293Z"
+     "readAt": "2026-12-01T02:06:23.089Z",
+     "verifiedAt": "2026-12-01T02:06:23.089Z"
     },
     {
      "file": "ZCashStudy.json5",
@@ -230818,7 +233737,7 @@
        "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range any – 139.1.81.128"
       }
      ],
-     "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/ZCashStudy.json5",
+     "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
      "experiments": [
       {
        "name": "Disabled",
@@ -230853,8 +233772,8 @@
        "ANDROID"
       ]
      },
-     "readAt": "2026-11-25T02:31:15.349Z",
-     "verifiedAt": "2026-11-30T11:37:20.293Z"
+     "readAt": "2026-12-01T02:06:23.089Z",
+     "verifiedAt": "2026-12-01T02:06:23.089Z"
     },
     {
      "file": "iOSWalletWebUIStudy.json5",
@@ -230952,7 +233871,7 @@
        "reason": "159.1.102.46 is outside the version range 146.1.89.116 – 152.*"
       }
      ],
-     "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/iOSWalletWebUIStudy.json5",
+     "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
      "experiments": [
       {
        "name": "EnabledWithShielding",
@@ -230986,8 +233905,8 @@
        "IOS"
       ]
      },
-     "readAt": "2026-11-25T02:31:15.349Z",
-     "verifiedAt": "2026-11-30T11:37:20.293Z"
+     "readAt": "2026-12-01T02:06:23.089Z",
+     "verifiedAt": "2026-12-01T02:06:23.089Z"
     },
     {
      "file": "iOSWalletWebUIStudy.json5",
@@ -231076,7 +233995,16 @@
        "reason": "channel filter (RELEASE) excludes nightly; 159.1.102.46 is outside the version range 147.1.89.144 – 152.*"
       }
      ],
-     "url": "https://github.com/brave/brave-variations/blob/9fe5620a3eb15da8658f52a6d0fcef0b95e7ee07/studies/iOSWalletWebUIStudy.json5",
+     "appliesUnknown": [
+      {
+       "build": "iOS release 1.99",
+       "platform": "ios",
+       "channel": "release",
+       "version": "1.99",
+       "reason": "the Chromium-based version of 1.99 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
+      }
+     ],
+     "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
      "experiments": [
       {
        "name": "EnabledWithShielding",
@@ -231109,22 +234037,13 @@
        "IOS"
       ]
      },
-     "readAt": "2026-11-25T02:31:15.349Z",
-     "verifiedAt": "2026-11-30T11:37:20.293Z",
-     "appliesUnknown": [
-      {
-       "build": "iOS release 1.99",
-       "platform": "ios",
-       "channel": "release",
-       "version": "1.99",
-       "reason": "the Chromium-based version of 1.99 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
-      }
-     ]
+     "readAt": "2026-12-01T02:06:23.089Z",
+     "verifiedAt": "2026-12-01T02:06:23.089Z"
     }
    ],
-   "studiesCommit": "62d7930502bef4bc4c85ab7cc557bc7b54817d1e",
-   "studiesReadAt": "2026-11-30T11:37:20.293Z",
-   "studiesDigest": "34ebb4235e99322a6bfb3b2414f312fb15a651732fe88deaec9dc111f93613c0"
+   "studiesCommit": "89609a0491e7a4b617dee66646c6f2620fe96e73",
+   "studiesReadAt": "2026-12-01T02:06:23.089Z",
+   "studiesDigest": "e98f6d002b063b4b9d24f23026073c91b6e6bf1e1b1044719d555e58ccc8e619"
   },
   "nextUpgrade": {
    "name": "NU7",
@@ -231139,7 +234058,7 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-11-30T11:37:20.293Z"
+   "checkedAt": "2026-12-01T02:06:23.089Z"
   }
  },
  "community": [
@@ -232123,13 +235042,13 @@
    "source": "brave.com",
    "title": "Brave Wallet - Secure Crypto Wallet | Brave",
    "url": "https://brave.com/wallet/",
-   "updatedAt": "Thu, 26 Nov 2026 14:07:50 GMT",
+   "updatedAt": "Mon, 30 Nov 2026 19:22:15 GMT",
    "contentHash": "b1071b84443a85d8",
    "zcashStatements": [
     "Private transactions with Zcash",
     "Brave Wallet supports transparent and private shielded Zcash transactions, providing accountability without sacrificing user privacy."
    ],
-   "retrievedAt": "2026-11-26T21:34:05.789Z"
+   "retrievedAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "bravecom-blog/shielded-zcash",
@@ -232194,24 +235113,24 @@
    "id": "brave-releases",
    "name": "Brave browser GitHub releases",
    "url": "https://github.com/brave/brave-browser/releases",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 608,
+   "itemCount": 613,
    "requests": 4,
    "limitations": [
     "only the 400 most recent GitHub releases are read each run"
    ],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "community",
    "name": "Brave Community (Discourse) Zcash reports",
    "url": "https://community.brave.app/c/wallet/131",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
@@ -232220,77 +235139,77 @@
    "limitations": [
     "Discourse search is relevance-ranked and capped at 10 pages × 50 results per term; topics outside wallet categories are kept only with wallet context"
    ],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "brave-changelogs",
    "name": "Brave platform changelogs (Desktop, Android, iOS)",
    "url": "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 64,
    "requests": 8,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "brave-services",
    "name": "Brave server-side signals (gate3 swap routing, brave-variations studies)",
    "url": "https://github.com/brave/gate3",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 5,
-   "requests": 4,
+   "requests": 135,
    "limitations": [
     "Repository state is shown; the deployed service could differ and its deployment time is not public",
     "1 study has builds whose eligibility cannot be determined from public data"
    ],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "brave-deps",
    "name": "Brave Zcash dependency pins (Cargo.lock, DEPS) at channel tags",
    "url": "https://github.com/brave/brave-core/blob/master/third_party/rust/chromium_crates_io/Cargo.lock",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 20,
    "requests": 16,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "build-inclusion",
    "name": "Build inclusion (brave-core tag ancestry)",
    "url": "https://github.com/brave/brave-core/tags",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 364,
-   "requests": 0,
+   "itemCount": 366,
+   "requests": 4,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "github-items",
    "name": "GitHub issues & pull requests (brave-browser, brave-core)",
    "url": "https://github.com/brave/brave-browser/issues?q=label%3Afeature%2Fweb3%2Fwallet%2Fzcash",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "partial",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 1075,
+   "itemCount": 1088,
    "requests": 85,
    "limitations": [
     "GraphQL reported 1 error(s) for brave/brave-browser: NOT_FOUND: Could not resolve to an issue or pull request with the number of 61975.",
@@ -232298,14 +235217,14 @@
     "some items could not be refreshed this run; their last good copy was kept"
    ],
    "lastCompleteAt": "2026-11-19T00:24:33.476Z",
-   "lastPartialAt": "2026-11-30T11:37:20.293Z"
+   "lastPartialAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "docs",
    "name": "Official docs (Brave Help Center, brave.com)",
    "url": "https://support.brave.app/hc/en-us/categories/360001062531-Wallet",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
@@ -232314,96 +235233,96 @@
    "limitations": [
     "Help Center HTML is behind a Cloudflare challenge for automated clients; the public Zendesk JSON API is used instead"
    ],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "advisories",
    "name": "Security advisories (GitHub Advisory Database, RustSec)",
    "url": "https://github.com/advisories?query=ecosystem%3Arust+zcash",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 35,
    "requests": 23,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "upstream",
    "name": "Upstream Zcash releases (crates.io, lightwalletd, Zaino, lightwallet-protocol, ZIPs)",
    "url": "https://crates.io/crates/orchard",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 192,
    "requests": 32,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "brave-versions",
    "name": "versions.brave.com current version pointers",
    "url": "https://versions.brave.com/",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 9,
    "requests": 28,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "watch",
    "name": "Watch topics (Zakura, wallet-libraries, zkDragon) and Brave adoption checks",
    "url": "https://github.com/zakura-core",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 3,
    "requests": 10,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   },
   {
    "id": "brave-flags",
    "name": "Zcash feature flags in brave-core (features.cc at channel tags)",
    "url": "https://github.com/brave/brave-core/blob/master/components/brave_wallet/common/features.cc",
-   "lastAttemptAt": "2026-11-30T11:37:20.293Z",
-   "lastSuccessAt": "2026-11-30T11:37:20.293Z",
+   "lastAttemptAt": "2026-12-01T02:06:23.089Z",
+   "lastSuccessAt": "2026-12-01T02:06:23.089Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 21,
    "requests": 24,
    "limitations": [],
-   "lastCompleteAt": "2026-11-30T11:37:20.293Z"
+   "lastCompleteAt": "2026-12-01T02:06:23.089Z"
   }
  ],
  "coverage": {
   "counts": {
-   "trackedItems": 1075,
-   "issues": 671,
-   "prs": 404,
+   "trackedItems": 1088,
+   "issues": 682,
+   "prs": 406,
    "upliftPrs": 84,
-   "direct": 675,
-   "mention": 78,
-   "linked": 322,
-   "groups": 713,
+   "direct": 676,
+   "mention": 79,
+   "linked": 333,
+   "groups": 724,
    "openGroups": 125,
    "duplicates": 3,
-   "excluded": 159,
+   "excluded": 158,
    "byLabel": 229,
-   "bySearch": 698,
-   "byPath": 168,
-   "byLinkOnly": 322,
+   "bySearch": 700,
+   "byPath": 169,
+   "byLinkOnly": 333,
    "notLabeled": 116,
    "communityTopics": 36,
    "docs": 8,
@@ -232758,8 +235677,8 @@
     "reason": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)"
    },
    {
-    "id": "brave/brave-core#42171",
-    "reason": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)"
+    "id": "brave/brave-core#41872",
+    "reason": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)"
    },
    {
     "id": "brave/brave-core#42178",
@@ -232779,10 +235698,6 @@
    },
    {
     "id": "brave/brave-core#41074",
-    "reason": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)"
-   },
-   {
-    "id": "brave/brave-core#41872",
     "reason": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)"
    },
    {

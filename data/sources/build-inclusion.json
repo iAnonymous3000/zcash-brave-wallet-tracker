@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-11-30T11:37:20.293Z",
+ "retrievedAt": "2026-12-01T02:06:23.089Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3748,6 +3748,38 @@
      "checkedAt": "2026-11-26T21:34:05.789Z",
      "basis": "merged 2026-11-26T18:21Z, after v1.102.44 was published"
     }
+   },
+   "brave/brave-core#42197": {
+    "sha": "cf32bfc7a50171ac80746107de55b3956afd2976",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.102.53",
+     "tag": "v1.102.53",
+     "checkedAt": "2026-12-01T02:06:23.089Z",
+     "basis": "GitHub compare v1.102.53...cf32bfc7: behind"
+    },
+    "maxExcluded": {
+     "version": "1.102.46",
+     "tag": "v1.102.46",
+     "checkedAt": "2026-12-01T02:06:23.089Z",
+     "basis": "merged 2026-11-30T19:39Z, after v1.102.46 was published"
+    }
+   },
+   "brave/brave-core#42171": {
+    "sha": "0ba4d02be662fb195151c6958b288e93091c2947",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.102.53",
+     "tag": "v1.102.53",
+     "checkedAt": "2026-12-01T02:06:23.089Z",
+     "basis": "GitHub compare v1.102.53...0ba4d02b: behind"
+    },
+    "maxExcluded": {
+     "version": "1.102.46",
+     "tag": "v1.102.46",
+     "checkedAt": "2026-12-01T02:06:23.089Z",
+     "basis": "merged 2026-11-30T17:37Z, after v1.102.46 was published"
+    }
    }
   },
   "targets": [
@@ -3761,9 +3793,9 @@
     ]
    },
    {
-    "tag": "v1.100.60",
-    "version": "1.100.60",
-    "publishedAt": "2026-11-25T05:49:44Z",
+    "tag": "v1.100.61",
+    "version": "1.100.61",
+    "publishedAt": "2026-11-30T23:16:58Z",
     "usedBy": [
      "github/release"
     ]
@@ -3804,16 +3836,16 @@
     ]
    },
    {
-    "tag": "v1.102.49",
-    "version": "1.102.49",
-    "publishedAt": "2026-11-30T01:09:07Z",
+    "tag": "v1.102.53",
+    "version": "1.102.53",
+    "publishedAt": "2026-12-01T01:11:15Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 0
+  "calls": 4
  },
- "completeAt": "2026-11-30T11:37:20.293Z"
+ "completeAt": "2026-12-01T02:06:23.089Z"
 }
