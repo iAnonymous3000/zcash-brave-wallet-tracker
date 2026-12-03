@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-01T19:18:41.480Z",
+ "retrievedAt": "2026-12-03T18:11:20.502Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3788,16 +3788,15 @@
     "version": "1.100.59",
     "publishedAt": "2026-11-24T07:26:03Z",
     "usedBy": [
-     "desktop/release",
      "android/release"
     ]
    },
    {
-    "tag": "v1.100.61",
-    "version": "1.100.61",
-    "publishedAt": "2026-11-30T23:16:58Z",
+    "tag": "v1.100.62",
+    "version": "1.100.62",
+    "publishedAt": "2026-12-02T11:12:42Z",
     "usedBy": [
-     "github/release"
+     "desktop/release"
     ]
    },
    {
@@ -3805,17 +3804,15 @@
     "version": "1.101.57",
     "publishedAt": "2026-11-26T05:08:05Z",
     "usedBy": [
-     "desktop/beta",
-     "android/beta",
-     "ios/beta"
+     "desktop/beta"
     ]
    },
    {
-    "tag": "v1.101.60",
-    "version": "1.101.60",
-    "publishedAt": "2026-12-01T06:59:32Z",
+    "tag": "v1.101.62",
+    "version": "1.101.62",
+    "publishedAt": "2026-12-03T08:24:17Z",
     "usedBy": [
-     "github/beta"
+     "github/release"
     ]
    },
    {
@@ -3827,18 +3824,28 @@
     ]
    },
    {
-    "tag": "v1.102.46",
-    "version": "1.102.46",
-    "publishedAt": "2026-11-27T13:20:17Z",
+    "tag": "v1.102.58",
+    "version": "1.102.58",
+    "publishedAt": "2026-12-02T13:23:05Z",
     "usedBy": [
      "desktop/nightly",
      "ios/nightly"
     ]
    },
    {
-    "tag": "v1.102.54",
-    "version": "1.102.54",
-    "publishedAt": "2026-12-01T14:59:02Z",
+    "tag": "v1.102.61",
+    "version": "1.102.61",
+    "publishedAt": "2026-12-03T05:13:52Z",
+    "usedBy": [
+     "android/beta",
+     "ios/beta",
+     "github/beta"
+    ]
+   },
+   {
+    "tag": "v1.103.4",
+    "version": "1.103.4",
+    "publishedAt": "2026-12-03T17:13:48Z",
     "usedBy": [
      "github/nightly"
     ]
@@ -3847,5 +3854,5 @@
   "pending": 0,
   "calls": 0
  },
- "completeAt": "2026-12-01T19:18:41.480Z"
+ "completeAt": "2026-12-03T18:11:20.502Z"
 }

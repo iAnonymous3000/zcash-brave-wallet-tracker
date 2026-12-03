@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-01T19:18:41.480Z",
+ "retrievedAt": "2026-12-03T18:11:20.502Z",
  "data": {
   "gate3": {
    "commitSha": "35cb43b85901f661a9da015f1a4642716cf6c9d5",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/35cb43b85901f661a9da015f1a4642716cf6c9d5/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-01T19:18:41.480Z"
+   "checkedAt": "2026-12-03T18:11:20.502Z"
   },
   "studies": [
    {
@@ -40,12 +40,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.100.59 (158.1.100.59)",
+      "build": "Desktop release 1.100.62 (158.1.100.62)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.100.59",
-      "reason": "158.1.100.59 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.100.62",
+      "reason": "158.1.100.62 is outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android release 1.100.59 (158.1.100.59)",
@@ -56,44 +56,44 @@
       "reason": "158.1.100.59 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "iOS release 1.99",
+      "build": "iOS release 1.100",
       "applies": false,
       "platform": "ios",
       "channel": "release",
-      "version": "1.99",
+      "version": "1.100",
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS"
      },
      {
-      "build": "Desktop beta 1.101.57 (159.1.101.57)",
+      "build": "Desktop beta 1.101.57 (159.1.101.57) / 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "desktop",
       "channel": "beta",
       "version": "1.101.57",
-      "reason": "159.1.101.57 is outside the version range 139.1.81.129 – 152.*"
+      "reason": "159.1.102.61 (Windows x64, Windows arm64, macOS, Linux arm64) and 159.1.101.57 (Windows x86, Linux x64) are outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Android beta 1.101.57 (159.1.101.57)",
+      "build": "Android beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "android",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "159.1.101.57 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.102.61",
+      "reason": "159.1.102.61 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "iOS beta 1.101.57 (159.1.101.57)",
+      "build": "iOS beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "ios",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.101.57 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.102.61",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.46 (159.1.102.46) / 1.102.53 (159.1.102.53)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "159.1.102.53 (macOS) and 159.1.102.46 (Windows, Linux) are outside the version range 139.1.81.129 – 152.*"
+      "version": "1.102.58",
+      "reason": "159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -104,15 +104,15 @@
       "reason": "159.1.102.43 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "iOS nightly 1.102.46 (159.1.102.46)",
+      "build": "iOS nightly 1.102.58 (159.1.102.58)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.102.58",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.58 is outside the version range 139.1.81.129 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -150,8 +150,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-01T02:06:23.089Z",
-    "verifiedAt": "2026-12-01T19:18:41.480Z"
+    "readAt": "2026-12-03T18:11:20.502Z",
+    "verifiedAt": "2026-12-03T18:11:20.502Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -179,12 +179,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.100.59 (158.1.100.59)",
+      "build": "Desktop release 1.100.62 (158.1.100.62)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.100.59",
-      "reason": "158.1.100.59 is outside the version range any – 139.1.81.128"
+      "version": "1.100.62",
+      "reason": "158.1.100.62 is outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android release 1.100.59 (158.1.100.59)",
@@ -195,44 +195,44 @@
       "reason": "158.1.100.59 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "iOS release 1.99",
+      "build": "iOS release 1.100",
       "applies": false,
       "platform": "ios",
       "channel": "release",
-      "version": "1.99",
+      "version": "1.100",
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS"
      },
      {
-      "build": "Desktop beta 1.101.57 (159.1.101.57)",
+      "build": "Desktop beta 1.101.57 (159.1.101.57) / 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "desktop",
       "channel": "beta",
       "version": "1.101.57",
-      "reason": "159.1.101.57 is outside the version range any – 139.1.81.128"
+      "reason": "159.1.102.61 (Windows x64, Windows arm64, macOS, Linux arm64) and 159.1.101.57 (Windows x86, Linux x64) are outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Android beta 1.101.57 (159.1.101.57)",
+      "build": "Android beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "android",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "159.1.101.57 is outside the version range any – 139.1.81.128"
+      "version": "1.102.61",
+      "reason": "159.1.102.61 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "iOS beta 1.101.57 (159.1.101.57)",
+      "build": "iOS beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "ios",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.101.57 is outside the version range any – 139.1.81.128"
+      "version": "1.102.61",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Desktop nightly 1.102.46 (159.1.102.46) / 1.102.53 (159.1.102.53)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "159.1.102.53 (macOS) and 159.1.102.46 (Windows, Linux) are outside the version range any – 139.1.81.128"
+      "version": "1.102.58",
+      "reason": "159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -243,15 +243,15 @@
       "reason": "159.1.102.43 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "iOS nightly 1.102.46 (159.1.102.46)",
+      "build": "iOS nightly 1.102.58 (159.1.102.58)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.46 is outside the version range any – 139.1.81.128"
+      "version": "1.102.58",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.58 is outside the version range any – 139.1.81.128"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "Disabled",
@@ -286,8 +286,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-01T02:06:23.089Z",
-    "verifiedAt": "2026-12-01T19:18:41.480Z"
+    "readAt": "2026-12-03T18:11:20.502Z",
+    "verifiedAt": "2026-12-03T18:11:20.502Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -313,12 +313,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.100.59 (158.1.100.59)",
+      "build": "Desktop release 1.100.62 (158.1.100.62)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.100.59",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (NIGHTLY, BETA) excludes release; 158.1.100.59 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.100.62",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (NIGHTLY, BETA) excludes release; 158.1.100.62 is outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android release 1.100.59 (158.1.100.59)",
@@ -329,44 +329,44 @@
       "reason": "platform filter (IOS) excludes Android; channel filter (NIGHTLY, BETA) excludes release; 158.1.100.59 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "iOS release 1.99",
+      "build": "iOS release 1.100",
       "applies": false,
       "platform": "ios",
       "channel": "release",
-      "version": "1.99",
+      "version": "1.100",
       "reason": "channel filter (NIGHTLY, BETA) excludes release"
      },
      {
-      "build": "Desktop beta 1.101.57 (159.1.101.57)",
+      "build": "Desktop beta 1.101.57 (159.1.101.57) / 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "desktop",
       "channel": "beta",
       "version": "1.101.57",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.101.57 is outside the version range 146.1.89.116 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.102.61 (Windows x64, Windows arm64, macOS, Linux arm64) and 159.1.101.57 (Windows x86, Linux x64) are outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Android beta 1.101.57 (159.1.101.57)",
+      "build": "Android beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "android",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "platform filter (IOS) excludes Android; 159.1.101.57 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.102.61",
+      "reason": "platform filter (IOS) excludes Android; 159.1.102.61 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "iOS beta 1.101.57 (159.1.101.57)",
+      "build": "iOS beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "ios",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "159.1.101.57 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.102.61",
+      "reason": "159.1.102.61 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.46 (159.1.102.46) / 1.102.53 (159.1.102.53)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.102.53 (macOS) and 159.1.102.46 (Windows, Linux) are outside the version range 146.1.89.116 – 152.*"
+      "version": "1.102.58",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -377,15 +377,15 @@
       "reason": "platform filter (IOS) excludes Android; 159.1.102.43 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "iOS nightly 1.102.46 (159.1.102.46)",
+      "build": "iOS nightly 1.102.58 (159.1.102.58)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "159.1.102.46 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.102.58",
+      "reason": "159.1.102.58 is outside the version range 146.1.89.116 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -419,8 +419,8 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-01T02:06:23.089Z",
-    "verifiedAt": "2026-12-01T19:18:41.480Z"
+    "readAt": "2026-12-03T18:11:20.502Z",
+    "verifiedAt": "2026-12-03T18:11:20.502Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -445,12 +445,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.100.59 (158.1.100.59)",
+      "build": "Desktop release 1.100.62 (158.1.100.62)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.100.59",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 158.1.100.59 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.100.62",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 158.1.100.62 is outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android release 1.100.59 (158.1.100.59)",
@@ -461,36 +461,36 @@
       "reason": "platform filter (IOS) excludes Android; 158.1.100.59 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop beta 1.101.57 (159.1.101.57)",
+      "build": "Desktop beta 1.101.57 (159.1.101.57) / 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "desktop",
       "channel": "beta",
       "version": "1.101.57",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes beta; 159.1.101.57 is outside the version range 147.1.89.144 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes beta; 159.1.102.61 (Windows x64, Windows arm64, macOS, Linux arm64) and 159.1.101.57 (Windows x86, Linux x64) are outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Android beta 1.101.57 (159.1.101.57)",
+      "build": "Android beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "android",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes beta; 159.1.101.57 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.102.61",
+      "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes beta; 159.1.102.61 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "iOS beta 1.101.57 (159.1.101.57)",
+      "build": "iOS beta 1.102.61 (159.1.102.61)",
       "applies": false,
       "platform": "ios",
       "channel": "beta",
-      "version": "1.101.57",
-      "reason": "channel filter (RELEASE) excludes beta; 159.1.101.57 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.102.61",
+      "reason": "channel filter (RELEASE) excludes beta; 159.1.102.61 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.46 (159.1.102.46) / 1.102.53 (159.1.102.53)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 159.1.102.53 (macOS) and 159.1.102.46 (Windows, Linux) are outside the version range 147.1.89.144 – 152.*"
+      "version": "1.102.58",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -501,15 +501,24 @@
       "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes nightly; 159.1.102.43 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "iOS nightly 1.102.46 (159.1.102.46)",
+      "build": "iOS nightly 1.102.58 (159.1.102.58)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.102.46",
-      "reason": "channel filter (RELEASE) excludes nightly; 159.1.102.46 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.102.58",
+      "reason": "channel filter (RELEASE) excludes nightly; 159.1.102.58 is outside the version range 147.1.89.144 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/89609a0491e7a4b617dee66646c6f2620fe96e73/studies/iOSWalletWebUIStudy.json5",
+    "appliesUnknown": [
+     {
+      "build": "iOS release 1.100",
+      "platform": "ios",
+      "channel": "release",
+      "version": "1.100",
+      "reason": "the Chromium-based version of 1.100 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
+     }
+    ],
+    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -542,22 +551,13 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-01T02:06:23.089Z",
-    "verifiedAt": "2026-12-01T19:18:41.480Z",
-    "appliesUnknown": [
-     {
-      "build": "iOS release 1.99",
-      "platform": "ios",
-      "channel": "release",
-      "version": "1.99",
-      "reason": "the Chromium-based version of 1.99 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
-     }
-    ]
+    "readAt": "2026-12-03T18:11:20.502Z",
+    "verifiedAt": "2026-12-03T18:11:20.502Z"
    }
   ],
-  "studiesCommit": "fabc2f49e81f8ed5d5f4e56849dbfe291e85d734",
-  "studiesReadAt": "2026-12-01T19:18:41.480Z",
-  "studiesDigest": "e98f6d002b063b4b9d24f23026073c91b6e6bf1e1b1044719d555e58ccc8e619"
+  "studiesCommit": "c2a782fe510967675eba1c04b0afcf8ca7a9427d",
+  "studiesReadAt": "2026-12-03T18:11:20.502Z",
+  "studiesDigest": "fe0a41a54a2668706ccad21d0d82951f531598f0007e8db69df89aaf31f6cd61"
  },
- "completeAt": "2026-12-01T19:18:41.480Z"
+ "completeAt": "2026-12-03T18:11:20.502Z"
 }

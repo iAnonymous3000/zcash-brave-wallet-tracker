@@ -1,9 +1,80 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-01T19:18:41.480Z",
+ "retrievedAt": "2026-12-03T18:11:20.502Z",
  "data": {
   "items": {
+   "brave/brave-browser#58832": {
+    "id": "brave/brave-browser#58832",
+    "repo": "brave/brave-browser",
+    "number": 58832,
+    "kind": "issue",
+    "title": "[ZCash] Enable ironwood by default.",
+    "url": "https://github.com/brave/brave-browser/issues/58832",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-09-09T08:20:06Z",
+    "updatedAt": "2026-12-02T19:19:38Z",
+    "closedAt": "2026-12-02T19:19:38Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "OS/Desktop",
+     "feature/web3/wallet/zcash"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Enable ironwood feature by default. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-09-09T08:20:08Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-09-09T08:20:21Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet/zcash"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-02T19:19:38Z",
+      "actor": "cypt4",
+      "detail": "completed",
+      "ref": null
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "label:feature/web3/wallet/zcash",
+     "search:ironwood",
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "label:feature/web3/wallet/zcash",
+     "title:zcash",
+     "body:ironwood"
+    ],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
    "brave/brave-browser#58752": {
     "id": "brave/brave-browser#58752",
     "repo": "brave/brave-browser",
@@ -2250,70 +2321,6 @@
      "label:feature/web3/wallet/zcash",
      "title:zcash",
      "body:zcash"
-    ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
-   },
-   "brave/brave-browser#58832": {
-    "id": "brave/brave-browser#58832",
-    "repo": "brave/brave-browser",
-    "number": 58832,
-    "kind": "issue",
-    "title": "[ZCash] Enable ironwood by default.",
-    "url": "https://github.com/brave/brave-browser/issues/58832",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-09-09T08:20:06Z",
-    "updatedAt": "2026-09-09T08:20:21Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "OS/Desktop",
-     "feature/web3/wallet/zcash"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "Description Enable ironwood feature by default. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": "Task",
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-09-09T08:20:08Z",
-      "actor": "cypt4",
-      "detail": "OS/Desktop"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-09-09T08:20:21Z",
-      "actor": "cypt4",
-      "detail": "feature/web3/wallet/zcash"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "label:feature/web3/wallet/zcash",
-     "search:ironwood",
-     "search:zcash"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "label:feature/web3/wallet/zcash",
-     "title:zcash",
-     "body:ironwood"
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
@@ -27107,6 +27114,110 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#62455": {
+    "id": "brave/brave-browser#62455",
+    "repo": "brave/brave-browser",
+    "number": 62455,
+    "kind": "issue",
+    "title": "[ZCash] Move background web contents to separate component",
+    "url": "https://github.com/brave/brave-browser/issues/62455",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-03T17:52:16Z",
+    "updatedAt": "2026-12-03T17:52:16Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [],
+    "labels": [
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Currently this is a part of local_ai and we need the same for zcash wasm feature. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-03T17:52:17Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
+   "brave/brave-browser#62454": {
+    "id": "brave/brave-browser#62454",
+    "repo": "brave/brave-browser",
+    "number": 62454,
+    "kind": "issue",
+    "title": "[ZCash] ZCash Web Assembly root feature",
+    "url": "https://github.com/brave/brave-browser/issues/62454",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-03T17:30:58Z",
+    "updatedAt": "2026-12-03T17:30:58Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [],
+    "labels": [
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description This is a root feature for moving zcash to renderer process Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-03T17:31:00Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
    "brave/brave-browser#61217": {
     "id": "brave/brave-browser#61217",
     "repo": "brave/brave-browser",
@@ -27592,6 +27703,14 @@
       "detail": "PullRequest",
       "ref": "brave/brave-core#42171",
       "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-02T01:46:32Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42271",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -27602,7 +27721,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-27T22:44:00.870Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61244": {
     "id": "brave/brave-browser#61244",
@@ -27633,7 +27752,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -27721,7 +27840,7 @@
      "title:zcash_decoder_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61219": {
     "id": "brave/brave-browser#61219",
@@ -27754,7 +27873,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -27855,7 +27974,7 @@
      "title:zcash_tx_meta_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61218": {
     "id": "brave/brave-browser#61218",
@@ -27888,7 +28007,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -27988,7 +28107,7 @@
      "title:zcash_transaction_utils_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61215": {
     "id": "brave/brave-browser#61215",
@@ -28022,7 +28141,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28128,7 +28247,7 @@
      "title:zcash_scan_blocks_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61214": {
     "id": "brave/brave-browser#61214",
@@ -28162,7 +28281,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28269,7 +28388,7 @@
      "title:zcash_resolve_transaction_status_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61212": {
     "id": "brave/brave-browser#61212",
@@ -28302,7 +28421,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28402,7 +28521,7 @@
      "title:zcash_grpc_utils_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61211": {
     "id": "brave/brave-browser#61211",
@@ -28436,7 +28555,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28542,7 +28661,7 @@
      "title:zcash_get_chaintip_status_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61210": {
     "id": "brave/brave-browser#61210",
@@ -28575,7 +28694,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28683,7 +28802,7 @@
      "title:zcash_create_transparent_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61209": {
     "id": "brave/brave-browser#61209",
@@ -28716,7 +28835,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28826,7 +28945,7 @@
      "title:zcash_create_transparent_to_ironwood_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61208": {
     "id": "brave/brave-browser#61208",
@@ -28859,7 +28978,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -28968,7 +29087,7 @@
      "title:zcash_create_orchard_to_transparent_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61207": {
     "id": "brave/brave-browser#61207",
@@ -29001,7 +29120,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29111,7 +29230,7 @@
      "title:zcash_create_orchard_to_ironwood_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61206": {
     "id": "brave/brave-browser#61206",
@@ -29144,7 +29263,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29253,7 +29372,7 @@
      "title:zcash_create_ironwood_to_transparent_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61205": {
     "id": "brave/brave-browser#61205",
@@ -29286,7 +29405,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29396,7 +29515,7 @@
      "title:zcash_create_ironwood_to_ironwood_transaction_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61204": {
     "id": "brave/brave-browser#61204",
@@ -29429,7 +29548,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29529,7 +29648,7 @@
      "title:zcash_complete_transaction_task_v6_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61203": {
     "id": "brave/brave-browser#61203",
@@ -29563,7 +29682,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29669,7 +29788,7 @@
      "title:zcash_blocks_batch_scan_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61202": {
     "id": "brave/brave-browser#61202",
@@ -29702,7 +29821,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -29802,7 +29921,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#60850": {
     "id": "brave/brave-browser#60850",
@@ -29957,7 +30076,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -30044,7 +30163,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61901": {
     "id": "brave/brave-browser#61901",
@@ -30190,7 +30309,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -30290,7 +30409,7 @@
      "title:zcash_keyring_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61223": {
     "id": "brave/brave-browser#61223",
@@ -30323,7 +30442,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -30424,7 +30543,7 @@
      "title:zcash_utils_unittest",
      "body:zcash_utils_unittest"
     ],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61396": {
     "id": "brave/brave-browser#61396",
@@ -30458,7 +30577,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -30564,7 +30683,7 @@
      "title:zcash_auto_sync_manager_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61397": {
     "id": "brave/brave-browser#61397",
@@ -30598,7 +30717,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -30704,7 +30823,7 @@
      "title:zcash_verify_chain_state_task_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61216": {
     "id": "brave/brave-browser#61216",
@@ -42429,7 +42548,7 @@
      "feature/web3/wallet/core"
     ],
     "milestone": {
-     "title": "1.101.x - Beta",
+     "title": "1.101.x - Release",
      "dueOn": "2026-12-08T00:00:00Z",
      "state": "OPEN"
     },
@@ -42614,7 +42733,7 @@
     "matchedTerms": [
      "body:zec"
     ],
-    "retrievedAt": "2026-11-12T18:21:26.613Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#54171": {
     "id": "brave/brave-browser#54171",
@@ -45379,6 +45498,48 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#42352": {
+    "id": "brave/brave-core#42352",
+    "repo": "brave/brave-core",
+    "number": 42352,
+    "kind": "pr",
+    "title": "Zcash wasm prototype",
+    "url": "https://github.com/brave/brave-core/pull/42352",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-03T11:55:08Z",
+    "updatedAt": "2026-12-03T11:55:08Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "zcash_wasm_prototype",
+    "author": "cypt4",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
    "brave/brave-core#42171": {
     "id": "brave/brave-core#42171",
     "repo": "brave/brave-core",
@@ -45400,7 +45561,7 @@
     "assignees": [],
     "labels": [],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -45509,7 +45670,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#42197": {
     "id": "brave/brave-core#42197",
@@ -45537,7 +45698,7 @@
      "feature/web3/wallet"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -45598,7 +45759,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#41826": {
     "id": "brave/brave-core#41826",
@@ -45819,7 +45980,7 @@
      "pr/risk/dependencies"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -45969,7 +46130,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-24T04:50:25.267Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#41534": {
     "id": "brave/brave-core#41534",
@@ -45996,7 +46157,7 @@
      "pr/chromium-overrides"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -46280,7 +46441,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#41715": {
     "id": "brave/brave-core#41715",
@@ -46397,7 +46558,7 @@
      "pr/risk/security"
     ],
     "milestone": {
-     "title": "1.101.x - Beta",
+     "title": "1.101.x - Release",
      "dueOn": "2026-12-08T00:00:00Z",
      "state": "OPEN"
     },
@@ -46476,7 +46637,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-12T00:46:06.876Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#40325": {
     "id": "brave/brave-core#40325",
@@ -84009,7 +84170,7 @@
      "pr/chromium-overrides"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -84289,7 +84450,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#41668": {
     "id": "brave/brave-core#41668",
@@ -84316,7 +84477,7 @@
      "pr/risk/dependencies"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -84548,7 +84709,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61975": {
     "id": "brave/brave-browser#61975",
@@ -86479,7 +86640,7 @@
     "assignees": [],
     "labels": [],
     "milestone": {
-     "title": "1.101.x - Beta",
+     "title": "1.101.x - Release",
      "dueOn": "2026-12-08T00:00:00Z",
      "state": "OPEN"
     },
@@ -86543,7 +86704,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#34108": {
     "id": "brave/brave-core#34108",
@@ -87007,7 +87168,7 @@
      "QA/No"
     ],
     "milestone": {
-     "title": "1.101.x - Beta",
+     "title": "1.101.x - Release",
      "dueOn": "2026-12-08T00:00:00Z",
      "state": "OPEN"
     },
@@ -87210,7 +87371,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61077": {
     "id": "brave/brave-browser#61077",
@@ -87242,7 +87403,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87341,7 +87502,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61222": {
     "id": "brave/brave-browser#61222",
@@ -87375,7 +87536,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87486,7 +87647,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61313": {
     "id": "brave/brave-browser#61313",
@@ -87515,7 +87676,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87588,7 +87749,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61339": {
     "id": "brave/brave-browser#61339",
@@ -87618,7 +87779,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87697,7 +87858,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61340": {
     "id": "brave/brave-browser#61340",
@@ -87727,7 +87888,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87806,7 +87967,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61440": {
     "id": "brave/brave-browser#61440",
@@ -87836,7 +87997,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -87915,7 +88076,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61452": {
     "id": "brave/brave-browser#61452",
@@ -87944,7 +88105,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -88025,7 +88186,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61527": {
     "id": "brave/brave-browser#61527",
@@ -88054,7 +88215,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -88127,7 +88288,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61536": {
     "id": "brave/brave-browser#61536",
@@ -88156,7 +88317,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -88229,7 +88390,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61558": {
     "id": "brave/brave-browser#61558",
@@ -88258,7 +88419,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -88331,7 +88492,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#62307": {
     "id": "brave/brave-browser#62307",
@@ -88363,7 +88524,7 @@
      "front-end-change"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -88442,7 +88603,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61070": {
     "id": "brave/brave-browser#61070",
@@ -89895,7 +90056,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -89994,7 +90155,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61059": {
     "id": "brave/brave-browser#61059",
@@ -90024,7 +90185,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90111,7 +90272,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61071": {
     "id": "brave/brave-browser#61071",
@@ -90142,7 +90303,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90235,7 +90396,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61078": {
     "id": "brave/brave-browser#61078",
@@ -90266,7 +90427,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90359,7 +90520,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61118": {
     "id": "brave/brave-browser#61118",
@@ -90392,7 +90553,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90497,7 +90658,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61120": {
     "id": "brave/brave-browser#61120",
@@ -90529,7 +90690,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90628,7 +90789,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61121": {
     "id": "brave/brave-browser#61121",
@@ -90660,7 +90821,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90759,7 +90920,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61182": {
     "id": "brave/brave-browser#61182",
@@ -90792,7 +90953,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -90897,7 +91058,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61185": {
     "id": "brave/brave-browser#61185",
@@ -90930,7 +91091,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91035,7 +91196,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61201": {
     "id": "brave/brave-browser#61201",
@@ -91068,7 +91229,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91173,7 +91334,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61233": {
     "id": "brave/brave-browser#61233",
@@ -91205,7 +91366,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91304,7 +91465,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61295": {
     "id": "brave/brave-browser#61295",
@@ -91334,7 +91495,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91421,7 +91582,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61297": {
     "id": "brave/brave-browser#61297",
@@ -91454,7 +91615,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91559,7 +91720,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61298": {
     "id": "brave/brave-browser#61298",
@@ -91591,7 +91752,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91690,7 +91851,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61042": {
     "id": "brave/brave-browser#61042",
@@ -91721,7 +91882,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91806,7 +91967,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61044": {
     "id": "brave/brave-browser#61044",
@@ -91837,7 +91998,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -91922,7 +92083,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61057": {
     "id": "brave/brave-browser#61057",
@@ -91953,7 +92114,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92038,7 +92199,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61061": {
     "id": "brave/brave-browser#61061",
@@ -92069,7 +92230,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92154,7 +92315,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61072": {
     "id": "brave/brave-browser#61072",
@@ -92186,7 +92347,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92277,7 +92438,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61073": {
     "id": "brave/brave-browser#61073",
@@ -92309,7 +92470,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92400,7 +92561,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61188": {
     "id": "brave/brave-browser#61188",
@@ -92434,7 +92595,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92537,7 +92698,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61200": {
     "id": "brave/brave-browser#61200",
@@ -92571,7 +92732,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92674,7 +92835,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61240": {
     "id": "brave/brave-browser#61240",
@@ -92707,7 +92868,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92804,7 +92965,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61246": {
     "id": "brave/brave-browser#61246",
@@ -92836,7 +92997,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -92927,7 +93088,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61250": {
     "id": "brave/brave-browser#61250",
@@ -92960,7 +93121,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93057,7 +93218,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61273": {
     "id": "brave/brave-browser#61273",
@@ -93089,7 +93250,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93180,7 +93341,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61303": {
     "id": "brave/brave-browser#61303",
@@ -93211,7 +93372,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93296,7 +93457,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61324": {
     "id": "brave/brave-browser#61324",
@@ -93327,7 +93488,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93412,7 +93573,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61326": {
     "id": "brave/brave-browser#61326",
@@ -93443,7 +93604,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93528,7 +93689,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61327": {
     "id": "brave/brave-browser#61327",
@@ -93560,7 +93721,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93651,7 +93812,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61357": {
     "id": "brave/brave-browser#61357",
@@ -93685,7 +93846,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93788,7 +93949,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61358": {
     "id": "brave/brave-browser#61358",
@@ -93822,7 +93983,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -93925,7 +94086,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61371": {
     "id": "brave/brave-browser#61371",
@@ -93959,7 +94120,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94062,7 +94223,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61372": {
     "id": "brave/brave-browser#61372",
@@ -94096,7 +94257,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94199,7 +94360,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61379": {
     "id": "brave/brave-browser#61379",
@@ -94233,7 +94394,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94336,7 +94497,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61393": {
     "id": "brave/brave-browser#61393",
@@ -94370,7 +94531,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94473,7 +94634,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61394": {
     "id": "brave/brave-browser#61394",
@@ -94507,7 +94668,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94610,7 +94771,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61411": {
     "id": "brave/brave-browser#61411",
@@ -94641,7 +94802,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94726,7 +94887,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61416": {
     "id": "brave/brave-browser#61416",
@@ -94759,7 +94920,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94856,7 +95017,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61417": {
     "id": "brave/brave-browser#61417",
@@ -94889,7 +95050,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -94986,7 +95147,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61418": {
     "id": "brave/brave-browser#61418",
@@ -95019,7 +95180,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95116,7 +95277,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61419": {
     "id": "brave/brave-browser#61419",
@@ -95149,7 +95310,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95246,7 +95407,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61421": {
     "id": "brave/brave-browser#61421",
@@ -95280,7 +95441,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95383,7 +95544,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61425": {
     "id": "brave/brave-browser#61425",
@@ -95416,7 +95577,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95513,7 +95674,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61426": {
     "id": "brave/brave-browser#61426",
@@ -95544,7 +95705,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95629,7 +95790,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61427": {
     "id": "brave/brave-browser#61427",
@@ -95662,7 +95823,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95759,7 +95920,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61428": {
     "id": "brave/brave-browser#61428",
@@ -95792,7 +95953,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -95889,7 +96050,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61444": {
     "id": "brave/brave-browser#61444",
@@ -95920,7 +96081,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96005,7 +96166,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61450": {
     "id": "brave/brave-browser#61450",
@@ -96036,7 +96197,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96121,7 +96282,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61451": {
     "id": "brave/brave-browser#61451",
@@ -96152,7 +96313,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96237,7 +96398,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61460": {
     "id": "brave/brave-browser#61460",
@@ -96269,7 +96430,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96360,7 +96521,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61462": {
     "id": "brave/brave-browser#61462",
@@ -96392,7 +96553,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96483,7 +96644,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61463": {
     "id": "brave/brave-browser#61463",
@@ -96515,7 +96676,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96606,7 +96767,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61464": {
     "id": "brave/brave-browser#61464",
@@ -96638,7 +96799,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96729,7 +96890,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61465": {
     "id": "brave/brave-browser#61465",
@@ -96761,7 +96922,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96852,7 +97013,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61466": {
     "id": "brave/brave-browser#61466",
@@ -96884,7 +97045,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -96975,7 +97136,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61467": {
     "id": "brave/brave-browser#61467",
@@ -97007,7 +97168,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97098,7 +97259,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61469": {
     "id": "brave/brave-browser#61469",
@@ -97130,7 +97291,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97221,7 +97382,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61473": {
     "id": "brave/brave-browser#61473",
@@ -97252,7 +97413,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97337,7 +97498,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61476": {
     "id": "brave/brave-browser#61476",
@@ -97368,7 +97529,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97453,7 +97614,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61477": {
     "id": "brave/brave-browser#61477",
@@ -97484,7 +97645,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97569,7 +97730,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61481": {
     "id": "brave/brave-browser#61481",
@@ -97600,7 +97761,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97685,7 +97846,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61487": {
     "id": "brave/brave-browser#61487",
@@ -97716,7 +97877,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97801,7 +97962,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61495": {
     "id": "brave/brave-browser#61495",
@@ -97832,7 +97993,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -97917,7 +98078,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61500": {
     "id": "brave/brave-browser#61500",
@@ -97948,7 +98109,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98033,7 +98194,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61506": {
     "id": "brave/brave-browser#61506",
@@ -98064,7 +98225,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98149,7 +98310,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61532": {
     "id": "brave/brave-browser#61532",
@@ -98180,7 +98341,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98265,7 +98426,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61547": {
     "id": "brave/brave-browser#61547",
@@ -98296,7 +98457,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98381,7 +98542,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61551": {
     "id": "brave/brave-browser#61551",
@@ -98412,7 +98573,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98497,7 +98658,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61566": {
     "id": "brave/brave-browser#61566",
@@ -98528,7 +98689,7 @@
      "tests/flaky-risk"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -98613,7 +98774,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#58567": {
     "id": "brave/brave-browser#58567",
@@ -110526,7 +110687,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -110605,7 +110766,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61050": {
     "id": "brave/brave-browser#61050",
@@ -110636,7 +110797,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -110721,7 +110882,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61051": {
     "id": "brave/brave-browser#61051",
@@ -110751,7 +110912,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -110830,7 +110991,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61055": {
     "id": "brave/brave-browser#61055",
@@ -110860,7 +111021,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -110939,7 +111100,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61062": {
     "id": "brave/brave-browser#61062",
@@ -110969,7 +111130,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111048,7 +111209,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61063": {
     "id": "brave/brave-browser#61063",
@@ -111078,7 +111239,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111157,7 +111318,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61064": {
     "id": "brave/brave-browser#61064",
@@ -111187,7 +111348,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111266,7 +111427,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61065": {
     "id": "brave/brave-browser#61065",
@@ -111296,7 +111457,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111375,7 +111536,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61066": {
     "id": "brave/brave-browser#61066",
@@ -111405,7 +111566,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111484,7 +111645,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61067": {
     "id": "brave/brave-browser#61067",
@@ -111514,7 +111675,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111593,7 +111754,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61068": {
     "id": "brave/brave-browser#61068",
@@ -111624,7 +111785,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111709,7 +111870,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61069": {
     "id": "brave/brave-browser#61069",
@@ -111740,7 +111901,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111825,7 +111986,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61083": {
     "id": "brave/brave-browser#61083",
@@ -111856,7 +112017,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -111941,7 +112102,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61084": {
     "id": "brave/brave-browser#61084",
@@ -111972,7 +112133,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112057,7 +112218,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61089": {
     "id": "brave/brave-browser#61089",
@@ -112088,7 +112249,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112173,7 +112334,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61090": {
     "id": "brave/brave-browser#61090",
@@ -112204,7 +112365,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112289,7 +112450,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61094": {
     "id": "brave/brave-browser#61094",
@@ -112322,7 +112483,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112419,7 +112580,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61095": {
     "id": "brave/brave-browser#61095",
@@ -112452,7 +112613,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112549,7 +112710,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61096": {
     "id": "brave/brave-browser#61096",
@@ -112582,7 +112743,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112679,7 +112840,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61097": {
     "id": "brave/brave-browser#61097",
@@ -112712,7 +112873,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112809,7 +112970,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61099": {
     "id": "brave/brave-browser#61099",
@@ -112842,7 +113003,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -112939,7 +113100,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61100": {
     "id": "brave/brave-browser#61100",
@@ -112972,7 +113133,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113069,7 +113230,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61103": {
     "id": "brave/brave-browser#61103",
@@ -113102,7 +113263,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113199,7 +113360,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61104": {
     "id": "brave/brave-browser#61104",
@@ -113232,7 +113393,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113329,7 +113490,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61106": {
     "id": "brave/brave-browser#61106",
@@ -113362,7 +113523,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113459,7 +113620,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61107": {
     "id": "brave/brave-browser#61107",
@@ -113492,7 +113653,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113589,7 +113750,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61108": {
     "id": "brave/brave-browser#61108",
@@ -113622,7 +113783,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113719,7 +113880,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61111": {
     "id": "brave/brave-browser#61111",
@@ -113752,7 +113913,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113849,7 +114010,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61116": {
     "id": "brave/brave-browser#61116",
@@ -113881,7 +114042,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -113972,7 +114133,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61168": {
     "id": "brave/brave-browser#61168",
@@ -114005,7 +114166,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114102,7 +114263,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61177": {
     "id": "brave/brave-browser#61177",
@@ -114135,7 +114296,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114232,7 +114393,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61178": {
     "id": "brave/brave-browser#61178",
@@ -114265,7 +114426,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114362,7 +114523,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61183": {
     "id": "brave/brave-browser#61183",
@@ -114395,7 +114556,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114492,7 +114653,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61192": {
     "id": "brave/brave-browser#61192",
@@ -114525,7 +114686,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114622,7 +114783,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61228": {
     "id": "brave/brave-browser#61228",
@@ -114654,7 +114815,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114745,7 +114906,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61232": {
     "id": "brave/brave-browser#61232",
@@ -114775,7 +114936,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114854,7 +115015,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61235": {
     "id": "brave/brave-browser#61235",
@@ -114884,7 +115045,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -114963,7 +115124,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61237": {
     "id": "brave/brave-browser#61237",
@@ -114995,7 +115156,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115086,7 +115247,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61239": {
     "id": "brave/brave-browser#61239",
@@ -115118,7 +115279,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115209,7 +115370,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61252": {
     "id": "brave/brave-browser#61252",
@@ -115241,7 +115402,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115332,7 +115493,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61255": {
     "id": "brave/brave-browser#61255",
@@ -115364,7 +115525,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115455,7 +115616,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61259": {
     "id": "brave/brave-browser#61259",
@@ -115485,7 +115646,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115564,7 +115725,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61261": {
     "id": "brave/brave-browser#61261",
@@ -115594,7 +115755,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115673,7 +115834,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61265": {
     "id": "brave/brave-browser#61265",
@@ -115703,7 +115864,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115782,7 +115943,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61269": {
     "id": "brave/brave-browser#61269",
@@ -115812,7 +115973,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -115891,7 +116052,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61290": {
     "id": "brave/brave-browser#61290",
@@ -115922,7 +116083,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116007,7 +116168,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61304": {
     "id": "brave/brave-browser#61304",
@@ -116037,7 +116198,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116116,7 +116277,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61360": {
     "id": "brave/brave-browser#61360",
@@ -116148,7 +116309,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116239,7 +116400,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61408": {
     "id": "brave/brave-browser#61408",
@@ -116272,7 +116433,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116369,7 +116530,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61413": {
     "id": "brave/brave-browser#61413",
@@ -116401,7 +116562,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116492,7 +116653,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61441": {
     "id": "brave/brave-browser#61441",
@@ -116522,7 +116683,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116601,7 +116762,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61470": {
     "id": "brave/brave-browser#61470",
@@ -116631,7 +116792,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116710,7 +116871,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61486": {
     "id": "brave/brave-browser#61486",
@@ -116740,7 +116901,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116819,7 +116980,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61489": {
     "id": "brave/brave-browser#61489",
@@ -116849,7 +117010,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -116928,7 +117089,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61491": {
     "id": "brave/brave-browser#61491",
@@ -116958,7 +117119,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117037,7 +117198,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61499": {
     "id": "brave/brave-browser#61499",
@@ -117067,7 +117228,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117146,7 +117307,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61509": {
     "id": "brave/brave-browser#61509",
@@ -117176,7 +117337,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117263,7 +117424,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61514": {
     "id": "brave/brave-browser#61514",
@@ -117293,7 +117454,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117372,7 +117533,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61515": {
     "id": "brave/brave-browser#61515",
@@ -117402,7 +117563,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117481,7 +117642,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61517": {
     "id": "brave/brave-browser#61517",
@@ -117511,7 +117672,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117590,7 +117751,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61519": {
     "id": "brave/brave-browser#61519",
@@ -117621,7 +117782,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117706,7 +117867,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61524": {
     "id": "brave/brave-browser#61524",
@@ -117737,7 +117898,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117822,7 +117983,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61545": {
     "id": "brave/brave-browser#61545",
@@ -117852,7 +118013,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -117931,7 +118092,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61035": {
     "id": "brave/brave-browser#61035",
@@ -117962,7 +118123,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118047,7 +118208,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61048": {
     "id": "brave/brave-browser#61048",
@@ -118078,7 +118239,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118163,7 +118324,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61075": {
     "id": "brave/brave-browser#61075",
@@ -118195,7 +118356,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118286,7 +118447,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61091": {
     "id": "brave/brave-browser#61091",
@@ -118318,7 +118479,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118409,7 +118570,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61093": {
     "id": "brave/brave-browser#61093",
@@ -118439,7 +118600,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118518,7 +118679,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61102": {
     "id": "brave/brave-browser#61102",
@@ -118551,7 +118712,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118648,7 +118809,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61109": {
     "id": "brave/brave-browser#61109",
@@ -118681,7 +118842,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118778,7 +118939,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61110": {
     "id": "brave/brave-browser#61110",
@@ -118811,7 +118972,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -118908,7 +119069,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61119": {
     "id": "brave/brave-browser#61119",
@@ -118940,7 +119101,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119031,7 +119192,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61122": {
     "id": "brave/brave-browser#61122",
@@ -119063,7 +119224,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119154,7 +119315,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61169": {
     "id": "brave/brave-browser#61169",
@@ -119187,7 +119348,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119284,7 +119445,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61170": {
     "id": "brave/brave-browser#61170",
@@ -119317,7 +119478,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119414,7 +119575,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61175": {
     "id": "brave/brave-browser#61175",
@@ -119447,7 +119608,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119544,7 +119705,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61180": {
     "id": "brave/brave-browser#61180",
@@ -119577,7 +119738,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119674,7 +119835,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61184": {
     "id": "brave/brave-browser#61184",
@@ -119707,7 +119868,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119804,7 +119965,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61186": {
     "id": "brave/brave-browser#61186",
@@ -119837,7 +119998,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -119934,7 +120095,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61189": {
     "id": "brave/brave-browser#61189",
@@ -119967,7 +120128,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120064,7 +120225,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61190": {
     "id": "brave/brave-browser#61190",
@@ -120097,7 +120258,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120194,7 +120355,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61193": {
     "id": "brave/brave-browser#61193",
@@ -120227,7 +120388,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120324,7 +120485,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61194": {
     "id": "brave/brave-browser#61194",
@@ -120357,7 +120518,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120454,7 +120615,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61196": {
     "id": "brave/brave-browser#61196",
@@ -120487,7 +120648,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120584,7 +120745,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61197": {
     "id": "brave/brave-browser#61197",
@@ -120617,7 +120778,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120714,7 +120875,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61224": {
     "id": "brave/brave-browser#61224",
@@ -120747,7 +120908,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120844,7 +121005,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61229": {
     "id": "brave/brave-browser#61229",
@@ -120876,7 +121037,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -120967,7 +121128,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61236": {
     "id": "brave/brave-browser#61236",
@@ -120999,7 +121160,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121090,7 +121251,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61241": {
     "id": "brave/brave-browser#61241",
@@ -121121,7 +121282,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121206,7 +121367,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61243": {
     "id": "brave/brave-browser#61243",
@@ -121237,7 +121398,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121322,7 +121483,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61253": {
     "id": "brave/brave-browser#61253",
@@ -121354,7 +121515,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121445,7 +121606,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61256": {
     "id": "brave/brave-browser#61256",
@@ -121477,7 +121638,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121568,7 +121729,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61267": {
     "id": "brave/brave-browser#61267",
@@ -121599,7 +121760,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121684,7 +121845,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61274": {
     "id": "brave/brave-browser#61274",
@@ -121715,7 +121876,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121800,7 +121961,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-23T20:15:02.998Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61385": {
     "id": "brave/brave-browser#61385",
@@ -121833,7 +121994,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -121930,7 +122091,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61399": {
     "id": "brave/brave-browser#61399",
@@ -121963,7 +122124,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122060,7 +122221,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61400": {
     "id": "brave/brave-browser#61400",
@@ -122093,7 +122254,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122190,7 +122351,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61401": {
     "id": "brave/brave-browser#61401",
@@ -122223,7 +122384,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122320,7 +122481,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61402": {
     "id": "brave/brave-browser#61402",
@@ -122353,7 +122514,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122450,7 +122611,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61405": {
     "id": "brave/brave-browser#61405",
@@ -122483,7 +122644,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122580,7 +122741,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61409": {
     "id": "brave/brave-browser#61409",
@@ -122613,7 +122774,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122710,7 +122871,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61410": {
     "id": "brave/brave-browser#61410",
@@ -122743,7 +122904,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122840,7 +123001,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61423": {
     "id": "brave/brave-browser#61423",
@@ -122873,7 +123034,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -122970,7 +123131,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61448": {
     "id": "brave/brave-browser#61448",
@@ -123000,7 +123161,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -123079,7 +123240,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61492": {
     "id": "brave/brave-browser#61492",
@@ -123109,7 +123270,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -123188,7 +123349,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61496": {
     "id": "brave/brave-browser#61496",
@@ -123218,7 +123379,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -123297,7 +123458,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61518": {
     "id": "brave/brave-browser#61518",
@@ -123328,7 +123489,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -123413,7 +123574,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61534": {
     "id": "brave/brave-browser#61534",
@@ -123443,7 +123604,7 @@
      "tests/best-practice-violation"
     ],
     "milestone": {
-     "title": "1.102.x - Nightly",
+     "title": "1.102.x - Beta",
      "dueOn": "2027-01-05T00:00:00Z",
      "state": "OPEN"
     },
@@ -123522,7 +123683,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-11-17T02:57:18.860Z"
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-core#26997": {
     "id": "brave/brave-core#26997",
@@ -125830,6 +125991,8 @@
    "brave/brave-browser#61167": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#61166": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#58443": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
+   "brave/brave-core#42367": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-core#42254": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#41872": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#42178": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#42104": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
@@ -125931,14 +126094,14 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 913,
-   "searchHits": 1317,
-   "tracked": 1088,
-   "direct": 676,
+   "discovered": 918,
+   "searchHits": 1322,
+   "tracked": 1091,
+   "direct": 679,
    "mention": 79,
    "linked": 333,
-   "excluded": 158,
-   "mentionsDropped": 44
+   "excluded": 160,
+   "mentionsDropped": 45
   }
  },
  "partial": true,
