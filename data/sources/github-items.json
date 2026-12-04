@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-04T09:42:21.545Z",
+ "retrievedAt": "2026-12-04T19:05:05.267Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -45498,6 +45498,122 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#42254": {
+    "id": "brave/brave-core#42254",
+    "repo": "brave/brave-core",
+    "number": 42254,
+    "kind": "pr",
+    "title": "[Wallet] add missing tx validity checks",
+    "url": "https://github.com/brave/brave-core/pull/42254",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-01T20:50:11Z",
+    "updatedAt": "2026-12-04T16:05:47Z",
+    "closedAt": "2026-12-04T15:21:16Z",
+    "mergedAt": "2026-12-04T15:21:16Z",
+    "mergeCommitSha": "9da69b998c6c60c9548b486969da699b33257d60",
+    "baseRef": "master",
+    "headRef": "eth/on-get-next-nonce-fixes",
+    "author": "cmazakas",
+    "assignees": [
+     "cmazakas"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "feature/web3/wallet/core",
+     "puLL-Merge",
+     "pr/risk/funds",
+     "pr/risk/security"
+    ],
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "For certain tx_manager classes, the approval path becomes asynchronous as data like block hash height or nonce will need to be fetched. In these cases, a user can either revoke permissions for the dapp or explicitly reject the transaction via the panel. We were missing validity checks in these callbacks which caused rejected transactions to be erroneously submitted. resolves [GitHub link omitted] resolves https://github.com/brave/brave-browser/issues/62418",
+    "bodyRefs": [
+     "brave/brave-browser#62418"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#62418"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#62418"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:50:34Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:50:34Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:55:24Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/funds"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:55:24Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/security"
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-01T23:34:36Z",
+      "actor": "cmazakas",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T22:11:54Z",
+      "actor": "github-actions",
+      "detail": "puLL-Merge"
+     },
+     {
+      "type": "merged",
+      "at": "2026-12-04T15:21:16Z",
+      "actor": "cmazakas",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-04T15:21:16Z",
+      "actor": "cmazakas",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-04T15:21:22Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "path:components/brave_wallet/browser/zcash",
+     "search:zcash is:pr",
+     "search:zec is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-04T19:05:05.267Z"
+   },
    "brave/brave-core#42352": {
     "id": "brave/brave-core#42352",
     "repo": "brave/brave-core",
@@ -87373,6 +87489,115 @@
     "matchedTerms": [],
     "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
+   "brave/brave-browser#62418": {
+    "id": "brave/brave-browser#62418",
+    "repo": "brave/brave-browser",
+    "number": 62418,
+    "kind": "issue",
+    "title": "Brave Wallet submits a rejected transaction after site permission revocation",
+    "url": "https://github.com/brave/brave-browser/issues/62418",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-12-02T20:35:59Z",
+    "updatedAt": "2026-12-04T15:21:35Z",
+    "closedAt": "2026-12-04T15:21:18Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "kdenhartog",
+    "assignees": [],
+    "labels": [
+     "security",
+     "priority/P3",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "See internal issue for details: [GitHub link omitted]",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:01Z",
+      "actor": "kdenhartog",
+      "detail": "security"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "priority/P3"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:03Z",
+      "actor": "kdenhartog",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-02T21:10:43Z",
+      "actor": "kdenhartog",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42254",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-04T15:21:19Z",
+      "actor": "cmazakas",
+      "detail": "completed",
+      "ref": "brave/brave-core#42254"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-04T15:21:26Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-04T15:21:35Z",
+      "actor": "brave-builds",
+      "detail": "feature/web3/wallet/core"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42254"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-04T19:05:05.267Z"
+   },
    "brave/brave-browser#61077": {
     "id": "brave/brave-browser#61077",
     "repo": "brave/brave-browser",
@@ -125726,7 +125951,7 @@
   },
   "pathHistory": {
    "components/brave_wallet/browser/zcash": {
-    "lastCommitAt": "2026-11-30T17:37:45Z",
+    "lastCommitAt": "2026-12-04T15:21:14Z",
     "prs": [
      19783,
      20351,
@@ -125896,7 +126121,8 @@
      41668,
      41957,
      42088,
-     42171
+     42171,
+     42254
     ],
     "commitsWithoutPr": 23,
     "shasWithoutPr": [
@@ -125992,7 +126218,6 @@
    "brave/brave-browser#61166": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#58443": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-core#42367": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#42254": "discovered via search:zcash is:pr, search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#41872": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#42178": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-core#42104": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
@@ -126096,11 +126321,11 @@
   "stats": {
    "discovered": 918,
    "searchHits": 1323,
-   "tracked": 1091,
-   "direct": 679,
+   "tracked": 1093,
+   "direct": 680,
    "mention": 79,
-   "linked": 333,
-   "excluded": 160,
+   "linked": 334,
+   "excluded": 159,
    "mentionsDropped": 45
   }
  },

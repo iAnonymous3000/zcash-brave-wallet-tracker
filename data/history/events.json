@@ -1,5 +1,683 @@
 [
  {
+  "kind": "issue-closed",
+  "sourceAt": "2026-12-04T15:21:19Z",
+  "title": "Closed (completed): Brave Wallet submits a rejected transaction after site permission revocation",
+  "impact": "Closed as completed; linked PR merged 2026-12-04. Not yet confirmed in a Release build.",
+  "highlight": "security",
+  "itemIds": [
+   "brave/brave-browser#62418"
+  ],
+  "topic": "transactions",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62418",
+    "url": "https://github.com/brave/brave-browser/issues/62418"
+   },
+   {
+    "label": "brave-core#42254",
+    "url": "https://github.com/brave/brave-core/pull/42254"
+   }
+  ],
+  "evidence": [
+   "closed by cmazakas at 2026-12-04T15:21:19Z",
+   "state reason: completed"
+  ],
+  "id": "82dd99edca1f9fcc",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "pr-merged",
+  "sourceAt": "2026-12-04T15:21:16Z",
+  "title": "Merged: [Wallet] add missing tx validity checks",
+  "impact": "Merged into brave-core master on 2026-12-04. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
+  "highlight": "security",
+  "itemIds": [
+   "brave/brave-core#42254"
+  ],
+  "topic": "transactions",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-core#42254",
+    "url": "https://github.com/brave/brave-core/pull/42254"
+   }
+  ],
+  "evidence": [
+   "merged 2026-12-04T15:21:16Z",
+   "repository brave/brave-core",
+   "base branch master"
+  ],
+  "id": "a7cc46e136a97a50",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in common_utils_unittest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61222"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61222",
+    "url": "https://github.com/brave/brave-browser/issues/61222"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "0301bb7c686ace51",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in customization_settings_handler_unittest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61077"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61077",
+    "url": "https://github.com/brave/brave-browser/issues/61077"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "33d8a5f64defc02a",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in eth_request_helper_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61403"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61403",
+    "url": "https://github.com/brave/brave-browser/issues/61403"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "3e045dc2fee60ae3",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in oai_api_client_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61082"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61082",
+    "url": "https://github.com/brave/brave-browser/issues/61082"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "47a4757d32988386",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in legacy_client_migration_unittest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61339"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61339",
+    "url": "https://github.com/brave/brave-browser/issues/61339"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "5532c833a0f1c267",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in simple_hash_client_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61187"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61187",
+    "url": "https://github.com/brave/brave-browser/issues/61187"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "557a29feb28fa874",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in page_content_fetcher_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61070"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61070",
+    "url": "https://github.com/brave/brave-browser/issues/61070"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "5af5ff1c5f7ea13f",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in solana_provider_renderer_browsertest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61440"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61440",
+    "url": "https://github.com/brave/brave-browser/issues/61440"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "6a4074072c1c0c27",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in oblivious_http_api_client_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61328"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61328",
+    "url": "https://github.com/brave/brave-browser/issues/61328"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "6bb8176c70df50f8",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: [Wallet]: Build out new Onboarding Select Hardware Wallet Account Type page",
+  "impact": "The merged code (brave-core#42197) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#62307"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#62307",
+    "url": "https://github.com/brave/brave-browser/issues/62307"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...cf32bfc7: behind); later builds of the same history include it"
+  ],
+  "id": "758670a831088956",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in engine_consumer_oai_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61080"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61080",
+    "url": "https://github.com/brave/brave-browser/issues/61080"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "77970b7d4e63d14d",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in direct_feed_fetcher_browsertest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61452"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61452",
+    "url": "https://github.com/brave/brave-browser/issues/61452"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "82ea8102466bad6c",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in brave_network_delegate_browsertest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61536"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61536",
+    "url": "https://github.com/brave/brave-browser/issues/61536"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "8924ecebc6093ed2",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in json_rpc_response_parser_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61171"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61171",
+    "url": "https://github.com/brave/brave-browser/issues/61171"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "a43bbe07ae038145",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in cardano_api_impl_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61136"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61136",
+    "url": "https://github.com/brave/brave-browser/issues/61136"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "a7447642bf36cef6",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in eth_sign_typed_data_helper_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61404"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61404",
+    "url": "https://github.com/brave/brave-browser/issues/61404"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "a84a82ba14df1b23",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in engine_consumer_conversation_api_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61079"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61079",
+    "url": "https://github.com/brave/brave-browser/issues/61079"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "c3c2b69f99e99e82",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in legacy_confirmation_migration_unittest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61340"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61340",
+    "url": "https://github.com/brave/brave-browser/issues/61340"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "c62948f9aeccff9b",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in brave_download_manager_delegate_browsertest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61527"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61527",
+    "url": "https://github.com/brave/brave-browser/issues/61527"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "d5ae123c4488905e",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in json_rpc_service_test_utils_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61172"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61172",
+    "url": "https://github.com/brave/brave-browser/issues/61172"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "d5cba61bcec6fde7",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in brave_referrals_service_unittest.cc",
+  "impact": "The merged code (brave-core#42088) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61105"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61105",
+    "url": "https://github.com/brave/brave-browser/issues/61105"
+   }
+  ],
+  "evidence": [
+   "in v1.102.45 (GitHub compare v1.102.45...10802653: behind); later builds of the same history include it"
+  ],
+  "id": "f0cb8ff0c7e459a6",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in brave_tor_snowflake_extension_browsertest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61558"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61558",
+    "url": "https://github.com/brave/brave-browser/issues/61558"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "f6e76da2e3af228d",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "sourceAt": "2026-12-03T23:49:53Z",
+  "title": "In Android Nightly 1.103.5: Test best-practice violations in brave_origin_startup_handler_unittest.cc",
+  "impact": "The merged code (brave-core#42171) is now part of the Android Nightly build 1.103.5. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61313"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#61313",
+    "url": "https://github.com/brave/brave-browser/issues/61313"
+   }
+  ],
+  "evidence": [
+   "in v1.102.53 (GitHub compare v1.102.53...0ba4d02b: behind); later builds of the same history include it"
+  ],
+  "id": "fefb75a02cc9c488",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
+ },
+ {
   "kind": "item-tracked",
   "sourceAt": "2026-12-03T17:52:16Z",
   "title": "New issue: [ZCash] Move background web contents to separate component",
@@ -12040,6 +12718,31 @@
   "id": "ff86c4d77ff40bed",
   "detectedAt": "2026-12-03T18:11:20.502Z",
   "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-02T20:35:59Z",
+  "title": "New issue: Brave Wallet submits a rejected transaction after site permission revocation",
+  "impact": "Opened in brave-browser#62418. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62418"
+  ],
+  "topic": "transactions",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62418",
+    "url": "https://github.com/brave/brave-browser/issues/62418"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-02T20:35:59Z"
+  ],
+  "id": "0956bc4f0d593586",
+  "detectedAt": "2026-12-04T19:05:05.267Z",
+  "basis": "backfill"
  },
  {
   "kind": "issue-closed",
