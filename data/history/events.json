@@ -63748,29 +63748,5 @@
   "id": "2d4a726ee1ab29e2",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2025-12-03T19:16:37Z",
-  "title": "Upstream: lightwallet-protocol v0.4.0",
-  "impact": "lightwallet-protocol v0.4.0 was released upstream. Brave talks to light-client servers over this protocol; the operator of Brave's mainnet proxy decides when to upgrade, which is not public.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "Release",
-    "url": "https://github.com/zcash/lightwallet-protocol/releases/tag/v0.4.0"
-   }
-  ],
-  "evidence": [
-   "published 2025-12-03T19:16:37Z",
-   "not in Brave lockfile"
-  ],
-  "id": "e43bbb5d18db23d9",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
  }
 ]

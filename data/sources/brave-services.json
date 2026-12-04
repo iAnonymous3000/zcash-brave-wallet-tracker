@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-03T18:11:20.502Z",
+ "retrievedAt": "2026-12-04T09:42:21.545Z",
  "data": {
   "gate3": {
    "commitSha": "35cb43b85901f661a9da015f1a4642716cf6c9d5",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/35cb43b85901f661a9da015f1a4642716cf6c9d5/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-03T18:11:20.502Z"
+   "checkedAt": "2026-12-04T09:42:21.545Z"
   },
   "studies": [
    {
@@ -88,12 +88,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.103.6 (159.1.103.6)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.102.58",
-      "reason": "159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 139.1.81.129 – 152.*"
+      "reason": "159.1.103.6 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -112,7 +112,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.58 is outside the version range 139.1.81.129 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/4ecbb04405c3b5b9e94992861736a7069ea93587/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -150,8 +150,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-03T18:11:20.502Z",
-    "verifiedAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z",
+    "verifiedAt": "2026-12-04T09:42:21.545Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -227,12 +227,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.103.6 (159.1.103.6)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.102.58",
-      "reason": "159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range any – 139.1.81.128"
+      "reason": "159.1.103.6 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -251,7 +251,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.58 is outside the version range any – 139.1.81.128"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/4ecbb04405c3b5b9e94992861736a7069ea93587/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "Disabled",
@@ -286,8 +286,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-03T18:11:20.502Z",
-    "verifiedAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z",
+    "verifiedAt": "2026-12-04T09:42:21.545Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -361,12 +361,12 @@
       "reason": "159.1.102.61 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.103.6 (159.1.103.6)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.102.58",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 146.1.89.116 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.103.6 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -385,7 +385,7 @@
       "reason": "159.1.102.58 is outside the version range 146.1.89.116 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/4ecbb04405c3b5b9e94992861736a7069ea93587/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -419,8 +419,8 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-03T18:11:20.502Z",
-    "verifiedAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z",
+    "verifiedAt": "2026-12-04T09:42:21.545Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -485,12 +485,12 @@
       "reason": "channel filter (RELEASE) excludes beta; 159.1.102.61 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.102.60 (159.1.102.60)",
+      "build": "Desktop nightly 1.102.58 (159.1.102.58) / 1.103.6 (159.1.103.6)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.102.58",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 159.1.102.60 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 147.1.89.144 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 159.1.103.6 (macOS) and 159.1.102.58 (Windows, Linux) are outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android nightly 1.102.43 (159.1.102.43)",
@@ -518,7 +518,7 @@
       "reason": "the Chromium-based version of 1.100 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/c2a782fe510967675eba1c04b0afcf8ca7a9427d/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/4ecbb04405c3b5b9e94992861736a7069ea93587/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -551,13 +551,13 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-03T18:11:20.502Z",
-    "verifiedAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z",
+    "verifiedAt": "2026-12-04T09:42:21.545Z"
    }
   ],
-  "studiesCommit": "c2a782fe510967675eba1c04b0afcf8ca7a9427d",
-  "studiesReadAt": "2026-12-03T18:11:20.502Z",
-  "studiesDigest": "fe0a41a54a2668706ccad21d0d82951f531598f0007e8db69df89aaf31f6cd61"
+  "studiesCommit": "4ecbb04405c3b5b9e94992861736a7069ea93587",
+  "studiesReadAt": "2026-12-04T09:42:21.545Z",
+  "studiesDigest": "43cfec8a1858095f82f931eea8e64ae331c3312f865dd5879e0d07edffe08c6c"
  },
- "completeAt": "2026-12-03T18:11:20.502Z"
+ "completeAt": "2026-12-04T09:42:21.545Z"
 }

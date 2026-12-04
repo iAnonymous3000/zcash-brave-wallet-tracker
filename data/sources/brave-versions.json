@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-versions",
  "schema": 1,
- "retrievedAt": "2026-12-03T18:11:20.502Z",
+ "retrievedAt": "2026-12-04T09:42:21.545Z",
  "data": {
   "current": [
    {
@@ -102,8 +102,8 @@
      "nightly-windows-x64": "1.102.58",
      "nightly-windows-x86": "1.102.58",
      "nightly-windows-arm64": "1.102.58",
-     "nightly-macos-x64": "1.102.60",
-     "nightly-macos-arm64": "1.102.60",
+     "nightly-macos-x64": "1.103.6",
+     "nightly-macos-arm64": "1.103.6",
      "nightly-linux-x64": "1.102.58",
      "nightly-linux-arm64": "1.102.58"
     }
@@ -135,6 +135,18 @@
   ],
   "missing": [],
   "iosNotes": [
+   {
+    "number": 62459,
+    "url": "https://github.com/brave/brave-browser/issues/62459",
+    "title": "Release Notes for iOS Release 1.99 [Changelog]",
+    "marketing": "1.99",
+    "build": "1.99.58",
+    "updatedAt": "2026-12-03T18:40:13Z",
+    "body": "## [1.99.58](https://github.com/brave/brave-browser/releases/tag/v1.99.58)\n\n- Implemented QuickView tab. ([#53565](https://github.com/brave/brave-browser/issues/53565))\n- Added support for upstream HTTPS upgrades. ([#58838](https://github.com/brave/brave-browser/issues/58838))\n- Added support for Leo to suggest the user's next prompt. ([#59650](https://github.com/brave/brave-browser/issues/59650))\n- Added support for user-choice tooling in Leo conversation follow-ups. ([#59649](https://github.com/brave/brave-browser/issues/59649))\n- Updated Top Sites and Favorites on the New Tab Page to match other platforms. ([#58980](https://github.com/brave/brave-browser/issues/58980))\n- Updated manual Shred to close tabs in all windows. ([#59918](https://github.com/brave/brave-browser/issues/59918))\n- Updated the dismiss button copy to \"Got it\" in the \"Add to Dock\" explainer when launched from Settings. ([#59732](https://github.com/brave/brave-browser/issues/59732))\n- Fixed a crash when prompt(), alert(), or confirm() was called from an opaque origin. ([#60189](https://github.com/brave/brave-browser/issues/60189))\n- Fixed page translation being triggered by the OS language instead of the app language setting. ([#59642](https://github.com/brave/brave-browser/issues/59642))\n- Upgraded Chromium to 157.0.8103.79. ([#61746](https://github.com/brave/brave-browser/issues/61746))([Changelog for 157.0.8103.79](https://chromium.googlesource.com/chromium/src/+log/156.0.8078.80..157.0.8103.79?pretty=fuller&n=10000))",
+    "authorAssociation": "CONTRIBUTOR",
+    "authorId": 17885425,
+    "authorLogin": "Uni-verse"
+   },
    {
     "number": 61851,
     "url": "https://github.com/brave/brave-browser/issues/61851",
@@ -535,114 +547,114 @@
   "pointers": {
    "release-windows-x64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-windows-x86": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-windows-arm64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-macos-x64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-macos-arm64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-linux-x64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-linux-arm64": {
     "version": "1.100.62",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-android-google-play": {
     "version": "1.100.59",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "release-ios-app-store": {
     "version": "1.100",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-windows-x64": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-windows-x86": {
     "version": "1.101.57",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-windows-arm64": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-macos-x64": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-macos-arm64": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-linux-x64": {
     "version": "1.101.57",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-linux-arm64": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-android-google-play": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "beta-ios": {
     "version": "1.102.61",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-windows-x64": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-windows-x86": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-windows-arm64": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-macos-x64": {
-    "version": "1.102.60",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "version": "1.103.6",
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-macos-arm64": {
-    "version": "1.102.60",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "version": "1.103.6",
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-linux-x64": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-linux-arm64": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-android-google-play": {
     "version": "1.102.43",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    },
    "nightly-ios": {
     "version": "1.102.58",
-    "readAt": "2026-12-03T18:11:20.502Z"
+    "readAt": "2026-12-04T09:42:21.545Z"
    }
   },
-  "iosNotesReadAt": "2026-12-03T18:11:20.502Z"
+  "iosNotesReadAt": "2026-12-04T09:42:21.545Z"
  },
- "completeAt": "2026-12-03T18:11:20.502Z"
+ "completeAt": "2026-12-04T09:42:21.545Z"
 }
