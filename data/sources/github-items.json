@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-05T13:22:32.584Z",
+ "retrievedAt": "2026-12-05T21:55:19.676Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -45497,6 +45497,83 @@
      "body:orchard"
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
+   },
+   "brave/brave-core#42454": {
+    "id": "brave/brave-core#42454",
+    "repo": "brave/brave-core",
+    "number": 42454,
+    "kind": "pr",
+    "title": "[ZCash] Add additional ZCash validations",
+    "url": "https://github.com/brave/brave-core/pull/42454",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-05T16:04:43Z",
+    "updatedAt": "2026-12-05T19:47:30Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_58752",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/run-audit-deps",
+     "CI/storybook-url",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Add order check for unified addresses Add sapling bytes check under feature flag - Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "CI/run-audit-deps"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T18:18:24Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:unified addresses"
+    ],
+    "retrievedAt": "2026-12-05T21:55:19.676Z"
    },
    "brave/brave-core#42254": {
     "id": "brave/brave-core#42254",
@@ -126319,10 +126396,10 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 918,
-   "searchHits": 1323,
-   "tracked": 1093,
-   "direct": 680,
+   "discovered": 919,
+   "searchHits": 1324,
+   "tracked": 1094,
+   "direct": 681,
    "mention": 79,
    "linked": 334,
    "excluded": 159,
