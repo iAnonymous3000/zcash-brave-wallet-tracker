@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T03:31:35.707Z",
+ "at": "2026-12-07T15:24:11.119Z",
  "rulesVersion": 17,
  "builds": {
   "brave/brave-core#42454": {
@@ -22,107 +22,7 @@
    "android/nightly": false,
    "ios/nightly": false
   },
-  "brave/brave-browser#62455": {
-   "desktop/release": null,
-   "android/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
-  },
-  "brave/brave-browser#62454": {
-   "desktop/release": null,
-   "android/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
-  },
-  "brave/brave-core#42352": {
-   "desktop/release": null,
-   "android/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
-  },
-  "brave/brave-browser#58832": {
-   "desktop/release": true,
-   "android/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61077": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61222": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61313": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61339": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61340": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61440": {
-   "desktop/release": false,
-   "android/release": false,
-   "desktop/beta": false,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
-  },
-  "brave/brave-browser#61452": {
+  "brave/brave-browser#61558": {
    "desktop/release": false,
    "android/release": false,
    "desktop/beta": false,
@@ -152,7 +52,7 @@
    "android/nightly": true,
    "ios/nightly": true
   },
-  "brave/brave-browser#61558": {
+  "brave/brave-browser#61452": {
    "desktop/release": false,
    "android/release": false,
    "desktop/beta": false,
@@ -162,7 +62,7 @@
    "android/nightly": true,
    "ios/nightly": true
   },
-  "brave/brave-browser#62307": {
+  "brave/brave-browser#61440": {
    "desktop/release": false,
    "android/release": false,
    "desktop/beta": false,
@@ -172,17 +72,37 @@
    "android/nightly": true,
    "ios/nightly": true
   },
-  "brave/brave-core#41748": {
-   "desktop/release": null,
-   "android/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
+  "brave/brave-browser#61340": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
   },
-  "brave/brave-browser#61869": {
+  "brave/brave-browser#61339": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#61313": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#61179": {
    "desktop/release": null,
    "android/release": null,
    "desktop/beta": null,
@@ -311,6 +231,96 @@
    "desktop/nightly": true,
    "android/nightly": true,
    "ios/nightly": true
+  },
+  "brave/brave-browser#61077": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#61222": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#62455": {
+   "desktop/release": null,
+   "android/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-browser#62454": {
+   "desktop/release": null,
+   "android/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-core#42352": {
+   "desktop/release": null,
+   "android/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-browser#58832": {
+   "desktop/release": true,
+   "android/release": true,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#62307": {
+   "desktop/release": false,
+   "android/release": false,
+   "desktop/beta": false,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-core#41748": {
+   "desktop/release": null,
+   "android/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-browser#61869": {
+   "desktop/release": null,
+   "android/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#61217": {
    "desktop/release": null,
@@ -1791,16 +1801,6 @@
    "desktop/nightly": true,
    "android/nightly": true,
    "ios/nightly": true
-  },
-  "brave/brave-browser#61179": {
-   "desktop/release": null,
-   "android/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
   },
   "brave/brave-browser#61396": {
    "desktop/release": false,

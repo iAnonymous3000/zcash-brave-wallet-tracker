@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-07T03:31:35.707Z",
+ "retrievedAt": "2026-12-07T15:24:11.119Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -27114,6 +27114,145 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#61179": {
+    "id": "brave/brave-browser#61179",
+    "repo": "brave/brave-browser",
+    "number": 61179,
+    "kind": "issue",
+    "title": "Test best-practice violations in network_manager_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61179",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T15:17:49Z",
+    "updatedAt": "2026-12-07T14:13:42Z",
+    "closedAt": "2026-11-23T16:28:44Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation",
+     "tests/flaky-risk"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in components/brave_wallet/browser/network_manager_unittest.cc break test best practices documented in docs/best-practices. NetworkManagerUnitTest.CustomChainsExist, NetworkManagerUnitTest.GetAllChainsTest (medium severity) L247 - Rule: TI-034: Use ASSERT for Preconditions That Subsequent Code Depends On - Problem: In network_manager_unittest.cc, CustomChainsExist checks existing_chains.size() with EXPECT_EQ and then indexes existing_chains[0] and [1], and…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:50Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:50Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:51Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:51Z",
+      "actor": "netzenbot",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:51Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:52Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:17:52Z",
+      "actor": "netzenbot",
+      "detail": "tests/flaky-risk"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-21T01:42:20Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#41953",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-23T16:28:44Z",
+      "actor": "bbondy",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-23T16:29:33Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:13:42Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:13:42Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:13:42Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
    "brave/brave-browser#62455": {
     "id": "brave/brave-browser#62455",
     "repo": "brave/brave-browser",
@@ -30046,124 +30185,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-11-23T20:15:02.998Z"
-   },
-   "brave/brave-browser#61179": {
-    "id": "brave/brave-browser#61179",
-    "repo": "brave/brave-browser",
-    "number": 61179,
-    "kind": "issue",
-    "title": "Test best-practice violations in network_manager_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61179",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T15:17:49Z",
-    "updatedAt": "2026-11-23T16:29:33Z",
-    "closedAt": "2026-11-23T16:28:44Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/web3/wallet",
-     "tests/test-quality",
-     "tests/best-practice-violation",
-     "tests/flaky-risk"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in components/brave_wallet/browser/network_manager_unittest.cc break test best practices documented in docs/best-practices. NetworkManagerUnitTest.CustomChainsExist, NetworkManagerUnitTest.GetAllChainsTest (medium severity) L247 - Rule: TI-034: Use ASSERT for Preconditions That Subsequent Code Depends On - Problem: In network_manager_unittest.cc, CustomChainsExist checks existing_chains.size() with EXPECT_EQ and then indexes existing_chains[0] and [1], and…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:50Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:50Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:51Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:51Z",
-      "actor": "netzenbot",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:51Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:52Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:17:52Z",
-      "actor": "netzenbot",
-      "detail": "tests/flaky-risk"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-21T01:42:20Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#41953",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-23T16:28:44Z",
-      "actor": "bbondy",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-23T16:29:33Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash"
-    ],
-    "relevance": "mention",
-    "matchedTerms": [
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61901": {
     "id": "brave/brave-browser#61901",
@@ -45509,7 +45530,7 @@
     "stateReason": null,
     "isDraft": true,
     "createdAt": "2026-12-05T16:04:43Z",
-    "updatedAt": "2026-12-05T19:47:30Z",
+    "updatedAt": "2026-12-07T15:13:20Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -45573,7 +45594,294 @@
      "title:zcash",
      "body:unified addresses"
     ],
-    "retrievedAt": "2026-12-05T21:55:19.676Z"
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-core#42088": {
+    "id": "brave/brave-core#42088",
+    "repo": "brave/brave-core",
+    "number": 42088,
+    "kind": "pr",
+    "title": "Fix test best-practice violations across 26 unit-test files",
+    "url": "https://github.com/brave/brave-core/pull/42088",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-11-26T04:01:03Z",
+    "updatedAt": "2026-12-07T14:11:25Z",
+    "closedAt": "2026-11-26T18:21:28Z",
+    "mergedAt": "2026-11-26T18:21:28Z",
+    "mergeCommitSha": "1080265328f48ecc57fee94860700f5e7a7b08b4",
+    "baseRef": "master",
+    "headRef": "test-best-practices-batch-1",
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "release-notes/exclude",
+     "QA/No"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Fix test best-practice violations across 26 unit-test files One commit per issue. Each fixes only the rules below, in every instance found in that file; other rules the issues list are left for follow-ups. - TI-034: ASSERT for preconditions that later code depends on - TI-025: ASSERT_TRUE before accessing optionals - TA-009: base::test::TestFuture instead of RunLoop for one-shot callbacks - TI-037: fail on unexpected requests in mock server handlers - TI-020 / CSA-051:…",
+    "bodyRefs": [
+     "brave/brave-browser#61070",
+     "brave/brave-browser#61079",
+     "brave/brave-browser#61080",
+     "brave/brave-browser#61082",
+     "brave/brave-browser#61105",
+     "brave/brave-browser#61136",
+     "brave/brave-browser#61171",
+     "brave/brave-browser#61172",
+     "brave/brave-browser#61187",
+     "brave/brave-browser#61328",
+     "brave/brave-browser#61403",
+     "brave/brave-browser#61404",
+     "brave/brave-browser#61039",
+     "brave/brave-browser#61077",
+     "brave/brave-browser#61154",
+     "brave/brave-browser#61173",
+     "brave/brave-browser#61176",
+     "brave/brave-browser#61198",
+     "brave/brave-browser#61199",
+     "brave/brave-browser#61217",
+     "brave/brave-browser#61221",
+     "brave/brave-browser#61222",
+     "brave/brave-browser#61227",
+     "brave/brave-browser#61308",
+     "brave/brave-browser#61381",
+     "brave/brave-browser#61395",
+     "brave/brave-core#42104"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#61070",
+     "brave/brave-browser#61079",
+     "brave/brave-browser#61080",
+     "brave/brave-browser#61082",
+     "brave/brave-browser#61105",
+     "brave/brave-browser#61136",
+     "brave/brave-browser#61171",
+     "brave/brave-browser#61172",
+     "brave/brave-browser#61187",
+     "brave/brave-browser#61328",
+     "brave/brave-browser#61403",
+     "brave/brave-browser#61404"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#61070",
+     "brave/brave-browser#61079",
+     "brave/brave-browser#61080",
+     "brave/brave-browser#61082",
+     "brave/brave-browser#61105",
+     "brave/brave-browser#61136",
+     "brave/brave-browser#61171",
+     "brave/brave-browser#61172",
+     "brave/brave-browser#61187",
+     "brave/brave-browser#61328",
+     "brave/brave-browser#61403",
+     "brave/brave-browser#61404"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-26T14:34:48Z",
+      "actor": "brave-builds",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42104",
+      "willClose": false
+     },
+     {
+      "type": "merged",
+      "at": "2026-11-26T18:21:28Z",
+      "actor": "bbondy",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-26T18:21:28Z",
+      "actor": "bbondy",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:25Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:25Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "path:components/brave_wallet/browser/zcash",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-core#42171": {
+    "id": "brave/brave-core#42171",
+    "repo": "brave/brave-core",
+    "number": 42171,
+    "kind": "pr",
+    "title": "Fix test best-practice violations (TI-034/042/037/008/021, TA-009/005)",
+    "url": "https://github.com/brave/brave-core/pull/42171",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-11-27T22:02:58Z",
+    "updatedAt": "2026-12-07T14:11:18Z",
+    "closedAt": "2026-11-30T17:37:48Z",
+    "mergedAt": "2026-11-30T17:37:48Z",
+    "mergeCommitSha": "0ba4d02be662fb195151c6958b288e93091c2947",
+    "baseRef": "master",
+    "headRef": "netzenbot/test-bp-asserts-flags-mocks",
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "release-notes/exclude",
+     "QA/No"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Fixes test best-practice violations from the tests/best-practice-violation backlog, limited to seven rules so it is easier to review. There is one commit per issue. | Rule | Issues | |---|---| | TI-034 Use ASSERT for preconditions that later code depends on | 61039, 61442, 61502 | | TI-042 Don't rely on a feature flag's default | 61115, 61173, 61176, 61221, 61222, 61490, 61502, 61505 | | TI-037 Fail loudly on unhandled mock-server requests | 61039, 61452, 61502, 61512,…",
+    "bodyRefs": [
+     "brave/brave-browser#61222",
+     "brave/brave-browser#61440",
+     "brave/brave-browser#61452",
+     "brave/brave-browser#61527",
+     "brave/brave-browser#61536",
+     "brave/brave-browser#61558",
+     "brave/brave-browser#61077",
+     "brave/brave-browser#61313",
+     "brave/brave-browser#61339",
+     "brave/brave-browser#61340",
+     "brave/brave-browser#61039",
+     "brave/brave-browser#61115",
+     "brave/brave-browser#61173",
+     "brave/brave-browser#61176",
+     "brave/brave-browser#61221",
+     "brave/brave-browser#61442",
+     "brave/brave-browser#61490",
+     "brave/brave-browser#61502",
+     "brave/brave-browser#61505",
+     "brave/brave-browser#61512",
+     "brave/brave-browser#61557",
+     "brave/brave-browser#61098",
+     "brave/brave-browser#61225",
+     "brave/brave-browser#61154",
+     "brave/brave-core#42178",
+     "brave/brave-core#42088",
+     "brave/brave-core#42111"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#61222",
+     "brave/brave-browser#61440",
+     "brave/brave-browser#61452",
+     "brave/brave-browser#61527",
+     "brave/brave-browser#61536",
+     "brave/brave-browser#61558",
+     "brave/brave-browser#61077",
+     "brave/brave-browser#61313",
+     "brave/brave-browser#61339",
+     "brave/brave-browser#61340"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#61077",
+     "brave/brave-browser#61222",
+     "brave/brave-browser#61313",
+     "brave/brave-browser#61339",
+     "brave/brave-browser#61340",
+     "brave/brave-browser#61440",
+     "brave/brave-browser#61452",
+     "brave/brave-browser#61527",
+     "brave/brave-browser#61536",
+     "brave/brave-browser#61558"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-28T15:52:58Z",
+      "actor": "brave-builds",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42178",
+      "willClose": false
+     },
+     {
+      "type": "merged",
+      "at": "2026-11-30T17:37:48Z",
+      "actor": "brian-brave",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:48Z",
+      "actor": "brian-brave",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:37:59Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-30T19:21:25Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42203",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:18Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:18Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "path:components/brave_wallet/browser/zcash",
+     "search:orchard is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
    },
    "brave/brave-core#42254": {
     "id": "brave/brave-core#42254",
@@ -45733,138 +46041,6 @@
     ],
     "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
-   "brave/brave-core#42171": {
-    "id": "brave/brave-core#42171",
-    "repo": "brave/brave-core",
-    "number": 42171,
-    "kind": "pr",
-    "title": "Fix test best-practice violations (TI-034/042/037/008/021, TA-009/005)",
-    "url": "https://github.com/brave/brave-core/pull/42171",
-    "state": "merged",
-    "stateReason": null,
-    "isDraft": false,
-    "createdAt": "2026-11-27T22:02:58Z",
-    "updatedAt": "2026-12-01T00:06:23Z",
-    "closedAt": "2026-11-30T17:37:48Z",
-    "mergedAt": "2026-11-30T17:37:48Z",
-    "mergeCommitSha": "0ba4d02be662fb195151c6958b288e93091c2947",
-    "baseRef": "master",
-    "headRef": "netzenbot/test-bp-asserts-flags-mocks",
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Fixes test best-practice violations from the tests/best-practice-violation backlog, limited to seven rules so it is easier to review. There is one commit per issue. | Rule | Issues | |---|---| | TI-034 Use ASSERT for preconditions that later code depends on | 61039, 61442, 61502 | | TI-042 Don't rely on a feature flag's default | 61115, 61173, 61176, 61221, 61222, 61490, 61502, 61505 | | TI-037 Fail loudly on unhandled mock-server requests | 61039, 61452, 61502, 61512,…",
-    "bodyRefs": [
-     "brave/brave-browser#61222",
-     "brave/brave-browser#61440",
-     "brave/brave-browser#61452",
-     "brave/brave-browser#61527",
-     "brave/brave-browser#61536",
-     "brave/brave-browser#61558",
-     "brave/brave-browser#61077",
-     "brave/brave-browser#61313",
-     "brave/brave-browser#61339",
-     "brave/brave-browser#61340",
-     "brave/brave-browser#61039",
-     "brave/brave-browser#61115",
-     "brave/brave-browser#61173",
-     "brave/brave-browser#61176",
-     "brave/brave-browser#61221",
-     "brave/brave-browser#61442",
-     "brave/brave-browser#61490",
-     "brave/brave-browser#61502",
-     "brave/brave-browser#61505",
-     "brave/brave-browser#61512",
-     "brave/brave-browser#61557",
-     "brave/brave-browser#61098",
-     "brave/brave-browser#61225",
-     "brave/brave-browser#61154",
-     "brave/brave-core#42178",
-     "brave/brave-core#42088",
-     "brave/brave-core#42111"
-    ],
-    "resolvesRefs": [
-     "brave/brave-browser#61222",
-     "brave/brave-browser#61440",
-     "brave/brave-browser#61452",
-     "brave/brave-browser#61527",
-     "brave/brave-browser#61536",
-     "brave/brave-browser#61558",
-     "brave/brave-browser#61077",
-     "brave/brave-browser#61313",
-     "brave/brave-browser#61339",
-     "brave/brave-browser#61340"
-    ],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [
-     "brave/brave-browser#61077",
-     "brave/brave-browser#61222",
-     "brave/brave-browser#61313",
-     "brave/brave-browser#61339",
-     "brave/brave-browser#61340",
-     "brave/brave-browser#61440",
-     "brave/brave-browser#61452",
-     "brave/brave-browser#61527",
-     "brave/brave-browser#61536",
-     "brave/brave-browser#61558"
-    ],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-28T15:52:58Z",
-      "actor": "brave-builds",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42178",
-      "willClose": false
-     },
-     {
-      "type": "merged",
-      "at": "2026-11-30T17:37:48Z",
-      "actor": "brian-brave",
-      "detail": "master"
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:48Z",
-      "actor": "brian-brave",
-      "detail": null,
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:37:59Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-30T19:21:25Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42203",
-      "willClose": false
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "path:components/brave_wallet/browser/zcash",
-     "search:orchard is:pr",
-     "search:zcash is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
    "brave/brave-core#42197": {
     "id": "brave/brave-core#42197",
     "repo": "brave/brave-core",
@@ -46022,131 +46198,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-11-27T13:58:21.796Z"
-   },
-   "brave/brave-core#42088": {
-    "id": "brave/brave-core#42088",
-    "repo": "brave/brave-core",
-    "number": 42088,
-    "kind": "pr",
-    "title": "Fix test best-practice violations across 26 unit-test files",
-    "url": "https://github.com/brave/brave-core/pull/42088",
-    "state": "merged",
-    "stateReason": null,
-    "isDraft": false,
-    "createdAt": "2026-11-26T04:01:03Z",
-    "updatedAt": "2026-11-27T00:05:50Z",
-    "closedAt": "2026-11-26T18:21:28Z",
-    "mergedAt": "2026-11-26T18:21:28Z",
-    "mergeCommitSha": "1080265328f48ecc57fee94860700f5e7a7b08b4",
-    "baseRef": "master",
-    "headRef": "test-best-practices-batch-1",
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [],
-    "milestone": null,
-    "bodyExcerpt": "Fix test best-practice violations across 26 unit-test files One commit per issue. Each fixes only the rules below, in every instance found in that file; other rules the issues list are left for follow-ups. - TI-034: ASSERT for preconditions that later code depends on - TI-025: ASSERT_TRUE before accessing optionals - TA-009: base::test::TestFuture instead of RunLoop for one-shot callbacks - TI-037: fail on unexpected requests in mock server handlers - TI-020 / CSA-051:…",
-    "bodyRefs": [
-     "brave/brave-browser#61070",
-     "brave/brave-browser#61079",
-     "brave/brave-browser#61080",
-     "brave/brave-browser#61082",
-     "brave/brave-browser#61105",
-     "brave/brave-browser#61136",
-     "brave/brave-browser#61171",
-     "brave/brave-browser#61172",
-     "brave/brave-browser#61187",
-     "brave/brave-browser#61328",
-     "brave/brave-browser#61403",
-     "brave/brave-browser#61404",
-     "brave/brave-browser#61039",
-     "brave/brave-browser#61077",
-     "brave/brave-browser#61154",
-     "brave/brave-browser#61173",
-     "brave/brave-browser#61176",
-     "brave/brave-browser#61198",
-     "brave/brave-browser#61199",
-     "brave/brave-browser#61217",
-     "brave/brave-browser#61221",
-     "brave/brave-browser#61222",
-     "brave/brave-browser#61227",
-     "brave/brave-browser#61308",
-     "brave/brave-browser#61381",
-     "brave/brave-browser#61395",
-     "brave/brave-core#42104"
-    ],
-    "resolvesRefs": [
-     "brave/brave-browser#61070",
-     "brave/brave-browser#61079",
-     "brave/brave-browser#61080",
-     "brave/brave-browser#61082",
-     "brave/brave-browser#61105",
-     "brave/brave-browser#61136",
-     "brave/brave-browser#61171",
-     "brave/brave-browser#61172",
-     "brave/brave-browser#61187",
-     "brave/brave-browser#61328",
-     "brave/brave-browser#61403",
-     "brave/brave-browser#61404"
-    ],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [
-     "brave/brave-browser#61070",
-     "brave/brave-browser#61079",
-     "brave/brave-browser#61080",
-     "brave/brave-browser#61082",
-     "brave/brave-browser#61105",
-     "brave/brave-browser#61136",
-     "brave/brave-browser#61171",
-     "brave/brave-browser#61172",
-     "brave/brave-browser#61187",
-     "brave/brave-browser#61328",
-     "brave/brave-browser#61403",
-     "brave/brave-browser#61404"
-    ],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-26T14:34:48Z",
-      "actor": "brave-builds",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42104",
-      "willClose": false
-     },
-     {
-      "type": "merged",
-      "at": "2026-11-26T18:21:28Z",
-      "actor": "bbondy",
-      "detail": "master"
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-26T18:21:28Z",
-      "actor": "bbondy",
-      "detail": null,
-      "ref": null
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "path:components/brave_wallet/browser/zcash",
-     "search:zcash is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [],
-    "retrievedAt": "2026-11-27T22:44:00.870Z"
    },
    "brave/brave-core#41957": {
     "id": "brave/brave-core#41957",
@@ -87566,1347 +87617,6 @@
     "matchedTerms": [],
     "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
-   "brave/brave-browser#62418": {
-    "id": "brave/brave-browser#62418",
-    "repo": "brave/brave-browser",
-    "number": 62418,
-    "kind": "issue",
-    "title": "Brave Wallet submits a rejected transaction after site permission revocation",
-    "url": "https://github.com/brave/brave-browser/issues/62418",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-12-02T20:35:59Z",
-    "updatedAt": "2026-12-04T15:21:35Z",
-    "closedAt": "2026-12-04T15:21:18Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "kdenhartog",
-    "assignees": [],
-    "labels": [
-     "security",
-     "priority/P3",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/web3/wallet",
-     "feature/web3/wallet/core"
-    ],
-    "milestone": {
-     "title": "1.103.x - Nightly",
-     "dueOn": "2027-01-19T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "See internal issue for details: [GitHub link omitted]",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-02T20:36:01Z",
-      "actor": "kdenhartog",
-      "detail": "security"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-02T20:36:02Z",
-      "actor": "kdenhartog",
-      "detail": "priority/P3"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-02T20:36:02Z",
-      "actor": "kdenhartog",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-02T20:36:02Z",
-      "actor": "kdenhartog",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-02T20:36:03Z",
-      "actor": "kdenhartog",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-12-02T21:10:43Z",
-      "actor": "kdenhartog",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42254",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-12-04T15:21:19Z",
-      "actor": "cmazakas",
-      "detail": "completed",
-      "ref": "brave/brave-core#42254"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-12-04T15:21:26Z",
-      "actor": "brave-builds",
-      "detail": "1.103.x - Nightly"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-04T15:21:35Z",
-      "actor": "brave-builds",
-      "detail": "feature/web3/wallet/core"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42254"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-04T19:05:05.267Z"
-   },
-   "brave/brave-browser#61077": {
-    "id": "brave/brave-browser#61077",
-    "repo": "brave/brave-browser",
-    "number": 61077,
-    "kind": "issue",
-    "title": "Test best-practice violations in customization_settings_handler_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61077",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T14:29:12Z",
-    "updatedAt": "2026-11-30T17:38:03Z",
-    "closedAt": "2026-11-30T17:37:54Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "OS/Android",
-     "OS/Desktop",
-     "OS/iOS",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in components/ai_chat/core/browser/customization_settings_handler_unittest.cc break test best practices documented in docs/best-practices. CustomizationSettingsHandlerTest.SetCustomizations_InvalidLength, CustomizationSettingsHandlerTest.AddMemory_Empty, CustomizationSettingsHandlerTest.AddMemory_TooLong, CustomizationSettingsHandlerTest.EditMemory_NotFound, CustomizationSettingsHandlerTest.EditMemory_EmptyNewMemory,…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T14:29:13Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T14:29:13Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T14:29:13Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T14:29:14Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T14:29:14Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-26T04:01:05Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42088",
-      "willClose": false
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Android"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Desktop"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/iOS"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:54Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:03Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61222": {
-    "id": "brave/brave-browser#61222",
-    "repo": "brave/brave-browser",
-    "number": 61222,
-    "kind": "issue",
-    "title": "Test best-practice violations in common_utils_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61222",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T15:37:50Z",
-    "updatedAt": "2026-11-30T17:38:07Z",
-    "closedAt": "2026-11-30T17:37:50Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/web3/wallet",
-     "OS/Android",
-     "OS/Desktop",
-     "OS/iOS",
-     "tests/test-quality",
-     "tests/best-practice-violation",
-     "tests/flaky-risk"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in components/brave_wallet/common/common_utils_unittest.cc break test best practices documented in docs/best-practices. CommonUtils.CoinSupportsDapps (medium severity) L874 - Rule: TI-042: Don't Let Tests Depend on a Feature Flag's Current Default - Problem: The first half of CommonUtils.CoinSupportsDapps expects DOT to not support dapps without pinning kBraveWalletPolkadotFeature or its polkadot_dapp_support param, so it relies on the param defaulting to false…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:51Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:52Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:52Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:52Z",
-      "actor": "netzenbot",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T15:37:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/flaky-risk"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-26T04:01:05Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42088",
-      "willClose": false
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Android"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/Desktop"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-26T18:29:58Z",
-      "actor": "netzenbot",
-      "detail": "OS/iOS"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:51Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": "brave/brave-core#42171"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:07Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61313": {
-    "id": "brave/brave-browser#61313",
-    "repo": "brave/brave-browser",
-    "number": 61313,
-    "kind": "issue",
-    "title": "Test best-practice violations in brave_origin_startup_handler_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61313",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T16:32:25Z",
-    "updatedAt": "2026-11-30T17:38:10Z",
-    "closedAt": "2026-11-30T17:37:55Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in browser/ui/webui/brave_origin_startup/brave_origin_startup_handler_unittest.cc break test best practices documented in docs/best-practices. BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.VerifyPurchaseIdReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWithEmptyResponse, BraveOriginStartupHandlerTest.VerifyPurchaseIdFailsWithEmptyPurchaseId,…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:32:26Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:32:26Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:32:26Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:32:27Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:32:27Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:55Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:10Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61339": {
-    "id": "brave/brave-browser#61339",
-    "repo": "brave/brave-browser",
-    "number": 61339,
-    "kind": "issue",
-    "title": "Test best-practice violations in legacy_client_migration_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61339",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T16:46:06Z",
-    "updatedAt": "2026-11-30T17:38:13Z",
-    "closedAt": "2026-11-30T17:37:55Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/ads",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/client/legacy_client_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyClientMigrationTest.MigrateWhenClientStateIsMalformed (low severity) L127 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenClientStateIsMalformed checks only that migration reports success and removes the corrupted file; it does not check that no purchase-intent or…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:08Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:08Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:08Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:09Z",
-      "actor": "netzenbot",
-      "detail": "feature/ads"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:09Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:09Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:56Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:13Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61340": {
-    "id": "brave/brave-browser#61340",
-    "repo": "brave/brave-browser",
-    "number": 61340,
-    "kind": "issue",
-    "title": "Test best-practice violations in legacy_confirmation_migration_unittest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61340",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T16:46:25Z",
-    "updatedAt": "2026-11-30T17:38:16Z",
-    "closedAt": "2026-11-30T17:37:56Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/ads",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/confirmations/legacy_confirmation_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyConfirmationMigrationTest.MigrateWhenConfirmationStateIsMalformed (low severity) L149 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenConfirmationStateIsMalformed only checks that the migration callback reports success. It does not verify that no…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:27Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:27Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:27Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:28Z",
-      "actor": "netzenbot",
-      "detail": "feature/ads"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:28Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T16:46:28Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:57Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": "brave/brave-core#42171"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:16Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61440": {
-    "id": "brave/brave-browser#61440",
-    "repo": "brave/brave-browser",
-    "number": 61440,
-    "kind": "issue",
-    "title": "Test best-practice violations in solana_provider_renderer_browsertest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61440",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T20:48:00Z",
-    "updatedAt": "2026-11-30T17:38:19Z",
-    "closedAt": "2026-11-30T17:37:50Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "feature/web3/wallet",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Browser tests in browser/brave_wallet/solana_provider_renderer_browsertest.cc break test best practices documented in docs/best-practices. SolanaProviderRendererTest.Request (high severity) L1021 - Rule: TI-008: Always Check EvalJs Results - Problem: In SolanaProviderRendererTest.Request, the 'allow extra parameters' call stores its EvalJs result in result3, but the next line asserts result2 again. That sub-case is never verified and cannot fail. - Code: auto result3 =…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:01Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:01Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:01Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:02Z",
-      "actor": "netzenbot",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:02Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T20:48:02Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:51Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:19Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61452": {
-    "id": "brave/brave-browser#61452",
-    "repo": "brave/brave-browser",
-    "number": 61452,
-    "kind": "issue",
-    "title": "Test best-practice violations in direct_feed_fetcher_browsertest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61452",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T21:10:14Z",
-    "updatedAt": "2026-11-30T17:38:21Z",
-    "closedAt": "2026-11-30T17:37:51Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Browser tests in browser/brave_news/direct_feed_fetcher_browsertest.cc break test best practices documented in docs/best-practices. DirectFeedFetcherBrowserTest.RedirectToFeed (medium severity) L164 - Rule: TA-009: ALWAYS Use base::test::TestFuture Over RunLoop for Callbacks - Problem: RedirectToFeed wraps DownloadFeed's one-shot callback in RunLoop + BindLambdaForTesting + Quit(), with an ASSERT_EQ inside the lambda; if that assertion fails the lambda returns before Quit()…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:10:15Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:10:15Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:10:16Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:10:16Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:10:16Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-15T22:25:31Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#41702",
-      "willClose": false
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:52Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:21Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61527": {
-    "id": "brave/brave-browser#61527",
-    "repo": "brave/brave-browser",
-    "number": 61527,
-    "kind": "issue",
-    "title": "Test best-practice violations in brave_download_manager_delegate_browsertest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61527",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T21:43:51Z",
-    "updatedAt": "2026-11-30T17:38:23Z",
-    "closedAt": "2026-11-30T17:37:52Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Browser tests in browser/download/brave_download_manager_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveDownloadManagerDelegateBrowserTest.RemovesFbmdMetadataFromDownloadedJpegImage, BraveDownloadManagerDelegateBrowserTest.InvokesStrippingForJpegExtWithNonJpegMime, BraveDownloadManagerDelegateBrowserTest.DoesNotInvokeStrippingForNonJpegExtWithJpegMime,…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:43:52Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:43:52Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:43:53Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:43:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:43:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:53Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": "brave/brave-core#42171"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:23Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61536": {
-    "id": "brave/brave-browser#61536",
-    "repo": "brave/brave-browser",
-    "number": 61536,
-    "kind": "issue",
-    "title": "Test best-practice violations in brave_network_delegate_browsertest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61536",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T21:47:51Z",
-    "updatedAt": "2026-11-30T17:38:26Z",
-    "closedAt": "2026-11-30T17:37:53Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Browser tests in browser/net/brave_network_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveNetworkDelegateBrowserTest.ThirdPartyCookiesBlockedNestedFirstPartyIframe (low severity) L319 - Rule: TI-008: Always Check EvalJs Results - Problem: ThirdPartyCookiesBlockedNestedFirstPartyIframe drops the bool returned by NavigateRenderFrameToURL(), which wraps ExecJs and the navigation wait. If the script or navigation fails, the test goes…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:47:53Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:47:53Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:47:53Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:47:53Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:47:54Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:54Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": null
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:26Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#61558": {
-    "id": "brave/brave-browser#61558",
-    "repo": "brave/brave-browser",
-    "number": 61558,
-    "kind": "issue",
-    "title": "Test best-practice violations in brave_tor_snowflake_extension_browsertest.cc",
-    "url": "https://github.com/brave/brave-browser/issues/61558",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-05T21:58:26Z",
-    "updatedAt": "2026-11-30T17:38:28Z",
-    "closedAt": "2026-11-30T17:37:54Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "netzenbot",
-    "assignees": [],
-    "labels": [
-     "tests",
-     "QA/No",
-     "release-notes/exclude",
-     "tests/test-quality",
-     "tests/best-practice-violation"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Browser tests in browser/ui/webui/settings/brave_tor_snowflake_extension_browsertest.cc break test best practices documented in docs/best-practices. TorSnowflakeExtensionBrowserTest.InstallFail, TorSnowflakeExtensionBrowserTest.InstallDisableEnableUninstall (low severity) L108 - Rule: TI-008: Always Check EvalJs Results - Problem: ClickSnowflakeToggle() returns whether the click script ran without error, but InstallFail and InstallDisableEnableUninstall discard the result.…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:58:28Z",
-      "actor": "netzenbot",
-      "detail": "tests"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:58:28Z",
-      "actor": "netzenbot",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:58:28Z",
-      "actor": "netzenbot",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:58:29Z",
-      "actor": "netzenbot",
-      "detail": "tests/test-quality"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-05T21:58:29Z",
-      "actor": "netzenbot",
-      "detail": "tests/best-practice-violation"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T22:03:00Z",
-      "actor": "netzenbot",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42171",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T17:37:55Z",
-      "actor": "brian-brave",
-      "detail": "completed",
-      "ref": "brave/brave-core#42171"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T17:38:28Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42171"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
-   "brave/brave-browser#62307": {
-    "id": "brave/brave-browser#62307",
-    "repo": "brave/brave-browser",
-    "number": 62307,
-    "kind": "issue",
-    "title": "[Wallet]: Build out new Onboarding Select Hardware Wallet Account Type page",
-    "url": "https://github.com/brave/brave-browser/issues/62307",
-    "state": "closed",
-    "stateReason": "completed",
-    "isDraft": null,
-    "createdAt": "2026-11-30T16:54:20Z",
-    "updatedAt": "2026-11-30T19:39:51Z",
-    "closedAt": "2026-11-30T19:39:38Z",
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "Douglashdaniel",
-    "assignees": [
-     "Douglashdaniel"
-    ],
-    "labels": [
-     "QA/No",
-     "release-notes/exclude",
-     "feature-request",
-     "feature/web3/wallet",
-     "OS/Desktop",
-     "front-end-change"
-    ],
-    "milestone": {
-     "title": "1.102.x - Beta",
-     "dueOn": "2027-01-05T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Platforms Windows, macOS, Linux Description We need to build out the new Onboarding Select Hardware Wallet Account Type page. [image]",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": "Task",
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:23Z",
-      "actor": "Douglashdaniel",
-      "detail": "QA/No"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:23Z",
-      "actor": "Douglashdaniel",
-      "detail": "release-notes/exclude"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:24Z",
-      "actor": "Douglashdaniel",
-      "detail": "feature-request"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:24Z",
-      "actor": "Douglashdaniel",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:24Z",
-      "actor": "Douglashdaniel",
-      "detail": "OS/Desktop"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-11-30T16:54:25Z",
-      "actor": "Douglashdaniel",
-      "detail": "front-end-change"
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-30T17:02:03Z",
-      "actor": "Douglashdaniel",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#42197",
-      "willClose": false
-     },
-     {
-      "type": "closed",
-      "at": "2026-11-30T19:39:40Z",
-      "actor": "Douglashdaniel",
-      "detail": "completed",
-      "ref": "brave/brave-core#42197"
-     },
-     {
-      "type": "milestoned",
-      "at": "2026-11-30T19:39:52Z",
-      "actor": "brave-builds",
-      "detail": "1.102.x - Nightly"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "linked:brave/brave-core#42197"
-    ],
-    "relevance": "linked",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
-   },
    "brave/brave-browser#61070": {
     "id": "brave/brave-browser#61070",
     "repo": "brave/brave-browser",
@@ -90327,6 +89037,1452 @@
     "relevance": "linked",
     "matchedTerms": [],
     "retrievedAt": "2026-11-26T21:34:05.789Z"
+   },
+   "brave/brave-browser#61077": {
+    "id": "brave/brave-browser#61077",
+    "repo": "brave/brave-browser",
+    "number": 61077,
+    "kind": "issue",
+    "title": "Test best-practice violations in customization_settings_handler_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61077",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T14:29:12Z",
+    "updatedAt": "2026-11-30T17:38:03Z",
+    "closedAt": "2026-11-30T17:37:54Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in components/ai_chat/core/browser/customization_settings_handler_unittest.cc break test best practices documented in docs/best-practices. CustomizationSettingsHandlerTest.SetCustomizations_InvalidLength, CustomizationSettingsHandlerTest.AddMemory_Empty, CustomizationSettingsHandlerTest.AddMemory_TooLong, CustomizationSettingsHandlerTest.EditMemory_NotFound, CustomizationSettingsHandlerTest.EditMemory_EmptyNewMemory,…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T14:29:13Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T14:29:13Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T14:29:13Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T14:29:14Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T14:29:14Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-26T04:01:05Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42088",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:54Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:03Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
+   "brave/brave-browser#61222": {
+    "id": "brave/brave-browser#61222",
+    "repo": "brave/brave-browser",
+    "number": 61222,
+    "kind": "issue",
+    "title": "Test best-practice violations in common_utils_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61222",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T15:37:50Z",
+    "updatedAt": "2026-11-30T17:38:07Z",
+    "closedAt": "2026-11-30T17:37:50Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation",
+     "tests/flaky-risk"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in components/brave_wallet/common/common_utils_unittest.cc break test best practices documented in docs/best-practices. CommonUtils.CoinSupportsDapps (medium severity) L874 - Rule: TI-042: Don't Let Tests Depend on a Feature Flag's Current Default - Problem: The first half of CommonUtils.CoinSupportsDapps expects DOT to not support dapps without pinning kBraveWalletPolkadotFeature or its polkadot_dapp_support param, so it relies on the param defaulting to false…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:51Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:52Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:52Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:52Z",
+      "actor": "netzenbot",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T15:37:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/flaky-risk"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-26T04:01:05Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42088",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-26T18:29:58Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:51Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": "brave/brave-core#42171"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:07Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
+   },
+   "brave/brave-browser#61313": {
+    "id": "brave/brave-browser#61313",
+    "repo": "brave/brave-browser",
+    "number": 61313,
+    "kind": "issue",
+    "title": "Test best-practice violations in brave_origin_startup_handler_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61313",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T16:32:25Z",
+    "updatedAt": "2026-12-07T14:14:11Z",
+    "closedAt": "2026-11-30T17:37:55Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in browser/ui/webui/brave_origin_startup/brave_origin_startup_handler_unittest.cc break test best practices documented in docs/best-practices. BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.VerifyPurchaseIdReturnsFalseWhenSkusUnavailable, BraveOriginStartupHandlerTest.CheckPurchaseStateReturnsFalseWithEmptyResponse, BraveOriginStartupHandlerTest.VerifyPurchaseIdFailsWithEmptyPurchaseId,…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:32:26Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:32:26Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:32:26Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:32:27Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:32:27Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:55Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:10Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:11Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61339": {
+    "id": "brave/brave-browser#61339",
+    "repo": "brave/brave-browser",
+    "number": 61339,
+    "kind": "issue",
+    "title": "Test best-practice violations in legacy_client_migration_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61339",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T16:46:06Z",
+    "updatedAt": "2026-12-07T14:14:32Z",
+    "closedAt": "2026-11-30T17:37:55Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/ads",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/client/legacy_client_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyClientMigrationTest.MigrateWhenClientStateIsMalformed (low severity) L127 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenClientStateIsMalformed checks only that migration reports success and removes the corrupted file; it does not check that no purchase-intent or…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:08Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:08Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:08Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:09Z",
+      "actor": "netzenbot",
+      "detail": "feature/ads"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:09Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:09Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:56Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:13Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:32Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:32Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:32Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61340": {
+    "id": "brave/brave-browser#61340",
+    "repo": "brave/brave-browser",
+    "number": 61340,
+    "kind": "issue",
+    "title": "Test best-practice violations in legacy_confirmation_migration_unittest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61340",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T16:46:25Z",
+    "updatedAt": "2026-12-07T14:14:36Z",
+    "closedAt": "2026-11-30T17:37:56Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/ads",
+     "OS/Android",
+     "OS/Desktop",
+     "OS/iOS",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Unit tests in components/brave_ads/core/internal/legacy_migration/confirmations/legacy_confirmation_migration_unittest.cc break test best practices documented in docs/best-practices. BraveAdsLegacyConfirmationMigrationTest.MigrateWhenConfirmationStateIsMalformed (low severity) L149 - Rule: TI-021: Verify Negative Expectations in Tests - Problem: MigrateWhenConfirmationStateIsMalformed only checks that the migration callback reports success. It does not verify that no…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:27Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:27Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:27Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:28Z",
+      "actor": "netzenbot",
+      "detail": "feature/ads"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:28Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T16:46:28Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:57Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": "brave/brave-core#42171"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:16Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:36Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:36Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:36Z",
+      "actor": "netzenbot",
+      "detail": "OS/iOS"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61440": {
+    "id": "brave/brave-browser#61440",
+    "repo": "brave/brave-browser",
+    "number": 61440,
+    "kind": "issue",
+    "title": "Test best-practice violations in solana_provider_renderer_browsertest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61440",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T20:48:00Z",
+    "updatedAt": "2026-12-07T14:14:53Z",
+    "closedAt": "2026-11-30T17:37:50Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Browser tests in browser/brave_wallet/solana_provider_renderer_browsertest.cc break test best practices documented in docs/best-practices. SolanaProviderRendererTest.Request (high severity) L1021 - Rule: TI-008: Always Check EvalJs Results - Problem: In SolanaProviderRendererTest.Request, the 'allow extra parameters' call stores its EvalJs result in result3, but the next line asserts result2 again. That sub-case is never verified and cannot fail. - Code: auto result3 =…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:01Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:01Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:01Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:02Z",
+      "actor": "netzenbot",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:02Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T20:48:02Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:51Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:19Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:14:53Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61452": {
+    "id": "brave/brave-browser#61452",
+    "repo": "brave/brave-browser",
+    "number": 61452,
+    "kind": "issue",
+    "title": "Test best-practice violations in direct_feed_fetcher_browsertest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61452",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T21:10:14Z",
+    "updatedAt": "2026-12-07T14:15:01Z",
+    "closedAt": "2026-11-30T17:37:51Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Browser tests in browser/brave_news/direct_feed_fetcher_browsertest.cc break test best practices documented in docs/best-practices. DirectFeedFetcherBrowserTest.RedirectToFeed (medium severity) L164 - Rule: TA-009: ALWAYS Use base::test::TestFuture Over RunLoop for Callbacks - Problem: RedirectToFeed wraps DownloadFeed's one-shot callback in RunLoop + BindLambdaForTesting + Quit(), with an ASSERT_EQ inside the lambda; if that assertion fails the lambda returns before Quit()…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:10:15Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:10:15Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:10:16Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:10:16Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:10:16Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-15T22:25:31Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#41702",
+      "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:52Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:21Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:15:01Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61527": {
+    "id": "brave/brave-browser#61527",
+    "repo": "brave/brave-browser",
+    "number": 61527,
+    "kind": "issue",
+    "title": "Test best-practice violations in brave_download_manager_delegate_browsertest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61527",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T21:43:51Z",
+    "updatedAt": "2026-12-07T14:16:17Z",
+    "closedAt": "2026-11-30T17:37:52Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Android",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Browser tests in browser/download/brave_download_manager_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveDownloadManagerDelegateBrowserTest.RemovesFbmdMetadataFromDownloadedJpegImage, BraveDownloadManagerDelegateBrowserTest.InvokesStrippingForJpegExtWithNonJpegMime, BraveDownloadManagerDelegateBrowserTest.DoesNotInvokeStrippingForNonJpegExtWithJpegMime,…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:43:52Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:43:52Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:43:53Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:43:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:43:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:53Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": "brave/brave-core#42171"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:23Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:16:16Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:16:17Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61536": {
+    "id": "brave/brave-browser#61536",
+    "repo": "brave/brave-browser",
+    "number": 61536,
+    "kind": "issue",
+    "title": "Test best-practice violations in brave_network_delegate_browsertest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61536",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T21:47:51Z",
+    "updatedAt": "2026-12-07T14:16:08Z",
+    "closedAt": "2026-11-30T17:37:53Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Android",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Browser tests in browser/net/brave_network_delegate_browsertest.cc break test best practices documented in docs/best-practices. BraveNetworkDelegateBrowserTest.ThirdPartyCookiesBlockedNestedFirstPartyIframe (low severity) L319 - Rule: TI-008: Always Check EvalJs Results - Problem: ThirdPartyCookiesBlockedNestedFirstPartyIframe drops the bool returned by NavigateRenderFrameToURL(), which wraps ExecJs and the navigation wait. If the script or navigation fails, the test goes…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:47:53Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:47:53Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:47:53Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:47:53Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:47:54Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:54Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:26Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:16:07Z",
+      "actor": "netzenbot",
+      "detail": "OS/Android"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:16:07Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#61558": {
+    "id": "brave/brave-browser#61558",
+    "repo": "brave/brave-browser",
+    "number": 61558,
+    "kind": "issue",
+    "title": "Test best-practice violations in brave_tor_snowflake_extension_browsertest.cc",
+    "url": "https://github.com/brave/brave-browser/issues/61558",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-05T21:58:26Z",
+    "updatedAt": "2026-12-07T14:16:34Z",
+    "closedAt": "2026-11-30T17:37:54Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "netzenbot",
+    "assignees": [],
+    "labels": [
+     "tests",
+     "QA/No",
+     "release-notes/exclude",
+     "OS/Desktop",
+     "tests/test-quality",
+     "tests/best-practice-violation"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Browser tests in browser/ui/webui/settings/brave_tor_snowflake_extension_browsertest.cc break test best practices documented in docs/best-practices. TorSnowflakeExtensionBrowserTest.InstallFail, TorSnowflakeExtensionBrowserTest.InstallDisableEnableUninstall (low severity) L108 - Rule: TI-008: Always Check EvalJs Results - Problem: ClickSnowflakeToggle() returns whether the click script ran without error, but InstallFail and InstallDisableEnableUninstall discard the result.…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:58:28Z",
+      "actor": "netzenbot",
+      "detail": "tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:58:28Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:58:28Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:58:29Z",
+      "actor": "netzenbot",
+      "detail": "tests/test-quality"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-05T21:58:29Z",
+      "actor": "netzenbot",
+      "detail": "tests/best-practice-violation"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T22:03:00Z",
+      "actor": "netzenbot",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42171",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:55Z",
+      "actor": "brian-brave",
+      "detail": "completed",
+      "ref": "brave/brave-core#42171"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:38:28Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:16:34Z",
+      "actor": "netzenbot",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42171"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#62418": {
+    "id": "brave/brave-browser#62418",
+    "repo": "brave/brave-browser",
+    "number": 62418,
+    "kind": "issue",
+    "title": "Brave Wallet submits a rejected transaction after site permission revocation",
+    "url": "https://github.com/brave/brave-browser/issues/62418",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-12-02T20:35:59Z",
+    "updatedAt": "2026-12-07T15:11:29Z",
+    "closedAt": "2026-12-04T15:21:18Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "kdenhartog",
+    "assignees": [],
+    "labels": [
+     "security",
+     "priority/P3",
+     "QA/No",
+     "release-notes/exclude",
+     "feature/web3/wallet",
+     "OS/Desktop",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "See internal issue for details: [GitHub link omitted]",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:01Z",
+      "actor": "kdenhartog",
+      "detail": "security"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "priority/P3"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:02Z",
+      "actor": "kdenhartog",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T20:36:03Z",
+      "actor": "kdenhartog",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-02T21:10:43Z",
+      "actor": "kdenhartog",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42254",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-04T15:21:19Z",
+      "actor": "cmazakas",
+      "detail": "completed",
+      "ref": "brave/brave-core#42254"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-04T15:21:26Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-04T15:21:35Z",
+      "actor": "brave-builds",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T15:11:29Z",
+      "actor": "cmazakas",
+      "detail": "OS/Desktop"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42254"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-07T15:24:11.119Z"
+   },
+   "brave/brave-browser#62307": {
+    "id": "brave/brave-browser#62307",
+    "repo": "brave/brave-browser",
+    "number": 62307,
+    "kind": "issue",
+    "title": "[Wallet]: Build out new Onboarding Select Hardware Wallet Account Type page",
+    "url": "https://github.com/brave/brave-browser/issues/62307",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-11-30T16:54:20Z",
+    "updatedAt": "2026-11-30T19:39:51Z",
+    "closedAt": "2026-11-30T19:39:38Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "Douglashdaniel",
+    "assignees": [
+     "Douglashdaniel"
+    ],
+    "labels": [
+     "QA/No",
+     "release-notes/exclude",
+     "feature-request",
+     "feature/web3/wallet",
+     "OS/Desktop",
+     "front-end-change"
+    ],
+    "milestone": {
+     "title": "1.102.x - Beta",
+     "dueOn": "2027-01-05T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Platforms Windows, macOS, Linux Description We need to build out the new Onboarding Select Hardware Wallet Account Type page. [image]",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:23Z",
+      "actor": "Douglashdaniel",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:23Z",
+      "actor": "Douglashdaniel",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:24Z",
+      "actor": "Douglashdaniel",
+      "detail": "feature-request"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:24Z",
+      "actor": "Douglashdaniel",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:24Z",
+      "actor": "Douglashdaniel",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T16:54:25Z",
+      "actor": "Douglashdaniel",
+      "detail": "front-end-change"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-30T17:02:03Z",
+      "actor": "Douglashdaniel",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42197",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T19:39:40Z",
+      "actor": "Douglashdaniel",
+      "detail": "completed",
+      "ref": "brave/brave-core#42197"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T19:39:52Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#42197"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61049": {
     "id": "brave/brave-browser#61049",
