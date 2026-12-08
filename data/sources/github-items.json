@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-07T15:24:11.119Z",
+ "retrievedAt": "2026-12-08T05:02:27.645Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -45519,6 +45519,83 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#42503": {
+    "id": "brave/brave-core#42503",
+    "repo": "brave/brave-core",
+    "number": 42503,
+    "kind": "pr",
+    "title": "[ZCash] Add additional ZCash validations",
+    "url": "https://github.com/brave/brave-core/pull/42503",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-07T21:28:31Z",
+    "updatedAt": "2026-12-07T23:04:39Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_58752_1",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/run-audit-deps",
+     "CI/storybook-url",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Add order check for unified addresses Add sapling bytes check under feature flag - Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "CI/run-audit-deps"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:unified addresses"
+    ],
+    "retrievedAt": "2026-12-08T05:02:27.645Z"
+   },
    "brave/brave-core#42454": {
     "id": "brave/brave-core#42454",
     "repo": "brave/brave-core",
@@ -45530,7 +45607,7 @@
     "stateReason": null,
     "isDraft": true,
     "createdAt": "2026-12-05T16:04:43Z",
-    "updatedAt": "2026-12-07T15:13:20Z",
+    "updatedAt": "2026-12-07T15:29:02Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -45594,7 +45671,7 @@
      "title:zcash",
      "body:unified addresses"
     ],
-    "retrievedAt": "2026-12-07T15:24:11.119Z"
+    "retrievedAt": "2026-12-08T05:02:27.645Z"
    },
    "brave/brave-core#42088": {
     "id": "brave/brave-core#42088",
@@ -126552,10 +126629,10 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 919,
-   "searchHits": 1324,
-   "tracked": 1094,
-   "direct": 681,
+   "discovered": 920,
+   "searchHits": 1325,
+   "tracked": 1095,
+   "direct": 682,
    "mention": 79,
    "linked": 334,
    "excluded": 159,

@@ -1,7 +1,7 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-07T15:24:11.119Z",
+ "retrievedAt": "2026-12-08T05:02:27.645Z",
  "data": {
   "crates": {
    "orchard": {
@@ -390,10 +390,15 @@
    },
    "shardtree": {
     "crate": "shardtree",
-    "maxStable": "0.8.1",
-    "newest": "0.8.1",
-    "updatedAt": "2026-11-25T22:11:29.356085Z",
+    "maxStable": "0.8.2",
+    "newest": "0.8.2",
+    "updatedAt": "2026-12-08T03:59:36.106137Z",
     "recent": [
+     {
+      "version": "0.8.2",
+      "createdAt": "2026-12-08T03:59:36.106137Z",
+      "yanked": false
+     },
      {
       "version": "0.8.1",
       "createdAt": "2026-11-25T22:11:29.356085Z",
@@ -448,21 +453,21 @@
       "version": "0.3.1",
       "createdAt": "2024-04-03T22:07:30.477218Z",
       "yanked": false
-     },
-     {
-      "version": "0.3.0",
-      "createdAt": "2024-03-25T02:14:41.716575Z",
-      "yanked": false
      }
     ],
     "url": "https://crates.io/crates/shardtree"
    },
    "incrementalmerkletree": {
     "crate": "incrementalmerkletree",
-    "maxStable": "0.9.1",
-    "newest": "0.9.1",
-    "updatedAt": "2026-11-25T22:11:07.956244Z",
+    "maxStable": "0.9.2",
+    "newest": "0.9.2",
+    "updatedAt": "2026-12-08T03:59:22.496558Z",
     "recent": [
+     {
+      "version": "0.9.2",
+      "createdAt": "2026-12-08T03:59:22.496558Z",
+      "yanked": false
+     },
      {
       "version": "0.9.1",
       "createdAt": "2026-11-25T22:11:07.956244Z",
@@ -516,11 +521,6 @@
      {
       "version": "0.4.0",
       "createdAt": "2023-06-06T15:19:51.489511Z",
-      "yanked": false
-     },
-     {
-      "version": "0.3.1",
-      "createdAt": "2023-02-28T21:10:35.156214Z",
       "yanked": false
      }
     ],
@@ -867,6 +867,28 @@
    }
   },
   "releases": [
+   {
+    "id": "crates.io/shardtree@0.8.2",
+    "project": "shardtree",
+    "repo": "zcash/incrementalmerkletree",
+    "version": "0.8.2",
+    "publishedAt": "2026-12-08T03:59:36.106137Z",
+    "url": "https://crates.io/crates/shardtree/0.8.2",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/incrementalmerkletree@0.9.2",
+    "project": "incrementalmerkletree",
+    "repo": "zcash/incrementalmerkletree",
+    "version": "0.9.2",
+    "publishedAt": "2026-12-08T03:59:22.496558Z",
+    "url": "https://crates.io/crates/incrementalmerkletree/0.9.2",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
    {
     "id": "crates.io/halo2_proofs@0.4.2",
     "project": "halo2_proofs",
@@ -2360,17 +2382,6 @@
     "prerelease": false
    },
    {
-    "id": "crates.io/shardtree@0.3.0",
-    "project": "shardtree",
-    "repo": "zcash/incrementalmerkletree",
-    "version": "0.3.0",
-    "publishedAt": "2024-03-25T02:14:41.716575Z",
-    "url": "https://crates.io/crates/shardtree/0.3.0",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": false
-   },
-   {
     "id": "crates.io/incrementalmerkletree@0.5.1",
     "project": "incrementalmerkletree",
     "repo": "zcash/incrementalmerkletree",
@@ -2537,17 +2548,6 @@
     "version": "0.5.1",
     "publishedAt": "2023-03-02T17:08:56.458926Z",
     "url": "https://crates.io/crates/pasta_curves/0.5.1",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": false
-   },
-   {
-    "id": "crates.io/incrementalmerkletree@0.3.1",
-    "project": "incrementalmerkletree",
-    "repo": "zcash/incrementalmerkletree",
-    "version": "0.3.1",
-    "publishedAt": "2023-02-28T21:10:35.156214Z",
-    "url": "https://crates.io/crates/incrementalmerkletree/0.3.1",
     "source": "crates.io",
     "yanked": false,
     "prerelease": false
@@ -2924,11 +2924,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1269,
+   "behindBy": 1303,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-07T15:24:11.119Z"
+   "checkedAt": "2026-12-08T05:02:27.645Z"
   },
   "zips": {
    "2005": {
@@ -3055,8 +3055,8 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-07T15:24:11.119Z"
+   "checkedAt": "2026-12-08T05:02:27.645Z"
   }
  },
- "completeAt": "2026-12-07T15:24:11.119Z"
+ "completeAt": "2026-12-08T05:02:27.645Z"
 }

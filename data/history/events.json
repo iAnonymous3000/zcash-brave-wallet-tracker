@@ -1,5 +1,29 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-08T03:59:36.106137Z",
+  "title": "Upstream: shardtree 0.8.2",
+  "impact": "shardtree 0.8.2 was published upstream. Brave master still resolves 0.7.0, so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/shardtree/0.8.2"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-08T03:59:36.106137Z",
+   "Brave master: 0.7.0"
+  ],
+  "id": "791f36e901ae61f4",
+  "detectedAt": "2026-12-08T05:02:27.645Z",
+  "basis": "observed"
+ },
+ {
   "kind": "issue-closed",
   "sourceAt": "2026-12-04T15:21:19Z",
   "title": "Closed (completed): Brave Wallet submits a rejected transaction after site permission revocation",
