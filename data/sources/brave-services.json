@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-08T05:02:27.645Z",
+ "retrievedAt": "2026-12-08T18:29:07.889Z",
  "data": {
   "gate3": {
    "commitSha": "35cb43b85901f661a9da015f1a4642716cf6c9d5",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/35cb43b85901f661a9da015f1a4642716cf6c9d5/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-08T05:02:27.645Z"
+   "checkedAt": "2026-12-08T18:29:07.889Z"
   },
   "studies": [
    {
@@ -151,7 +151,7 @@
      ]
     },
     "readAt": "2026-12-08T05:02:27.645Z",
-    "verifiedAt": "2026-12-08T05:02:27.645Z"
+    "verifiedAt": "2026-12-08T18:29:07.889Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -287,7 +287,7 @@
      ]
     },
     "readAt": "2026-12-08T05:02:27.645Z",
-    "verifiedAt": "2026-12-08T05:02:27.645Z"
+    "verifiedAt": "2026-12-08T18:29:07.889Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -420,7 +420,7 @@
      ]
     },
     "readAt": "2026-12-08T05:02:27.645Z",
-    "verifiedAt": "2026-12-08T05:02:27.645Z"
+    "verifiedAt": "2026-12-08T18:29:07.889Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -509,15 +509,6 @@
       "reason": "channel filter (RELEASE) excludes nightly; 159.1.103.7 is outside the version range 147.1.89.144 – 152.*"
      }
     ],
-    "appliesUnknown": [
-     {
-      "build": "iOS release 1.100",
-      "platform": "ios",
-      "channel": "release",
-      "version": "1.100",
-      "reason": "the Chromium-based version of 1.100 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
-     }
-    ],
     "url": "https://github.com/brave/brave-variations/blob/0f80ca06727ee00d37d1cf81731e538d1e8cf2cc/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
@@ -552,12 +543,21 @@
      ]
     },
     "readAt": "2026-12-08T05:02:27.645Z",
-    "verifiedAt": "2026-12-08T05:02:27.645Z"
+    "verifiedAt": "2026-12-08T18:29:07.889Z",
+    "appliesUnknown": [
+     {
+      "build": "iOS release 1.100",
+      "platform": "ios",
+      "channel": "release",
+      "version": "1.100",
+      "reason": "the Chromium-based version of 1.100 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
+     }
+    ]
    }
   ],
   "studiesCommit": "0f80ca06727ee00d37d1cf81731e538d1e8cf2cc",
-  "studiesReadAt": "2026-12-08T05:02:27.645Z",
+  "studiesReadAt": "2026-12-08T18:29:07.889Z",
   "studiesDigest": "80fbdd5a98060412cca517051f11bd63883b231e5253205066ae93b13290309b"
  },
- "completeAt": "2026-12-08T05:02:27.645Z"
+ "completeAt": "2026-12-08T18:29:07.889Z"
 }

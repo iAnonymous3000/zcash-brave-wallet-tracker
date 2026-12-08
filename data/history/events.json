@@ -1,5 +1,33 @@
 [
  {
+  "kind": "issue-closed",
+  "sourceAt": "2026-12-08T13:57:50Z",
+  "title": "Closed (completed): [ZCash] Move background web contents to separate component",
+  "impact": "Closed as completed, but no merged PR or release note is linked. Closure alone does not show that a change shipped.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62455"
+  ],
+  "topic": "general",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62455",
+    "url": "https://github.com/brave/brave-browser/issues/62455"
+   }
+  ],
+  "evidence": [
+   "closed by cypt4 at 2026-12-08T13:57:50Z",
+   "state reason: completed"
+  ],
+  "id": "82b31789ca266014",
+  "detectedAt": "2026-12-08T18:29:07.889Z",
+  "basis": "observed"
+ },
+ {
   "kind": "upstream-release",
   "sourceAt": "2026-12-08T03:59:36.106137Z",
   "title": "Upstream: shardtree 0.8.2",
@@ -64419,60 +64447,6 @@
    "Brave master: 0.10.0"
   ],
   "id": "80ea8c41d491d821",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "qa-passed",
-  "sourceAt": "2025-12-08T16:23:16Z",
-  "title": "QA Pass-Win64: [ZCash] Support zcash testnet",
-  "impact": "Brave QA marked this as passed on Win64. Other platforms are not covered by this label.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#50116"
-  ],
-  "topic": "testing",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#50116",
-    "url": "https://github.com/brave/brave-browser/issues/50116"
-   }
-  ],
-  "evidence": [
-   "label \"QA Pass-Win64\" added at 2025-12-08T16:23:16Z"
-  ],
-  "id": "719511631c422af3",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2025-12-08T10:19:12Z",
-  "title": "New issue: Zcash Testnet transactions are not listed on blockexplorer.one",
-  "impact": "Opened in brave-browser#51303. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51303"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51303",
-    "url": "https://github.com/brave/brave-browser/issues/51303"
-   }
-  ],
-  "evidence": [
-   "created 2025-12-08T10:19:12Z"
-  ],
-  "id": "2d4a726ee1ab29e2",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }

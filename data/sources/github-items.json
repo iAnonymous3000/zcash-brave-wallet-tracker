@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-08T05:02:27.645Z",
+ "retrievedAt": "2026-12-08T18:29:07.889Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -27114,6 +27114,65 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#62455": {
+    "id": "brave/brave-browser#62455",
+    "repo": "brave/brave-browser",
+    "number": 62455,
+    "kind": "issue",
+    "title": "[ZCash] Move background web contents to separate component",
+    "url": "https://github.com/brave/brave-browser/issues/62455",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2026-12-03T17:52:16Z",
+    "updatedAt": "2026-12-08T13:57:49Z",
+    "closedAt": "2026-12-08T13:57:49Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [],
+    "labels": [
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Currently this is a part of local_ai and we need the same for zcash wasm feature. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-03T17:52:17Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-08T13:57:50Z",
+      "actor": "cypt4",
+      "detail": "completed",
+      "ref": null
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-08T18:29:07.889Z"
+   },
    "brave/brave-browser#61179": {
     "id": "brave/brave-browser#61179",
     "repo": "brave/brave-browser",
@@ -27252,58 +27311,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-12-07T15:24:11.119Z"
-   },
-   "brave/brave-browser#62455": {
-    "id": "brave/brave-browser#62455",
-    "repo": "brave/brave-browser",
-    "number": 62455,
-    "kind": "issue",
-    "title": "[ZCash] Move background web contents to separate component",
-    "url": "https://github.com/brave/brave-browser/issues/62455",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-12-03T17:52:16Z",
-    "updatedAt": "2026-12-03T17:52:16Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "cypt4",
-    "assignees": [],
-    "labels": [
-     "OS/Desktop"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "Description Currently this is a part of local_ai and we need the same for zcash wasm feature. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-03T17:52:17Z",
-      "actor": "cypt4",
-      "detail": "OS/Desktop"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#62454": {
     "id": "brave/brave-browser#62454",
