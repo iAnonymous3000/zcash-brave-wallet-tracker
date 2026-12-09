@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-09T04:48:28.301Z",
+ "retrievedAt": "2026-12-09T21:01:04.237Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -42454,6 +42454,14 @@
       "detail": "PullRequest",
       "ref": "brave/brave-core#41826",
       "willClose": true
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-09T05:48:45Z",
+      "actor": "arbuthnot-eth",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62625",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -42464,7 +42472,7 @@
     "matchedTerms": [
      "body:zec"
     ],
-    "retrievedAt": "2026-11-18T17:17:40.774Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-browser#61891": {
     "id": "brave/brave-browser#61891",
@@ -42578,7 +42586,7 @@
     "milestone": {
      "title": "1.101.x - Release",
      "dueOn": "2026-12-09T00:00:00Z",
-     "state": "OPEN"
+     "state": "CLOSED"
     },
     "bodyExcerpt": "The \"Default base cryptocurrency\" dropdown in brave://settings/web3 is a no-op: the preference is stored and a change notification fires, but no feature (Buy, Swap, Portfolio) reads its value to pick a default asset — those screens use their own hardcoded defaults. It gives users the false impression the choice affects wallet behavior (reported by community in #51665, where selecting a value appears to do nothing). We should remove the setting and its plumbing rather than…",
     "bodyRefs": [
@@ -42761,7 +42769,7 @@
     "matchedTerms": [
      "body:zec"
     ],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-browser#54171": {
     "id": "brave/brave-browser#54171",
@@ -45537,7 +45545,7 @@
     "stateReason": null,
     "isDraft": true,
     "createdAt": "2026-11-18T15:17:26Z",
-    "updatedAt": "2026-12-09T01:17:23Z",
+    "updatedAt": "2026-12-09T05:08:00Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -45593,7 +45601,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-core#42454": {
     "id": "brave/brave-core#42454",
@@ -46902,7 +46910,7 @@
     "milestone": {
      "title": "1.101.x - Release",
      "dueOn": "2026-12-09T00:00:00Z",
-     "state": "OPEN"
+     "state": "CLOSED"
     },
     "bodyExcerpt": "- Refactor Transaction origin so it actually represents dApp origin when set",
     "bodyRefs": [],
@@ -46979,7 +46987,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-core#40325": {
     "id": "brave/brave-core#40325",
@@ -75327,6 +75335,14 @@
       "detail": "PullRequest",
       "ref": "brave/brave-core#41826",
       "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-09T05:48:45Z",
+      "actor": "arbuthnot-eth",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62625",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -75337,7 +75353,7 @@
     "matchedTerms": [
      "body:zec"
     ],
-    "retrievedAt": "2026-12-01T02:06:23.089Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-core#35523": {
     "id": "brave/brave-core#35523",
@@ -85714,6 +85730,77 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#41825": {
+    "id": "brave/brave-core#41825",
+    "repo": "brave/brave-core",
+    "number": 41825,
+    "kind": "pr",
+    "title": "[Wallet] Add EnsGetAddr for ENS multichain address lookups",
+    "url": "https://github.com/brave/brave-core/pull/41825",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-11-18T15:17:16Z",
+    "updatedAt": "2026-12-09T01:17:21Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "ens-multichain-get-addr-ur",
+    "author": "arbuthnot-eth",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Part of https://github.com/brave/brave-browser/issues/61869 Depends on brave/brave-core#41748 and includes its commit until it merges. Only the last commit, \"Add EnsGetAddr for ENS multichain address lookups\", is new here. Opened as a draft until #41748 lands. Update: brave/brave-core#40950 (ENSIP-23 Universal Resolver) has merged, so this branch is now rebased onto master and no longer carries its commits. PR 2 of 3 from the design doc. It adds…",
+    "bodyRefs": [
+     "brave/brave-browser#61869",
+     "brave/brave-core#41748",
+     "brave/brave-core#40950"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-18T15:17:27Z",
+      "actor": "arbuthnot-eth",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#41826",
+      "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-18T15:17:37Z",
+      "actor": "arbuthnot-eth",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#61869",
+      "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-27T05:05:23Z",
+      "actor": "arbuthnot-eth",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#41748",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "tracked:previous"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcashwalletserviceunittest"
+    ],
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
+   },
    "brave/brave-core#39703": {
     "id": "brave/brave-core#39703",
     "repo": "brave/brave-core",
@@ -86984,7 +87071,7 @@
     "milestone": {
      "title": "1.101.x - Release",
      "dueOn": "2026-12-09T00:00:00Z",
-     "state": "OPEN"
+     "state": "CLOSED"
     },
     "bodyExcerpt": "Resolves https://github.com/brave/brave-browser/issues/59539 The \"Default base cryptocurrency\" setting in brave://settings/web3 had no effect: no wallet client used the stored value. This removes the setting, its mojom API, the change event and the UI plumbing on desktop, Android and iOS. The old pref is cleared from existing profiles on startup. Checked locally (Windows): build, presubmit, gn_check, BraveWalletServiceUnitTest, wallet prefs/utils/migration unit tests and…",
     "bodyRefs": [
@@ -87046,7 +87133,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-core#34108": {
     "id": "brave/brave-core#34108",
@@ -87512,7 +87599,7 @@
     "milestone": {
      "title": "1.101.x - Release",
      "dueOn": "2026-12-09T00:00:00Z",
-     "state": "OPEN"
+     "state": "CLOSED"
     },
     "bodyExcerpt": "Fix test best-practice violations in Brave Wallet unit tests (50 issues, one initial commit each, plus review follow-ups). Mostly mechanical test-quality changes: assert before dereferencing optionals/pointers, ASSERT for preconditions, TestFuture / condition waits instead of RunLoop / RunUntilIdle, public getters instead of private test access, malformed-input cases, and interceptors that fail on unexpected RPCs. Production behavior is unchanged. Test friend declarations…",
     "bodyRefs": [
@@ -87713,7 +87800,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
+    "retrievedAt": "2026-12-09T21:01:04.237Z"
    },
    "brave/brave-browser#61070": {
     "id": "brave/brave-browser#61070",
@@ -124909,78 +124996,6 @@
     "matchedTerms": [],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
-   "brave/brave-core#41825": {
-    "id": "brave/brave-core#41825",
-    "repo": "brave/brave-core",
-    "number": 41825,
-    "kind": "pr",
-    "title": "[Wallet] Add EnsGetAddr for ENS multichain address lookups",
-    "url": "https://github.com/brave/brave-core/pull/41825",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": true,
-    "createdAt": "2026-11-18T15:17:16Z",
-    "updatedAt": "2026-12-09T01:17:21Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": "master",
-    "headRef": "ens-multichain-get-addr-ur",
-    "author": "arbuthnot-eth",
-    "assignees": [],
-    "labels": [],
-    "milestone": null,
-    "bodyExcerpt": "- Part of https://github.com/brave/brave-browser/issues/61869 Depends on brave/brave-core#41748 and includes its commit until it merges. Only the last commit, \"Add EnsGetAddr for ENS multichain address lookups\", is new here. Opened as a draft until #41748 lands. Update: brave/brave-core#40950 (ENSIP-23 Universal Resolver) has merged, so this branch is now rebased onto master and no longer carries its commits. PR 2 of 3 from the design doc. It adds…",
-    "bodyRefs": [
-     "brave/brave-browser#61869",
-     "brave/brave-core#41748",
-     "brave/brave-core#40950"
-    ],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-18T15:17:27Z",
-      "actor": "arbuthnot-eth",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#41826",
-      "willClose": false
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-18T15:17:37Z",
-      "actor": "arbuthnot-eth",
-      "detail": "Issue",
-      "ref": "brave/brave-browser#61869",
-      "willClose": false
-     },
-     {
-      "type": "cross_referenced",
-      "at": "2026-11-27T05:05:23Z",
-      "actor": "arbuthnot-eth",
-      "detail": "PullRequest",
-      "ref": "brave/brave-core#41748",
-      "willClose": false
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "mentions:brave/brave-browser#61869",
-     "mentions:brave/brave-core#41748"
-    ],
-    "relevance": "mention",
-    "matchedTerms": [
-     "body:zcashwalletserviceunittest"
-    ],
-    "retrievedAt": "2026-12-09T04:48:28.301Z"
-   },
    "brave/brave-core#35483": {
     "id": "brave/brave-core#35483",
     "repo": "brave/brave-core",
@@ -126723,7 +126738,7 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 921,
+   "discovered": 922,
    "searchHits": 1326,
    "tracked": 1096,
    "direct": 682,
