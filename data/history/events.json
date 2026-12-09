@@ -1,5 +1,29 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-09T00:49:19.003384Z",
+  "title": "Upstream: orchard 0.17.0-pre.0",
+  "impact": "orchard 0.17.0-pre.0 was published upstream. Brave master still resolves 0.15.0, so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/orchard/0.17.0-pre.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-09T00:49:19.003384Z",
+   "Brave master: 0.15.0"
+  ],
+  "id": "cad82c9972043cc3",
+  "detectedAt": "2026-12-09T04:48:28.301Z",
+  "basis": "observed"
+ },
+ {
   "kind": "issue-closed",
   "sourceAt": "2026-12-08T13:57:50Z",
   "title": "Closed (completed): [ZCash] Move background web contents to separate component",

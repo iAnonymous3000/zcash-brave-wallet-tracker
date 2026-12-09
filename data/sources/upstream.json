@@ -1,15 +1,20 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-08T18:29:07.889Z",
+ "retrievedAt": "2026-12-09T04:48:28.301Z",
  "data": {
   "crates": {
    "orchard": {
     "crate": "orchard",
     "maxStable": "0.16.0",
-    "newest": "0.16.0",
-    "updatedAt": "2026-09-30T22:13:51.418592Z",
+    "newest": "0.17.0-pre.0",
+    "updatedAt": "2026-12-09T00:49:19.003384Z",
     "recent": [
+     {
+      "version": "0.17.0-pre.0",
+      "createdAt": "2026-12-09T00:49:19.003384Z",
+      "yanked": false
+     },
      {
       "version": "0.16.0",
       "createdAt": "2026-09-30T22:13:51.418592Z",
@@ -64,11 +69,6 @@
       "version": "0.14.0",
       "createdAt": "2026-06-03T04:22:02.918814Z",
       "yanked": false
-     },
-     {
-      "version": "0.13.1",
-      "createdAt": "2026-04-27T16:49:59.852659Z",
-      "yanked": true
      }
     ],
     "url": "https://crates.io/crates/orchard"
@@ -867,6 +867,17 @@
    }
   },
   "releases": [
+   {
+    "id": "crates.io/orchard@0.17.0-pre.0",
+    "project": "orchard",
+    "repo": "zcash/orchard",
+    "version": "0.17.0-pre.0",
+    "publishedAt": "2026-12-09T00:49:19.003384Z",
+    "url": "https://crates.io/crates/orchard/0.17.0-pre.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
    {
     "id": "crates.io/shardtree@0.8.2",
     "project": "shardtree",
@@ -2016,17 +2027,6 @@
     "prerelease": false
    },
    {
-    "id": "crates.io/orchard@0.13.1",
-    "project": "orchard",
-    "repo": "zcash/orchard",
-    "version": "0.13.1",
-    "publishedAt": "2026-04-27T16:49:59.852659Z",
-    "url": "https://crates.io/crates/orchard/0.13.1",
-    "source": "crates.io",
-    "yanked": true,
-    "prerelease": false
-   },
-   {
     "id": "crates.io/zcash_encoding@0.4.0",
     "project": "zcash_encoding",
     "repo": "zcash/librustzcash",
@@ -2924,11 +2924,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1321,
+   "behindBy": 1357,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-08T18:29:07.889Z"
+   "checkedAt": "2026-12-09T04:48:28.301Z"
   },
   "zips": {
    "2005": {
@@ -3055,8 +3055,8 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-08T18:29:07.889Z"
+   "checkedAt": "2026-12-09T04:48:28.301Z"
   }
  },
- "completeAt": "2026-12-08T18:29:07.889Z"
+ "completeAt": "2026-12-09T04:48:28.301Z"
 }
