@@ -1,5 +1,53 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-10T03:53:25.927486Z",
+  "title": "Upstream: zcash_primitives 0.32.0-pre.0",
+  "impact": "zcash_primitives 0.32.0-pre.0 was published upstream. Brave master still resolves 0.29.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.0-pre.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-10T03:53:25.927486Z",
+   "Brave master: 0.29.0"
+  ],
+  "id": "f47b78b5b8a65dab",
+  "detectedAt": "2026-12-10T10:25:43.908Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-10T03:52:57.798884Z",
+  "title": "Upstream: zcash_protocol 0.12.0-pre.0",
+  "impact": "zcash_protocol 0.12.0-pre.0 was published upstream. Brave master still resolves 0.10.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_protocol/0.12.0-pre.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-10T03:52:57.798884Z",
+   "Brave master: 0.10.0"
+  ],
+  "id": "303a92fc3d0e0563",
+  "detectedAt": "2026-12-10T10:25:43.908Z",
+  "basis": "observed"
+ },
+ {
   "kind": "in-build",
   "sourceAt": "2026-12-09T13:20:26Z",
   "title": "In iOS Nightly 1.103.21: Brave Wallet submits a rejected transaction after site permission revocation",

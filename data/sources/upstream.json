@@ -1,7 +1,7 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-09T21:01:04.237Z",
+ "retrievedAt": "2026-12-10T10:25:43.908Z",
  "data": {
   "crates": {
    "orchard": {
@@ -76,9 +76,14 @@
    "zcash_primitives": {
     "crate": "zcash_primitives",
     "maxStable": "0.31.1",
-    "newest": "0.31.1",
-    "updatedAt": "2026-11-12T20:20:48.821304Z",
+    "newest": "0.32.0-pre.0",
+    "updatedAt": "2026-12-10T03:53:25.927486Z",
     "recent": [
+     {
+      "version": "0.32.0-pre.0",
+      "createdAt": "2026-12-10T03:53:25.927486Z",
+      "yanked": false
+     },
      {
       "version": "0.31.1",
       "createdAt": "2026-11-12T20:20:48.821304Z",
@@ -133,11 +138,6 @@
       "version": "0.28.0",
       "createdAt": "2026-06-03T04:31:52.420338Z",
       "yanked": false
-     },
-     {
-      "version": "0.27.1",
-      "createdAt": "2026-05-14T18:41:15.869082Z",
-      "yanked": false
      }
     ],
     "url": "https://crates.io/crates/zcash_primitives"
@@ -145,9 +145,14 @@
    "zcash_protocol": {
     "crate": "zcash_protocol",
     "maxStable": "0.11.0",
-    "newest": "0.11.0",
-    "updatedAt": "2026-10-21T20:26:57.950537Z",
+    "newest": "0.12.0-pre.0",
+    "updatedAt": "2026-12-10T03:52:57.798884Z",
     "recent": [
+     {
+      "version": "0.12.0-pre.0",
+      "createdAt": "2026-12-10T03:52:57.798884Z",
+      "yanked": false
+     },
      {
       "version": "0.11.0",
       "createdAt": "2026-10-21T20:26:57.950537Z",
@@ -201,11 +206,6 @@
      {
       "version": "0.10.0-pre.0",
       "createdAt": "2026-07-01T17:11:39.102568Z",
-      "yanked": false
-     },
-     {
-      "version": "0.9.0",
-      "createdAt": "2026-06-03T04:30:21.947226Z",
       "yanked": false
      }
     ],
@@ -283,9 +283,14 @@
    "zcash_encoding": {
     "crate": "zcash_encoding",
     "maxStable": "0.5.1",
-    "newest": "0.5.1",
-    "updatedAt": "2026-11-12T20:13:17.813012Z",
+    "newest": "0.6.0-pre.0",
+    "updatedAt": "2026-12-10T03:52:37.937261Z",
     "recent": [
+     {
+      "version": "0.6.0-pre.0",
+      "createdAt": "2026-12-10T03:52:37.937261Z",
+      "yanked": false
+     },
      {
       "version": "0.5.1",
       "createdAt": "2026-11-12T20:13:17.813012Z",
@@ -867,6 +872,39 @@
    }
   },
   "releases": [
+   {
+    "id": "crates.io/zcash_primitives@0.32.0-pre.0",
+    "project": "zcash_primitives",
+    "repo": "zcash/librustzcash",
+    "version": "0.32.0-pre.0",
+    "publishedAt": "2026-12-10T03:53:25.927486Z",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.0-pre.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
+   {
+    "id": "crates.io/zcash_protocol@0.12.0-pre.0",
+    "project": "zcash_protocol",
+    "repo": "zcash/librustzcash",
+    "version": "0.12.0-pre.0",
+    "publishedAt": "2026-12-10T03:52:57.798884Z",
+    "url": "https://crates.io/crates/zcash_protocol/0.12.0-pre.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
+   {
+    "id": "crates.io/zcash_encoding@0.6.0-pre.0",
+    "project": "zcash_encoding",
+    "repo": "zcash/librustzcash",
+    "version": "0.6.0-pre.0",
+    "publishedAt": "2026-12-10T03:52:37.937261Z",
+    "url": "https://crates.io/crates/zcash_encoding/0.6.0-pre.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
    {
     "id": "crates.io/orchard@0.17.0-pre.0",
     "project": "orchard",
@@ -1972,17 +2010,6 @@
     "prerelease": false
    },
    {
-    "id": "crates.io/zcash_protocol@0.9.0",
-    "project": "zcash_protocol",
-    "repo": "zcash/librustzcash",
-    "version": "0.9.0",
-    "publishedAt": "2026-06-03T04:30:21.947226Z",
-    "url": "https://crates.io/crates/zcash_protocol/0.9.0",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": false
-   },
-   {
     "id": "crates.io/orchard@0.14.0",
     "project": "orchard",
     "repo": "zcash/orchard",
@@ -2011,17 +2038,6 @@
     "version": "0.5.2",
     "publishedAt": "2026-05-22T15:15:29.521512Z",
     "url": "https://crates.io/crates/reddsa/0.5.2",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": false
-   },
-   {
-    "id": "crates.io/zcash_primitives@0.27.1",
-    "project": "zcash_primitives",
-    "repo": "zcash/librustzcash",
-    "version": "0.27.1",
-    "publishedAt": "2026-05-14T18:41:15.869082Z",
-    "url": "https://crates.io/crates/zcash_primitives/0.27.1",
     "source": "crates.io",
     "yanked": false,
     "prerelease": false
@@ -2924,11 +2940,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1376,
+   "behindBy": 1438,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-09T21:01:04.237Z"
+   "checkedAt": "2026-12-10T10:25:43.908Z"
   },
   "zips": {
    "2005": {
@@ -3055,8 +3071,8 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-09T21:01:04.237Z"
+   "checkedAt": "2026-12-10T10:25:43.908Z"
   }
  },
- "completeAt": "2026-12-09T21:01:04.237Z"
+ "completeAt": "2026-12-10T10:25:43.908Z"
 }
