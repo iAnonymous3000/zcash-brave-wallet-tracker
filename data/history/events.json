@@ -275,6 +275,33 @@
   "basis": "observed"
  },
  {
+  "kind": "in-build",
+  "sourceAt": "2026-12-10T13:19:56Z",
+  "title": "In Desktop Nightly 1.103.25: Brave Wallet submits a rejected transaction after site permission revocation",
+  "impact": "The merged code (brave-core#42254) is now part of the Desktop Nightly build 1.103.25. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "security",
+  "itemIds": [
+   "brave/brave-browser#62418"
+  ],
+  "topic": "transactions",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#62418",
+    "url": "https://github.com/brave/brave-browser/issues/62418"
+   }
+  ],
+  "evidence": [
+   "in v1.103.9 (GitHub compare v1.103.9...9da69b99: behind); later builds of the same history include it"
+  ],
+  "id": "c222e6e66018e06d",
+  "detectedAt": "2026-12-11T23:32:49.559Z",
+  "basis": "backfill"
+ },
+ {
   "kind": "upstream-release",
   "sourceAt": "2026-12-10T03:53:25.927486Z",
   "title": "Upstream: zcash_primitives 0.32.0-pre.0",
@@ -65688,30 +65715,6 @@
    "base branch master"
   ],
   "id": "326cc06fdde06adb",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2025-12-11T16:32:11.296058Z",
-  "title": "Upstream: zcash_protocol 0.7.2",
-  "impact": "zcash_protocol 0.7.2 was published upstream. Brave master already resolves 0.10.0, which is at or above it.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "crates.io",
-    "url": "https://crates.io/crates/zcash_protocol/0.7.2"
-   }
-  ],
-  "evidence": [
-   "published 2025-12-11T16:32:11.296058Z",
-   "Brave master: 0.10.0"
-  ],
-  "id": "80ea8c41d491d821",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }
