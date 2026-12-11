@@ -1,7 +1,7 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-10T10:25:43.908Z",
+ "retrievedAt": "2026-12-11T05:53:54.465Z",
  "data": {
   "crates": {
    "orchard": {
@@ -76,9 +76,14 @@
    "zcash_primitives": {
     "crate": "zcash_primitives",
     "maxStable": "0.31.1",
-    "newest": "0.32.0-pre.0",
-    "updatedAt": "2026-12-10T03:53:25.927486Z",
+    "newest": "0.32.0-pre.1",
+    "updatedAt": "2026-12-11T05:21:28.049732Z",
     "recent": [
+     {
+      "version": "0.32.0-pre.1",
+      "createdAt": "2026-12-11T05:21:28.049732Z",
+      "yanked": false
+     },
      {
       "version": "0.32.0-pre.0",
       "createdAt": "2026-12-10T03:53:25.927486Z",
@@ -133,11 +138,6 @@
       "version": "0.29.0-pre.0",
       "createdAt": "2026-07-01T17:13:49.690787Z",
       "yanked": false
-     },
-     {
-      "version": "0.28.0",
-      "createdAt": "2026-06-03T04:31:52.420338Z",
-      "yanked": false
      }
     ],
     "url": "https://crates.io/crates/zcash_primitives"
@@ -145,9 +145,14 @@
    "zcash_protocol": {
     "crate": "zcash_protocol",
     "maxStable": "0.11.0",
-    "newest": "0.12.0-pre.0",
-    "updatedAt": "2026-12-10T03:52:57.798884Z",
+    "newest": "0.12.0-pre.1",
+    "updatedAt": "2026-12-10T23:32:05.766063Z",
     "recent": [
+     {
+      "version": "0.12.0-pre.1",
+      "createdAt": "2026-12-10T23:32:05.766063Z",
+      "yanked": false
+     },
      {
       "version": "0.12.0-pre.0",
       "createdAt": "2026-12-10T03:52:57.798884Z",
@@ -201,11 +206,6 @@
      {
       "version": "0.10.0",
       "createdAt": "2026-07-09T22:22:03.751308Z",
-      "yanked": false
-     },
-     {
-      "version": "0.10.0-pre.0",
-      "createdAt": "2026-07-01T17:11:39.102568Z",
       "yanked": false
      }
     ],
@@ -872,6 +872,28 @@
    }
   },
   "releases": [
+   {
+    "id": "crates.io/zcash_primitives@0.32.0-pre.1",
+    "project": "zcash_primitives",
+    "repo": "zcash/librustzcash",
+    "version": "0.32.0-pre.1",
+    "publishedAt": "2026-12-11T05:21:28.049732Z",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.0-pre.1",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
+   {
+    "id": "crates.io/zcash_protocol@0.12.0-pre.1",
+    "project": "zcash_protocol",
+    "repo": "zcash/librustzcash",
+    "version": "0.12.0-pre.1",
+    "publishedAt": "2026-12-10T23:32:05.766063Z",
+    "url": "https://crates.io/crates/zcash_protocol/0.12.0-pre.1",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": true
+   },
    {
     "id": "crates.io/zcash_primitives@0.32.0-pre.0",
     "project": "zcash_primitives",
@@ -1917,17 +1939,6 @@
     "prerelease": true
    },
    {
-    "id": "crates.io/zcash_protocol@0.10.0-pre.0",
-    "project": "zcash_protocol",
-    "repo": "zcash/librustzcash",
-    "version": "0.10.0-pre.0",
-    "publishedAt": "2026-07-01T17:11:39.102568Z",
-    "url": "https://crates.io/crates/zcash_protocol/0.10.0-pre.0",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": true
-   },
-   {
     "id": "zingolabs/zaino@0.4.2",
     "project": "Zaino",
     "repo": "zingolabs/zaino",
@@ -1996,17 +2007,6 @@
     "publishedAt": "2026-06-18T18:47:46Z",
     "url": "https://github.com/zingolabs/zaino/releases/tag/0.4.1",
     "source": "github-release",
-    "prerelease": false
-   },
-   {
-    "id": "crates.io/zcash_primitives@0.28.0",
-    "project": "zcash_primitives",
-    "repo": "zcash/librustzcash",
-    "version": "0.28.0",
-    "publishedAt": "2026-06-03T04:31:52.420338Z",
-    "url": "https://crates.io/crates/zcash_primitives/0.28.0",
-    "source": "crates.io",
-    "yanked": false,
     "prerelease": false
    },
    {
@@ -2940,11 +2940,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1438,
+   "behindBy": 1513,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-10T10:25:43.908Z"
+   "checkedAt": "2026-12-11T05:53:54.465Z"
   },
   "zips": {
    "2005": {
@@ -2991,9 +2991,9 @@
     "num": "0316",
     "title": "Unified Addresses and Unified Viewing Keys",
     "status": "[Revision 0] Active, [Revision 1] Withdrawn, [Revision 2] Draft",
-    "lastCommitAt": "2026-11-05T20:13:38Z",
-    "lastCommitMessage": "ZIP 316: Reserve Typecodes for seed fingerprint and key derivation paths",
-    "lastCommitUrl": "https://github.com/zcash/zips/commit/9e64fe30dee49fae0eeff7571ba150b38ecd52b9",
+    "lastCommitAt": "2026-12-10T22:26:15Z",
+    "lastCommitMessage": "Clarify treatment of all-uppercase ZIP 316 encoding, not as a conformance rule.",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/326ccaace91cac12145d62ee6962c22dee39c656",
     "url": "https://zips.z.cash/zip-0316",
     "path": "zips/zip-0316.rst"
    },
@@ -3071,8 +3071,8 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-10T10:25:43.908Z"
+   "checkedAt": "2026-12-11T05:53:54.465Z"
   }
  },
- "completeAt": "2026-12-10T10:25:43.908Z"
+ "completeAt": "2026-12-11T05:53:54.465Z"
 }

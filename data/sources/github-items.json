@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-10T10:25:43.908Z",
+ "retrievedAt": "2026-12-11T05:53:54.465Z",
  "data": {
   "items": {
    "brave/brave-browser#58832": {
@@ -30193,6 +30193,51 @@
     ],
     "retrievedAt": "2026-11-23T20:15:02.998Z"
    },
+   "brave/brave-browser#61975": {
+    "id": "brave/brave-browser#61975",
+    "repo": "brave/brave-browser",
+    "number": 61975,
+    "kind": "issue",
+    "title": "Brave Wallet (Zcash): support sending to TEX addresses (ZIP 320)",
+    "url": "https://github.com/brave/brave-browser/issues/61975",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-11-18T09:45:34Z",
+    "updatedAt": "2026-11-18T22:04:14Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "Anirudh-712",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Brave Wallet can't send ZEC to a tex1… address. ValidateTransparentRecipientAddress in brave-core (components/brave_wallet/common/zcash_utils.cc, L127-152 and L351-375) accepts a unified address with a transparent receiver or a Base58Check address only, so a TEX address returns kInvalidTransparentAddress. TEX addresses (ZIP 320) are what Binance gives ZEC users as deposit addresses, and THORChain's current ZEC inbound address is one…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash",
+     "search:zec"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "title:zip 320",
+     "body:zec"
+    ],
+    "retrievedAt": "2026-11-19T00:24:33.476Z"
+   },
    "brave/brave-browser#61901": {
     "id": "brave/brave-browser#61901",
     "repo": "brave/brave-browser",
@@ -45543,9 +45588,9 @@
     "url": "https://github.com/brave/brave-core/pull/41826",
     "state": "open",
     "stateReason": null,
-    "isDraft": true,
+    "isDraft": false,
     "createdAt": "2026-11-18T15:17:26Z",
-    "updatedAt": "2026-12-09T05:08:00Z",
+    "updatedAt": "2026-12-11T05:27:06Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -45590,6 +45635,12 @@
       "detail": "PullRequest",
       "ref": "brave/brave-core#41748",
       "willClose": false
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-11T05:27:06Z",
+      "actor": "arbuthnot-eth",
+      "detail": null
      }
     ],
     "timelineTruncated": false,
@@ -45601,7 +45652,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-09T21:01:04.237Z"
+    "retrievedAt": "2026-12-11T05:53:54.465Z"
    },
    "brave/brave-core#42454": {
     "id": "brave/brave-core#42454",
@@ -75289,7 +75340,7 @@
     "stateReason": null,
     "isDraft": false,
     "createdAt": "2026-11-17T06:39:24Z",
-    "updatedAt": "2026-11-30T22:42:55Z",
+    "updatedAt": "2026-12-11T05:27:04Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -75353,7 +75404,7 @@
     "matchedTerms": [
      "body:zec"
     ],
-    "retrievedAt": "2026-12-09T21:01:04.237Z"
+    "retrievedAt": "2026-12-11T05:53:54.465Z"
    },
    "brave/brave-core#35523": {
     "id": "brave/brave-core#35523",
@@ -79921,6 +79972,49 @@
      "body:zec"
     ],
     "retrievedAt": "2026-10-26T15:13:42.118Z"
+   },
+   "brave/gate3#341": {
+    "id": "brave/gate3#341",
+    "repo": "brave/gate3",
+    "number": 341,
+    "kind": "issue",
+    "title": "NEAR Intents: the 10-minute 1Click deadline also applies to Bitcoin, Zcash and Cardano deposits",
+    "url": "https://github.com/brave/gate3/issues/341",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-10-19T02:31:21Z",
+    "updatedAt": "2026-10-19T02:31:21Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "Anirudh-712",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "to_near_intents_request sets the 1Click deadline to now + 10 minutes for every source chain (app/api/swap/providers/near_intents/transformations.py L124-L126 at 173a240), including Bitcoin, Zcash and Cardano deposits (L174-L203). 1Click's API says this deadline \"must exceed the time required for the deposit transaction to be mined. For example, Bitcoin may require around one hour\", and that the refund begins if the swap isn't completed by then (QuoteRequest.deadline in…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-10-19T04:43:30.819Z"
    },
    "brave/gate3#335": {
     "id": "brave/gate3#335",
@@ -85069,94 +85163,6 @@
     "matchedTerms": [],
     "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
-   "brave/brave-browser#61975": {
-    "id": "brave/brave-browser#61975",
-    "repo": "brave/brave-browser",
-    "number": 61975,
-    "kind": "issue",
-    "title": "Brave Wallet (Zcash): support sending to TEX addresses (ZIP 320)",
-    "url": "https://github.com/brave/brave-browser/issues/61975",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-11-18T09:45:34Z",
-    "updatedAt": "2026-11-18T22:04:14Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "Anirudh-712",
-    "assignees": [],
-    "labels": [],
-    "milestone": null,
-    "bodyExcerpt": "Brave Wallet can't send ZEC to a tex1… address. ValidateTransparentRecipientAddress in brave-core (components/brave_wallet/common/zcash_utils.cc, L127-152 and L351-375) accepts a unified address with a transparent receiver or a Base58Check address only, so a TEX address returns kInvalidTransparentAddress. TEX addresses (ZIP 320) are what Binance gives ZEC users as deposit addresses, and THORChain's current ZEC inbound address is one…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash",
-     "search:zec"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "title:zip 320",
-     "body:zec"
-    ],
-    "retrievedAt": "2026-11-19T00:24:33.476Z"
-   },
-   "brave/gate3#341": {
-    "id": "brave/gate3#341",
-    "repo": "brave/gate3",
-    "number": 341,
-    "kind": "issue",
-    "title": "NEAR Intents: the 10-minute 1Click deadline also applies to Bitcoin, Zcash and Cardano deposits",
-    "url": "https://github.com/brave/gate3/issues/341",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-10-19T02:31:21Z",
-    "updatedAt": "2026-10-19T02:31:21Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "Anirudh-712",
-    "assignees": [],
-    "labels": [],
-    "milestone": null,
-    "bodyExcerpt": "to_near_intents_request sets the 1Click deadline to now + 10 minutes for every source chain (app/api/swap/providers/near_intents/transformations.py L124-L126 at 173a240), including Bitcoin, Zcash and Cardano deposits (L174-L203). 1Click's API says this deadline \"must exceed the time required for the deposit transaction to be mined. For example, Bitcoin may require around one hour\", and that the refund begins if the swap isn't completed by then (QuoteRequest.deadline in…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-10-19T04:43:30.819Z"
-   },
    "brave/brave-core#24655": {
     "id": "brave/brave-core#24655",
     "repo": "brave/brave-core",
@@ -85739,9 +85745,9 @@
     "url": "https://github.com/brave/brave-core/pull/41825",
     "state": "open",
     "stateReason": null,
-    "isDraft": true,
+    "isDraft": false,
     "createdAt": "2026-11-18T15:17:16Z",
-    "updatedAt": "2026-12-09T01:17:21Z",
+    "updatedAt": "2026-12-11T05:27:05Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -85789,6 +85795,12 @@
       "detail": "PullRequest",
       "ref": "brave/brave-core#41748",
       "willClose": false
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-11T05:27:04Z",
+      "actor": "arbuthnot-eth",
+      "detail": null
      }
     ],
     "timelineTruncated": false,
@@ -85799,7 +85811,7 @@
     "matchedTerms": [
      "body:zcashwalletserviceunittest"
     ],
-    "retrievedAt": "2026-12-09T21:01:04.237Z"
+    "retrievedAt": "2026-12-11T05:53:54.465Z"
    },
    "brave/brave-core#39703": {
     "id": "brave/brave-core#39703",
@@ -126739,7 +126751,7 @@
   ],
   "stats": {
    "discovered": 922,
-   "searchHits": 1326,
+   "searchHits": 1329,
    "tracked": 1096,
    "direct": 682,
    "mention": 80,
@@ -126748,6 +126760,5 @@
    "mentionsDropped": 44
   }
  },
- "partial": true,
- "completeAt": "2026-11-19T00:24:33.476Z"
+ "completeAt": "2026-12-11T05:53:54.465Z"
 }

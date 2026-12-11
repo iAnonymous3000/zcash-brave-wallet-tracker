@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-versions",
  "schema": 1,
- "retrievedAt": "2026-12-10T10:25:43.908Z",
+ "retrievedAt": "2026-12-11T05:53:54.465Z",
  "data": {
   "current": [
    {
@@ -37,16 +37,17 @@
    {
     "channel": "release",
     "platform": "ios",
-    "version": "1.100",
-    "tag": null,
+    "version": "1.100.61",
+    "tag": "v1.100.61",
     "publishedAt": null,
-    "basis": "App Store marketing version (release-ios-app-store); the matching build number is not published",
+    "basis": "App Store version 1.100 (release-ios-app-store) = build 1.100.61 per Brave’s draft iOS release-notes issue #62702, opened by GitHub user id 17885425 (Uni-verse), a listed Brave iOS release-notes author; GitHub release v1.100.61 carries the iOS build",
     "url": "https://versions.brave.com/latest/release-ios-app-store.version",
     "detail": {
-     "release-ios-app-store": "1.100"
+     "release-ios-app-store": "1.100",
+     "ios-release-notes-issue": "https://github.com/brave/brave-browser/issues/62702"
     },
-    "inferredTag": "v1.100.61",
-    "inferredBasis": "newest 1.100.x Release on GitHub with iOS assets (6 candidate builds); Brave does not publish which build the App Store 1.100 is"
+    "inferredTag": null,
+    "inferredBasis": null
    },
    {
     "channel": "beta",
@@ -57,13 +58,13 @@
     "basis": "lowest of 7 desktop OS pointers on versions.brave.com (beta-windows-x86)",
     "url": "https://versions.brave.com/latest/beta-windows-x86.version",
     "detail": {
-     "beta-windows-x64": "1.102.61",
+     "beta-windows-x64": "1.102.66",
      "beta-windows-x86": "1.101.57",
-     "beta-windows-arm64": "1.102.61",
-     "beta-macos-x64": "1.102.65",
-     "beta-macos-arm64": "1.102.65",
-     "beta-linux-x64": "1.102.62",
-     "beta-linux-arm64": "1.102.61"
+     "beta-windows-arm64": "1.102.66",
+     "beta-macos-x64": "1.102.66",
+     "beta-macos-arm64": "1.102.66",
+     "beta-linux-x64": "1.102.66",
+     "beta-linux-arm64": "1.102.66"
     }
    },
    {
@@ -99,42 +100,54 @@
     "basis": "lowest of 7 desktop OS pointers on versions.brave.com (nightly-windows-x86)",
     "url": "https://versions.brave.com/latest/nightly-windows-x86.version",
     "detail": {
-     "nightly-windows-x64": "1.103.21",
+     "nightly-windows-x64": "1.103.25",
      "nightly-windows-x86": "1.102.58",
-     "nightly-windows-arm64": "1.103.21",
-     "nightly-macos-x64": "1.103.21",
-     "nightly-macos-arm64": "1.103.21",
-     "nightly-linux-x64": "1.103.21",
-     "nightly-linux-arm64": "1.103.21"
+     "nightly-windows-arm64": "1.103.25",
+     "nightly-macos-x64": "1.103.27",
+     "nightly-macos-arm64": "1.103.27",
+     "nightly-linux-x64": "1.103.25",
+     "nightly-linux-arm64": "1.103.25"
     }
    },
    {
     "channel": "nightly",
     "platform": "android",
-    "version": "1.103.5",
-    "tag": "v1.103.5",
+    "version": "1.103.26",
+    "tag": "v1.103.26",
     "publishedAt": null,
     "basis": "versions.brave.com/latest/nightly-android-google-play.version",
     "url": "https://versions.brave.com/latest/nightly-android-google-play.version",
     "detail": {
-     "nightly-android-google-play": "1.103.5"
+     "nightly-android-google-play": "1.103.26"
     }
    },
    {
     "channel": "nightly",
     "platform": "ios",
-    "version": "1.103.21",
-    "tag": "v1.103.21",
+    "version": "1.103.25",
+    "tag": "v1.103.25",
     "publishedAt": null,
     "basis": "versions.brave.com/latest/nightly-ios.version",
     "url": "https://versions.brave.com/latest/nightly-ios.version",
     "detail": {
-     "nightly-ios": "1.103.21"
+     "nightly-ios": "1.103.25"
     }
    }
   ],
   "missing": [],
   "iosNotes": [
+   {
+    "number": 62702,
+    "url": "https://github.com/brave/brave-browser/issues/62702",
+    "title": "Release Notes for iOS Release 1.100",
+    "marketing": "1.100",
+    "build": "1.100.61",
+    "updatedAt": "2026-12-10T19:05:05Z",
+    "body": "## [1.100.61](https://github.com/brave/brave-browser/releases/tag/v1.100.61)\n\n - [Security] Sanitized Reader Mode language parameters as reported on HackerOne by miauuu. ([#60004](https://github.com/brave/brave-browser/issues/60004))\n - Updated AI Chat models. ([#59884](https://github.com/brave/brave-browser/issues/59884))\n - Improved the \"Report a broken site\" panel height to see the full page. ([#59891](https://github.com/brave/brave-browser/issues/59891))\n - Fixed New Tab button/icon being misaligned on the bottom toolbar. ([#62209](https://github.com/brave/brave-browser/issues/62209))\n - Fixed grouped content blocker lists not being recompiled immediately. ([#60185](https://github.com/brave/brave-browser/issues/60185))\n - Upgraded Chromium to 158.0.8127.92. ([#60306](https://github.com/brave/brave-browser/issues/62129))([Changelog for 158.0.8127.92](https://chromium.googlesource.com/chromium/src/+log/157.0.8103.79...158.0.8127.92?pretty=fuller&n=10000))",
+    "authorAssociation": "CONTRIBUTOR",
+    "authorId": 17885425,
+    "authorLogin": "Uni-verse"
+   },
    {
     "number": 62459,
     "url": "https://github.com/brave/brave-browser/issues/62459",
@@ -547,114 +560,114 @@
   "pointers": {
    "release-windows-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-windows-x86": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-windows-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-macos-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-macos-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-linux-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-linux-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-android-google-play": {
     "version": "1.100.62",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "release-ios-app-store": {
     "version": "1.100",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-windows-x64": {
-    "version": "1.102.61",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-windows-x86": {
     "version": "1.101.57",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-windows-arm64": {
-    "version": "1.102.61",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-macos-x64": {
-    "version": "1.102.65",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-macos-arm64": {
-    "version": "1.102.65",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-linux-x64": {
-    "version": "1.102.62",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-linux-arm64": {
-    "version": "1.102.61",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.102.66",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-android-google-play": {
     "version": "1.102.61",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "beta-ios": {
     "version": "1.102.61",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-windows-x64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.25",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-windows-x86": {
     "version": "1.102.58",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-windows-arm64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.25",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-macos-x64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.27",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-macos-arm64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.27",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-linux-x64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.25",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-linux-arm64": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.25",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-android-google-play": {
-    "version": "1.103.5",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.26",
+    "readAt": "2026-12-11T05:53:54.465Z"
    },
    "nightly-ios": {
-    "version": "1.103.21",
-    "readAt": "2026-12-10T10:25:43.908Z"
+    "version": "1.103.25",
+    "readAt": "2026-12-11T05:53:54.465Z"
    }
   },
-  "iosNotesReadAt": "2026-12-10T10:25:43.908Z"
+  "iosNotesReadAt": "2026-12-11T05:53:54.465Z"
  },
- "completeAt": "2026-12-10T10:25:43.908Z"
+ "completeAt": "2026-12-11T05:53:54.465Z"
 }
