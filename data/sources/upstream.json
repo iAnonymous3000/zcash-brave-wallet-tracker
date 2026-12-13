@@ -1,7 +1,7 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-12T14:50:03.673Z",
+ "retrievedAt": "2026-12-13T06:26:52.491Z",
  "data": {
   "crates": {
    "orchard": {
@@ -282,10 +282,15 @@
    },
    "zcash_encoding": {
     "crate": "zcash_encoding",
-    "maxStable": "0.5.1",
-    "newest": "0.6.0-pre.0",
-    "updatedAt": "2026-12-10T03:52:37.937261Z",
+    "maxStable": "0.6.0",
+    "newest": "0.6.0",
+    "updatedAt": "2026-12-13T03:10:01.106841Z",
     "recent": [
+     {
+      "version": "0.6.0",
+      "createdAt": "2026-12-13T03:10:01.106841Z",
+      "yanked": false
+     },
      {
       "version": "0.6.0-pre.0",
       "createdAt": "2026-12-10T03:52:37.937261Z",
@@ -872,6 +877,17 @@
    }
   },
   "releases": [
+   {
+    "id": "crates.io/zcash_encoding@0.6.0",
+    "project": "zcash_encoding",
+    "repo": "zcash/librustzcash",
+    "version": "0.6.0",
+    "publishedAt": "2026-12-13T03:10:01.106841Z",
+    "url": "https://crates.io/crates/zcash_encoding/0.6.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
    {
     "id": "crates.io/zcash_primitives@0.32.0-pre.1",
     "project": "zcash_primitives",
@@ -2940,11 +2956,11 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1562,
+   "behindBy": 1617,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-12T14:50:03.673Z"
+   "checkedAt": "2026-12-13T06:26:52.491Z"
   },
   "zips": {
    "2005": {
@@ -2970,10 +2986,10 @@
    "0317": {
     "num": "0317",
     "title": "Proportional Transfer Fee Mechanism",
-    "status": "[Revision 0] Active, [Revision 1: NU6.3] Active, [Revision 2] Proposed",
-    "lastCommitAt": "2026-10-21T23:30:22Z",
-    "lastCommitMessage": "ZIP 317: Apply ZIP 2009 as Revision 2",
-    "lastCommitUrl": "https://github.com/zcash/zips/commit/ac66aa225c5d50d7e6ba628b32c36d5c27072377",
+    "status": "[Revision 0] Active, [Revision 1: NU6.3] Active, [Revision 2] Proposed, [Revision 3: NU8] Draft",
+    "lastCommitAt": "2026-12-12T19:55:26Z",
+    "lastCommitMessage": "Update zips/zip-0317.rst",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/468ded0e1f43822f775d0d1c43a4f7429da15fe8",
     "url": "https://zips.z.cash/zip-0317",
     "path": "zips/zip-0317.rst"
    },
@@ -3071,8 +3087,8 @@
    "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
    "upstreamHasBranchId": true,
    "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-12T14:50:03.673Z"
+   "checkedAt": "2026-12-13T06:26:52.491Z"
   }
  },
- "completeAt": "2026-12-12T14:50:03.673Z"
+ "completeAt": "2026-12-13T06:26:52.491Z"
 }
