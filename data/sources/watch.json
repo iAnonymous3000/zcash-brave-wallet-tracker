@@ -1,7 +1,7 @@
 {
  "sourceId": "watch",
  "schema": 1,
- "retrievedAt": "2026-12-13T23:49:10.369Z",
+ "retrievedAt": "2026-12-14T14:07:57.336Z",
  "data": {
   "items": [
    {
@@ -9,30 +9,30 @@
     "topic": "Zakura",
     "title": "Zakura full node (Zebra fork) and Zakura Common crypto crates",
     "url": "https://github.com/zakura-core/zakura",
-    "updatedAt": "2026-12-11T04:38:06Z",
-    "summary": "Rust Zcash full node forked from Zebra, with \"Zakura Common\" forks of librustzcash/orchard/halo2. Its sync, proving and verification speed-ups are self-reported by the project. Latest release: v1.9.3.",
+    "updatedAt": "2026-12-14T08:34:58Z",
+    "summary": "Rust Zcash full node forked from Zebra, with \"Zakura Common\" forks of librustzcash/orchard/halo2. Its sync, proving and verification speed-ups are self-reported by the project. Latest release: v1.10.0.",
     "attribution": "Claims from zakura.com and the zakura-core/zakura README; not independently verified and not measured in Brave Wallet.",
     "braveAdoption": "none-found",
     "braveEvidence": [
      "No zakura packages in brave-core Cargo.lock or DEPS (master); 0 brave-browser/brave-core issue or PR search hit(s) for \"zakura\"."
     ],
-    "latest": " Latest release: v1.9.3.",
-    "metadataReadAt": "2026-12-13T23:49:10.369Z"
+    "latest": " Latest release: v1.10.0.",
+    "metadataReadAt": "2026-12-14T14:07:57.336Z"
    },
    {
     "id": "watch-wallet-libraries",
     "topic": "wallet-libraries",
     "title": "zakura-core/wallet-libraries (pczt, client backend, client sqlite forks)",
     "url": "https://github.com/zakura-core/wallet-libraries",
-    "updatedAt": "2026-12-13T02:43:14Z",
-    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: Merge pull request #569 from zakura-core/roman/mac/codex/nu8-pq-fees.",
+    "updatedAt": "2026-12-14T13:20:05Z",
+    "summary": "Renamed forks of librustzcash wallet crates rewired onto Zakura Common; published as release candidates on crates.io. Last commit: fix(pir-protocol): allow ZIP 233 NSM removals in transparent display v2x records.",
     "attribution": "Description from the repository README.",
     "braveAdoption": "none-found",
     "braveEvidence": [
      "No wallet-libraries packages in brave-core Cargo.lock or DEPS (master); 5 brave-browser/brave-core issue or PR search hit(s) for \"wallet-libraries\"."
     ],
-    "latest": " Last commit: Merge pull request #569 from zakura-core/roman/mac/codex/nu8-pq-fees.",
-    "metadataReadAt": "2026-12-13T23:49:10.369Z"
+    "latest": " Last commit: fix(pir-protocol): allow ZIP 233 NSM removals in transparent display v2x records.",
+    "metadataReadAt": "2026-12-14T14:07:57.336Z"
    },
    {
     "id": "watch-zkdragon",
@@ -55,8 +55,8 @@
     "depsHits": false,
     "issueHits": 0,
     "prHits": 0,
-    "checkedAt": "2026-12-13T23:49:10.369Z",
-    "searchCheckedAt": "2026-12-13T23:49:10.369Z"
+    "checkedAt": "2026-12-14T14:07:57.336Z",
+    "searchCheckedAt": "2026-12-14T14:07:57.336Z"
    },
    {
     "term": "wallet-libraries",
@@ -64,8 +64,8 @@
     "depsHits": false,
     "issueHits": 3,
     "prHits": 2,
-    "checkedAt": "2026-12-13T23:49:10.369Z",
-    "searchCheckedAt": "2026-12-13T23:49:10.369Z"
+    "checkedAt": "2026-12-14T14:07:57.336Z",
+    "searchCheckedAt": "2026-12-14T14:07:57.336Z"
    },
    {
     "term": "zkdragon",
@@ -73,10 +73,10 @@
     "depsHits": false,
     "issueHits": 0,
     "prHits": 0,
-    "checkedAt": "2026-12-13T23:49:10.369Z",
-    "searchCheckedAt": "2026-12-13T23:49:10.369Z"
+    "checkedAt": "2026-12-14T14:07:57.336Z",
+    "searchCheckedAt": "2026-12-14T14:07:57.336Z"
    }
   ]
  },
- "completeAt": "2026-12-13T23:49:10.369Z"
+ "completeAt": "2026-12-14T14:07:57.336Z"
 }
