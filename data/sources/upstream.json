@@ -1,15 +1,20 @@
 {
  "sourceId": "upstream",
  "schema": 1,
- "retrievedAt": "2026-12-14T14:07:57.336Z",
+ "retrievedAt": "2026-12-15T03:12:25.157Z",
  "data": {
   "crates": {
    "orchard": {
     "crate": "orchard",
-    "maxStable": "0.16.0",
-    "newest": "0.17.0-pre.0",
-    "updatedAt": "2026-12-09T00:49:19.003384Z",
+    "maxStable": "0.17.0",
+    "newest": "0.17.0",
+    "updatedAt": "2026-12-14T14:54:00.299442Z",
     "recent": [
+     {
+      "version": "0.17.0",
+      "createdAt": "2026-12-14T14:54:00.299442Z",
+      "yanked": false
+     },
      {
       "version": "0.17.0-pre.0",
       "createdAt": "2026-12-09T00:49:19.003384Z",
@@ -64,21 +69,22 @@
       "version": "0.15.0-pre.0",
       "createdAt": "2026-06-26T20:55:01.777624Z",
       "yanked": false
-     },
-     {
-      "version": "0.14.0",
-      "createdAt": "2026-06-03T04:22:02.918814Z",
-      "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/orchard"
    },
    "zcash_primitives": {
     "crate": "zcash_primitives",
-    "maxStable": "0.31.1",
-    "newest": "0.32.0-pre.1",
-    "updatedAt": "2026-12-11T05:21:28.049732Z",
+    "maxStable": "0.32.0",
+    "newest": "0.32.0",
+    "updatedAt": "2026-12-14T19:45:44.110517Z",
     "recent": [
+     {
+      "version": "0.32.0",
+      "createdAt": "2026-12-14T19:45:44.110517Z",
+      "yanked": false
+     },
      {
       "version": "0.32.0-pre.1",
       "createdAt": "2026-12-11T05:21:28.049732Z",
@@ -133,21 +139,22 @@
       "version": "0.29.0",
       "createdAt": "2026-07-09T22:22:51.666361Z",
       "yanked": false
-     },
-     {
-      "version": "0.29.0-pre.0",
-      "createdAt": "2026-07-01T17:13:49.690787Z",
-      "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zcash_primitives"
    },
    "zcash_protocol": {
     "crate": "zcash_protocol",
-    "maxStable": "0.11.0",
-    "newest": "0.12.0-pre.1",
-    "updatedAt": "2026-12-10T23:32:05.766063Z",
+    "maxStable": "0.12.0",
+    "newest": "0.12.0",
+    "updatedAt": "2026-12-14T15:41:41.066179Z",
     "recent": [
+     {
+      "version": "0.12.0",
+      "createdAt": "2026-12-14T15:41:41.066179Z",
+      "yanked": false
+     },
      {
       "version": "0.12.0-pre.1",
       "createdAt": "2026-12-10T23:32:05.766063Z",
@@ -202,13 +209,9 @@
       "version": "0.10.1",
       "createdAt": "2026-07-24T04:34:21.681501Z",
       "yanked": false
-     },
-     {
-      "version": "0.10.0",
-      "createdAt": "2026-07-09T22:22:03.751308Z",
-      "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zcash_protocol"
    },
    "zcash_client_backend": {
@@ -278,6 +281,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zcash_client_backend"
    },
    "zcash_encoding": {
@@ -342,6 +346,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zcash_encoding"
    },
    "zcash_note_encryption": {
@@ -396,6 +401,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zcash_note_encryption"
    },
    "shardtree": {
@@ -465,6 +471,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/shardtree"
    },
    "incrementalmerkletree": {
@@ -534,6 +541,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/incrementalmerkletree"
    },
    "zip32": {
@@ -583,6 +591,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/zip32"
    },
    "halo2_proofs": {
@@ -652,6 +661,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/halo2_proofs"
    },
    "halo2_gadgets": {
@@ -716,6 +726,7 @@
       "yanked": true
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/halo2_gadgets"
    },
    "pasta_curves": {
@@ -785,6 +796,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/pasta_curves"
    },
    "reddsa": {
@@ -844,6 +856,7 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/reddsa"
    },
    "sinsemilla": {
@@ -873,10 +886,109 @@
       "yanked": false
      }
     ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
     "url": "https://crates.io/crates/sinsemilla"
+   },
+   "zcash_spec": {
+    "crate": "zcash_spec",
+    "maxStable": "0.2.1",
+    "newest": "0.2.1",
+    "updatedAt": "2025-02-20T02:55:23.339176Z",
+    "recent": [
+     {
+      "version": "0.2.1",
+      "createdAt": "2025-02-20T02:55:23.339176Z",
+      "yanked": false
+     },
+     {
+      "version": "0.1.2",
+      "createdAt": "2024-10-22T20:07:17.918611Z",
+      "yanked": false
+     },
+     {
+      "version": "0.1.1",
+      "createdAt": "2024-09-20T17:19:25.765177Z",
+      "yanked": false
+     },
+     {
+      "version": "0.1.0",
+      "createdAt": "2023-12-07T17:03:14.323348Z",
+      "yanked": false
+     },
+     {
+      "version": "0.0.0",
+      "createdAt": "2023-12-07T10:39:43.463944Z",
+      "yanked": false
+     }
+    ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
+    "url": "https://crates.io/crates/zcash_spec"
+   },
+   "halo2_poseidon": {
+    "crate": "halo2_poseidon",
+    "maxStable": "0.2.1",
+    "newest": "0.2.1",
+    "updatedAt": "2026-11-26T17:55:34.993141Z",
+    "recent": [
+     {
+      "version": "0.2.1",
+      "createdAt": "2026-11-26T17:55:34.993141Z",
+      "yanked": false
+     },
+     {
+      "version": "0.2.0",
+      "createdAt": "2026-09-29T03:43:33.189434Z",
+      "yanked": false
+     },
+     {
+      "version": "0.1.0",
+      "createdAt": "2024-12-16T19:00:47.534309Z",
+      "yanked": false
+     },
+     {
+      "version": "0.0.0",
+      "createdAt": "2024-12-13T23:22:06.041521Z",
+      "yanked": false
+     }
+    ],
+    "checkedAt": "2026-12-15T03:12:25.157Z",
+    "url": "https://crates.io/crates/halo2_poseidon"
    }
   },
   "releases": [
+   {
+    "id": "crates.io/zcash_primitives@0.32.0",
+    "project": "zcash_primitives",
+    "repo": "zcash/librustzcash",
+    "version": "0.32.0",
+    "publishedAt": "2026-12-14T19:45:44.110517Z",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/zcash_protocol@0.12.0",
+    "project": "zcash_protocol",
+    "repo": "zcash/librustzcash",
+    "version": "0.12.0",
+    "publishedAt": "2026-12-14T15:41:41.066179Z",
+    "url": "https://crates.io/crates/zcash_protocol/0.12.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/orchard@0.17.0",
+    "project": "orchard",
+    "repo": "zcash/orchard",
+    "version": "0.17.0",
+    "publishedAt": "2026-12-14T14:54:00.299442Z",
+    "url": "https://crates.io/crates/orchard/0.17.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
    {
     "id": "crates.io/zcash_encoding@0.6.0",
     "project": "zcash_encoding",
@@ -889,6 +1001,16 @@
     "prerelease": false
    },
    {
+    "id": "ZcashFoundation/zebra@v8.0.0-rc.1",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v8.0.0-rc.1",
+    "publishedAt": "2026-12-11T13:57:46Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0-rc.1",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
     "id": "crates.io/zcash_primitives@0.32.0-pre.1",
     "project": "zcash_primitives",
     "repo": "zcash/librustzcash",
@@ -898,6 +1020,16 @@
     "source": "crates.io",
     "yanked": false,
     "prerelease": true
+   },
+   {
+    "id": "ZcashFoundation/zebra@v8.0.0-rc.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v8.0.0-rc.0",
+    "publishedAt": "2026-12-10T23:43:28Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0-rc.0",
+    "source": "github-release",
+    "prerelease": false
    },
    {
     "id": "crates.io/zcash_protocol@0.12.0-pre.1",
@@ -977,6 +1109,37 @@
     "prerelease": false
    },
    {
+    "id": "ZcashFoundation/zebra@v7.3.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.3.0",
+    "publishedAt": "2026-12-07T22:25:48Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.3.0",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.2.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.2.0",
+    "publishedAt": "2026-12-01T18:07:59Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.2.0",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/halo2_poseidon@0.2.1",
+    "project": "halo2_poseidon",
+    "repo": "zcash/halo2",
+    "version": "0.2.1",
+    "publishedAt": "2026-11-26T17:55:34.993141Z",
+    "url": "https://crates.io/crates/halo2_poseidon/0.2.1",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
     "id": "crates.io/halo2_proofs@0.4.2",
     "project": "halo2_proofs",
     "repo": "zcash/halo2",
@@ -1042,12 +1205,62 @@
     "prerelease": false
    },
    {
+    "id": "ZcashFoundation/zebra@v7.2.0-beta.3",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.2.0-beta.3",
+    "publishedAt": "2026-11-20T22:13:56Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.2.0-beta.3",
+    "source": "github-release",
+    "prerelease": true
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.2.0-beta.2",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.2.0-beta.2",
+    "publishedAt": "2026-11-19T22:35:21Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.2.0-beta.2",
+    "source": "github-release",
+    "prerelease": true
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.2.0-beta.1",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.2.0-beta.1",
+    "publishedAt": "2026-11-19T03:40:21Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.2.0-beta.1",
+    "source": "github-release",
+    "prerelease": true
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.2.0-beta.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.2.0-beta.0",
+    "publishedAt": "2026-11-18T23:18:23Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.2.0-beta.0",
+    "source": "github-release",
+    "prerelease": true
+   },
+   {
     "id": "zcash/lightwalletd@v0.6.2",
     "project": "lightwalletd",
     "repo": "zcash/lightwalletd",
     "version": "v0.6.2",
     "publishedAt": "2026-11-18T00:04:38Z",
     "url": "https://github.com/zcash/lightwalletd/releases/tag/v0.6.2",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.1.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.1.0",
+    "publishedAt": "2026-11-16T20:47:09Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.1.0",
     "source": "github-release",
     "prerelease": false
    },
@@ -1107,6 +1320,16 @@
     "prerelease": true
    },
    {
+    "id": "ZcashFoundation/zebra@v7.1.0-alpha.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.1.0-alpha.0",
+    "publishedAt": "2026-10-30T23:10:13Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.1.0-alpha.0",
+    "source": "github-release",
+    "prerelease": true
+   },
+   {
     "id": "zcash/lightwalletd@v0.6.1",
     "project": "lightwalletd",
     "repo": "zcash/lightwalletd",
@@ -1125,6 +1348,16 @@
     "url": "https://crates.io/crates/halo2_proofs/0.4.1",
     "source": "crates.io",
     "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v7.0.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.0.0",
+    "publishedAt": "2026-10-22T02:08:39Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0",
+    "source": "github-release",
     "prerelease": false
    },
    {
@@ -1267,6 +1500,16 @@
     "prerelease": true
    },
    {
+    "id": "ZcashFoundation/zebra@v7.0.0-rc.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v7.0.0-rc.0",
+    "publishedAt": "2026-10-02T00:02:03Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0-rc.0",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
     "id": "crates.io/zcash_primitives@0.31.0-pre.0",
     "project": "zcash_primitives",
     "repo": "zcash/librustzcash",
@@ -1376,6 +1619,17 @@
     "prerelease": false
    },
    {
+    "id": "crates.io/halo2_poseidon@0.2.0",
+    "project": "halo2_poseidon",
+    "repo": "zcash/halo2",
+    "version": "0.2.0",
+    "publishedAt": "2026-09-29T03:43:33.189434Z",
+    "url": "https://crates.io/crates/halo2_poseidon/0.2.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
     "id": "crates.io/reddsa@0.6.1",
     "project": "reddsa",
     "repo": "ZcashFoundation/reddsa",
@@ -1417,6 +1671,36 @@
     "url": "https://crates.io/crates/pasta_curves/0.6.0",
     "source": "crates.io",
     "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v6.4.2",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v6.4.2",
+    "publishedAt": "2026-09-25T19:45:25Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v6.4.2",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v6.4.1",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v6.4.1",
+    "publishedAt": "2026-09-23T21:50:41Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v6.4.1",
+    "source": "github-release",
+    "prerelease": false
+   },
+   {
+    "id": "ZcashFoundation/zebra@v6.4.0",
+    "project": "Zebra",
+    "repo": "ZcashFoundation/zebra",
+    "version": "v6.4.0",
+    "publishedAt": "2026-09-23T17:14:47Z",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v6.4.0",
+    "source": "github-release",
     "prerelease": false
    },
    {
@@ -1870,17 +2154,6 @@
     "prerelease": false
    },
    {
-    "id": "crates.io/zcash_protocol@0.10.0",
-    "project": "zcash_protocol",
-    "repo": "zcash/librustzcash",
-    "version": "0.10.0",
-    "publishedAt": "2026-07-09T22:22:03.751308Z",
-    "url": "https://crates.io/crates/zcash_protocol/0.10.0",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": false
-   },
-   {
     "id": "crates.io/orchard@0.15.0",
     "project": "orchard",
     "repo": "zcash/orchard",
@@ -1939,17 +2212,6 @@
     "version": "0.15.0-pre.2",
     "publishedAt": "2026-07-03T18:31:19.719628Z",
     "url": "https://crates.io/crates/orchard/0.15.0-pre.2",
-    "source": "crates.io",
-    "yanked": false,
-    "prerelease": true
-   },
-   {
-    "id": "crates.io/zcash_primitives@0.29.0-pre.0",
-    "project": "zcash_primitives",
-    "repo": "zcash/librustzcash",
-    "version": "0.29.0-pre.0",
-    "publishedAt": "2026-07-01T17:13:49.690787Z",
-    "url": "https://crates.io/crates/zcash_primitives/0.29.0-pre.0",
     "source": "crates.io",
     "yanked": false,
     "prerelease": true
@@ -2023,17 +2285,6 @@
     "publishedAt": "2026-06-18T18:47:46Z",
     "url": "https://github.com/zingolabs/zaino/releases/tag/0.4.1",
     "source": "github-release",
-    "prerelease": false
-   },
-   {
-    "id": "crates.io/orchard@0.14.0",
-    "project": "orchard",
-    "repo": "zcash/orchard",
-    "version": "0.14.0",
-    "publishedAt": "2026-06-03T04:22:02.918814Z",
-    "url": "https://crates.io/crates/orchard/0.14.0",
-    "source": "crates.io",
-    "yanked": false,
     "prerelease": false
    },
    {
@@ -2194,6 +2445,17 @@
     "prerelease": false
    },
    {
+    "id": "crates.io/zcash_spec@0.2.1",
+    "project": "zcash_spec",
+    "repo": "zcash/zcash_spec",
+    "version": "0.2.1",
+    "publishedAt": "2025-02-20T02:55:23.339176Z",
+    "url": "https://crates.io/crates/zcash_spec/0.2.1",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
     "id": "crates.io/incrementalmerkletree@0.8.2",
     "project": "incrementalmerkletree",
     "repo": "zcash/incrementalmerkletree",
@@ -2249,6 +2511,17 @@
     "prerelease": false
    },
    {
+    "id": "crates.io/halo2_poseidon@0.1.0",
+    "project": "halo2_poseidon",
+    "repo": "zcash/halo2",
+    "version": "0.1.0",
+    "publishedAt": "2024-12-16T19:00:47.534309Z",
+    "url": "https://crates.io/crates/halo2_poseidon/0.1.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
     "id": "crates.io/incrementalmerkletree@0.7.1",
     "project": "incrementalmerkletree",
     "repo": "zcash/incrementalmerkletree",
@@ -2266,6 +2539,17 @@
     "version": "0.1.0",
     "publishedAt": "2024-12-14T00:00:27.750568Z",
     "url": "https://crates.io/crates/sinsemilla/0.1.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/halo2_poseidon@0.0.0",
+    "project": "halo2_poseidon",
+    "repo": "zcash/halo2",
+    "version": "0.0.0",
+    "publishedAt": "2024-12-13T23:22:06.041521Z",
+    "url": "https://crates.io/crates/halo2_poseidon/0.0.0",
     "source": "crates.io",
     "yanked": false,
     "prerelease": false
@@ -2348,6 +2632,17 @@
     "prerelease": false
    },
    {
+    "id": "crates.io/zcash_spec@0.1.2",
+    "project": "zcash_spec",
+    "repo": "zcash/zcash_spec",
+    "version": "0.1.2",
+    "publishedAt": "2024-10-22T20:07:17.918611Z",
+    "url": "https://crates.io/crates/zcash_spec/0.1.2",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
     "id": "crates.io/shardtree@0.5.0",
     "project": "shardtree",
     "repo": "zcash/incrementalmerkletree",
@@ -2365,6 +2660,17 @@
     "version": "0.7.0",
     "publishedAt": "2024-09-25T20:12:58.714718Z",
     "url": "https://crates.io/crates/incrementalmerkletree/0.7.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/zcash_spec@0.1.1",
+    "project": "zcash_spec",
+    "repo": "zcash/zcash_spec",
+    "version": "0.1.1",
+    "publishedAt": "2024-09-20T17:19:25.765177Z",
+    "url": "https://crates.io/crates/zcash_spec/0.1.1",
     "source": "crates.io",
     "yanked": false,
     "prerelease": false
@@ -2431,6 +2737,28 @@
     "version": "0.1.1",
     "publishedAt": "2024-03-14T22:45:21.340509Z",
     "url": "https://crates.io/crates/zip32/0.1.1",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/zcash_spec@0.1.0",
+    "project": "zcash_spec",
+    "repo": "zcash/zcash_spec",
+    "version": "0.1.0",
+    "publishedAt": "2023-12-07T17:03:14.323348Z",
+    "url": "https://crates.io/crates/zcash_spec/0.1.0",
+    "source": "crates.io",
+    "yanked": false,
+    "prerelease": false
+   },
+   {
+    "id": "crates.io/zcash_spec@0.0.0",
+    "project": "zcash_spec",
+    "repo": "zcash/zcash_spec",
+    "version": "0.0.0",
+    "publishedAt": "2023-12-07T10:39:43.463944Z",
+    "url": "https://crates.io/crates/zcash_spec/0.0.0",
     "source": "crates.io",
     "yanked": false,
     "prerelease": false
@@ -2956,13 +3284,23 @@
    "repo": "brave/librustzcash",
    "sha": "f01f50d64214278552edbe4a34b9049244ce03c1",
    "aheadBy": 2,
-   "behindBy": 1656,
+   "behindBy": 1736,
    "mergeBase": "54efc30cd63252e9d0de69dd14cfcb983eace4c8",
    "mergeBaseDate": "2026-07-12T15:45:08Z",
    "compareUrl": "https://github.com/zcash/librustzcash/compare/main...brave:librustzcash:f01f50d64214278552edbe4a34b9049244ce03c1",
-   "checkedAt": "2026-12-14T14:07:57.336Z"
+   "checkedAt": "2026-12-15T03:12:25.157Z"
   },
   "zips": {
+   "2002": {
+    "num": "2002",
+    "title": "Explicit Fees",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-10T22:36:54Z",
+    "lastCommitMessage": "ZIP 233, ZIP 2002: Label the v7 consensus rules as applying from NU8",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/81a638d3ad9209cecfe992ba384757b88ab9890e",
+    "url": "https://zips.z.cash/zip-2002",
+    "path": "zips/zip-2002.rst"
+   },
    "2005": {
     "num": "2005",
     "title": "Ironwood Quantum Recoverability",
@@ -3070,25 +3408,224 @@
     "lastCommitAt": "2026-11-18T22:47:58Z",
     "lastCommitMessage": "ZIPs 207, 214, 218, 235, 237, 259, 2003 and 2008: Promote to Final",
     "lastCommitUrl": "https://github.com/zcash/zips/commit/89836c52fac37e32fdbfdf0bed8a150ab5c427cf",
+    "deployment": {
+     "name": "NU7",
+     "mainnet": 3543405,
+     "testnet": 4465026
+    },
     "url": "https://zips.z.cash/zip-0259",
     "path": "zips/zip-0259.md"
+   },
+   "0218": {
+    "num": "0218",
+    "title": "25-second Block Target Spacing",
+    "status": "Final",
+    "lastCommitAt": "2026-11-18T22:47:58Z",
+    "lastCommitMessage": "ZIPs 207, 214, 218, 235, 237, 259, 2003 and 2008: Promote to Final",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/89836c52fac37e32fdbfdf0bed8a150ab5c427cf",
+    "url": "https://zips.z.cash/zip-0218",
+    "path": "zips/zip-0218.md"
+   },
+   "0219": {
+    "num": "0219",
+    "title": "Disabling Addition of New Value to the Sapling Chain Value Pool",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-10T22:36:54Z",
+    "lastCommitMessage": "ZIP 219: Describe the Sapling balancing value for the transaction versions valid in NU8",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/00440f4a628874ff1c3b0ce993e17d7e07b3f084",
+    "url": "https://zips.z.cash/zip-0219",
+    "path": "zips/zip-0219.md"
+   },
+   "0233": {
+    "num": "0233",
+    "title": "Network Sustainability Mechanism: Removing Funds From Circulation",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-10T22:52:37Z",
+    "lastCommitMessage": "ZIP 233: Define zip233_amount as zero for all pre-v7 transactions",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/611dffc05679f8e1167509451fb236b5d568ca58",
+    "url": "https://zips.z.cash/zip-0233",
+    "path": "zips/zip-0233.md"
+   },
+   "0239": {
+    "num": "0239",
+    "title": "Relay of Version 5 Transactions",
+    "status": "Final",
+    "lastCommitAt": "2026-02-10T21:17:45Z",
+    "lastCommitMessage": "Change @str4d and @daira's email addresses to their personal addresses.",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/7b9e678ff3eabf8514f9d0e32cfbf11b27e12696",
+    "url": "https://zips.z.cash/zip-0239",
+    "path": "zips/zip-0239.rst"
+   },
+   "0248": {
+    "num": "0248",
+    "title": "Extensible Transaction Format",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-12T20:26:41Z",
+    "lastCommitMessage": "Merge pull request #1559 from valargroup/evan/pq-input-fees",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/22db6bef93e20ac7863da424ae08a020a546978b",
+    "url": "https://zips.z.cash/zip-0248",
+    "path": "zips/zip-0248.rst"
+   },
+   "0273": {
+    "num": "0273",
+    "title": "Post-Quantum Transparent Protocol",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-13T19:37:51Z",
+    "lastCommitMessage": "Merge branch 'main' into zip-274-review-1533",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/ee5b5a92cc924b8e894b58f092490d40751275b9",
+    "url": "https://zips.z.cash/zip-0273",
+    "path": "zips/zip-0273.md"
+   },
+   "0274": {
+    "num": "0274",
+    "title": "Bonsai: A Post-Quantum Transparent Signature Scheme",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-10T01:23:23Z",
+    "lastCommitMessage": "Address review findings on ZIP 274 (Bonsai) from #1533",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/22f94a567e536192bf3a1af3da9eb65210608032",
+    "url": "https://zips.z.cash/zip-0274",
+    "path": "zips/zip-0274.md"
+   },
+   "0280": {
+    "num": "0280",
+    "title": "Deployment of the NU8 Network Upgrade",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-13T17:27:24Z",
+    "lastCommitMessage": "ZIP 280: Set the NU8 Mainnet activation height.",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/770ef5430d617ad78e7fca80e83a396a0445bc5f",
+    "deployment": {
+     "name": "NU8",
+     "mainnet": 3685000,
+     "testnet": 4726000
+    },
+    "url": "https://zips.z.cash/zip-0280",
+    "path": "zips/zip-0280.md"
+   },
+   "0320": {
+    "num": "0320",
+    "title": "Defining an Address Type to which funds can only be sent from Transparent Addresses",
+    "status": "Active",
+    "lastCommitAt": "2026-11-19T00:01:28Z",
+    "lastCommitMessage": "Remove regtest HRP; ZIPs do not specify regtest",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/99b1f536d1b529c0a0591bfd63fb52d85b05ad5c",
+    "url": "https://zips.z.cash/zip-0320",
+    "path": "zips/zip-0320.rst"
+   },
+   "0333": {
+    "num": "0333",
+    "title": "Post-Quantum Transparent Key and Address Derivation",
+    "status": "Draft",
+    "lastCommitAt": "2026-12-13T01:22:58Z",
+    "lastCommitMessage": "ZIP 333: Shorten the Bonsai revision and recovery rules",
+    "lastCommitUrl": "https://github.com/zcash/zips/commit/d3d9715edf73eee2dc656aa21910a383b8b05676",
+    "url": "https://zips.z.cash/zip-0333",
+    "path": "zips/zip-0333.md"
    }
   },
-  "nextUpgrade": {
-   "name": "NU7",
-   "zip": "0259",
-   "zipStatus": "Final",
-   "testnetHeight": "4465026",
-   "mainnetHeight": "3543405",
-   "branchId": "0x77190AD9",
-   "braveForkSha": "f01f50d64214278552edbe4a34b9049244ce03c1",
-   "braveHasBranchId": false,
-   "braveGatedUnstable": true,
-   "braveUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
-   "upstreamHasBranchId": true,
-   "upstreamUrl": "https://github.com/zcash/librustzcash/blob/main/components/zcash_protocol/src/consensus.rs",
-   "checkedAt": "2026-12-14T14:07:57.336Z"
+  "upgrades": [
+   {
+    "name": "NU7",
+    "id": "upgrade-nu7",
+    "title": "25-second block target",
+    "checkedAt": "2026-12-15T03:12:25.157Z",
+    "zip": "0259",
+    "status": "Final",
+    "document": "https://github.com/zcash/zips/blob/20c811e6a683d5e637c354e82f4de51a7e3cfb1d/zips/zip-0259.md",
+    "mainnet": {
+     "state": "settled",
+     "height": 3543405,
+     "evidence": "https://github.com/zcash/zips/blob/20c811e6a683d5e637c354e82f4de51a7e3cfb1d/README.rst",
+     "checkedAt": "2026-12-15T03:12:25.157Z"
+    },
+    "testnet": {
+     "state": "activated",
+     "height": 4465026,
+     "evidence": "https://forum.zcashcommunity.com/t/zf-engineering-update-21-september-5-october-2026/58059",
+     "checkedAt": "2026-12-14"
+    }
+   },
+   {
+    "name": "NU8",
+    "id": "upgrade-nu8",
+    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
+    "checkedAt": "2026-12-15T03:12:25.157Z",
+    "zip": "0280",
+    "status": "Draft",
+    "document": "https://github.com/zcash/zips/blob/20c811e6a683d5e637c354e82f4de51a7e3cfb1d/zips/zip-0280.md",
+    "mainnet": {
+     "state": "scheduled",
+     "height": 3685000,
+     "evidence": "https://github.com/zcash/zips/blob/20c811e6a683d5e637c354e82f4de51a7e3cfb1d/zips/zip-0280.md",
+     "checkedAt": "2026-12-15T03:12:25.157Z"
+    },
+    "testnet": {
+     "state": "activated",
+     "height": 4726000,
+     "evidence": "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153",
+     "checkedAt": "2026-12-14"
+    }
+   },
+   {
+    "name": "NU9",
+    "id": "upgrade-nu9",
+    "title": "Ironwood payments and recovery",
+    "checkedAt": "2026-12-14",
+    "zip": null,
+    "document": "https://github.com/zcash/zips/issues/1504",
+    "status": "Planning issue",
+    "reviewed": true,
+    "mainnet": {
+     "state": "proposed",
+     "height": null,
+     "evidence": "https://github.com/zcash/zips/issues/1504",
+     "checkedAt": "2026-12-14"
+    },
+    "testnet": {
+     "state": "proposed",
+     "height": null,
+     "evidence": "https://github.com/zcash/zips/issues/1504",
+     "checkedAt": "2026-12-14"
+    },
+    "planning": "https://github.com/zcash/librustzcash/issues/3437"
+   },
+   {
+    "name": "NU10",
+    "id": "upgrade-nu10",
+    "title": "Post-quantum shielded pool and wallet support",
+    "checkedAt": "2026-12-14",
+    "zip": null,
+    "document": "https://github.com/zcash/zips/issues/1514",
+    "status": "Planning issue",
+    "reviewed": true,
+    "mainnet": {
+     "state": "proposed",
+     "height": null,
+     "evidence": "https://github.com/zcash/zips/issues/1514",
+     "checkedAt": "2026-12-14"
+    },
+    "testnet": {
+     "state": "proposed",
+     "height": null,
+     "evidence": "https://github.com/zcash/zips/issues/1514",
+     "checkedAt": "2026-12-14"
+    },
+    "planning": "https://github.com/zcash/librustzcash/issues/3440"
+   }
+  ],
+  "protocol": {
+   "checkedAt": "2026-12-15T03:12:25.157Z",
+   "upstream": {
+    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
+    "fields": [
+     "pqCompactSupport",
+     "pqTransparentSupport"
+    ]
+   },
+   "brave": {
+    "url": "https://github.com/brave/brave-core/blob/f71f69388331942f17d86e21242876ffd36e83b7/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+    "fields": []
+   }
   }
  },
- "completeAt": "2026-12-14T14:07:57.336Z"
+ "completeAt": "2026-12-15T03:12:25.157Z"
 }

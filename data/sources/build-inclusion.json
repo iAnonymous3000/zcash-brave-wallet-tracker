@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-14T14:07:57.336Z",
+ "retrievedAt": "2026-12-15T03:12:25.157Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3796,17 +3796,36 @@
      "checkedAt": "2026-12-04T19:05:05.267Z",
      "basis": "merged 2026-12-04T15:21Z, after v1.103.7 was published"
     }
+   },
+   "brave/brave-core#42367": {
+    "sha": "e509822de19f8cbb27ac1ad9e2172067de7a33ba",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.103.31",
+     "tag": "v1.103.31",
+     "checkedAt": "2026-12-15T03:12:25.157Z",
+     "basis": "GitHub compare v1.103.31...e509822d: behind"
+    },
+    "maxExcluded": {
+     "version": "1.102.68",
+     "tag": "v1.102.68",
+     "checkedAt": "2026-12-15T03:12:25.157Z",
+     "basis": "GitHub compare v1.102.68...e509822d: diverged"
+    }
+   },
+   "brave/brave-core#30218": {
+    "sha": "c288a8059b30ae8d07e46799c8e18f3f6ff7e46f",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.101.57",
+     "tag": "v1.101.57",
+     "checkedAt": "2026-12-15T03:12:25.157Z",
+     "basis": "GitHub compare v1.101.57...c288a805: behind"
+    },
+    "maxExcluded": null
    }
   },
   "targets": [
-   {
-    "tag": "v1.100.61",
-    "version": "1.100.61",
-    "publishedAt": "2026-11-30T23:16:58Z",
-    "usedBy": [
-     "ios/release"
-    ]
-   },
    {
     "tag": "v1.101.57",
     "version": "1.101.57",
@@ -3842,6 +3861,14 @@
     ]
    },
    {
+    "tag": "v1.102.66",
+    "version": "1.102.66",
+    "publishedAt": "2026-12-10T05:13:15Z",
+    "usedBy": [
+     "desktop/beta"
+    ]
+   },
+   {
     "tag": "v1.102.68",
     "version": "1.102.68",
     "publishedAt": "2026-12-14T05:10:02Z",
@@ -3850,33 +3877,49 @@
     ]
    },
    {
-    "tag": "v1.103.26",
-    "version": "1.103.26",
-    "publishedAt": "2026-12-10T13:41:28Z",
+    "tag": "v1.103.31",
+    "version": "1.103.31",
+    "publishedAt": "2026-12-11T13:18:57Z",
+    "usedBy": [
+     "ios/nightly"
+    ]
+   },
+   {
+    "tag": "v1.103.35",
+    "version": "1.103.35",
+    "publishedAt": "2026-12-14T01:08:47Z",
+    "usedBy": [
+     "desktop/nightly"
+    ]
+   },
+   {
+    "tag": "v1.103.36",
+    "version": "1.103.36",
+    "publishedAt": "2026-12-14T13:16:28Z",
+    "usedBy": [
+     "desktop/nightly"
+    ]
+   },
+   {
+    "tag": "v1.103.39",
+    "version": "1.103.39",
+    "publishedAt": "2026-12-14T18:49:18Z",
     "usedBy": [
      "android/nightly"
     ]
    },
    {
-    "tag": "v1.103.31",
-    "version": "1.103.31",
-    "publishedAt": "2026-12-11T13:18:57Z",
-    "usedBy": [
-     "desktop/nightly",
-     "ios/nightly"
-    ]
-   },
-   {
-    "tag": "v1.103.37",
-    "version": "1.103.37",
-    "publishedAt": "2026-12-14T13:39:48Z",
+    "tag": "v1.103.40",
+    "version": "1.103.40",
+    "publishedAt": "2026-12-15T01:08:36Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 0
+  "calls": 5,
+  "unresolved": []
  },
- "completeAt": "2026-12-14T14:07:57.336Z"
+ "completeAt": "2026-12-15T03:12:25.157Z"
 }

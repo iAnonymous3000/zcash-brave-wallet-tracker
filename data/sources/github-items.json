@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-14T14:07:57.336Z",
+ "retrievedAt": "2026-12-15T03:12:25.157Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -30246,6 +30246,73 @@
     ],
     "retrievedAt": "2026-11-19T00:24:33.476Z"
    },
+   "brave/brave-browser#61914": {
+    "id": "brave/brave-browser#61914",
+    "repo": "brave/brave-browser",
+    "number": 61914,
+    "kind": "issue",
+    "title": "Remove duplicate `hashbrown` crate versions from the Rust dependency tree",
+    "url": "https://github.com/brave/brave-browser/issues/61914",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-11-16T22:38:46Z",
+    "updatedAt": "2026-11-18T00:52:24Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cdesouza-chromium",
+    "assignees": [],
+    "labels": [
+     "dev-concern"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "@brave/rust-reviewers we need to get rid of the duplicate hashbrown crates vendored in brave/third_party/rust/chromium_crates_io: - hashbrown@0.12.3: pulled by zcash, through orchard 0.15.0 → halo2_proofs 0.3.2 → indexmap 1.9.3. - hashbrown@0.16.1: pulled by speedreader, through lol_html 2.7.0. - hashbrown@0.17.1: the current version, used by indexmap 2.14.2. Moving those dependants to versions that use hashbrown 0.17 would let us drop the two older copies.",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-16T22:38:58Z",
+      "actor": "cdesouza-chromium",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#61915",
+      "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-11-16T22:39:50Z",
+      "actor": "cdesouza-chromium",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#41074",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-18T00:52:24Z",
+      "actor": "rebron",
+      "detail": "dev-concern"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
+   },
    "brave/brave-browser#61901": {
     "id": "brave/brave-browser#61901",
     "repo": "brave/brave-browser",
@@ -38686,6 +38753,119 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#47852": {
+    "id": "brave/brave-browser#47852",
+    "repo": "brave/brave-browser",
+    "number": 47852,
+    "kind": "issue",
+    "title": "[msan] Uninitialised read with `AssociatedContentDriver`",
+    "url": "https://github.com/brave/brave-browser/issues/47852",
+    "state": "closed",
+    "stateReason": "completed",
+    "isDraft": null,
+    "createdAt": "2025-07-22T23:27:47Z",
+    "updatedAt": "2025-07-23T09:06:10Z",
+    "closedAt": "2025-07-23T09:05:50Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cdesouza-chromium",
+    "assignees": [
+     "cdesouza-chromium"
+    ],
+    "labels": [
+     "QA/No",
+     "dev-concern",
+     "release-notes/exclude",
+     "QA/Test-Plan-Specified",
+     "OS/Desktop",
+     "code-health"
+    ],
+    "milestone": {
+     "title": "1.82.x - Release",
+     "dueOn": "2025-09-04T00:00:00Z",
+     "state": "CLOSED"
+    },
+    "bodyExcerpt": "[code]",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:48Z",
+      "actor": "cdesouza-chromium",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:48Z",
+      "actor": "cdesouza-chromium",
+      "detail": "dev-concern"
+     },
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": "QA/Test-Plan-Specified"
+     },
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2025-07-22T23:27:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": "code-health"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2025-07-22T23:30:59Z",
+      "actor": "cdesouza-chromium",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#30218",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2025-07-23T09:05:50Z",
+      "actor": "cdesouza-chromium",
+      "detail": "completed",
+      "ref": "brave/brave-core#30218"
+     },
+     {
+      "type": "milestoned",
+      "at": "2025-07-23T09:06:10Z",
+      "actor": "brave-builds",
+      "detail": "1.82.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcashtransaction"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
+   },
    "brave/brave-browser#47634": {
     "id": "brave/brave-browser#47634",
     "repo": "brave/brave-browser",
@@ -45587,6 +45767,72 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#42503": {
+    "id": "brave/brave-core#42503",
+    "repo": "brave/brave-core",
+    "number": 42503,
+    "kind": "pr",
+    "title": "[ZCash] Add additional ZCash validations",
+    "url": "https://github.com/brave/brave-core/pull/42503",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-07T21:28:31Z",
+    "updatedAt": "2026-12-14T20:59:08Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_58752_1",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/run-audit-deps",
+     "CI/storybook-url",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core",
+     "puLL-Merge",
+     "pr/risk/dependencies",
+     "pr/risk/funds",
+     "pr/risk/security"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "[ZCash] Add additional ZCash validations Validate the whole Unified Address per ZIP-316 before routing a tx: - parse CompactSize as canonical little-endian - require strictly increasing typecodes, reject P2PKH + P2SH pairs - validate Orchard receivers via orchard crate, Sapling by length - require an Orchard receiver and reject unknown typecodes Add kIronwoodRecipientNotSupported to separate disabled Ironwood from unsupported receiver types, and show the latter in the send…",
+    "bodyRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#58752"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:orchard is:pr",
+     "search:shielded is:pr",
+     "search:zcash is:pr",
+     "search:zec is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
+   },
    "brave/brave-core#41826": {
     "id": "brave/brave-core#41826",
     "repo": "brave/brave-core",
@@ -45672,71 +45918,6 @@
     ],
     "retrievedAt": "2026-12-14T14:07:57.336Z"
    },
-   "brave/brave-core#42503": {
-    "id": "brave/brave-core#42503",
-    "repo": "brave/brave-core",
-    "number": 42503,
-    "kind": "pr",
-    "title": "[ZCash] Add additional ZCash validations",
-    "url": "https://github.com/brave/brave-core/pull/42503",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": false,
-    "createdAt": "2026-12-07T21:28:31Z",
-    "updatedAt": "2026-12-11T23:39:25Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": "master",
-    "headRef": "brave_58752_1",
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "CI/run-audit-deps",
-     "CI/storybook-url",
-     "feature/web3/wallet",
-     "feature/web3/wallet/core",
-     "pr/risk/dependencies",
-     "pr/risk/funds",
-     "pr/risk/security"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "[ZCash] Add additional ZCash validations Validate the whole Unified Address per ZIP-316 before routing a tx: - parse CompactSize as canonical little-endian - require strictly increasing typecodes, reject P2PKH + P2SH pairs - validate Orchard receivers via orchard crate, Sapling by length - require an Orchard receiver and reject unknown typecodes Add kIronwoodRecipientNotSupported to separate disabled Ironwood from unsupported receiver types, and show the latter in the send…",
-    "bodyRefs": [
-     "brave/brave-browser#58752"
-    ],
-    "resolvesRefs": [
-     "brave/brave-browser#58752"
-    ],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [
-     "brave/brave-browser#58752"
-    ],
-    "commentDuplicateOf": null,
-    "closingRefs": [
-     "brave/brave-browser#58752"
-    ],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:ironwood is:pr",
-     "search:orchard is:pr",
-     "search:shielded is:pr",
-     "search:zcash is:pr",
-     "search:zec is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-12T14:50:03.673Z"
-   },
    "brave/brave-core#42454": {
     "id": "brave/brave-core#42454",
     "repo": "brave/brave-core",
@@ -45789,6 +45970,58 @@
      "body:unified addresses"
     ],
     "retrievedAt": "2026-12-11T23:32:49.559Z"
+   },
+   "brave/brave-core#42367": {
+    "id": "brave/brave-core#42367",
+    "repo": "brave/brave-core",
+    "number": 42367,
+    "kind": "pr",
+    "title": "Move BackgroundWebContents out of local_ai",
+    "url": "https://github.com/brave/brave-core/pull/42367",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-03T17:53:50Z",
+    "updatedAt": "2026-12-08T16:06:36Z",
+    "closedAt": "2026-12-08T13:57:48Z",
+    "mergedAt": "2026-12-08T13:57:48Z",
+    "mergeCommitSha": "e509822de19f8cbb27ac1ad9e2172067de7a33ba",
+    "baseRef": "master",
+    "headRef": "brave_62455",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "pr/risk/dependencies"
+    ],
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Makes the hidden background WebContents host reusable by other features (the Zcash wasm core). The speech-specific factory and network throttle stay in local_ai. - Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62455"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-core#42088": {
     "id": "brave/brave-core#42088",
@@ -45902,8 +46135,10 @@
      "search:zcash is:pr"
     ],
     "relevance": "direct",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "matchedTerms": [
+     "body:zcash_shield_sync_service_unittest"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-core#42171": {
     "id": "brave/brave-core#42171",
@@ -46018,8 +46253,10 @@
      "search:zcash is:pr"
     ],
     "relevance": "direct",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "matchedTerms": [
+     "body:zcashwalletservice"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-core#42254": {
     "id": "brave/brave-core#42254",
@@ -46591,8 +46828,10 @@
      "search:zcash is:pr"
     ],
     "relevance": "direct",
-    "matchedTerms": [],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "matchedTerms": [
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-core#41715": {
     "id": "brave/brave-core#41715",
@@ -54993,6 +55232,70 @@
      "title:zcash"
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
+   },
+   "brave/brave-core#34317": {
+    "id": "brave/brave-core#34317",
+    "repo": "brave/brave-core",
+    "number": 34317,
+    "kind": "pr",
+    "title": "perf: eliminate copy-by-value iterations and redundant map lookups across 12 files",
+    "url": "https://github.com/brave/brave-core/pull/34317",
+    "state": "closed",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-02-27T20:32:04Z",
+    "updatedAt": "2026-02-27T22:45:25Z",
+    "closedAt": "2026-02-27T22:45:25Z",
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "perf/copy-by-value-and-double-lookups",
+    "author": "dev-doshi",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Description Eliminates unnecessary copies and redundant map lookups across 12 files in wallet, rewards, shields, and webcompat. Copy-by-value to const reference (10 files) - brave_wallet_service.cc (x2): deep-copies base::Value on each iteration - credentials_util.cc: copies cryptographic Token objects (heap alloc per copy) - keyring_service_migrations.cc: deep-copies dict entries - zcash_rpc.cc: copies string pairs in header loop - rewards_service_impl.cc (x2): copies map…",
+    "bodyRefs": [
+     "brave/brave-browser#53255"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#53255"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#53255"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-02-27T20:34:32Z",
+      "actor": "dev-doshi",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#53255",
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-02-27T22:45:25Z",
+      "actor": "dev-doshi",
+      "detail": null,
+      "ref": null
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcash_rpc"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-core#33905": {
     "id": "brave/brave-core#33905",
@@ -79874,6 +80177,64 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-variations#1857": {
+    "id": "brave/brave-variations#1857",
+    "repo": "brave/brave-variations",
+    "number": 1857,
+    "kind": "pr",
+    "title": "Set max_version for studies (part 5)",
+    "url": "https://github.com/brave/brave-variations/pull/1857",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-09-01T22:03:29Z",
+    "updatedAt": "2026-09-02T05:21:28Z",
+    "closedAt": "2026-09-02T05:21:27Z",
+    "mergedAt": "2026-09-02T05:21:26Z",
+    "mergeCommitSha": "59856abb359d33c950f963cfcbc550eedb3472c4",
+    "baseRef": "main",
+    "headRef": "set-max-version-part-5",
+    "author": "atuchin-m",
+    "assignees": [
+     "atuchin-m"
+    ],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "| study name (feature name) | type | platforms | proof (v1.94.117/cr152) | |---|---|---|---| | AdaptiveButtonInTopToolbarCustomizationV2 (AdaptiveButtonInTopToolbarCustomizationV2) | chrome | android | ENABLED | | BraveAdsNewTabPageAdsStudy (NewTabPageAds) has should_support_confirmations_for_non_rewards removed from the code| brave | desktop + android + ios | ENABLED | | CrossPlatformVPNStudy (BraveVPN, BraveVPNLinkSubscriptionAndroidUI) | brave | desktop + android | VPN…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "merged",
+      "at": "2026-09-02T05:21:26Z",
+      "actor": "kjozwiak",
+      "detail": "main"
+     },
+     {
+      "type": "closed",
+      "at": "2026-09-02T05:21:27Z",
+      "actor": "kjozwiak",
+      "detail": null,
+      "ref": null
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcashstudy"
+    ],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
+   },
    "brave/brave-variations#1689": {
     "id": "brave/brave-variations#1689",
     "repo": "brave/brave-variations",
@@ -86642,6 +87003,78 @@
     "matchedTerms": [],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#30218": {
+    "id": "brave/brave-core#30218",
+    "repo": "brave/brave-core",
+    "number": 30218,
+    "kind": "pr",
+    "title": "[msan] Fix `AssociatedContentDriver` uninitiated field",
+    "url": "https://github.com/brave/brave-core/pull/30218",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2025-07-22T23:30:58Z",
+    "updatedAt": "2025-07-23T12:05:30Z",
+    "closedAt": "2025-07-23T09:05:49Z",
+    "mergedAt": "2025-07-23T09:05:49Z",
+    "mergeCommitSha": "c288a8059b30ae8d07e46799c8e18f3f6ff7e46f",
+    "baseRef": "master",
+    "headRef": "msan+fix-associated-content-driver",
+    "author": "cdesouza-chromium",
+    "assignees": [
+     "cdesouza-chromium"
+    ],
+    "labels": [],
+    "milestone": {
+     "title": "1.82.x - Release",
+     "dueOn": "2025-09-04T00:00:00Z",
+     "state": "CLOSED"
+    },
+    "bodyExcerpt": "This class has an int64_t field that is being left uninitialised, and this is causing uninitialised reads in certain tests, when that class is mocked, which yields Undefined Behaviour. Resolves https://github.com/brave/brave-browser/issues/47852",
+    "bodyRefs": [
+     "brave/brave-browser#47852"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#47852"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#47852"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "merged",
+      "at": "2025-07-23T09:05:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2025-07-23T09:05:49Z",
+      "actor": "cdesouza-chromium",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2025-07-23T09:06:02Z",
+      "actor": "github-actions",
+      "detail": "1.82.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-browser#47852"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
+   },
    "brave/brave-core#27813": {
     "id": "brave/brave-core#27813",
     "repo": "brave/brave-core",
@@ -90221,14 +90654,16 @@
     "stateReason": "completed",
     "isDraft": null,
     "createdAt": "2026-12-02T20:35:59Z",
-    "updatedAt": "2026-12-07T15:11:29Z",
+    "updatedAt": "2026-12-14T17:43:44Z",
     "closedAt": "2026-12-04T15:21:18Z",
     "mergedAt": null,
     "mergeCommitSha": null,
     "baseRef": null,
     "headRef": null,
     "author": "kdenhartog",
-    "assignees": [],
+    "assignees": [
+     "cmazakas"
+    ],
     "labels": [
      "security",
      "priority/P3",
@@ -90324,7 +90759,7 @@
     ],
     "relevance": "linked",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-07T15:24:11.119Z"
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-browser#62307": {
     "id": "brave/brave-browser#62307",
@@ -99950,6 +100385,59 @@
     "relevance": "linked",
     "matchedTerms": [],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
+   },
+   "brave/brave-browser#53255": {
+    "id": "brave/brave-browser#53255",
+    "repo": "brave/brave-browser",
+    "number": 53255,
+    "kind": "issue",
+    "title": "Performance: copy-by-value iterations and redundant map lookups across 12 files",
+    "url": "https://github.com/brave/brave-browser/issues/53255",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-02-27T20:34:31Z",
+    "updatedAt": "2026-02-27T20:34:31Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "dev-doshi",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Multiple files across wallet, rewards, shields, and webcompat iterate containers by value instead of const reference, and use redundant contains+[] map lookups. Fix: brave/brave-core#34317",
+    "bodyRefs": [
+     "brave/brave-core#34317"
+    ],
+    "resolvesRefs": [
+     "brave/brave-core#34317"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-02-27T20:36:01Z",
+      "actor": "dev-doshi",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#34317",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "linked:brave/brave-core#34317"
+    ],
+    "relevance": "linked",
+    "matchedTerms": [],
+    "retrievedAt": "2026-12-15T03:12:25.157Z"
    },
    "brave/brave-browser#51936": {
     "id": "brave/brave-browser#51936",
@@ -126339,18 +126827,16 @@
    }
   },
   "excluded": {
-   "brave/brave-browser#61914": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#59793": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#59720": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#58567": "discovered via search:zcash, search:shielded wallet but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#56255": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#56255": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
    "brave/brave-browser#59118": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#58836": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#56469": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#37740": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#37740": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
    "brave/brave-browser#53504": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#16081": "discovered via search:zcash, search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#53249": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#16081": "description match without enough Wallet or dependency context (found via search:zcash, search:zec)",
+   "brave/brave-browser#53249": "description match without enough Wallet or dependency context (found via search:zcash)",
    "brave/brave-browser#52768": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#51971": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#51180": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
@@ -126358,148 +126844,129 @@
    "brave/brave-browser#48323": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#48393": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#48267": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#46937": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#48160": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#48168": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#47852": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#47103": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#46409": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#46402": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#45777": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#43198": "discovered via search:zcash, search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#43198": "no qualifying Zcash term in title, labels or description (found via search:zcash, search:zec)",
    "brave/brave-browser#44402": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#43751": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#43284": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#43042": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#40826": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#43042": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/brave-browser#40826": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
    "brave/brave-browser#40766": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#39655": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#38953": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#38831": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
    "brave/brave-browser#36895": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#35954": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#35954": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
    "brave/brave-browser#36437": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#36004": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#34696": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#61222": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#53355": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#36004": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
+   "brave/brave-browser#34696": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
    "brave/brave-browser#53542": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#49235": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#49621": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#46749": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#45177": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#46749": "no qualifying Zcash term in title, labels or description (found via search:zec)",
    "brave/brave-browser#40559": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#38970": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#32723": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
    "brave/brave-browser#35541": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-browser#32106": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#29089": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#28549": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#24294": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#24108": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#20554": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#21588": "discovered via search:zec but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#61168": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#61167": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-browser#61166": "discovered via search:orchard wallet but no Zcash term in title, labels or description (likely a comment-only match)",
+   "brave/brave-browser#32106": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#29089": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#28549": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#24294": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#24108": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#20554": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#21588": "no qualifying Zcash term in title, labels or description (found via search:zec)",
+   "brave/brave-browser#61167": "no qualifying Zcash term in title, labels or description (found via search:orchard wallet)",
+   "brave/brave-browser#61166": "no qualifying Zcash term in title, labels or description (found via search:orchard wallet)",
    "brave/brave-browser#58443": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-core#27796": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#42551": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#42367": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41872": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#42178": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#42104": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41445": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41960": "discovered via search:zcash is:pr, search:ironwood is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41074": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41751": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41675": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41597": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41548": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41247": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41257": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41231": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41098": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34309": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34308": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#40425": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#40264": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#39840": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#39475": "discovered via search:zcash is:pr, search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#38332": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#38400": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#38404": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#38318": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#38301": "discovered via search:zcash is:pr, search:ironwood is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#36755": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#36515": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35425": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#36098": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#36064": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34644": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35633": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35466": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35225": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35131": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34844": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34471": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34745": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#32982": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34317": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#34279": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#33554": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#26696": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#22599": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#20594": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#32215": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#32547": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#32141": "discovered via search:zcash is:pr, search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30411": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#31191": "discovered via search:zcash is:pr, search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#29933": "discovered via search:zcash is:pr, search:lightwalletd is:pr, search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30592": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30499": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30040": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#29790": "discovered via search:zcash is:pr, search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#29687": "discovered via search:zcash is:pr, search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#29320": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#29385": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#28462": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#26770": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#22075": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#22204": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#21634": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#21188": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#21170": "discovered via search:zcash is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#40999": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#40247": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#39925": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#39438": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#36647": "discovered via search:zec is:pr, search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35895": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#35635": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#33891": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#31054": "discovered via search:zec is:pr, search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#31172": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30554": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#22737": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#22360": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#21088": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#20812": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#17644": "discovered via search:zec is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41631": "discovered via search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#41422": "discovered via search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#32111": "discovered via search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#30448": "discovered via search:orchard is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-core#33475": "discovered via search:shielded is:pr but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#356": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#355": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#245": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#213": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#163": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#169": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/gate3#62": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)",
-   "brave/brave-variations#1857": "discovered via search:zcash but no Zcash term in title, labels or description (likely a comment-only match)"
+   "brave/brave-core#27796": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#42551": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41872": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#42178": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#42104": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41445": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41960": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:ironwood is:pr, search:orchard is:pr)",
+   "brave/brave-core#41074": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41751": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41675": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41597": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#41548": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41247": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41257": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#41231": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#41098": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#34309": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#34308": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#40425": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#40264": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#39840": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#39475": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:shielded is:pr)",
+   "brave/brave-core#38332": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#38400": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#38404": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#38318": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#38301": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:ironwood is:pr, search:orchard is:pr)",
+   "brave/brave-core#36755": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#36515": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#35425": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#36098": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#36064": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#34644": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#35633": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#35131": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#34844": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#34471": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#34745": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#34279": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#33554": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#26696": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#22599": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#20594": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#32215": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#32547": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#32141": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:orchard is:pr)",
+   "brave/brave-core#30411": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#31191": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:zec is:pr)",
+   "brave/brave-core#29933": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:lightwalletd is:pr, search:shielded is:pr)",
+   "brave/brave-core#30499": "description match without enough Wallet or dependency context (found via search:zcash is:pr)",
+   "brave/brave-core#30040": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#29790": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:zec is:pr)",
+   "brave/brave-core#29687": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:shielded is:pr)",
+   "brave/brave-core#29320": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#29385": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#28462": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#26770": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#22075": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#22204": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#21634": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#21188": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#21170": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
+   "brave/brave-core#40999": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#40247": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#39925": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#39438": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#36647": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr, search:shielded is:pr)",
+   "brave/brave-core#35895": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#35635": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#33891": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#31172": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#30554": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#22737": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#22360": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#21088": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#20812": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#17644": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr)",
+   "brave/brave-core#41631": "no qualifying Zcash term in title, labels or description (found via search:orchard is:pr)",
+   "brave/brave-core#41422": "no qualifying Zcash term in title, labels or description (found via search:orchard is:pr)",
+   "brave/brave-core#32111": "no qualifying Zcash term in title, labels or description (found via search:orchard is:pr)",
+   "brave/brave-core#30448": "no qualifying Zcash term in title, labels or description (found via search:orchard is:pr)",
+   "brave/brave-core#33475": "no qualifying Zcash term in title, labels or description (found via search:shielded is:pr)",
+   "brave/gate3#356": "no qualifying Zcash term in title, labels or description (found via search:zcash)",
+   "brave/gate3#355": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/gate3#245": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/gate3#213": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/gate3#163": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/gate3#169": "description match without enough Wallet or dependency context (found via search:zcash)",
+   "brave/gate3#62": "description match without enough Wallet or dependency context (found via search:zcash)"
   },
   "externalRefs": [
    "brave/brave-variations#1527",
@@ -126509,13 +126976,17 @@
   "stats": {
    "discovered": 923,
    "searchHits": 1334,
-   "tracked": 1096,
+   "tracked": 1103,
    "direct": 682,
-   "mention": 80,
-   "linked": 334,
-   "excluded": 161,
-   "mentionsDropped": 45
+   "mention": 85,
+   "linked": 336,
+   "excluded": 140,
+   "mentionsDropped": 46
+  },
+  "verification": {
+   "checkedAt": "2026-12-15T03:12:25.157Z",
+   "unresolved": {}
   }
  },
- "completeAt": "2026-12-14T14:07:57.336Z"
+ "completeAt": "2026-12-15T03:12:25.157Z"
 }
