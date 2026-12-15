@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-15T03:12:25.157Z",
+ "retrievedAt": "2026-12-15T11:28:42.649Z",
  "data": {
   "releases": [
    {
@@ -15,6 +15,7 @@
     "assetPlatforms": [
      "android",
      "linux",
+     "macos",
      "windows"
     ],
     "prereleaseFlag": true
@@ -596,6 +597,23 @@
      "windows"
     ],
     "prereleaseFlag": true
+   },
+   {
+    "tag": "v1.102.69",
+    "version": "1.102.69",
+    "channel": "beta",
+    "name": "Beta v1.102.69 (Chromium 159.0.8154.59)",
+    "chromium": "159.0.8154.59",
+    "publishedAt": "2026-12-15T05:10:16Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.69",
+    "assetPlatforms": [
+     "android",
+     "ios",
+     "linux",
+     "macos",
+     "windows"
+    ],
+    "prereleaseFlag": false
    },
    {
     "tag": "v1.102.68",
@@ -10302,11 +10320,11 @@
    {
     "channel": "beta",
     "platform": "all",
-    "version": "1.102.68",
-    "tag": "v1.102.68",
-    "publishedAt": "2026-12-14T05:10:02Z",
-    "basis": "GitHub release name \"Beta v1.102.68 (Chromium 159.0.8154.59)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.68"
+    "version": "1.102.69",
+    "tag": "v1.102.69",
+    "publishedAt": "2026-12-15T05:10:16Z",
+    "basis": "GitHub release name \"Beta v1.102.69 (Chromium 159.0.8154.59)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.69"
    },
    {
     "channel": "nightly",
@@ -10320,5 +10338,5 @@
   ],
   "unrecognized": []
  },
- "completeAt": "2026-12-15T03:12:25.157Z"
+ "completeAt": "2026-12-15T11:28:42.649Z"
 }

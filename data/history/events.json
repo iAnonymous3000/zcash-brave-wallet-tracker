@@ -1,6 +1,54 @@
 [
  {
   "kind": "upstream-release",
+  "sourceAt": "2026-12-15T11:01:36Z",
+  "title": "Upstream: Zebra v8.0.0",
+  "impact": "Zebra v8.0.0 is an upstream node release. The software behind Brave’s proxy is unknown.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Release",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-15T11:01:36Z",
+   "not in Brave lockfile"
+  ],
+  "id": "5e5d925b6690518d",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-14T20:20:55Z",
+  "title": "Upstream: lightwallet-protocol v0.7.0",
+  "impact": "lightwallet-protocol v0.7.0 was released upstream. Brave talks to light-client servers over this protocol; the operator of Brave's mainnet proxy decides when to upgrade, which is not public.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Release",
+    "url": "https://github.com/zcash/lightwallet-protocol/releases/tag/v0.7.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-14T20:20:55Z",
+   "not in Brave lockfile"
+  ],
+  "id": "dc50219fd91735e4",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "upstream-release",
   "sourceAt": "2026-12-14T19:45:44.110517Z",
   "title": "Upstream: zcash_primitives 0.32.0",
   "impact": "zcash_primitives 0.32.0 was published upstream. Brave master still resolves 0.29.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
@@ -858,6 +906,657 @@
   ],
   "id": "c222e6e66018e06d",
   "detectedAt": "2026-12-11T23:32:49.559Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_auto_sync_manager_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61396"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61396",
+    "url": "https://github.com/brave/brave-browser/issues/61396"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "0333d13df59a7347",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_ironwood_to_ironwood_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61205"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61205",
+    "url": "https://github.com/brave/brave-browser/issues/61205"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "03acf4f01153cc81",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41583",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in orchard_sync_state_unittest.cc",
+  "impact": "The merged code (brave-core#41583) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61168"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61168",
+    "url": "https://github.com/brave/brave-browser/issues/61168"
+   }
+  ],
+  "evidence": [
+   "in v1.102.6 (GitHub compare v1.102.6...f23a766e: behind); later builds of the same history include it"
+  ],
+  "id": "259b2d0bbd8e2780",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_orchard_to_ironwood_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61207"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61207",
+    "url": "https://github.com/brave/brave-browser/issues/61207"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "2fc15d9324dcc30d",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_transparent_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61210"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61210",
+    "url": "https://github.com/brave/brave-browser/issues/61210"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "3bcde3bbcd69ec58",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41583",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_complete_transaction_task_v6_unittest.cc",
+  "impact": "The merged code (brave-core#41583) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61204"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61204",
+    "url": "https://github.com/brave/brave-browser/issues/61204"
+   }
+  ],
+  "evidence": [
+   "in v1.102.6 (GitHub compare v1.102.6...f23a766e: behind); later builds of the same history include it"
+  ],
+  "id": "48fe4a6b1c04b059",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41583",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_tx_meta_unittest.cc",
+  "impact": "The merged code (brave-core#41583) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61219"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61219",
+    "url": "https://github.com/brave/brave-browser/issues/61219"
+   }
+  ],
+  "evidence": [
+   "in v1.102.6 (GitHub compare v1.102.6...f23a766e: behind); later builds of the same history include it"
+  ],
+  "id": "54a6c2266e2decab",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41715",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: [Wallet]: Unable to Hide Zcash (Shielded Legacy) Token",
+  "impact": "The merged code (brave-core#41715) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61901"
+  ],
+  "topic": "shielded",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61901",
+    "url": "https://github.com/brave/brave-browser/issues/61901"
+   }
+  ],
+  "evidence": [
+   "in v1.102.13 (GitHub compare v1.102.13...b7cef239: behind); later builds of the same history include it"
+  ],
+  "id": "652ea0ae68a847e1",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_get_chaintip_status_task_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61211"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61211",
+    "url": "https://github.com/brave/brave-browser/issues/61211"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "698e020db8815fe2",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_resolve_transaction_status_task_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61214"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61214",
+    "url": "https://github.com/brave/brave-browser/issues/61214"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "70e557977ea34428",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_transparent_to_ironwood_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61209"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61209",
+    "url": "https://github.com/brave/brave-browser/issues/61209"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "7369414bef254cfd",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41668",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_utils_unittest.cc",
+  "impact": "The merged code (brave-core#41668) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61223"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61223",
+    "url": "https://github.com/brave/brave-browser/issues/61223"
+   }
+  ],
+  "evidence": [
+   "in v1.102.9 (GitHub compare v1.102.9...d36e8c92: behind); later builds of the same history include it"
+  ],
+  "id": "74af9ad6daef4bc1",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41668",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_transaction_utils_unittest.cc",
+  "impact": "The merged code (brave-core#41668) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61218"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61218",
+    "url": "https://github.com/brave/brave-browser/issues/61218"
+   }
+  ],
+  "evidence": [
+   "in v1.102.9 (GitHub compare v1.102.9...d36e8c92: behind); later builds of the same history include it"
+  ],
+  "id": "886469e5a658be7c",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_ironwood_to_transparent_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61206"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61206",
+    "url": "https://github.com/brave/brave-browser/issues/61206"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "92be0fa28101d911",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41957",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_create_orchard_to_transparent_transaction_task_unittest.cc",
+  "impact": "The merged code (brave-core#41957) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61208"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61208",
+    "url": "https://github.com/brave/brave-browser/issues/61208"
+   }
+  ],
+  "evidence": [
+   "in v1.102.33 (GitHub compare v1.102.33...9a00fe81: behind); later builds of the same history include it"
+  ],
+  "id": "ac9fbdbf5d71d737",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_verify_chain_state_task_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61397"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61397",
+    "url": "https://github.com/brave/brave-browser/issues/61397"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "baeb8c3a782129d9",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_blocks_batch_scan_task_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61203"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61203",
+    "url": "https://github.com/brave/brave-browser/issues/61203"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "bbde3bb1ebbffd20",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41534",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_scan_blocks_task_unittest.cc",
+  "impact": "The merged code (brave-core#41534) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61215"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61215",
+    "url": "https://github.com/brave/brave-browser/issues/61215"
+   }
+  ],
+  "evidence": [
+   "in v1.102.3 (GitHub compare v1.102.3...c819797b: behind); later builds of the same history include it"
+  ],
+  "id": "cee597d68f530cf6",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41668",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_decoder_unittest.cc",
+  "impact": "The merged code (brave-core#41668) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61244"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61244",
+    "url": "https://github.com/brave/brave-browser/issues/61244"
+   }
+  ],
+  "evidence": [
+   "in v1.102.9 (GitHub compare v1.102.9...d36e8c92: behind); later builds of the same history include it"
+  ],
+  "id": "d99ea4a426b08c1f",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41668",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_grpc_utils_unittest.cc",
+  "impact": "The merged code (brave-core#41668) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61212"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61212",
+    "url": "https://github.com/brave/brave-browser/issues/61212"
+   }
+  ],
+  "evidence": [
+   "in v1.102.9 (GitHub compare v1.102.9...d36e8c92: behind); later builds of the same history include it"
+  ],
+  "id": "f9960c3f33147a31",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#41668",
+   "version": "1.102.66"
+  },
+  "sourceAt": "2026-12-10T05:13:15Z",
+  "title": "In Desktop Beta 1.102.66: Test best-practice violations in zcash_keyring_unittest.cc",
+  "impact": "The merged code (brave-core#41668) is now part of the Desktop Beta build 1.102.66. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#61213"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#61213",
+    "url": "https://github.com/brave/brave-browser/issues/61213"
+   }
+  ],
+  "evidence": [
+   "in v1.102.9 (GitHub compare v1.102.9...d36e8c92: behind); later builds of the same history include it"
+  ],
+  "id": "fec0980c448afbc9",
+  "detectedAt": "2026-12-15T11:28:42.649Z",
   "basis": "backfill"
  },
  {
@@ -64188,60 +64887,6 @@
    "base branch master"
   ],
   "id": "c687ba7b5347b8d6",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "qa-passed",
-  "sourceAt": "2025-12-15T08:24:51Z",
-  "title": "QA Pass-Win64: [ZCash] Show shielded inputs on the tx details page",
-  "impact": "Brave QA marked this as passed on Win64. Other platforms are not covered by this label.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#50392"
-  ],
-  "topic": "shielded",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#50392",
-    "url": "https://github.com/brave/brave-browser/issues/50392"
-   }
-  ],
-  "evidence": [
-   "label \"QA Pass-Win64\" added at 2025-12-15T08:24:51Z"
-  ],
-  "id": "e7d0d36d758cd127",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2025-12-15T07:59:00Z",
-  "title": "Merged: [IWYU] Dropping several superfluous std inclusions",
-  "impact": "Merged into brave-core master on 2025-12-15. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#32803"
-  ],
-  "topic": "general",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#32803",
-    "url": "https://github.com/brave/brave-core/pull/32803"
-   }
-  ],
-  "evidence": [
-   "merged 2025-12-15T07:59:00Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "cb67ace999a8ea3d",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }
