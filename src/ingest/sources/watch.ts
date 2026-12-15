@@ -29,7 +29,7 @@ export interface WatchData {
   adoption: WatchAdoption[];
 }
 
-const TOPICS: { topic: string; repo: string | null; mode: 'releases' | 'commits' | 'static'; title: string; url: string; summary: string; attribution: string; terms: string[] }[] = [
+const TOPICS: { topic: string; repo: string; mode: 'releases' | 'commits'; title: string; url: string; summary: string; attribution: string; terms: string[] }[] = [
   {
     topic: 'Zakura',
     repo: 'zakura-core/zakura',
@@ -50,16 +50,6 @@ const TOPICS: { topic: string; repo: string | null; mode: 'releases' | 'commits'
     attribution: 'Description from the repository README.',
     terms: ['wallet-libraries', 'zakura-client-backend'],
   },
-  {
-    topic: 'zkDragon',
-    repo: null,
-    mode: 'static',
-    title: 'zkDragon (X/Twitter handle, not a code project)',
-    url: 'https://x.com/zkDragon',
-    summary: 'No zkDragon repository or library exists; the name is an X/Twitter handle cited in Zcash ecosystem digests. It is not monitored live because X is not publicly readable without an account.',
-    attribution: 'Mentions come from third-party ZecHub newsletters and are unconfirmed.',
-    terms: ['zkdragon'],
-  },
 ];
 
 const errText = (err: unknown) => (err instanceof Error ? err.message : String(err)).slice(0, 100);
@@ -79,7 +69,7 @@ export function previousTopicMetadata(item: Partial<WatchItem> | undefined, stat
 
 export const watch: Collector<WatchData> = {
   id: 'watch',
-  name: 'Watch topics (Zakura, wallet-libraries, zkDragon) and Brave adoption checks',
+  name: 'Watch topics (Zakura and wallet-libraries) and Brave adoption checks',
   url: 'https://github.com/zakura-core',
   schema: 1,
   dependsOn: ['brave-deps'],
@@ -142,35 +132,33 @@ export const watch: Collector<WatchData> = {
       let latest = '';
       let summaryOverride: string | null = null;
       let metadataReadAt: string | null = null;
-      if (t.repo && t.mode !== 'static') {
-        try {
-          if (t.mode === 'releases') {
-            const { data } = await ctx.gh.rest<any[]>(`/repos/${t.repo}/releases?per_page=3`);
-            if (!Array.isArray(data)) throw new Error('unexpected releases response');
-            if (data[0]) {
-              updatedAt = data[0].published_at ?? null;
-              latest = ` Latest release: ${data[0].tag_name}.`;
-            }
-          } else {
-            const { data } = await ctx.gh.rest<any[]>(`/repos/${t.repo}/commits?per_page=1`);
-            if (!Array.isArray(data)) throw new Error('unexpected commits response');
-            if (data[0]) {
-              updatedAt = data[0].commit?.committer?.date ?? null;
-              latest = ` Last commit: ${plainExcerpt(data[0].commit?.message?.split('\n')[0] ?? '', 80)}.`;
-            }
+      try {
+        if (t.mode === 'releases') {
+          const { data } = await ctx.gh.rest<any[]>(`/repos/${t.repo}/releases?per_page=3`);
+          if (!Array.isArray(data)) throw new Error('unexpected releases response');
+          if (data[0]) {
+            updatedAt = data[0].published_at ?? null;
+            latest = ` Latest release: ${data[0].tag_name}.`;
           }
-          metadataReadAt = ctx.now;
-        } catch (err) {
-          partial = true;
-          const old = previousTopicMetadata(prevItems.find((x) => x?.id === id), t.summary);
-          if (old) {
-            updatedAt = old.updatedAt;
-            latest = old.latest;
-            summaryOverride = old.summary;
-            metadataReadAt = old.readAt ?? prevReadAt;
-            limitations.push(`${t.repo}: ${errText(err)} (keeping the ${t.mode === 'releases' ? 'release' : 'commit'} metadata read ${metadataReadAt ? `at ${metadataReadAt}` : 'in an earlier run'})`);
-          } else limitations.push(`${t.repo}: ${errText(err)} (no earlier ${t.mode === 'releases' ? 'release' : 'commit'} metadata)`);
+        } else {
+          const { data } = await ctx.gh.rest<any[]>(`/repos/${t.repo}/commits?per_page=1`);
+          if (!Array.isArray(data)) throw new Error('unexpected commits response');
+          if (data[0]) {
+            updatedAt = data[0].commit?.committer?.date ?? null;
+            latest = ` Last commit: ${plainExcerpt(data[0].commit?.message?.split('\n')[0] ?? '', 80)}.`;
+          }
         }
+        metadataReadAt = ctx.now;
+      } catch (err) {
+        partial = true;
+        const old = previousTopicMetadata(prevItems.find((x) => x?.id === id), t.summary);
+        if (old) {
+          updatedAt = old.updatedAt;
+          latest = old.latest;
+          summaryOverride = old.summary;
+          metadataReadAt = old.readAt ?? prevReadAt;
+          limitations.push(`${t.repo}: ${errText(err)} (keeping the ${t.mode === 'releases' ? 'release' : 'commit'} metadata read ${metadataReadAt ? `at ${metadataReadAt}` : 'in an earlier run'})`);
+        } else limitations.push(`${t.repo}: ${errText(err)} (no earlier ${t.mode === 'releases' ? 'release' : 'commit'} metadata)`);
       }
       const a = adoption.find((x) => x.term === t.terms[0]);
       const evidence: string[] = [];
@@ -202,7 +190,7 @@ export const watch: Collector<WatchData> = {
         attribution: t.attribution,
         braveAdoption,
         braveEvidence,
-        ...(t.repo && t.mode !== 'static' ? { latest: summaryOverride === null ? latest : null, metadataReadAt } : {}),
+        latest: summaryOverride === null ? latest : null, metadataReadAt,
       });
     }
     return { data: { items, adoption }, limitations, partial, itemCount: items.length };

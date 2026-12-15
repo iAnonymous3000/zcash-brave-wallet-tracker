@@ -202,7 +202,11 @@ export function buildRelations(items: Record<string, WorkItem>): Relations {
     if (pr.kind !== 'pr') continue;
     // Branch-name links ("brave_<issue>") are weaker: accept them only when the titles share a significant word.
     const branch = (pr.branchRefs ?? []).filter((x) => items[x] && titlesOverlap(pr.title, items[x].title));
-    const refs = new Set([...pr.closingRefs, ...pr.resolvesRefs, ...branch].filter((x) => x.startsWith('brave/brave-browser#')));
+    // A prerequisite named only in a PR description can suggest a relationship. A
+    // branch convention alone must not give its candidate issue a confirmed merged fix.
+    const tentative = pr.relevance === 'mention' ? branch : [];
+    for (const iss of tentative) push(r.mentionedBy, iss, pr.id);
+    const refs = new Set([...pr.closingRefs, ...pr.resolvesRefs, ...branch.filter((iss) => !tentative.includes(iss))].filter((x) => x.startsWith('brave/brave-browser#')));
     for (const iss of refs) {
       if (!has(iss)) continue;
       push(r.prIssues, pr.id, iss);
@@ -270,6 +274,31 @@ export function buildRelations(items: Record<string, WorkItem>): Relations {
     }
   }
   return r;
+}
+
+type RelevanceItem = Pick<WorkItem, 'relevance' | 'title' | 'bodyExcerpt' | 'labels' | 'discovery' | 'closingRefs' | 'resolvesRefs' | 'closingRefsTruncated' | 'incompleteFields'>;
+
+/** Sibling issues in a bulk PR do not inherit the relevance of another issue or changed file. */
+export function groupRelevance(group: Pick<WorkGroup, 'lead' | 'masterPrs'>, items: Record<string, RelevanceItem>): 'direct' | 'mention' | 'context' {
+  const lead = items[group.lead];
+  if (!lead) return 'context';
+  if (lead.relevance === 'direct') return 'direct';
+  // An underscore is a word character. A real Orchard filename can fail the plain-word
+  // vocabulary check. Require the very same filename in the issue title and Wallet path.
+  const file = lead.bodyExcerpt.match(/\bcomponents\/brave_wallet\/(?:[\w-]+\/)*((?:orchard|zcash|ironwood)_[\w-]+\.(?:cc|h|rs|ts))\b/i)?.[1];
+  if (file && lead.title.includes(file)) return 'direct';
+  const targeted = group.masterPrs.some((id) => {
+    const pr = items[id];
+    if (!pr || pr.closingRefsTruncated || pr.incompleteFields?.length) return false;
+    const issues = new Set([...pr.closingRefs, ...pr.resolvesRefs]);
+    if (issues.size !== 1 || !issues.has(group.lead)) return false;
+    if (pr.discovery.some((d) => d.startsWith('path:'))) return true;
+    // Confirm Shield is also a generic browser phrase. Only accept a targeted Wallet PR
+    // that identifies the same action and names the asset in its own description.
+    return lead.labels.includes('feature/web3/wallet') && /\bconfirm shield\b/i.test(lead.title)
+      && /\bconfirm shield\b/i.test(pr.title) && /\bshield (?:ZEC|Zcash)\b/i.test(pr.bodyExcerpt);
+  });
+  return targeted ? 'direct' : lead.relevance === 'mention' ? 'mention' : 'context';
 }
 
 export interface WorkGroup {

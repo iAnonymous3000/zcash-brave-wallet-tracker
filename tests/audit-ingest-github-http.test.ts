@@ -674,9 +674,14 @@ interface ZipEnv {
 
 function upstreamFetch(env: ZipEnv) {
   return routed((u) => {
-    if (u.host === 'crates.io') return json({ crate: { max_stable_version: '1.0.0', newest_version: '1.0.0', updated_at: '2026-09-01T00:00:00Z' }, versions: [] });
+    if (u.host === 'crates.io') {
+      const id = u.pathname.split('/').at(-1);
+      return json({ crate: { id, max_stable_version: '1.0.0', newest_version: '1.0.0', updated_at: '2026-09-01T00:00:00Z' },
+        versions: [{ crate: id, num: '1.0.0', created_at: NOW, yanked: false }] });
+    }
+    if (u.host === 'api.github.com' && u.pathname === '/repos/zcash/zips/commits/main') return new Response('f'.repeat(40));
     if (u.host === 'raw.githubusercontent.com') {
-      const m = /^\/zcash\/zips\/main\/(.+)$/.exec(u.pathname);
+      const m = /^\/zcash\/zips\/(?:main|f{40})\/(.+)$/.exec(u.pathname);
       if (!m) return undefined;
       env.rawRequests?.push(m[1]);
       return env.docs[m[1]] !== undefined ? new Response(env.docs[m[1]]) : undefined;
@@ -700,6 +705,10 @@ function allZips(): ZipEnv {
     env.history[path] = '2026-09-01T00:00:00Z';
     env.docs[path] = path.endsWith('.rst') ? rstZip(Number(z.num), `Title of ZIP ${z.num}`, 'Active') : mdZip(Number(z.num), `Title of ZIP ${z.num}`, 'Draft');
   }
+  env.docs['README.rst'] = 'The most recent settled Network Upgrade on Mainnet is NU7, which activated at Mainnet block height 3543405.' +
+    '<a href="zips/zip-0259.md">Deployment of the NU7 Network Upgrade</a><a href="zips/zip-0280.md">Deployment of the NU8 Network Upgrade</a>';
+  env.docs['zips/zip-0259.md'] = mdZip(259, 'Deployment of the NU7 Network Upgrade', 'Final') + 'ACTIVATION_HEIGHT (NU7)\n: Testnet: 4465026\n: Mainnet: 3543405';
+  env.docs['zips/zip-0280.md'] = mdZip(280, 'Deployment of the NU8 Network Upgrade', 'Draft') + 'ACTIVATION_HEIGHT (NU8)\n: Testnet: 4726000\n: Mainnet: 3685000';
   return env;
 }
 
@@ -763,6 +772,61 @@ test('ING-02: a document moved away from its configured path is found at the oth
   env.rawRequests = [];
   await upstream.collect(ctxFor(upstreamFetch(env)), r.data);
   assert.equal(env.rawRequests.filter((p) => p.includes('2009') && p !== 'zips/zip-0259.md').length, 0);
+});
+
+test('H1: an unavailable index preserves the schedule, a refreshed index proves activation, and new deployments are discovered', async () => {
+  const fixture = allZips();
+  const index = fixture.docs['README.rst'];
+  const run = (now: string, prev: UpstreamData | null) => upstream.collect({ ...ctxFor(upstreamFetch(fixture)), now }, prev);
+  const first = await run('2026-12-15T00:00:00Z', null);
+  assert.equal(first.partial, false);
+  assert.equal(first.data.upgrades?.find(u => u.name === 'NU8')?.mainnet.state, 'scheduled');
+  assert.equal(first.data.upgrades?.find(u => u.name === 'NU8')?.testnet.state, 'activated');
+  delete fixture.docs['README.rst'];
+  const outage = await run('2026-12-18T00:00:00Z', first.data);
+  assert.equal(outage.partial, true);
+  assert.equal(outage.staleSince, '2026-12-15T00:00:00Z');
+  assert.equal(outage.data.upgrades?.find(u => u.name === 'NU8')?.retained, true);
+  fixture.docs['README.rst'] = index.replace('is NU7', 'is NU8').replace('3543405', '3685000') +
+    '<a href="zips/zip-0777.md">Deployment of the NU9 Network Upgrade</a>';
+  fixture.history['zips/zip-0777.md'] = '2026-12-20T00:00:00Z';
+  fixture.docs['zips/zip-0777.md'] = mdZip(777, 'Deployment of the NU9 Network Upgrade', 'Draft') +
+    'ACTIVATION_HEIGHT (NU9)\n: Testnet: 5200000\n: Mainnet: TBD';
+  const recovery = await run('2026-12-21T00:00:00Z', outage.data);
+  assert.equal(recovery.partial, false);
+  assert.equal(recovery.staleSince, null);
+  assert.equal(recovery.data.upgrades?.find(u => u.name === 'NU8')?.mainnet.state, 'settled');
+  const newUpgrade = recovery.data.upgrades?.filter(u => u.name === 'NU9');
+  assert.equal(newUpgrade?.length, 1);
+  assert.equal(newUpgrade?.[0]?.testnet.state, 'scheduled');
+  assert.equal(newUpgrade?.[0]?.mainnet.state, 'proposed');
+  assert.equal(newUpgrade?.[0]?.zip, '0777');
+});
+
+test('M8: an error-shaped 200 and repeated timeouts age one crate independently until recovery', async () => {
+  const env = allZips();
+  const normal = upstreamFetch(env);
+  const first = await upstream.collect(ctxFor(normal), null);
+  const bad = ctxFor((url, init) => url.endsWith('/orchard') ? Promise.resolve(json({ errors: [] })) : normal(url, init));
+  bad.now = '2026-10-09T00:00:00Z';
+  const second = await upstream.collect(bad, first.data);
+  assert.equal(second.partial, true);
+  assert.equal(second.staleSince, NOW);
+  assert.equal(second.data.crates.orchard.retainedSince, NOW);
+  assert.equal(second.data.crates.zcash_protocol.checkedAt, bad.now);
+  assert.deepEqual(second.data.crates.orchard.recent, first.data.crates.orchard.recent);
+  const down = ctxFor((url, init) => url.endsWith('/orchard') ? Promise.reject(Error('timeout')) : normal(url, init));
+  down.now = '2026-10-10T00:00:00Z';
+  const third = await upstream.collect(down, second.data);
+  assert.equal(third.staleSince, NOW);
+  assert.equal(third.data.crates.orchard.checkedAt, NOW);
+  const ok = ctxFor(normal);
+  ok.now = '2026-10-11T00:00:00Z';
+  const fourth = await upstream.collect(ok, third.data);
+  assert.equal(fourth.partial, false);
+  assert.equal(fourth.staleSince, null);
+  assert.equal(fourth.data.crates.orchard.checkedAt, ok.now);
+  assert.equal(fourth.data.crates.orchard.retainedSince, undefined);
 });
 
 test('ING-02: header parsing reads only the preamble, and candidates cover both formats', () => {

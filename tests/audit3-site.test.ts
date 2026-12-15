@@ -4,6 +4,7 @@
 // temporary directory). Committed data is only read and cloned; a test that needs different data writes a copy to a
 // temporary TRACKER_DATA_DIR. Symbols are imported inside each test so that a missing export fails only that test.
 
+import { DERIVE_RULES_VERSION as currentRules } from '../src/derive/changes.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -557,7 +558,7 @@ test('R3-SITE-LINKED: every linked crate version is shown, highest first, and po
   d.upstream.crates = [crate];
   const out = upstreamPage(d).value;
   const row = out.split('<tr>').find((r) => r.includes(`>${crate.crate}</a>`))!.split('</tr>')[0];
-  const cells = [...row.matchAll(/<td class="mono">([\s\S]*?)<\/td>/g)].map((m) => text(m[1]));
+  const cells = [...row.matchAll(/<td class="mono" data-build-tag="[^"]+"[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]));
   assert.equal(cells[0], '0.15.0 0.14.0 possible 0.13.0', 'certain versions with a possible one between them, highest first');
   assert.equal(cells[1], '0.14.0 possible 0.13.0 possible', 'when nothing is known to be linked, the headline version is only possible');
   assert.equal(cells[2], '0.15.0 path');
@@ -653,16 +654,20 @@ test('R-SITE-EVENTS: a capability change shows its evidence with the site’s la
   const names = Object.fromEntries(CAPABILITIES.map((c) => [c.id, c.name]));
   const [ev] = await derivedCapabilityEvents({ capabilities: { migration: { 'android/release': 'opt-in' } } }, { capabilities: { migration: { 'android/release': 'not-verified' } } }, GEN, names);
   assert.ok(ev, 'fixture: derive generates the capability change');
-  assert.deepEqual(ev.evidence, ['opt-in → not-verified'], 'fixture: derive records status ids');
+  assert.equal(ev.evidence[0], 'opt-in → not-verified', 'fixture: derive records status ids');
+  assert.match(ev.evidence[1], /^Before .*Historical source evidence was not recorded/);
+  assert.match(ev.evidence[2], /^After .*Historical source evidence was not recorded/);
   const { eventCard } = await import('../src/site/pages/changes.ts');
   const d = clone();
   const card = text(eventCard(ev, d).value);
   assert.ok(card.includes(`${names.migration} on Android Release: Behind a flag → Not verified`), card);
   assert.match(card, /Evidence Behind a flag → Not verified \(recorded as opt-in → not-verified\)/, 'evidence uses the same labels as the title');
 
-  // Renamed (or removed) capability: the recorded name matches no row now, so the entry cannot be compared.
+  // The stable feature id keeps a historical label comparable even after a rename.
   const renamed = { ...ev, id: 'audit3renamed', title: ev.title.replace(names.migration, 'Pool migration (old name)') };
-  assert.match(text(eventCard(renamed, d).value), /Shown now: unknown\. No capability is named “Pool migration \(old name\)” now \(it may have been renamed\)/);
+  assert.doesNotMatch(text(eventCard(renamed, d).value), /No capability is named/);
+  // Legacy entries without an id must still be matched conservatively by name.
+  assert.match(text(eventCard({ ...renamed, capability: undefined }, d).value), /Shown now: unknown\. No capability is named “Pool migration \(old name\)” now \(it may have been renamed\)/);
   // A capability-changed title of another form is not passed off as current either.
   const odd = { ...ev, id: 'audit3odd', title: 'Swaps changed', evidence: [] };
   assert.match(text(eventCard(odd, d).value), /Shown now: unknown\. This entry’s form is not one the site can compare/);
@@ -811,6 +816,7 @@ test('R3-SITE-STALE-HEADER (repair 2): staleness is judged at the latest refresh
       timelines: Object.fromEntries((Object.values(github.items) as WorkItem[]).map((item) => [item.id, item.timeline])),
       changelogs: { evidence: changelogs.evidence, files: changelogs.files },
     };
+    site.rulesVersion = currentRules;
     site.generatedAt = keptAt;
     writeJ(dir, site, 'derived', 'site.json');
     const status = readJ(dir, 'status.json');

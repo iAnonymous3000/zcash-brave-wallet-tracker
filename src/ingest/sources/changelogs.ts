@@ -128,6 +128,71 @@ export function notesIssueClause(issue: number): string {
   return `Brave’s iOS release-notes issue brave-browser#${issue}, not yet merged into CHANGELOG_iOS.md (its lines may still change)`;
 }
 
+type Capture = Pick<EvidenceRecord, 'kind' | 'platform' | 'version' | 'text' | 'permalink' | 'source' | 'goneSince'> & Partial<Pick<EvidenceRecord, 'firstSeenAt'>>;
+export type EarlierCapture = { reason: 'promotion' | 'extraction' | 'replacement' | 'duplicate'; permalink: string; text: string };
+const draftCapture = (e: Capture) => e.kind === 'release-notes' || pendingNotesIssue(e.source) !== null;
+
+/**
+ * One current reading per release line. Keep the archive intact, including obsolete extraction
+ * results. Identity across changed wording requires an immutable line anchor or a unique issue
+ * reference with a simultaneous disappearance and replacement. A shared issue alone isn't enough.
+ */
+export function releaseLineage<T extends Capture>(evidence: readonly T[]): { record: T; earlier: EarlierCapture[] }[] {
+  const releases = new Map<string, T[]>();
+  for (const e of evidence) {
+    if (!e.platform || !e.version || (e.kind !== 'changelog' && e.kind !== 'release-notes')) continue;
+    const key = `${e.platform}@${e.version}`;
+    if (!releases.has(key)) releases.set(key, []);
+    releases.get(key)!.push(e);
+  }
+  const result: { record: T; earlier: EarlierCapture[] }[] = [];
+  const refs = (e: Capture) => (e.text.match(/#\d{4,6}\b/g) ?? []).sort().join(',');
+  for (const rows of releases.values()) {
+    const byText = new Map<string, T>();
+    const earlier = new Map<T, EarlierCapture[]>();
+    const remember = (winner: T, prior: T, reason: EarlierCapture['reason']) => {
+      const history = earlier.get(winner) ?? [];
+      history.push({ permalink: prior.permalink, text: prior.text, reason }, ...(earlier.get(prior) ?? []));
+      earlier.set(winner, history);
+    };
+    // Keep source order between distinct lines, resolve competing readings deterministically.
+    const rank = (e: T) => Number(Boolean(e.goneSince)) * 2 + Number(draftCapture(e));
+    for (const e of rows) {
+      const old = byText.get(e.text);
+      if (!old) { byText.set(e.text, e); continue; }
+      const [winner, prior] = (rank(e) - rank(old) || e.permalink.localeCompare(old.permalink)) < 0 ? [e, old] : [old, e];
+      byText.set(e.text, winner);
+      remember(winner, prior, draftCapture(prior) && !draftCapture(winner) ? 'promotion' : 'duplicate');
+    }
+    const lines = [...byText.values()];
+    const active = lines.filter((e) => !e.goneSince);
+    for (const prior of lines.filter((e) => e.goneSince)) {
+      // Older parsers stripped punctuation such as the '>' from an arrow in the *same* source.
+      const pinned = /\/blob\/[\da-f]{40}\/[^#]+#L\d+$/i.test(prior.permalink);
+      const sameLine = pinned ? active.filter((e) => e.permalink === prior.permalink) : [];
+      if (sameLine.length === 1) {
+        remember(sameLine[0], prior, 'extraction');
+        byText.delete(prior.text);
+        continue;
+      }
+      const issues = refs(prior);
+      if (!issues) continue;
+      const matching = lines.filter((e) => refs(e) === issues);
+      const current = matching.find((e) => !e.goneSince);
+      if (matching.length === 2 && current && current.firstSeenAt === prior.goneSince) {
+        remember(current, prior, 'replacement');
+        byText.delete(prior.text);
+      }
+    }
+    for (const record of byText.values()) result.push({ record, earlier: earlier.get(record) ?? [] });
+  }
+  return result;
+}
+
+export function resolvedReleaseEvidence<T extends Capture>(evidence: readonly T[]): T[] {
+  return releaseLineage(evidence).map(({ record }) => record);
+}
+
 const errText = (err: unknown) => (err instanceof Error ? err.message : String(err)).slice(0, 200);
 
 const byFirstSeen = (a: EvidenceRecord, b: EvidenceRecord) => a.firstSeenAt.localeCompare(b.firstSeenAt) || a.id.localeCompare(b.id);

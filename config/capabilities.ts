@@ -4,17 +4,25 @@
 // Evidence is evaluated per platform and per channel; see src/derive/capabilities.ts.
 
 import type { Platform } from '../src/lib/types.ts';
+import { sha256 } from '../src/lib/util.ts';
 
 const bb = (n: number) => `brave/brave-browser#${n}`;
 
 export interface SourceCheckDef {
   id: string;
-  /** Candidate files (first one that exists at the tag is used). */
+  /** Candidate files, or the ordered inputs of a structured reader. */
   files: string[];
   pattern: RegExp;
+  /** Structured checks also verify the active context and invalidate earlier literal searches. */
+  reader?: 'meld-v2' | 'fee-constants-v2' | 'fee-formula-v1';
   describe: string;
   /** Match the pattern against the whole file (for code that spans lines) instead of line by line. */
   wholeFile?: boolean;
+}
+
+/** The collector and derivation must agree on the reader that established a result. */
+export function checkSig(sc: SourceCheckDef): string {
+  return sha256(`${sc.files.join('|')}::${sc.pattern.source}::${sc.pattern.flags}${sc.wholeFile ? '::whole' : ''}${sc.reader ? '::' + sc.reader : ''}`).slice(0, 12);
 }
 
 export interface CapabilitySourceRef {
@@ -33,6 +41,11 @@ export interface CapabilityDef {
   releaseNoteIssues?: string[];
   releaseNoteMatch?: RegExp;
   releaseNoteExclude?: RegExp;
+  /** Earlier or related changes, never release proof for the entire row. */
+  milestones?: { action: string; issues: string[] }[];
+  /** A dependency for the current flow only. Its release date does not date the original action. */
+  currentRequires?: string[];
+  relatedIssues?: string[];
   flags?: { name: string; expect: boolean }[];
   sourceChecks?: CapabilitySourceRef[];
   implementedBy?: string[];
@@ -59,9 +72,10 @@ export interface CapabilityDef {
 export const SOURCE_CHECKS: SourceCheckDef[] = [
   { id: 'ironwood-option-desktop-android', files: ['browser/about_flags.cc'], pattern: /zcash_ironwood_enabled/, describe: 'brave://flags option to enable Ironwood (Desktop/Android flags UI)' },
   { id: 'ironwood-option-ios', files: ['ios/browser/flags/about_flags.mm'], pattern: /zcash_ironwood_enabled/, describe: 'brave://flags option to enable Ironwood (iOS flags UI)' },
-  { id: 'zip317-constants', files: ['components/brave_wallet/common/zcash_utils.h'], pattern: /kMarginalFee\s*=\s*5000/, describe: 'ZIP-317 fee constants (kMarginalFee = 5000)' },
+  { id: 'zip317-constants', reader: 'fee-constants-v2', files: ['components/brave_wallet/common/zcash_utils.h'], pattern: /\bkMarginalFee\s*=\s*5000\s*;/, describe: '5,000 marginal zatoshis and two grace actions' },
+  { id: 'zip317-formula', reader: 'fee-formula-v1', files: ['components/brave_wallet/browser/zcash/zcash_transaction_utils.cc'], pattern: /\breturn\s+base::CheckMul<uint64_t>\(\s*kMarginalFee,\s*base::CheckMax\(\s*kGraceActionsCount,\s*logical_actions_count\s*\)\s*\)\s*;/, describe: 'Marginal fee times the larger of grace and logical action counts' },
   { id: 'orchard-to-ironwood-task', files: ['components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc'], pattern: /OrchardToIronwood|orchard_to_ironwood|ZCashCreateOrchardToIronwood/i, describe: 'Orchard → Ironwood migration transaction task' },
-  { id: 'meld-zec', files: ['components/brave_wallet/browser/meld_integration_service.cc', 'components/brave_wallet_ui/common/slices/endpoints/meld_integration.endpoints.ts'], pattern: /['",]ZEC['",]|,ZEC,/, describe: 'ZEC requested from the Meld buy/on-ramp aggregator' },
+  { id: 'meld-zec', reader: 'meld-v2', files: ['components/brave_wallet/browser/brave_wallet_constants.h', 'components/brave_wallet/browser/meld_integration_response_parser.cc', 'components/brave_wallet_ui/common/slices/endpoints/meld_integration.endpoints.ts'], pattern: /\{\s*"ZEC"\s*,\s*\{\s*mojom::CoinType::ZEC\s*,\s*mojom::kZCashMainnet\s*\}\s*\}/, describe: 'Meld support for the ZEC chain code' },
   { id: 'bridge-hidden-ios', files: ['components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx'], pattern: /!isIOS\s*&&\s*isBridgeSupported/, describe: 'Bridge action hidden on iOS in the wallet UI' },
   { id: 'testnet-ios-debug-only', files: ['ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift'], pattern: /isZcashTestnetEnabled/, describe: 'iOS shows Zcash testnet only behind a developer debug toggle' },
   { id: 'near-intents-zec', files: ['components/brave_wallet/browser/swap_service.cc'], pattern: /kZCashMainnet/, describe: 'NEAR Intents (gate3) supports the Zcash mainnet network' },
@@ -87,14 +101,17 @@ export const CAPABILITIES: CapabilityDef[] = [
     id: 'shielded',
     requires: ['accounts'],
     name: 'Shielded accounts & balances',
-    description: 'Shielded accounts and shielded balances (Orchard, and Ironwood where enabled). Private sends after NU6.3 depend on Ironwood.',
-    // #46598 "Shield Account" alert = upgrade to a shielded account (no funds move).
-    releaseNoteIssues: [bb(44432), bb(46598)],
-    releaseNoteMatch: /\bzcash shielded support\.?$|\bshielded account modal\b|\bshield account\b/i,
+    description: '“Shield Account” sets up a shielded account and starts sync. Existing transparent funds stay transparent until a separate transfer.',
+    releaseNoteIssues: [bb(44432)],
+    releaseNoteMatch: /\b(?:added|enabled) zcash shielded support(?: by default)?\.?(?:\s*\(#\d+\))?$/i,
+    milestones: [
+      { action: 'Account setup dialog', issues: [bb(41780)] },
+      { action: '“Shield Account” prompt', issues: [bb(46598)] },
+    ],
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(44432)],
     docMatch: /shielded/i,
-    openIssueMatch: /shield/i,
+    openIssueMatch: /shielded (?:account|balance|token)|shield account/i,
   },
   {
     id: 'shielding',
@@ -102,9 +119,11 @@ export const CAPABILITIES: CapabilityDef[] = [
     // brave-core CreateShieldAllTransaction fails unless Ironwood is enabled (found at v1.96.62 and later builds).
     cappedBy: [{ id: 'ironwood', check: 'shield-all-requires-ironwood' }],
     name: 'Shield transparent funds',
-    description: '"Shield Funds" / "Shield Account": move transparent ZEC into the shielded pool.',
-    releaseNoteIssues: [bb(46596), bb(49621)],
-    releaseNoteMatch: /\bshield funds\b|\bconfirm shield\b/i,
+    description: '“Shield Funds” opens a send flow to a shielded address. Account setup alone does not transfer ZEC.',
+    releaseNoteIssues: [bb(46596)],
+    milestones: [{ action: 'Confirmation panel update', issues: [bb(49621)] }],
+    relatedIssues: [bb(39089), bb(39320)],
+    openIssueMatch: /\b(?:shield funds|shielding|autoshielding)\b/i,
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(46596)],
   },
@@ -114,7 +133,9 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Unshield to transparent',
     description: 'Send from shielded balance to a transparent address (deshielding).',
     releaseNoteIssues: [bb(45875), bb(53718)],
-    releaseNoteMatch: /\bunshield|\bdeshield/i,
+    releaseNoteMatch: /\badded\b.*\b(?:unshield funds|deshielding)\b/i,
+    relatedIssues: [bb(51179), bb(51767)],
+    openIssueMatch: /\b(?:unshield\w*|deshield\w*)\b/i,
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(45875)],
   },
@@ -153,51 +174,66 @@ export const CAPABILITIES: CapabilityDef[] = [
       { id: 'ironwood-option-ios', describe: 'brave://flags Ironwood option', role: 'opt-in', platforms: ['ios'] },
     ],
     implementedBy: [bb(58408)],
-    openIssueMatch: /migrat|padding|zip[- ]?318/i,
+    relatedIssues: [bb(58958)],
+    openIssueMatch: /(?:orchard|ironwood|funds|balance).*\bmigrat|\bmigrat\w*.*(?:orchard|ironwood|funds|balance)|zip[- ]?318/i,
     notes: ['No release note names the migration flow itself; it ships as part of Ironwood support (root issue #56872, which includes the Orchard → Ironwood task #58408), so that release note is used as its evidence. The “migration banner” note (#58493) predates default-on and is not counted.'],
   },
   {
     id: 'memos',
     // Since NU6.3 the send screen only offers memos for transfers to Ironwood (verified at v1.96.61 send_screen.tsx).
-    requires: ['ironwood'],
+    currentRequires: ['ironwood'],
     name: 'Memos on shielded sends',
     description: 'Attach a memo (up to 512 bytes) to shielded outputs.',
-    releaseNoteIssues: [bb(41986), bb(42078), bb(52303)],
-    releaseNoteMatch: /\bmemo\b/i,
+    releaseNoteIssues: [bb(41986)],
+    milestones: [
+      { action: 'Memo field on the send screen', issues: [bb(41986)] },
+      { action: 'Memo on the confirmation screen', issues: [bb(42078), bb(52303)] },
+    ],
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(41986)],
-    openIssueMatch: /memo/i,
+    openIssueMatch: /\bmemos?\b/i,
   },
   {
     id: 'sync',
     requires: ['shielded'],
-    name: 'Sync, birthday & recovery tools',
-    description: 'Shielded sync status, reset sync state, account birthday reset/validation.',
-    releaseNoteIssues: [bb(42851), bb(44782), bb(55611), bb(58757)],
-    releaseNoteMatch: /\bsync state\b|\bout of sync\b|\baccount birthday\b|\bsync account\b/i,
+    name: 'Reset shielded sync state',
+    description: 'The build status covers resetting sync state. Sync warnings, birthday reset and birthday validation have separate evidence below.',
+    releaseNoteIssues: [bb(44782)],
+    milestones: [
+      { action: 'Sync warning', issues: [bb(42851)] },
+      { action: 'Reset sync state', issues: [bb(44782)] },
+      { action: 'Reset account birthday', issues: [bb(55611)] },
+      { action: 'Birthday validation', issues: [bb(58757)] },
+    ],
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(44782)],
     openIssueMatch: /sync|birthday|scan/i,
   },
   {
     id: 'addresses',
-    name: 'Deposit addresses (unified, shielded, transparent)',
-    description: 'Deposit screen with unified/shielded and transparent addresses.',
-    releaseNoteIssues: [bb(42221), bb(45185), bb(49978), bb(41315)],
-    releaseNoteMatch: /\bdeposit\b|\bunified address|\btransparent address/i,
-    flags: [ZEC],
+    name: 'Shielded deposit addresses',
+    description: 'The build status covers the shielded deposit screen. Sending to a TEX recipient (ZIP 320) is a separate operation.',
+    releaseNoteIssues: [bb(45185)],
+    milestones: [
+      { action: 'Deposit dialog', issues: [bb(42221)] },
+      { action: 'Shielded deposits', issues: [bb(45185)] },
+      { action: 'Copying deposit addresses', issues: [bb(49978)] },
+    ],
+    flags: [ZEC, SHIELDED],
     implementedBy: [bb(45185)],
     docMatch: /\b(?:transparent|shielded|unified) addresses?\b|\b[tz]-addr(?:ess)?(?:es)?\b/i,
-    openIssueMatch: /address|unified/i,
+    openIssueMatch: /\bdeposit\b|\bunified address/i,
   },
   {
     id: 'fees',
-    name: 'Automatic ZIP-317 fees',
-    description: 'Fees computed by the ZIP-317 rule; no manual fee editing for Zcash.',
-    releaseNoteIssues: [bb(45748)],
-    releaseNoteMatch: /\bfees?\b|\bgas\b/i,
+    name: 'Automatic fees (ZIP 317)',
+    description: 'The source checks cover fee constants and the calculation. They do not verify the amount paid, fee editing in the current UI, or full compliance with a ZIP revision.',
+    milestones: [{ action: 'Removal of the fee Edit button', issues: [bb(45748)] }],
     flags: [ZEC],
-    sourceChecks: [{ id: 'zip317-constants', describe: 'ZIP-317 constants', role: 'supports' }],
+    sourceChecks: [
+      { id: 'zip317-constants', describe: 'Fee constants', role: 'required' },
+      { id: 'zip317-formula', describe: 'Fee calculation', role: 'required' },
+    ],
     openIssueMatch: /fee|zip[- ]?317/i,
   },
   {
@@ -218,10 +254,10 @@ export const CAPABILITIES: CapabilityDef[] = [
   {
     id: 'buy',
     name: 'Buy ZEC (on-ramp via Meld)',
-    description: 'Buy flow requests ZEC from Meld; which providers actually offer ZEC is decided by Meld at runtime.',
+    description: 'The build status checks whether Brave recognizes ZEC in the Meld integration. The Buy button, regional eligibility and live provider quotes are unverified.',
     flags: [ZEC],
     sourceChecks: [{ id: 'meld-zec', describe: 'Meld chain list includes ZEC', role: 'required' }],
-    notes: ['Brave’s code requests ZEC quotes from Meld, but whether any provider returns them depends on Meld at runtime and is not publicly verifiable.'],
+    docMatch: /(?:buy|bought).*(?:Zcash|ZEC)|(?:Zcash|ZEC).*bought/i,
   },
   {
     id: 'testnet',
@@ -237,11 +273,10 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'ZEC as default base currency',
     description: 'Selecting ZEC as the default base cryptocurrency in wallet settings.',
     notPlannedIssues: [bb(51665), bb(59532)],
-    notes: ['Both requests were closed as not planned on 2026-09-30; Brave proposed removing the setting entirely (#59539).'],
   },
 ];
 
 /** Every capability id a row depends on, for capping and for server-side switches (requires, then cappedBy). */
-export function dependencies(def: Pick<CapabilityDef, 'requires' | 'cappedBy'>): string[] {
-  return [...(def.requires ?? []), ...(def.cappedBy ?? []).map((c) => c.id)];
+export function dependencies(def: Pick<CapabilityDef, 'requires' | 'currentRequires' | 'cappedBy'>): string[] {
+  return [...(def.requires ?? []), ...(def.currentRequires ?? []), ...(def.cappedBy ?? []).map((c) => c.id)];
 }

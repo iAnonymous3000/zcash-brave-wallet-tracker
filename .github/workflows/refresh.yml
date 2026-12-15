@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment:
       name: github-pages
@@ -51,12 +51,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: '24.24.0'
           cache: npm
+
+      - name: Pin the gate3 oracle interpreter
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.2'
 
       - name: Install
         run: npm ci --no-audit --no-fund
 
+      # All parser inputs and deterministic bounds run here. Timing runs separately in ci.yml.
       - name: Typecheck and test
         run: npm run check
 
@@ -79,7 +85,9 @@ jobs:
 
       - name: Build site
         id: build
-        run: node src/site/build.ts
+        run: |
+          node src/site/build.ts
+          node scripts/verify-publication.ts
 
       - name: Scan build output for secrets
         id: scan
@@ -110,6 +118,7 @@ jobs:
                 # Rebase can change data even when the source tree is unchanged. Validate that
                 # exact state before the next push and use its rebuilt artifact for deployment.
                 node src/site/build.ts
+                node scripts/verify-publication.ts
                 node scripts/scan-secrets.ts dist data
               fi
             done

@@ -70,13 +70,14 @@ ${raw(GLYPH_SPRITE)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="${u('')}" aria-label="${SITE.title}, overview">
+    <a class="brand" href="${u('')}">
       <span class="brand-mark" aria-hidden="true">${raw(MARK)}</span>
-      <span class="brand-text"><span class="brand-name">Zcash × Brave Wallet</span><span class="brand-sub">Personal project</span></span>
+      <span class="brand-text"><span class="brand-name">Zcash × Brave Wallet</span> <span class="brand-sub">Personal project</span></span>
+      <span class="vh">Overview</span>
     </a>
     <nav class="nav-wide" aria-label="Sections">${navList(meta)}</nav>
     <div class="top-actions">
-      <a class="search-btn" href="${u('work/')}" data-search-open aria-label="Search features, work, releases and reports">${raw(SEARCH_ICON)}<span class="search-btn-text">Search</span><kbd>/</kbd></a>
+      <a class="search-btn" href="${u('work/')}" data-search-open aria-label="Search features, work, releases, upstream and reports">${raw(SEARCH_ICON)}<span class="search-btn-text">Search</span><kbd>/</kbd></a>
       <a class="fresh${failing.length ? ' has-failing' : ''}${stale.length ? ' has-stale' : ''}" href="${u('sources/')}" data-generated="${fresh.generatedAt}" data-stale-after="${FRESHNESS.staleAfterMinutes}" data-failing="${failing.length}" data-stale="${stale.length}" title="${freshCountsTitle(failing.length, stale.length)}">
         <span class="fresh-dot" aria-hidden="true"></span>
         <span class="fresh-text"><span class="fresh-when">Updated ${time(fresh.generatedAt, { rel: true, withTime: true })}</span><span class="fresh-short" aria-hidden="true">${freshShortText(failing.length, stale.length)}</span>${failing.length ? html`<span class="fresh-fail vh">${failingCountText(failing.length)}</span>` : ''}<span class="fresh-stale vh">${staleCountText(stale.length)}</span></span>
@@ -87,6 +88,7 @@ ${raw(GLYPH_SPRITE)}
       </details>
     </div>
   </div>
+</header>
   ${fresh.mode === 'fixture' ? html`<div class="wrap"><div class="banner banner-warn" role="alert"><strong>Fixture data.</strong> This build uses isolated test fixtures and must not be published.</div></div>` : ''}
   ${lastRunFailed(fresh) ? html`<div class="wrap run-failed-banner"><div class="banner banner-warn" role="status">
     <strong>Latest refresh failed.</strong> The refresh run that finished ${time(fresh.lastRunAt, { withTime: true })} failed. The information here was generated ${time(fresh.generatedAt, { withTime: true })} from the last successfully collected data and may be missing newer upstream changes. <a href="${u('sources/')}">Check source status</a>.
@@ -94,14 +96,14 @@ ${raw(GLYPH_SPRITE)}
   <div class="wrap stale-banner" role="status" hidden><div class="banner banner-warn">
     <strong>Data may be stale.</strong> <span class="stale-text"></span> <a href="${u('sources/')}">Check source status</a>.
   </div></div>
-</header>
 ${watched.length ? html`<div class="wrap source-stale-banner" role="status" ${stale.length ? '' : raw('hidden')}><div class="banner banner-warn">
   <strong>Some data is stale.</strong> Recent refreshes could not update part of what these sources provide, so the last good data is shown for it:
   <ul class="stale-sources">${watched.map((s) => html`<li data-stale-since="${s.staleSince ?? ''}" ${stale.includes(s) ? '' : raw('hidden')}><strong>${s.name}</strong>: kept data not refreshed since ${time(s.staleSince, { withTime: true })}${s.lastCompleteAt && s.lastCompleteAt !== s.staleSince ? html` (last complete collection ${time(s.lastCompleteAt, { withTime: true })})` : ''}</li>`)}</ul>
   <a href="${u('sources/')}">Check source status</a>.
 </div></div>` : ''}
 <dialog class="search-dlg" id="search-dlg" aria-label="Search the tracker">
-  <div class="sd-head">${raw(SEARCH_ICON)}<input id="sd-q" type="text" inputmode="search" placeholder="Search features, issues, PRs, release notes, reports" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="sd-results" aria-describedby="sd-hint"><button type="button" class="sd-close" data-search-close>Esc</button></div>
+  <div class="sd-head">${raw(SEARCH_ICON)}<input id="sd-q" type="text" inputmode="search" placeholder="Search features, issues, upgrades, ZIPs and advisories" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="sd-results" aria-describedby="sd-hint"><button type="button" class="sd-close" data-search-close>Esc</button></div>
+  <p id="sd-total" class="sd-hint" hidden></p>
   <ul id="sd-results" class="sd-results"></ul>
   <p id="sd-status" class="vh" role="status" aria-live="polite" aria-atomic="true"></p>
   <p class="sd-hint" id="sd-hint">Type to search. Use ↑ ↓ and Enter to open a result.</p>
@@ -114,7 +116,7 @@ ${body}
     <p class="disclaimer"><strong>Personal project.</strong> Not an official Brave product, and not affiliated with Electric Coin Co. or the Zcash Foundation.</p>
     <div class="footer-grid">
       <p><strong>What this is.</strong> An automatically refreshed view of public Brave and Zcash sources: GitHub issues and pull requests, Brave’s platform changelogs and version pointers, brave-core source at each channel’s tag, upstream Zcash releases and advisories, the Brave Help Center and Brave Community. It has no access to private roadmaps.</p>
-      <p><strong>How to read it.</strong> Issue state, pull-request state, build presence, release notes and QA validation are separate facts. A merged PR is not a release; a milestone is a target, not a promise. Every claim links to its source. <a href="${u('sources/#meanings')}">Status meanings</a>.</p>
+      <p><strong>How to read it.</strong> Issue state, pull-request state, build presence, release notes and QA validation are separate facts. Check the platform’s release evidence separately from a merged PR or a target milestone. <a href="${u('sources/#meanings')}">Status meanings</a>.</p>
       <p><strong>Data.</strong> <a href="${SITE.repoUrl}" rel="noopener noreferrer">Source code &amp; data history</a> · <a href="${u('data/site.json')}">site.json</a> · <a href="${u('data/events.json')}">events.json</a> · <a href="${u('data/status.json')}">status.json</a></p>
     </div>
   </div>

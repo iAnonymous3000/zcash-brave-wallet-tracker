@@ -1,9 +1,11 @@
+import { desktopTargets } from '../../lib/desktop-targets.ts';
+import { networkSummary } from './network.ts';
 import type { SiteData } from '../../derive/index.ts';
 import type { ChangeEvent, Channel, Platform } from '../../lib/types.ts';
 import { ext, featureHref, glyph, html, itemHref, raw, shortRef, statusBadge, time, u } from '../components.ts';
 import type { SafeHtml } from '../html.ts';
-import { CHANNELS, CHANNEL_LABEL, PLATFORMS, PLATFORM_LABEL, EVIDENCE_LABEL, buildSummary, decidingEvidence, docConflict, docPublisher, docQuote, comingNext, comingNextNote, fixFacts, gate3Facts, groupFeatures, knownIssues, nu7Facts, overviewCounts, presentSite, statusExplain, statusLabel, type Gate3State, type ReleaseVersion } from '../view.ts';
-import { KIND_LABEL, eventGroup, eventScope, nowShownNote, outdatedMarker, presentEvent } from './changes.ts';
+import { CHANNELS, CHANNEL_LABEL, PLATFORMS, PLATFORM_LABEL, EVIDENCE_LABEL, buildSummary, decidingEvidence, docConflict, docPublisher, docQuote, comingNext, comingNextNote, fixFacts, gate3Facts, groupFeatures, knownIssues, overviewCounts, presentSite, statusExplain, statusLabel, type Gate3State, type ReleaseVersion } from '../view.ts';
+import { KIND_LABEL, visibleEvents, eventGroup, eventScope, nowShownNote, outdatedMarker, presentEvent } from './changes.ts';
 import { groupStageBadge } from './work.ts';
 
 const DEFAULT = 'desktop/release';
@@ -24,7 +26,15 @@ export function gate3Clause(state: Gate3State): SafeHtml {
 export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVersion[]): SafeHtml {
   const d = presentSite(data);
   const version = (p: Platform, c: Channel) => d.channels.find((x) => x.platform === p && x.channel === c) ?? null;
-  const builds = PLATFORMS.flatMap((p) => CHANNELS.map((c) => ({ p, c, k: `${p}/${c}`, v: version(p, c) })));
+  const variants = d.desktopVariants ?? [];
+  const builds = [
+    ...PLATFORMS.flatMap((p) => CHANNELS.map((c) => ({ p, c, k: `${p}/${c}`, v: version(p, c), rows: d.capabilities }))),
+    ...variants.map(({ build, rows }) => ({
+      p: 'desktop' as const, c: build.channel, k: `desktop/${build.channel}@${build.version}`, v: build,
+      rows: presentSite({ ...d, capabilities: rows }).capabilities,
+    })),
+  ];
+  const mixed = (p: Platform, c: Channel) => p === 'desktop' && variants.some((v) => v.build.channel === c);
   const hidden = (k: string) => (k === DEFAULT ? '' : raw('hidden'));
   const groups = groupFeatures(d.capabilities);
   const issues = knownIssues(d);
@@ -33,25 +43,23 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
   const regressions = counts.regressions;
   const bugsHref = u('work/?state=open&kind=bug&relevance=direct');
   const recentNotes = notes.filter((v) => v.lines.some((l) => !l.removed)).slice(0, 4);
-  const recent = events.filter((e) => eventScope(e) === 'brave').slice(0, 6);
-  const stage = (id: string) => d.stages.find((s) => s.id === id)?.count ?? 0;
+  const recent = visibleEvents(events, d).filter((e) => eventScope(e) === 'brave').slice(0, 6);
+  const stage = (id: string) => d.groups.filter((g) => g.relevance !== 'context' && g.status.stage === id).length;
   const affected = d.upstream.advisories.filter((a) => a.affected === true).length;
-  const n = d.upstream.nextUpgrade;
   const gate3 = d.upstream.services?.gate3;
   const g3 = gate3 ? gate3Facts(gate3.zcashDisabled) : null;
-  const nu = n ? nu7Facts(n) : null;
 
   return html`
 <section class="hero" aria-labelledby="hero-h">
   <p class="eyebrow">Personal project · evidence-based · public sources only</p>
   <h1 id="hero-h">Zcash in Brave Wallet</h1>
-  <p class="lede">What works on your platform today, what is coming, known issues and what changed in each release. Every status links to the release note, code or service setting behind it.</p>
-  <a class="hero-search" href="${u('work/')}" data-search-open>${raw(SEARCH_ICON)}<span>Search features, issues, pull requests, release notes…</span><kbd>/</kbd></a>
+  <p class="lede">Choose your platform and channel to see what Brave has announced, what the code shows and what remains unverified.</p>
+  <a class="hero-search" href="${u('work/')}" data-search-open>${raw(SEARCH_ICON)}<span>Search features, issues, ZIPs, releases…</span><kbd>/</kbd></a>
 </section>
 
 <section class="status-block" id="matrix" aria-labelledby="status-h">
   <div class="picker">
-    <h2 id="status-h" class="vh">What works on each platform</h2>
+    <h2 id="status-h" class="vh">Feature evidence by platform</h2>
     <div class="seg" role="group" aria-label="Platform">
       ${PLATFORMS.map((p) => html`<button type="button" class="psel" data-platform="${p}" aria-pressed="${p === 'desktop' ? 'true' : 'false'}">${PLATFORM_LABEL[p]}</button>`)}
     </div>
@@ -60,12 +68,20 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
     </div>
   </div>
 
+  ${d.channels.filter((v) => v.platform === 'desktop' && mixed('desktop', v.channel)).map((v) => html`
+    <label class="f-field" data-target-picker="${v.channel}" ${hidden(`desktop/${v.channel}`)}>
+      <span>Desktop ${CHANNEL_LABEL[v.channel]} target · Mixed versions</span>
+      <select>
+        <option value="" data-version="${v.version}">Lowest listed version · ${v.version}</option>
+        ${desktopTargets(v).map((t) => html`<option value="${t.os}" data-version="${t.version}" data-variant="${t.version === v.version ? '' : t.version}">${t.label} · ${t.version}${t.carried ? ' (last known)' : ''}</option>`)}
+      </select>
+    </label>`)}
   ${builds.map((b) => {
-    const sum = buildSummary(d, b.p, b.c);
+    const sum = buildSummary({ ...d, capabilities: b.rows }, b.p, b.c);
     return html`<div class="build-head" data-k="${b.k}" ${hidden(b.k)}>
       <div class="bh-main">
         <p class="bh-title">${PLATFORM_LABEL[b.p]} <span class="bh-ch">${CHANNEL_LABEL[b.c]}</span> <span class="bh-v">${b.v ? b.v.version : 'version unknown'}</span></p>
-        <p class="bh-basis">${b.c === 'release' ? 'The version people get from the store or brave.com.' : 'Pre-release channel. Statuses come from the code in this exact build.'}</p>
+        <p class="bh-basis">${mixed(b.p, b.c) ? 'These statuses cover only the displayed version. Other desktop builds may differ.' : b.c === 'release' ? 'The version people get from the store or brave.com.' : 'Pre-release channel. Statuses come from the code in this exact build.'}</p>
         <p class="bh-src">Version: ${b.v ? b.v.basis : 'no current version pointer was available'}${b.v?.url ? html` · ${ext(b.v.url, 'source')}` : ''}</p>
       </div>
       <ul class="bh-counts" aria-label="Feature counts">
@@ -83,13 +99,13 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
           <div class="fcard-top">
             <div class="fcard-id"><h4 class="fcard-name"><a href="${featureHref(row.id)}">${name}</a></h4>${sub ? html`<p class="fcard-sub">${sub}</p>` : ''}${row.notes.length ? html`<p class="fcard-note" title="${row.notes.join(' ')}">${glyph('warn')}Caveat on the feature page</p>` : ''}</div>
             ${builds.map((b) => {
-              const cell = row.cells.find((x) => x.platform === b.p && x.channel === b.c)!;
+              const cell = b.rows.find((r) => r.id === row.id)!.cells.find((x) => x.platform === b.p && x.channel === b.c)!;
               return html`<span class="fcard-b" data-k="${b.k}" ${hidden(b.k)}>${statusBadge(cell.status, statusLabel(cell.status, b.c))}</span>`;
             })}
           </div>
           ${builds.map((b) => {
-            const cell = row.cells.find((x) => x.platform === b.p && x.channel === b.c)!;
-            const dec = decidingEvidence(cell, d.capabilities);
+            const cell = b.rows.find((r) => r.id === row.id)!.cells.find((x) => x.platform === b.p && x.channel === b.c)!;
+            const dec = decidingEvidence(cell, b.rows);
             const conflict = docConflict(cell);
             return html`<div class="fcard-v" data-k="${b.k}" ${hidden(b.k)}>
               <p class="fcard-why">${statusExplain(cell, true)}</p>
@@ -105,7 +121,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
   ${PLATFORMS.map((p) => {
     const next = comingNext(d, p);
     return html`<div class="coming" data-p="${p}" ${p === 'desktop' ? '' : raw('hidden')}>
-      <h3 class="fgroup-h">Ahead in ${PLATFORM_LABEL[p]} pre-release builds</h3>
+      <h3 class="fgroup-h">Ahead in ${PLATFORM_LABEL[p]} pre-release builds${p === 'desktop' && variants.length ? ' · lowest listed version per channel' : ''}</h3>
       ${next.length ? html`<ul class="coming-list">${next.map((x) => html`<li><a href="${featureHref(x.id)}">${splitName(x.name)[0]}</a><span>${statusBadge(x.release.status, `Release ${x.release.version ?? ''}: ${statusLabel(x.release.status, 'release')}`)}<span class="arrow" aria-hidden="true">→</span>${statusBadge(x.ahead.status, `${CHANNEL_LABEL[x.ahead.channel]} ${x.ahead.version ?? ''}: ${statusLabel(x.ahead.status, x.ahead.channel)}`)}</span></li>`)}</ul>
       <p class="fine">${comingNextNote(next)}</p>` : html`<p class="fine">No feature is further along in ${PLATFORM_LABEL[p]} Beta or Nightly than in Release.</p>`}
     </div>`;
@@ -141,7 +157,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
   <section class="panel" aria-labelledby="health-h">
     <div class="panel-head"><h2 id="health-h">Project at a glance</h2><a class="head-link" href="${u('work/')}">Work tracker</a></div>
     <ul class="kpis">
-      <li><a href="${u('work/')}"><span class="kpi-n">${counts.total}</span><span class="kpi-l">work items tracked</span></a></li>
+      <li><a href="${u('work/')}"><span class="kpi-n">${counts.total}</span><span class="kpi-l">work groups in the main view</span></a></li>
       <li><a href="${u('work/?state=open')}"><span class="kpi-n">${counts.open}</span><span class="kpi-l">open</span></a></li>
       <li><a href="${bugsHref}"><span class="kpi-n">${openBugs}</span><span class="kpi-l">open bugs${regressions ? html`, ${regressions} regression${regressions > 1 ? 's' : ''}` : ''}</span></a></li>
       <li><a href="${u('work/?stage=in-progress')}"><span class="kpi-n">${stage('in-progress')}</span><span class="kpi-l">with a pull request in progress</span></a></li>
@@ -154,7 +170,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
     <div class="panel-head"><h2 id="ready-h">Network &amp; service readiness</h2><a class="head-link" href="${u('upstream/')}">Upstream</a></div>
     <ul class="facts">
       ${g3 && gate3 ? html`<li>${glyph(g3.glyph)}<div><strong>${g3.headline}</strong><p>In Brave’s public swap backend repository (${ext(gate3.url, `gate3 @ ${gate3.commitSha.slice(0, 8)}`)}), ${gate3Clause(g3.state)}. The deployed service could differ, and deployment timing is not public. A server-side switch applies to every platform and version. Checked ${time(gate3.checkedAt, { rel: true })}.</p></div></li>` : ''}
-      ${n && nu ? html`<li>${glyph(nu.glyph)}<div><strong>${nu.headline}</strong><p>${ext(`https://zips.z.cash/zip-${n.zip}`, `ZIP ${Number(n.zip)}`)} is ${n.zipStatus ?? 'of unknown status'}; mainnet height: ${n.mainnetHeight ?? 'unknown'}. Upstream librustzcash ${nu.upstream}.</p></div></li>` : ''}
+      ${networkSummary(d.upstream)}
     </ul>
   </section>
 </div>

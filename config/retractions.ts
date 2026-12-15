@@ -1,7 +1,21 @@
 // Change events withdrawn because they were produced by a tracker defect or a tracker rule change,
 // not by a change in any source. Listed here (rather than deleted silently) so the correction is auditable.
 
+// These are corrections to the tracker. Affected IDs stay addressable through the public
+// corrections ledger even when a regenerated event would otherwise use the same ID.
+export const MELD_RETRACTIONS = [
+  '03e27c711869aaa2', 'd1f78c3ba068df37', 'c32d3ec00ddc762c',
+  '889ea449f41848af', '32021f4146d59cf8', '62f3546ee9f09335',
+  'd6ed0c04058514a3', '0feb6085d8a16ea9', 'c091aed2eb5e7344',
+] as const;
+export const IOS_DRAFT_RETRACTION = '1c31986d5206af33';
+
 export const RETRACTED_EVENTS: Record<string, string> = {
+  // 2026-12-14. Brave moved network filtering into its response parser. A literal-search miss
+  // on the old paths did not establish that support had been removed.
+  ...Object.fromEntries(MELD_RETRACTIONS.map((id) => [id, 'Meld filtering moved to the response parser. ZEC recognition was still present. Provider availability is unknown.'])),
+  [IOS_DRAFT_RETRACTION]: 'The iOS 1.95.104 draft was superseded by the final changelog. The Ironwood migration banner entry was retained.',
+
   // 2026-10-08 run 37795231929: new collectors / fixed source checks were diffed against the previous
   // run's output and reported as capability changes. The gate3 switch itself dates from brave/gate3#335 (2026-09-03).
   '0d35329ee997e12a': 'tracker change (gate3 collector added), not a source change',

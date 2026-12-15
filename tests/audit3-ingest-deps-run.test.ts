@@ -52,6 +52,11 @@ test('R3-CI-STALE: a source stale past the window stays partial with staleSince,
     const within = await run.runRefresh({ ...base, now: '2026-10-08T12:00:00Z', collectors: [stalePartial(1), ok] });
     assert.equal(within.outcome, 'partial');
     assert.equal(within.stale, undefined, 'nothing stale yet');
+    const waiting = readData(dir, 'status.json').sources.src;
+    assert.equal(waiting.retainedSince, '2026-10-08T08:00:00Z');
+    assert.equal(run.staleSinceOf(waiting, '2026-10-08T14:00:00Z'), null);
+    assert.equal(run.staleSinceOf(waiting, '2026-10-08T14:00:01Z'), waiting.retainedSince);
+
     assert.equal(run.refreshExitCode(within), 0);
 
     // Past the window: R-STATUS bookkeeping is unchanged (partial, staleSince) ...
@@ -81,6 +86,7 @@ test('R3-CI-STALE: a source stale past the window stays partial with staleSince,
     assert.equal(back.stale, undefined);
     assert.equal(run.refreshExitCode(back), 0);
     assert.equal(readData(dir, 'status.json').sources.src.staleSince, undefined);
+    assert.equal(readData(dir, 'status.json').sources.src.retainedSince, undefined);
   });
 });
 

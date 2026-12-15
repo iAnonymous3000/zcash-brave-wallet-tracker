@@ -38,6 +38,7 @@
 // age (staleSince, staleWhat) so a lasting master outage shows as a stale source.
 
 import { BRAVE_DEPS_KEY, BRAVE_LOCKFILE, BRAVE_NETWORK_FILE, BRAVE_ZCASH_CARGO, CRATES } from '../../../config/upstream.ts';
+import { expandBuildTargets } from '../../lib/desktop-targets.ts';
 import type { Channel } from '../../lib/types.ts';
 import { compareSemver, compareVersions, errorMessage } from '../../lib/util.ts';
 import type { Collector } from '../framework.ts';
@@ -55,8 +56,9 @@ export type LockSource = 'crates.io' | 'path' | 'other';
  * 4: `lock` holds the highest linked version (highest candidate when unresolved); a dependency
  * entry matching several packages leaves their reachability unknown (`ambiguous`) instead of
  * marking all of them linked; `lockPackages` records every package name in Cargo.lock.
+ * 5: resolve halo2_poseidon and zcash_spec under Orchard.
  */
-export const DEPS_RESOLVER = 4;
+export const DEPS_RESOLVER = 5;
 /** Package name of Brave's Zcash crate, used when BRAVE_ZCASH_CARGO cannot be read. */
 export const DEFAULT_ZCASH_ROOT = 'zcash';
 export const BRAVE_ZCASH_RPC_FILE = 'components/brave_wallet/browser/zcash/zcash_rpc.cc';
@@ -87,6 +89,8 @@ export interface DepResolution {
   method: 'graph' | 'lockfile';
   /** The Zcash crate the graph starts from, and where its name came from. */
   root: { name: string; version: string | null; from: 'cargo-toml' | 'default' } | null;
+  /** All packages reachable from the Zcash root, excluding the root itself. Omitted for incomplete graphs. */
+  reachablePackages?: string[];
   /** Every version of each monitored crate present in Cargo.lock. */
   candidates: Record<string, LockCandidate[]>;
   /**
@@ -1016,6 +1020,7 @@ export function resolveZcashDependencies(
     resolution: {
       method: rootPkg ? 'graph' : 'lockfile',
       root: rootPkg ? { name: rootPkg.name, version: rootPkg.version, from: root.from } : null,
+      ...(graphComplete ? { reachablePackages: [...new Set(packages.filter((p) => p !== rootPkg && reachable.has(pkgKey(p))).map((p) => p.name))].sort() } : {}),
       candidates,
       multiple,
       ambiguous,
@@ -1089,6 +1094,18 @@ export function parseForkPin(deps: string): BraveDepsSnapshot['forkPin'] {
   const re = new RegExp(`"${BRAVE_DEPS_KEY.replace(/[/.]/g, '\\$&')}"\\s*:\\s*"https://github\\.com/([\\w.-]+/[\\w.-]+?)(?:\\.git)?@([0-9a-f]{40})"\\s*,?\\s*(?:#\\s*(.+))?`);
   const m = deps.match(re);
   return m ? { repo: m[1], sha: m[2], comment: m[3]?.trim() ?? null } : null;
+}
+
+/** Split reviewed network_manager.cc URLs by role, including older snapshots.
+ * New hosts stay unclassified until reviewed against their use in Brave. */
+export function networkRoles(urls: string[]) {
+  const sync: string[] = [], explorers: string[] = [], unknown: string[] = [];
+  for (const url of urls) {
+    if (/^https:\/\/(?:zcash\.wallet\.brave\.com|testnet\.zec\.rocks)\/?$/.test(url)) sync.push(url);
+    else if (/^https:\/\/(?:3xpl\.com\/zcash\/transaction|blockexplorer\.one\/zcash\/testnet\/tx)\/?$/.test(url)) explorers.push(url);
+    else unknown.push(url);
+  }
+  return { sync, explorers, unknown };
 }
 
 export function parseZcashEndpoints(src: string): string[] {
@@ -1247,7 +1264,7 @@ export const braveDeps: Collector<DepsData> = {
       if (!tag) return;
       wanted.set(tag, [...(wanted.get(tag) ?? []), who]);
     };
-    for (const c of ctx.get<BraveVersionsData>('brave-versions')?.data.current ?? []) add(c.tag, `${c.platform}/${c.channel}`);
+    for (const c of expandBuildTargets(ctx.get<BraveVersionsData>('brave-versions')?.data.current ?? [])) add(c.tag, `${c.platform}/${c.channel}`);
     for (const l of ctx.get<ReleasesData>('brave-releases')?.data.latest ?? []) add(l.tag, `github/${l.channel as Channel}`);
     const refs: [string, string, string[]][] = [...wanted].map(([t, w]) => [t, t, w] as [string, string, string[]]);
 

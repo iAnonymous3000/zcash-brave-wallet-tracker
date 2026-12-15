@@ -170,6 +170,9 @@ class FakeDetails extends El {}
 
 class FakeWindow extends Listeners {
   [k: string]: any;
+  scheduled: (() => void) | null = null;
+  setTimeout(fn: () => void): number { this.scheduled = fn; return 1; }
+  clearTimeout(): void { this.scheduled = null; }
   fire(type: string): void { for (const f of this.listeners[type] ?? []) f.call(this, new FakeEvent(type)); }
 }
 
@@ -231,7 +234,7 @@ const tick = () => new Promise((r) => setImmediate(r));
 
 interface Booted { doc: FakeDoc; win: FakeWindow; loc: FakeLocation; dlg: El; q: El; list: El; errors: unknown[][]; error: unknown; fetches: () => number }
 
-async function boot(opts: { url?: string; page?: string; fetcher?: (call: number) => Promise<any>; setup?: (doc: FakeDoc) => void } = {}): Promise<Booted> {
+async function boot(opts: { url?: string; page?: string; prefs?: Record<string, string>; fetcher?: (call: number) => Promise<any>; setup?: (doc: FakeDoc) => void } = {}): Promise<Booted> {
   const code = await bundled;
   const win = new FakeWindow();
   const loc = new FakeLocation(opts.url ?? 'https://example.test/tracker/releases/');
@@ -250,7 +253,7 @@ async function boot(opts: { url?: string; page?: string; fetcher?: (call: number
   const errors: unknown[][] = [];
   let calls = 0;
   const fetcher = opts.fetcher ?? (async () => ({ ok: true, json: async () => [] }));
-  const store = { getItem: () => null, setItem: () => {} };
+  const store = { getItem: (key: string) => opts.prefs?.[key] ?? null, setItem: () => {} };
   const ctx = {
     document: doc, window: win, location: loc, localStorage: store, sessionStorage: store, history: { replaceState: (_s: unknown, _t: string, u: URL | string) => loc.set(String(u)) },
     HTMLElement: El, Element: El, HTMLDetailsElement: FakeDetails, HTMLInputElement: El, HTMLAnchorElement: El, Node: El, Event: FakeEvent,
@@ -267,6 +270,53 @@ async function boot(opts: { url?: string; page?: string; fetcher?: (call: number
 }
 
 const links = (b: Booted) => b.list.querySelectorAll('a');
+
+test('dependency table follows the selected target, validates stored tags and supports explicit comparisons', async () => {
+  const setup = (doc: FakeDoc) => {
+    const control = doc.createElement('div');
+    control.className = 'deps-build';
+    control.hidden = true;
+    const table = doc.createElement('table');
+    table.className = 'deps';
+    const select = doc.createElement('select');
+    select.id = 'dependency-build';
+    const choices = [['master', '', ''], ['v1', 'desktop/release', 'release/macos-arm64'], ['v2', 'desktop/beta ios/release', 'beta/windows-x86'], ['v3', '', 'beta/macos-arm64'], ['v4', '', 'beta/linux-arm64'], ['', '', '']];
+    for (const [value, platforms, targets] of choices) {
+      const option = doc.createElement('option');
+      option.value = value;
+      option.dataset.platforms = platforms;
+      option.dataset.targets = targets;
+      select.append(option);
+      if (!value || value === 'v4') continue;
+      const cell = doc.createElement('td');
+      cell.dataset.buildTag = value;
+      table.append(cell);
+    }
+    Object.assign(select, { options: select.children });
+    const warning = doc.createElement('span');
+    warning.id = 'dependency-unavailable';
+    control.append(select, warning);
+    doc.body.append(control, table);
+  };
+  const url = 'https://example.test/tracker/upstream/';
+  const visible = (b: Booted) => b.doc.querySelectorAll('[data-build-tag]').filter(el => !el.hidden).map(el => el.dataset.buildTag);
+  const desktop = { 'zbt-platform': 'desktop', 'zbt-channel': 'beta', 'zbt-target': 'macos-arm64' };
+  const b = await boot({ setup, url, prefs: desktop });
+  assert.deepEqual(b.errors, []);
+  assert.equal(b.doc.querySelector('.deps-build')?.hidden, false);
+  assert.deepEqual(visible(b), ['v3']);
+  const select = b.doc.querySelector('#dependency-build')!;
+  select.value = '';
+  select.dispatchEvent(new FakeEvent('change'));
+  assert.equal(b.loc.search, '?build=all');
+  assert.deepEqual(visible(b), ['master', 'v1', 'v2', 'v3']);
+  assert.deepEqual(visible(await boot({ setup, url, prefs: { ...desktop, 'zbt-target': 'retired' } })), ['v2']);
+  assert.deepEqual(visible(await boot({ setup, url, prefs: { 'zbt-platform': 'ios', 'zbt-target': 'macos-arm64' } })), ['v2']);
+  const pending = await boot({ setup, url, prefs: { ...desktop, 'zbt-target': 'linux-arm64' } });
+  assert.deepEqual(visible(pending), []);
+  assert.equal(pending.doc.querySelector('#dependency-unavailable')!.hidden, false);
+  assert.deepEqual(visible(await boot({ setup, url: url + '?build=master', prefs: desktop })), ['master']);
+});
 const activeIndex = (b: Booted) => links(b).findIndex((l) => l.classList.contains('is-active'));
 const key = (b: Booted, k: string) => b.q.dispatchEvent(new FakeEvent('keydown', { key: k }));
 const ok = (entries: unknown) => async () => ({ ok: true, json: async () => entries });
@@ -575,7 +625,7 @@ test('UI-C7/C8: same-page detection and filter reconciliation helpers', async ()
 });
 
 // ---------------------------------------------------------------------------
-// UI-C4: server-side switch and NU7 wording keep unknown as unknown
+// UI-C4: server-side switch and network wording keep unknown as unknown
 // ---------------------------------------------------------------------------
 
 function withGate3(disabled: boolean | null): SiteData {
@@ -635,29 +685,25 @@ test('UI-C4: Upstream and server-side work pages never turn an unknown gate3 swi
   assert.match(detailPage(g, withPr(withGate3(false)), { [id]: pr }, [], []).value, /does not include <code>Chain\.ZCASH<\/code>/);
 });
 
-test('UI-C4: unknown NU7 readiness and status read as unknown, with a glyph distinct from a known gap', async () => {
+test('UI-C4: reviewed network records replace legacy nextUpgrade on both pages and preserve unverified evidence', async () => {
   const { homePage } = await import('../src/site/pages/home.ts');
   const { upstreamPage } = await import('../src/site/pages/other.ts');
-  const { nu7Facts } = await import('../src/site/view.ts');
-  const nu7 = (braveHasBranchId: boolean | null) => {
-    const d = structuredClone(site);
-    d.upstream.nextUpgrade = { name: 'NU7', zip: '0259', zipStatus: null, testnetHeight: null, mainnetHeight: null, branchId: '0x77190AD9', braveForkSha: null, braveHasBranchId, braveGatedUnstable: null, braveUrl: null, upstreamHasBranchId: null, upstreamUrl: 'https://github.com/zcash/librustzcash', checkedAt: '2026-10-08T00:00:00Z' };
-    return d;
-  };
-  const item = (d: SiteData) => homePage(d, [], []).value.match(/<li><svg class="g g-([\w-]+)"[^>]*><use[^>]*\/><\/svg><div><strong>(NU7 network upgrade:[^<]*)<\/strong><p>([\s\S]*?)<\/p>/)!;
-  const unknown = item(nu7(null));
-  const lacks = item(nu7(false));
-  assert.equal(unknown[1], 'not-verified');
-  assert.equal(lacks[1], 'warn');
-  assert.match(unknown[2], /unknown/);
-  assert.match(unknown[3], /of unknown status; mainnet height: unknown\. Upstream librustzcash is unknown/);
-  const up = upstreamPage(nu7(null)).value;
-  const facet = up.slice(up.indexOf('id="nu7-h"'), up.indexOf('</section>', up.indexOf('id="nu7-h"')));
-  assert.match(facet, /status unknown/);
-  assert.match(facet, /Testnet activation: <span class="mono">unknown<\/span>/);
-  assert.match(facet, /unknown whether its pinned librustzcash fork defines/);
-  assert.match(facet, /unknown whether it defines it/);
-  assert.equal(nu7Facts({ name: 'NU7', braveHasBranchId: true, upstreamHasBranchId: true }).glyph, 'available');
+  const { networkUpgrades } = await import('../src/lib/network-upgrades.ts');
+  const d = structuredClone(site);
+  const page = () => upstreamPage(d).value;
+  const overview = () => homePage(d, [], []).value;
+  assert.match(overview(), /NU7 settled on mainnet/);
+  assert.match(overview(), /NU8 mainnet scheduled · 3,685,000/);
+  assert.match(page(), /Testnet<\/strong> · activated · 4,726,000/);
+  assert.doesNotMatch(page() + overview(), /Next network upgrade: NU7|Brave’s Zcash library lacks/);
+  d.upstream.upgrades = networkUpgrades(d.upstream);
+  d.upstream.upgrades.find(r => r.name === 'NU8')!.retained = true;
+  assert.match(overview(), /Next mainnet upgrade unverified/);
+  assert.match(page(), /Last known evidence only/);
+  assert.match(page(), /have not verified v7 creation/);
+  d.upstream.upgrades = [];
+  assert.match(overview(), /Mainnet settlement unverified/);
+  assert.doesNotMatch(overview(), /NU7 settled|NU8 mainnet scheduled/);
 });
 
 // ---------------------------------------------------------------------------
@@ -1254,4 +1300,53 @@ test('R3-SITE-STALE-HEADER (repair 2): the client updates the pill’s short vis
   assert.equal(b.doc.querySelector('.fresh-short')!.textContent, ' · 1 failing · 1 stale', 'the visible short counts follow the client’s count');
   assert.equal(b.doc.querySelector('.fresh-stale')!.textContent, ' · 1 source stale', 'the full wording too');
   assert.equal((pill as unknown as { title: string }).title, '1 source failing · 1 source stale');
+});
+
+test('an open tab expires on the clock, restoration or focus without an upstream request', async () => {
+  const { nextAgeCheck } = await import('../src/site/client/logic.ts');
+  const now = Date.now();
+  const stamp = (ms: number) => new Date(now - ms).toISOString();
+  assert.equal(nextAgeCheck(now, 360, [stamp(6 * 3_600_000 - 10)]), 11);
+  assert.equal(nextAgeCheck(now, 360, [stamp(10), stamp(6 * 3_600_000)]), 1);
+  assert.equal(nextAgeCheck(now, 360, ['invalid', stamp(7 * 3_600_000)]), 60_000);
+  const b = await boot({
+    page: 'home',
+    setup: (doc) => {
+      const pill = doc.createElement('a');
+      pill.className = 'fresh';
+      pill.dataset.generated = stamp(4 * 3_600_000);
+      pill.dataset.staleAfter = '360';
+      const banner = doc.createElement('div');
+      banner.className = 'stale-banner';
+      const text = doc.createElement('span');
+      text.className = 'stale-text';
+      const item = doc.createElement('li');
+      item.className = 'is-new';
+      const tag = doc.createElement('span');
+      tag.className = 'new-tag';
+      const count = doc.createElement('span');
+      count.className = 'new-count';
+      doc.body.append(pill, banner, text, item, tag, count);
+    },
+  });
+  const pill = b.doc.querySelector('.fresh')!;
+  const banner = b.doc.querySelector('.stale-banner')!;
+  assert.equal(banner.hidden, true);
+  for (const trigger of ['scheduled', 'focus', 'pageshow'] as const) {
+    pill.dataset.generated = stamp(8 * 3_600_000);
+    if (trigger === 'scheduled') b.win.scheduled!();
+    else b.win.fire(trigger);
+    assert.ok(pill.classList.contains('is-stale'));
+    assert.equal(banner.hidden, false);
+    assert.match(b.doc.querySelector('.stale-text')!.textContent, /over 6 hours old/);
+    assert.equal(b.doc.querySelector('.new-tag')!.hidden, true);
+    assert.equal(b.doc.querySelector('.new-count')!.hidden, true);
+    assert.equal(b.doc.querySelector('.is-new'), null);
+    pill.dataset.generated = stamp(3_600_000);
+    b.win.fire('pageshow');
+    assert.ok(!pill.classList.contains('is-stale'));
+    assert.equal(banner.hidden, true);
+  }
+  assert.equal(b.fetches(), 0);
+  assert.deepEqual(b.errors, []);
 });

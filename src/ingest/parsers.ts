@@ -225,7 +225,7 @@ function releaseHeadingVersion(text: string, refs: Map<string, LinkDef>, now: nu
 
 // --- Block structure ----------------------------------------------------------------------------------------------
 //
-// markdown-it 15.0.2 builds the structure, with the block rules where it departs from CommonMark or GFM replaced, so
+// markdown-it 15.0.3 builds the structure, with the block rules where it departs from CommonMark or GFM replaced, so
 // that it reads these texts as GitHub (cmark-gfm) and micromark with its GFM table extension do, in linear time:
 // - tableRule, tableHeaderRule: GFM tables as GitHub reads them (markdown-it's own rule needs a "|" in the header row,
 //   takes "---" as a delimiter row, lets an HTML line continue a table and lets a list item take a header row);
@@ -1535,7 +1535,7 @@ export function preprocess(src: string, platform: Platform): string {
  * Newlines and offsets are preserved. Runtime-name strings remain available in `code`, while
  * directives and declaration starts must occur in `syntax`, outside any comment or literal.
  */
-function cppLexicalViews(src: string): { code: string; syntax: string } {
+export function cppLexicalViews(src: string): { code: string; syntax: string } {
   const code = src.split('');
   const syntax = src.split('');
   const blank = (from: number, to: number, comment: boolean) => {

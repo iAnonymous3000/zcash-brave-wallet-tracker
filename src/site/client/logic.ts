@@ -109,27 +109,58 @@ export interface SearchEntry {
   s: string;
   u: string;
   x: string;
+  /** Canonical identifiers, e.g. a ZIP number or a GitHub repo and issue number. */
+  keys?: string[];
+  /** Linked context is available by exact ID without crowding topical queries. */
+  exactOnly?: boolean;
 }
 
-/** JSON entries must have every text field the search renderer and matcher read. */
 export function isSearchEntry(value: unknown): value is SearchEntry {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const entry = value as Record<string, unknown>;
-  return ['k', 't', 's', 'u', 'x'].every((key) => typeof entry[key] === 'string');
+  return ['k', 't', 's', 'u', 'x'].every((key) => typeof entry[key] === 'string')
+    && (entry.keys === undefined || (Array.isArray(entry.keys) && entry.keys.every((k) => typeof k === 'string')))
+    && (entry.exactOnly === undefined || typeof entry.exactOnly === 'boolean');
 }
 
-const KIND_ORDER: Record<string, number> = { Feature: 0, Page: 1, Work: 2, 'Release note': 3, Community: 4 };
+/** Normalise ZIP-0259, ZIP259, NU-8, and GitHub references pasted with the Brave owner. */
+export function searchKey(value: string): string {
+  return value.trim().toLowerCase()
+    .replace(/^https?:\/\/github\.com\/brave\/([\w-]+)\/(?:pull|issues)\/(\d+)\/?(?:[#?].*)?$/, '$1#$2')
+    .replace(/^brave\//, '')
+    .replace(/\b(zip|nu)[\s-]*(\d+)\b/g, (_, kind: string, number: string) => kind + number.replace(/^0+(?=\d)/, ''))
+    .replace(/\s+/g, ' ').replace(/ ?# ?/g, '#')
+    .replace(/^#(?=\d+$)/, '');
+}
 
-/** Entries matching every term, features and pages first, title matches before body matches. */
+const KIND_ORDER: Record<string, number> = { Feature: 0, Upgrade: 1, ZIP: 2, Page: 3, Work: 4, 'Release note': 5, Server: 6, Dependency: 7, Advisory: 8, Community: 9 };
+
+/** A direct identifier always wins. Give other kinds space before filling the list with more of the same kind. */
 export function rankSearch<T extends SearchEntry>(entries: T[], query: string, limit = 40): T[] {
-  const terms = tokens(query);
-  if (!terms.length) return [];
-  return entries
-    .filter((e) => terms.every((t) => e.x.includes(t)))
-    .map((e, i) => ({ e, i, score: (KIND_ORDER[e.k] ?? 9) * 10 + (terms.every((t) => e.t.toLowerCase().includes(t)) ? 0 : 5) }))
-    .sort((a, b) => a.score - b.score || a.i - b.i)
-    .slice(0, limit)
-    .map((x) => x.e);
+  const key = searchKey(query);
+  const terms = tokens(key);
+  if (!terms.length || limit < 1) return [];
+  const exact: T[] = [];
+  const buckets = new Map<string, { titles: T[]; body: T[] }>();
+  for (const e of entries) {
+    if (e.keys?.includes(key)) { exact.push(e); continue; }
+    if (e.exactOnly || !terms.every((term) => e.x.includes(term))) continue;
+    const bucket = buckets.get(e.k) ?? { titles: [], body: [] };
+    const title = e.t.toLowerCase();
+    if (terms.every((term) => title.includes(term))) bucket.titles.push(e);
+    else bucket.body.push(e);
+    buckets.set(e.k, bucket);
+  }
+  const ranked = exact.slice(0, limit);
+  const groups = [...buckets].sort(([a], [b]) => (KIND_ORDER[a] ?? 10) - (KIND_ORDER[b] ?? 10))
+    .map(([, entry]) => entry.titles.concat(entry.body));
+  // Keep related pairs together (e.g. Ironwood and migration), then rotate across result types.
+  for (let offset = 0; ranked.length < limit && groups.some((g) => g.length > offset); offset += 2) {
+    for (const group of groups) {
+      for (let i = offset; i < offset + 2 && i < group.length && ranked.length < limit; i++) ranked.push(group[i]);
+    }
+  }
+  return ranked;
 }
 
 /** Only same-site paths and https links are ever used as search result targets. */
@@ -178,6 +209,16 @@ export interface SourceFreshness {
   lastCompleteAt?: string | null;
   lastPartialAt?: string | null;
   staleSince?: string | null;
+}
+
+/** Wake as the snapshot or a retained input crosses the strict age threshold. No network request. */
+export function nextAgeCheck(now: number, windowMinutes: number, dates: (string | undefined)[]): number {
+  let delay = 60_000;
+  for (const iso of dates) {
+    const until = Date.parse(iso ?? '') + windowMinutes * 60_000 - now;
+    if (until >= 0) delay = Math.min(delay, until + 1);
+  }
+  return delay;
 }
 
 /** Plain relative age of an ISO time at `now` (ms), e.g. "9 h ago"; "unknown" when either time is invalid. */

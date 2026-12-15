@@ -1,3 +1,4 @@
+import { desktopTargets, expandBuildTargets } from '../../lib/desktop-targets.ts';
 import type { SiteData } from '../../derive/index.ts';
 import { pendingNotesIssue } from '../../ingest/sources/changelogs.ts';
 import { ext, html, itemHref, raw, shortRef, u } from '../components.ts';
@@ -6,7 +7,8 @@ import { CHANNELS, CHANNEL_LABEL, PLATFORMS, PLATFORM_LABEL, type ReleaseVersion
 
 export function releasesPage(d: SiteData, notes: ReleaseVersion[], files: { file: string; platform: string; commitSha: string; commitDate?: string | null }[]): SafeHtml {
   const groupFor = (id: string) => d.groups.find((g) => g.lead === id || g.members.issues.includes(id) || g.members.duplicates.includes(id));
-  const current = (p: string, v: string) => CHANNELS.filter((c) => d.channels.some((x) => x.platform === p && x.channel === c && x.version === v));
+  const published = expandBuildTargets(d.channels);
+  const current = (p: string, v: string) => CHANNELS.filter((c) => published.some((x) => x.platform === p && x.channel === c && x.version === v));
   return html`
 <div class="page-head">
   <h1>Releases</h1>
@@ -20,6 +22,11 @@ export function releasesPage(d: SiteData, notes: ReleaseVersion[], files: { file
       <h3>${PLATFORM_LABEL[p]}</h3>
       <ul>${CHANNELS.map((c) => {
         const v = d.channels.find((x) => x.platform === p && x.channel === c);
+        const targets = v ? desktopTargets(v) : [];
+        if (new Set(targets.map((t) => t.version)).size > 1) return html`<li>
+          <p class="pc-head"><span class="pc-ch">${CHANNEL_LABEL[c]}</span><strong>Mixed versions</strong></p>
+          ${targets.map((t) => html`<p class="pc-why">${ext(t.url, t.label)} · ${t.version}${t.carried ? ' (last known)' : ''}</p>`)}
+        </li>`;
         return html`<li><p class="pc-head"><span class="pc-ch">${CHANNEL_LABEL[c]}</span><span class="mono strong">${v?.version ?? 'unknown'}</span></p><p class="pc-why">${v ? html`${v.basis}${v.url ? html` · ${ext(v.url, 'source')}` : ''}` : 'No current version pointer was available.'}</p></li>`;
       })}</ul>
     </div>`)}
@@ -47,6 +54,7 @@ export function releasesPage(d: SiteData, notes: ReleaseVersion[], files: { file
         return html`<li class="${l.removed ? 'is-removed' : ''}">
           <span class="rv-text">${l.scope === 'wallet-context' ? html`<span class="tag">Wallet context</span> ` : ''}${l.text}</span>
           <span class="rv-links">${gs.map((g) => html`<a href="${itemHref(g!.id)}">${shortRef(g!.lead)}</a> · `)}${ext(l.permalink, l.draft ? 'release-notes issue' : 'changelog line')}${l.removed ? html` · <span class="warn-text">removed upstream since capture</span>` : ''}</span>
+          ${l.earlier?.length ? html`<details><summary>Earlier evidence</summary><ul>${l.earlier.map((p) => html`<li>${ext(p.permalink, { promotion: 'Promoted from release-notes issue', extraction: 'Earlier extraction of the same line', replacement: 'Earlier wording for this issue', duplicate: 'Other source' }[p.reason])} · ${p.text}</li>`)}</ul></details>` : ''}
         </li>`;
       })}</ul>
     </li>`;

@@ -2,22 +2,11 @@
 // adds relative times, staleness checks computed at view time, selectors and filters.
 // It never inserts fetched text as HTML (no innerHTML). Pure logic lives in ./logic.ts.
 
-import { createIndexLoader, filterForTarget, freshCountsTitle, freshShortText, hashId, isSearchEntry, keptDataStale, nextIndex, rankSearch, runIsolated, safeHref, samePageFragment, sourceAgeLine, staleCountText, tokens, type SearchEntry } from './logic.ts';
+import { setupActivity } from './activity.ts';
+import { agoText, createIndexLoader, nextAgeCheck, filterForTarget, freshCountsTitle, freshShortText, hashId, isSearchEntry, keptDataStale, nextIndex, rankSearch, runIsolated, safeHref, samePageFragment, sourceAgeLine, staleCountText, tokens, type SearchEntry } from './logic.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null;
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll(sel)) as T[];
-
-function ago(iso: string): { text: string; minutes: number } {
-  const ms = Date.now() - Date.parse(iso);
-  const minutes = Math.round(ms / 60000);
-  if (!Number.isFinite(minutes)) return { text: 'unknown', minutes: NaN };
-  if (minutes < 1) return { text: 'just now', minutes };
-  if (minutes < 60) return { text: `${minutes} min ago`, minutes };
-  const h = Math.round(minutes / 60);
-  if (h < 48) return { text: `${h} h ago`, minutes };
-  const d = Math.round(h / 24);
-  return { text: `${d} days ago`, minutes };
-}
 
 function store(key: string, value?: string): string | null {
   try {
@@ -30,13 +19,13 @@ function store(key: string, value?: string): string | null {
 }
 
 function relTimes(): void {
+  const now = Date.now();
   for (const t of $$<HTMLTimeElement>('time[data-rel]')) {
     const iso = t.getAttribute('datetime');
     if (!iso) continue;
-    const a = ago(iso);
-    const local = new Date(iso).toLocaleString();
-    t.textContent = a.text;
-    t.title = `${local} (${iso})`;
+    const text = agoText(iso, now);
+    if (t.textContent !== text) t.textContent = text;
+    if (t.title === iso) t.title = `${new Date(iso).toLocaleString()} (${iso})`;
   }
 }
 
@@ -46,17 +35,18 @@ function freshness(): void {
   const gen = el.dataset.generated ?? '';
   const staleAfter = Number(el.dataset.staleAfter ?? '360');
   const failing = Number(el.dataset.failing ?? '0');
-  const a = ago(gen);
   const now = Date.now();
-  if (failing > 0) el.classList.add('has-failing');
-  if (!Number.isFinite(a.minutes) || a.minutes > staleAfter) {
-    el.classList.add('is-stale');
-    const banner = $('.stale-banner');
-    const text = $('.stale-text');
-    if (banner && text) {
-      text.textContent = `The last refresh finished ${a.text}; refreshes normally run every few hours, so newer upstream changes may be missing.`;
-      banner.hidden = false;
-    }
+  const expired = keptDataStale({ staleSince: gen }, now, staleAfter) || !gen;
+  el.classList.toggle('has-failing', failing > 0);
+  el.classList.toggle('is-stale', expired);
+  const banner = $('.stale-banner');
+  const text = $('.stale-text');
+  if (banner) banner.hidden = !expired;
+  if (text && expired) {
+    const note = Number.isFinite(Date.parse(gen))
+      ? `This snapshot is over ${staleAfter / 60} hours old. Newer changes may be missing.`
+      : 'The age of this snapshot is unknown. Newer changes may be missing.';
+    if (text.textContent !== note) text.textContent = note;
   }
   // Sources whose kept data is stale: the same rule as the header rendered at build time (staleSources),
   // re-checked with this clock, so the pill, the banner and the Sources page agree.
@@ -80,6 +70,11 @@ function freshness(): void {
     const banner = $('.source-stale-banner');
     if (banner) banner.hidden = stale === 0;
   }
+  if (expired || failing || el.classList.contains('has-stale') || $('.run-failed-banner')) {
+    for (const item of $$('.is-new')) item.classList.remove('is-new');
+    for (const item of $$('.new-tag')) item.hidden = true;
+    for (const count of $$('.new-count')) count.hidden = true;
+  }
   // Per-source ages on the Sources page.
   for (const row of $$('.src')) {
     const age = $('.src-age', row);
@@ -87,7 +82,62 @@ function freshness(): void {
     const r = sourceAgeLine({ lastOutcome: row.dataset.outcome ?? null, lastSuccessAt: row.dataset.lastSuccess || null, lastCompleteAt: age.dataset.lastComplete === undefined ? undefined : age.dataset.lastComplete || null, staleSince: age.dataset.staleSince || null }, now, staleAfter);
     age.textContent = r.text;
     row.classList.toggle('is-stale', r.stale);
+    const state = $('.src-state', row);
+    if (state && row.dataset.outcome === 'ok') state.textContent = r.stale ? 'Last check OK' : 'OK';
   }
+}
+
+/** Age the loaded snapshot locally. Background tabs resume on visibility/focus or a BFCache restore. */
+function watchFreshness(): void {
+  const header = $('.fresh');
+  if (!header) return;
+  let timer: number | undefined;
+  const check = () => {
+    if (timer !== undefined) window.clearTimeout(timer);
+    if (document.hidden) return;
+    relTimes();
+    freshness();
+    const dates = [header.dataset.generated, ...$$('.stale-sources li').map((s) => s.dataset.staleSince), ...$$('.src').map((s) => s.dataset.lastSuccess)];
+    timer = window.setTimeout(check, nextAgeCheck(Date.now(), Number(header.dataset.staleAfter ?? '360'), dates));
+  };
+  window.addEventListener('focus', check);
+  window.addEventListener('pageshow', check);
+  document.addEventListener('visibilitychange', check);
+  check();
+}
+
+/** Keep every checked tag in the HTML. Focus the version table on one selection when scripted. */
+function dependencyColumns(): void {
+  const select = $<HTMLSelectElement>('#dependency-build');
+  const table = $('table.deps');
+  const control = $('.deps-build');
+  if (!select || !table || !control) return;
+  const platform = store('zbt-platform') ?? 'desktop';
+  const channel = store('zbt-channel') ?? 'release';
+  const opts = Array.from(select.options);
+  const requested = new URLSearchParams(location.search).get('build');
+  const target = platform === 'desktop' ? store('zbt-target') : null;
+  const match = opts.find((o) => requested && o.value === (requested === 'all' ? '' : requested))
+    ?? opts.find((o) => target && o.dataset.targets?.split(' ').includes(`${channel}/${target}`))
+    ?? opts.find((o) => o.dataset.platforms?.split(' ').includes(`${platform}/${channel}`))
+    ?? opts.find((o) => o.value === 'master');
+  if (match) select.value = match.value;
+  const cells = $$('[data-build-tag]', table);
+  const unavailable = $('#dependency-unavailable');
+  const apply = () => {
+    const tag = select.value;
+    for (const cell of cells) cell.hidden = !!tag && cell.dataset.buildTag !== tag;
+    if (unavailable) unavailable.hidden = !tag || cells.some((cell) => cell.dataset.buildTag === tag);
+    table.classList.toggle('is-focused', !!tag);
+  };
+  select.addEventListener('change', () => {
+    apply();
+    const url = new URL(location.href);
+    url.searchParams.set('build', select.value || 'all');
+    history.replaceState(null, '', url);
+  });
+  apply();
+  control.hidden = false;
 }
 
 // ---------------------------------------------------------------------------
@@ -106,8 +156,23 @@ function capabilitySelector(): void {
   if (!ps.includes(p)) p = 'desktop';
   if (!cs.includes(c)) c = 'release';
 
+  const pickers = $$<HTMLLabelElement>('[data-target-picker]');
+  const requested = params.get('target') ?? store('zbt-target') ?? '';
+  let target = $$<HTMLOptionElement>('[data-target-picker] option').some((o) => o.value === requested) ? requested : '';
   const apply = (persist: boolean) => {
-    const k = `${p}/${c}`;
+    let selected: HTMLOptionElement | undefined;
+    for (const picker of pickers) {
+      picker.hidden = p !== 'desktop' || picker.dataset.targetPicker !== c;
+      if (picker.hidden) continue;
+      const select = $<HTMLSelectElement>('select', picker)!;
+      selected = Array.from(select.options).find((o) => o.value === target) ?? select.options[0];
+      select.value = selected.value;
+    }
+    const variant = selected?.dataset.variant;
+    const k = `${p}/${c}${variant ? '@' + variant : ''}`;
+    for (const a of $$<HTMLAnchorElement>('.fcard-name a')) {
+      a.hash = `build-${p}-${c}${variant ? '-' + variant.replaceAll('.', '-') : ''}`;
+    }
     for (const b of pBtns) b.setAttribute('aria-pressed', String(b.dataset.platform === p));
     for (const b of cBtns) b.setAttribute('aria-pressed', String(b.dataset.channel === c));
     for (const el of $$('.status-block [data-k]')) el.hidden = el.dataset.k !== k;
@@ -115,11 +180,18 @@ function capabilitySelector(): void {
     if (!persist) return;
     store('zbt-platform', p);
     store('zbt-channel', c);
+    store('zbt-target', target);
     const url = new URL(location.href);
     url.searchParams.set('platform', p);
     url.searchParams.set('channel', c);
+    if (selected?.value) url.searchParams.set('target', selected.value);
+    else url.searchParams.delete('target');
     history.replaceState(null, '', url);
   };
+  for (const picker of pickers) {
+    const select = $<HTMLSelectElement>('select', picker)!;
+    select.addEventListener('change', () => { target = select.value; apply(true); });
+  }
   for (const b of pBtns) b.addEventListener('click', () => { p = b.dataset.platform ?? 'desktop'; apply(true); });
   for (const b of cBtns) b.addEventListener('click', () => { c = b.dataset.channel ?? 'release'; apply(true); });
   apply(false);
@@ -178,6 +250,8 @@ function search(): void {
   const q = $<HTMLInputElement>('#sd-q');
   const list = $<HTMLUListElement>('#sd-results');
   const status = $('#sd-status');
+  const total = $('#sd-total');
+  const batchSize = 40;
   if (!dlg || !q || !list || typeof dlg.showModal !== 'function') return;
   let active = -1;
   const loader = createIndexLoader<SearchEntry>(async () => {
@@ -196,8 +270,13 @@ function search(): void {
     list.append(li);
     return li;
   };
-  const render = () => {
+  const render = (limit = batchSize) => {
     list.replaceChildren();
+    list.scrollTop = 0;
+    if (total) {
+      total.hidden = true;
+      total.replaceChildren();
+    }
     active = -1;
     announce('');
     if (loader.state === 'failed') {
@@ -218,7 +297,8 @@ function search(): void {
       announce('Loading the search index.');
       return;
     }
-    const hits = rankSearch(loader.entries, q.value);
+    const ranked = rankSearch(loader.entries, q.value, loader.entries.length).filter((e) => safeHref(e.u));
+    const hits = ranked.slice(0, limit);
     if (!hits.length) {
       note(`Nothing matches “${q.value.trim()}”. Try an issue number or a shorter word.`);
       announce(`No results for “${q.value.trim()}”.`);
@@ -249,8 +329,31 @@ function search(): void {
       li.append(a);
       list.append(li);
     }
-    const count = $$<HTMLAnchorElement>('a', list).length;
-    announce(`${count} result${count === 1 ? '' : 's'} for “${q.value.trim()}”. Use the Up and Down arrow keys to choose a result and Enter to open it.`);
+    const links = $$<HTMLAnchorElement>('a', list);
+    const count = links.length;
+    const truncated = count < ranked.length;
+    if (truncated) {
+      if (total) {
+        total.hidden = false;
+        total.textContent = `Showing ${count} of ${ranked.length} results`;
+        if (ranked.some((e) => e.k === 'Work')) {
+          const work = document.createElement('a');
+          work.href = `${document.body.dataset.base ?? '/'}work/?${new URLSearchParams({ q: q.value.trim() })}`;
+          work.textContent = 'Search Work';
+          total.append(work);
+        }
+      }
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.textContent = `Show ${Math.min(batchSize, ranked.length - count)} more results`;
+      more.addEventListener('click', () => render(limit + batchSize));
+      const li = document.createElement('li');
+      li.className = 'sd-more';
+      li.append(more);
+      list.append(li);
+    }
+    if (limit > batchSize) links[limit - batchSize]?.focus();
+    announce(`${truncated ? `Showing ${count} of ${ranked.length}` : count} result${count === 1 ? '' : 's'} for “${q.value.trim()}”. Use the Up and Down arrow keys to choose a result and Enter to open it.`);
   };
   /** Load (or retry) the index, showing the state before and after. */
   const refresh = async () => {
@@ -290,7 +393,7 @@ function search(): void {
   for (const el of $$('[data-search-close]')) el.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { if (!dlg.open) announce(''); });
-  q.addEventListener('input', render);
+  q.addEventListener('input', () => render());
   q.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
@@ -356,7 +459,7 @@ function newSinceLastVisit(): void {
     return; // storage unavailable: show no markers rather than guess
   }
   if (!prev) return; // first visit: nothing is "new" yet
-  if (fresh.classList.contains('is-stale') || fresh.classList.contains('has-failing') || fresh.classList.contains('has-stale')) return;
+  if (fresh.classList.contains('is-stale') || fresh.classList.contains('has-failing') || fresh.classList.contains('has-stale') || $('.run-failed-banner')) return;
   const fresh_ = $$('[data-detected]').filter((el) => (el.dataset.detected ?? '') > prev);
   for (const el of fresh_) {
     el.classList.add('is-new');
@@ -364,8 +467,9 @@ function newSinceLastVisit(): void {
     if (tag) tag.hidden = false;
   }
   if (!fresh_.length) return;
+  const scope = $('#change-feed') ? ' on this page' : document.body.dataset.page === 'home' ? ' here' : '';
   for (const c of $$('.new-count')) {
-    c.textContent = document.body.dataset.page === 'home' ? `${fresh_.length} new here since your last visit` : `${fresh_.length} new since your last visit`;
+    c.textContent = `${fresh_.length} new${scope} since your last visit`;
     c.hidden = false;
   }
 }
@@ -382,7 +486,7 @@ interface FilterSpec {
   empty: string;
   noun: [string, string];
   /** control id -> how it matches */
-  controls: { id: string; param: string; match: (el: HTMLElement, value: string) => boolean }[];
+  controls: { id: string; param: string; defaultMatch?: boolean; match: (el: HTMLElement, value: string) => boolean }[];
   radios?: { name: string; param: string; match: (el: HTMLElement, value: string) => boolean };
   sort?: { id: string; param: string };
 }
@@ -410,6 +514,7 @@ function setupFilter(spec: FilterSpec): void {
     if (el && v) el.value = v;
   }
 
+  let previousSort = 'updated';
   const apply = () => {
     let shown = 0;
     const url = new URL(location.href);
@@ -420,7 +525,10 @@ function setupFilter(spec: FilterSpec): void {
       if (v) {
         active.push([c, v]);
         url.searchParams.set(c.param, v);
-      } else url.searchParams.delete(c.param);
+      } else {
+        if (c.defaultMatch) active.push([c, '']);
+        url.searchParams.delete(c.param);
+      }
     }
     let radioVal = '';
     if (spec.radios) {
@@ -431,7 +539,7 @@ function setupFilter(spec: FilterSpec): void {
     for (const it of items) {
       let ok = active.every(([c, v]) => c.match(it, v));
       if (ok && spec.radios && radioVal) ok = spec.radios.match(it, radioVal);
-      it.hidden = !ok;
+      if (it.hidden === ok) it.hidden = !ok;
       if (ok) shown += 1;
     }
     if (spec.sort) {
@@ -440,8 +548,11 @@ function setupFilter(spec: FilterSpec): void {
       if (mode && mode !== 'updated') url.searchParams.set(spec.sort.param, mode);
       else url.searchParams.delete(spec.sort.param);
       const key = (x: HTMLElement) => (mode === 'created' ? x.dataset.created ?? '' : mode === 'number' ? String(Number(x.dataset.number ?? 0)).padStart(8, '0') : x.dataset.updated ?? '');
-      const sorted = [...items].sort((a, b) => key(b).localeCompare(key(a)));
-      for (const s of sorted) list.appendChild(s);
+      if (previousSort !== mode) {
+        const sorted = [...items].sort((a, b) => key(b).localeCompare(key(a)));
+        for (const s of sorted) list.appendChild(s);
+        previousSort = mode;
+      }
     }
     if (count) count.textContent = `${shown} of ${items.length} ${items.length === 1 ? spec.noun[0] : spec.noun[1]}`;
     if (empty) empty.hidden = shown !== 0;
@@ -474,24 +585,14 @@ function filters(): void {
       { id: 'wkind', param: 'kind', match: (el, v) => el.dataset.kind === v },
       { id: 'wplat', param: 'platform', match: (el, v) => (el.dataset.platforms ?? '').split(' ').includes(v) },
       { id: 'wstate', param: 'state', match: (el, v) => el.dataset.state === v },
-      { id: 'wrel', param: 'relevance', match: (el, v) => el.dataset.relevance === v },
+      { id: 'wrel', param: 'relevance', defaultMatch: true, match: (el, v) => {
+        if (v) return v === 'all' || el.dataset.relevance === v;
+        if (el.dataset.relevance !== 'context') return true;
+        const exact = /^#?(\d+)$/.exec(($<HTMLInputElement>('#wq')?.value ?? '').trim());
+        return Boolean(exact && exact[1] === el.dataset.number);
+      } },
     ],
     sort: { id: 'wsort', param: 'sort' },
-  });
-  setupFilter({
-    form: '#change-filters',
-    list: '#change-feed',
-    item: '.ev',
-    count: '#change-count',
-    empty: '#change-empty',
-    noun: ['change', 'changes'],
-    controls: [
-      { id: 'cq', param: 'q', match: textMatch },
-      { id: 'cscope', param: 'scope', match: (el, v) => el.dataset.scope === v },
-      { id: 'ctopic', param: 'topic', match: (el, v) => el.dataset.topic === v },
-      { id: 'cbasis', param: 'basis', match: (el, v) => el.dataset.basis === v },
-    ],
-    radios: { name: 'hl', param: 'highlight', match: (el, v) => el.dataset.highlight === v },
   });
   setupFilter({
     form: '#report-filters',
@@ -528,12 +629,13 @@ function keyboard(): void {
 function init(): void {
   runIsolated(
     [
-      ['relative times', relTimes],
-      ['freshness', freshness],
+      ['freshness', watchFreshness],
+      ['dependency columns', dependencyColumns],
       ['capability selector', capabilitySelector],
       ['release filter', releaseFilter],
       ['fragment targets', hashTargets],
       ['list filters', filters],
+      ['activity', () => setupActivity(newSinceLastVisit)],
       ['new since last visit', newSinceLastVisit],
       ['search', search],
       ['menu', menu],

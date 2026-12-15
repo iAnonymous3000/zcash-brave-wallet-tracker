@@ -5,6 +5,7 @@
 import type { ChangelogEntry, Channel, ChannelVersion, Platform, WorkItem } from '../lib/types.ts';
 import { SERVICE_REPOS } from '../../config/tracker.ts';
 import { compareVersions } from '../lib/util.ts';
+import { expandBuildTargets } from '../lib/desktop-targets.ts';
 import { inclusionAt, type PrInclusion } from '../ingest/sources/build-inclusion.ts';
 import { pendingNotesIssue } from '../ingest/sources/changelogs.ts';
 import { osLabels, parseMilestone, parseQaLabels, qaPlatform } from '../ingest/parsers.ts';
@@ -73,6 +74,8 @@ export const STAGE_HELP: Record<Stage, string> = {
 };
 
 export interface BuildCell {
+  /** Additional desktop tag. The primary platform/channel cell remains first for floor-only consumers. */
+  alternate?: true;
   platform: Platform;
   channel: Channel;
   version: string;
@@ -153,9 +156,12 @@ export function computeGroupStatus(
   // Build presence per platform × channel (any merged master or uplift PR in the group).
   const builds: BuildCell[] = [];
   const mergedAll = [...merged, ...uplifts.filter((u) => u.state === 'merged')];
-  for (const cv of ctx.current) {
+  for (const cv of expandBuildTargets(ctx.current)) {
     if (cv.platform === 'all' || !cv.tag) continue;
-    const base = { platform: cv.platform, channel: cv.channel, version: cv.version };
+    const base: Pick<BuildCell, 'platform' | 'channel' | 'version' | 'alternate'> = {
+      platform: cv.platform, channel: cv.channel, version: cv.version,
+      ...(ctx.current.includes(cv) ? {} : { alternate: true }),
+    };
     if (!mergedAll.length) {
       builds.push({ ...base, included: null, via: null, basis: 'no merged PR is linked, so presence in this build is unknown' });
       continue;

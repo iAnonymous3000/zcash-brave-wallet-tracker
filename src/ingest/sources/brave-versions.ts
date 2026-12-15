@@ -9,10 +9,9 @@
 
 import type { Channel, ChannelVersion, Platform } from '../../lib/types.ts';
 import { compareVersions } from '../../lib/util.ts';
+import { DESKTOP_OS } from '../../lib/desktop-targets.ts';
 import type { Collector } from '../framework.ts';
 import type { ReleasesData } from './releases.ts';
-
-const DESKTOP_OS = ['windows-x64', 'windows-x86', 'windows-arm64', 'macos-x64', 'macos-arm64', 'linux-x64', 'linux-arm64'];
 
 /** Pointer file names per (channel, platform). Android public = Google Play; iOS release public = App Store marketing version. */
 export function pointerNames(channel: Channel, platform: Platform): string[] {
@@ -277,7 +276,7 @@ export const braveVersions: Collector<BraveVersionsData> = {
         }
         const known = names.filter((n) => n in detail);
         if (!known.length) continue;
-        // Desktop: the lowest version across OS pointers is the one available on every desktop OS. A pointer that
+        // Desktop: the lowest version is the summary floor. Other tags are checked separately. A pointer that
         // answered "not published" does not lower it while another desktop OS pointer was read in this run.
         const used = platform === 'desktop' && readNow.length ? known.filter((n) => !carriedNotPublished.includes(n)) : known;
         const version = used.map((n) => detail[n]).sort(compareVersions)[0];

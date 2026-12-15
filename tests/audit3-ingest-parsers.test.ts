@@ -2,7 +2,7 @@
 // or explicitly unknown) and R3-PERF (parsing in linear time). Every test fails on audit/integration.
 //
 // The R3-ING-23 expectations were checked against two CommonMark implementations (micromark with its GFM extension,
-// and unpatched markdown-it 15.0.2, the version this repository pins: the round-2 verifier's oracles). No bullet is credited to a release that CommonMark does not
+// and unpatched markdown-it 15.0.2, the version pinned at that time). No bullet is credited to a release that CommonMark does not
 // put it under. Where the structure is in doubt (a stray opener hides headings from CommonMark, or CommonMark keeps a
 // heading its author wrote inside an HTML block) the bullets it decides are credited to no release, and a release
 // heading CommonMark does not see is not listed.
@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs';
 import { ChangelogStructureError, changelogVersions, parseChangelog } from '../src/ingest/parsers.ts';
 import { changelogs } from '../src/ingest/sources/changelogs.ts';
 import { plainExcerpt } from '../src/lib/util.ts';
+import { exercise, parserLimit } from './parser-benchmark.ts';
 
 const opts = { platform: 'desktop' as const, file: 'C.md', commitSha: 'a' };
 /** "version:text" per captured bullet, in order. */
@@ -329,16 +330,6 @@ test('R3-ING-23 repair 2: a changelog read in part is never reported as read in 
 // R3-PERF
 // ---------------------------------------------------------------------------
 
-/** Milliseconds `run(attempt)` takes; measured again once if over `limit`, so that one scheduling hiccup does not count. */
-function ms(run: (attempt: number) => void, limit: number): number {
-  let best = Infinity;
-  for (let k = 0; k < 2 && best >= limit; k++) {
-    const t = performance.now();
-    run(k);
-    best = Math.min(best, performance.now() - t);
-  }
-  return best;
-}
 /**
  * Read a text's entries and versions, as the changelog collector does. Each attempt appends its own number of blank
  * lines, so no attempt reuses the structure the parser keeps for the last text it read. With `mayFail`, a read that
@@ -360,11 +351,9 @@ const fill = (unit: string, bytes = KB256) => unit.repeat(Math.ceil(bytes / unit
  * of the same size takes there (rescanning to the end costs hundreds of times that). The yardstick is measured with
  * the same code, so only the growth with the input's shape is tested, not the machine.
  */
-function limitFor(yardstick: (attempt: number) => void): number {
-  return Math.max(1000, 10 * ms(yardstick, 0));
-}
+const changelogLimit = () => parserLimit(parse(`${fill('## 1.2.3\n\n### Web3\n\n - Fixed a Zcash send issue. ([#1](https://github.com/brave/brave-browser/issues/1))\n', KB256 / 2)}${fill('text\n', KB256 / 2)}`));
 
-test('R3-PERF: changelog parsing stays linear on 256 KB adversarial input (each case well under a second)', () => {
+test('R3-PERF: 256 KB changelog cases respect parser work bounds', () => {
   // Inputs that made the round-2 parser rescan to the end of the text for every candidate start (seconds to
   // minutes at this size): an unclosed "<!--" (and "[x](", "![", "<", "[") repeated in one bullet, a bullet marker
   // followed by spaces, a heading line with a long run of spaces, a line of backticks followed by text.
@@ -427,12 +416,10 @@ test('R3-PERF: changelog parsing stays linear on 256 KB adversarial input (each 
     ['nested ordered lists read four times', `Text\n<search>\n\n${fill(`${'1. '.repeat(66)}a\n`)}\n~~~\n## 1.2.3\n- a`, true],
     ['quoted lists with lazy lines read four times', `Text\n<search>\n\n${fill('> - - - - a\nb\n')}\n~~~\n## 1.2.3\n- a`, true],
   ];
-  // Yardstick: a 256 KB changelog of ordinary lines (entries under release headings, one long paragraph).
-  const limit = limitFor(parse(`${fill('## 1.2.3\n\n### Web3\n\n - Fixed a Zcash send issue. ([#1](https://github.com/brave/brave-browser/issues/1))\n', KB256 / 2)}${fill('text\n', KB256 / 2)}`));
+  const limit = changelogLimit();
   for (const [name, text, mayFail] of cases) {
     assert.ok(text.length >= KB256, name);
-    const took = ms(parse(text, mayFail), limit);
-    assert.ok(took < limit, `${name}: ${Math.round(took)} ms (limit ${Math.round(limit)} ms)`);
+    exercise(name, limit, parse(text, mayFail));
   }
   // R3-ING-23 (repair round 2: a partial read never reads as a complete one): the readings of a text spend at most a
   // fixed multiple of its size on block quotes; past that (only quotes nested deep with long runs of short lazy lines
@@ -443,7 +430,7 @@ test('R3-PERF: changelog parsing stays linear on 256 KB adversarial input (each 
   assert.throws(() => changelogVersions(deep), ChangelogStructureError);
 });
 
-test('R3-PERF repair 2: a 256 KB line of any one common character or short unit, wherever it stands, is read in linear time', () => {
+test('R3-PERF repair 2: 256 KB repeated characters and short units in every line position', () => {
   // A sweep for expressions like the one the first repair added (an x.y.z search that rescanned a digit run from
   // each of its digits): every unit below, repeated over one 256 KB line, in each position a changelog line can have.
   // A line of ">" or "- " nests deeper than the parser reads: that read may fail (ChangelogStructureError), in time
@@ -460,27 +447,25 @@ test('R3-PERF repair 2: a 256 KB line of any one common character or short unit,
     ['in a block quote', (l) => `> ${l}\n## 1.2.3\n- a`],
     ['in a text without a release', (l) => `${l}\n- a`],
   ];
-  const limit = limitFor(parse(`${fill('## 1.2.3\n\n### Web3\n\n - Fixed a Zcash send issue. ([#1](https://github.com/brave/brave-browser/issues/1))\n', KB256 / 2)}${fill('text\n', KB256 / 2)}`));
+  const limit = changelogLimit();
   for (const unit of units) {
     for (const [where, place] of positions) {
-      const took = ms(parse(place(fill(unit)), nests.has(unit)), limit);
-      assert.ok(took < limit, `${JSON.stringify(unit)} ${where}: ${Math.round(took)} ms (limit ${Math.round(limit)} ms)`);
+      exercise(`${JSON.stringify(unit)} ${where}`, limit, parse(place(fill(unit)), nests.has(unit)));
     }
   }
 });
 
-test('R3-PERF: plainExcerpt is linear on 256 KB issue bodies and its output is unchanged', () => {
+test('R3-PERF: plainExcerpt handles 256 KB issue bodies and preserves expected text', () => {
   // Multi-line bodies (issue and release-note bodies go through plainExcerpt too): an unclosed "<!--" on every line
   // and blank lines that each made the block quote expression rescan to the end.
-  const limit = limitFor(() => plainExcerpt(fill('Fixed a <b>Zcash</b> [send](https://x) issue.\n> quoted\n'), 420));
+  const limit = parserLimit(() => plainExcerpt(fill('Fixed a <b>Zcash</b> [send](https://x) issue.\n> quoted\n'), 420));
   for (const [name, body] of [
     ['"<!--" lines', fill('<!--\n')],
     ['blank lines with spaces', `${fill(' \n')}x`],
     ['"<img" repeated', fill('<img')],
     ['"[a](" repeated', fill('[a](')],
   ] as [string, string][]) {
-    const took = ms(() => plainExcerpt(body, 420), limit);
-    assert.ok(took < limit, `${name}: ${Math.round(took)} ms (limit ${Math.round(limit)} ms)`);
+    exercise(name, limit, () => plainExcerpt(body, 420));
   }
   // The same text as before for each rewritten expression (expected values from the round-2 implementation).
   const same: [string, string][] = [

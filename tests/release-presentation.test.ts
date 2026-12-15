@@ -1,3 +1,5 @@
+import { DERIVE_RULES_VERSION } from '../src/derive/changes.ts';
+import { sanitizeCommunityTopics } from '../src/lib/community-privacy.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -106,6 +108,9 @@ test('actual build labels release context and issue provenance without changing 
   const out = join(root, 'out');
   cpSync(FROZEN, data, { recursive: true });
   const d = structuredClone(frozen);
+  // Supply an already-derived generation to isolate the presentation path from migration.
+  d.rulesVersion = DERIVE_RULES_VERSION;
+  d.community = sanitizeCommunityTopics(d.community);
   d.renderInputs = { timelines: {}, changelogs: { files: [], evidence: [
     note(BTC), note(SHARED), note(ZCASH, { platform: 'ios', source: 'pending iOS release notes (draft issue #59793)' }),
   ] as EvidenceRecord[] } };

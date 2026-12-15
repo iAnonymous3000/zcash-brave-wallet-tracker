@@ -8,11 +8,11 @@ Source: `data/` at commit `2dd2875` (the data written by refresh commit `40f0dc6
 a copy of this directory works as a `TRACKER_DATA_DIR`. Tests only read these files: a test that hands the directory to
 code (such as `buildSite`) or changes the data copies it to a temporary directory first.
 
-Only the files the tests read are kept. Nothing in a kept record was changed.
+Only the files the tests read are kept. Two transfer identifiers in community excerpts in the frozen site were masked on 2026-12-14. No capture dates were changed.
 
 | File | Kept |
 | --- | --- |
-| `derived/site.json`, `history/events.json`, `history/runs.json`, `status.json` | whole file, byte for byte |
+| `derived/site.json`, `history/events.json`, `history/runs.json`, `status.json` | whole files, with the excerpt redactions described above |
 | `sources/brave-flags.json`, `sources/brave-deps.json` | whole file, byte for byte |
 | `sources/github-items.json` | envelope and `data.items` (every item) |
 | `sources/brave-changelogs.json` | envelope and `data.entries`, `data.evidence`, `data.files` |
