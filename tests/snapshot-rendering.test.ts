@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { deriveAll, type SiteData } from '../src/derive/index.ts';
@@ -10,6 +10,9 @@ import { changelogs, type ChangelogsData } from '../src/ingest/sources/changelog
 import type { Collector } from '../src/ingest/framework.ts';
 import type { SourceEnvelope, SourceStatus } from '../src/lib/types.ts';
 import { ROOT, readJson, writeJson } from '../src/lib/store.ts';
+import { verifyPublication } from '../scripts/verify-publication.ts';
+import { renderGeneration } from '../src/site/generation.ts';
+import { DERIVE_RULES_VERSION, type Snapshot } from '../src/derive/changes.ts';
 import { buildSite } from '../src/site/build.ts';
 import { setBase, slug } from '../src/site/components.ts';
 
@@ -90,6 +93,16 @@ test('a failed derivation renders one retained generation, then a successful ref
     const recovered = await runRefresh({ now: NEXT, token: null, trigger: 'test', fetchImpl: noNetwork, collectors, log: () => {} });
     assert.equal(recovered.outcome, 'success');
     await buildSite({ outDir: join(root, 'out'), basePath: '/' });
+    // Exercise the same pre-publication check as CI, including tampered render and search targets.
+    const out = join(root, 'out');
+    assert.equal(verifyPublication(out, '/').generatedAt, NEXT);
+    const buy = join(out, 'features/buy/index.html');
+    const original = readFileSync(buy, 'utf8');
+    writeFileSync(buy, original.replace(/(id="build-desktop-release">[^]*?class="badge s-)[^"]+/, '$1incorrect'));
+    assert.throws(() => verifyPublication(out, '/'), /status mismatch buy desktop\/release/);
+    writeFileSync(buy, original);
+    writeJson(join(out, 'assets/search.json'), [{ u: '/upstream/#missing-search-anchor' }]);
+    assert.throws(() => verifyPublication(out, '/'), /missing search anchor/);
     const latest = readFileSync(join(root, 'out/work', slug(g.id), 'index.html'), 'utf8');
     assert.match(latest, /NEW_SOURCE_CLOSED_TITLE/);
     assert.doesNotMatch(latest, /old-snapshot-timeline/);
@@ -120,5 +133,43 @@ test('an embedded render generation does not read later raw source files, even w
     const emitted = JSON.parse(readFileSync(join(root, 'out/data/site.json'), 'utf8')) as SiteData;
     assert.ok(emitted.renderInputs);
     assert.equal(emitted.generatedAt, OLD);
+  });
+});
+
+test('an older rule generation can be corrected offline without advancing its date, changing its files or mixing inputs', async () => {
+  await withData(async (_, data) => {
+    // The small frozen fixture deliberately omits several source files.
+    const statusPath = join(data, 'status.json');
+    const status = readJson<{ sources: Record<string, SourceStatus> }>(statusPath, { sources: {} });
+    for (const id in status.sources) {
+      if (!existsSync(join(data, 'sources', id + '.json'))) delete status.sources[id];
+    }
+    writeJson(statusPath, status);
+    const old = deriveCached(data);
+    delete old.rulesVersion;
+    const snapshotPath = join(data, 'derived/snapshot.json');
+    const snapshot = readJson<Snapshot>(snapshotPath, null as never);
+    snapshot.rulesVersion = DERIVE_RULES_VERSION - 1;
+    writeJson(snapshotPath, snapshot);
+    const paths = [snapshotPath, join(data, 'derived/site.json'), join(data, 'history/events.json'), statusPath];
+    const files = () => paths.map((p) => readFileSync(p, 'utf8'));
+    const before = files();
+    const first = renderGeneration(old, []);
+    assert.equal(first.site.generatedAt, OLD);
+    assert.equal(first.site.rulesVersion, DERIVE_RULES_VERSION);
+    assert.deepEqual(first, renderGeneration(old, []));
+    assert.deepEqual(files(), before);
+    writeJson(snapshotPath, { ...snapshot, at: NEW });
+    assert.throws(() => renderGeneration(old, []), /matching snapshot/);
+    writeJson(snapshotPath, { ...snapshot, rulesVersion: DERIVE_RULES_VERSION + 1 });
+    assert.throws(() => renderGeneration(old, []), /predates/);
+    writeJson(snapshotPath, snapshot);
+    const sourcePath = join(data, 'sources/github-items.json');
+    const source = readJson<SourceEnvelope<GithubItemsData>>(sourcePath, null as never);
+    for (const bad of [{ retrievedAt: NEW }, { retrievedAt: 'bad' }, { sourceId: 'other' }]) {
+      writeJson(sourcePath, { ...source, ...bad });
+      assert.throws(() => renderGeneration(old, []), /mismatched source generation/);
+      assert.equal(renderGeneration(first.site, first.events).site.generatedAt, OLD);
+    }
   });
 });

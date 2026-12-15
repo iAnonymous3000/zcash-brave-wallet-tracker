@@ -14,7 +14,7 @@ export const TOPICS: TopicRule[] = [
     id: 'ironwood',
     name: 'Ironwood pool & migration',
     description: 'NU6.3 Ironwood shielded pool: v6 transactions, Ironwood scanning/balances, Orchard → Ironwood migration and its UI.',
-    match: /\bironwood\b|\bnu6\.3\b|\bv6\b.*(transaction|serial)|orchard\s*(->|→|to)\s*ironwood|\bmigrat/i,
+    match: /\bironwood\b|\bnu6\.3\b|\bv6\b.*(transaction|serial)|orchard\s*(->|→|to)\s*ironwood/i,
   },
   {
     id: 'security',

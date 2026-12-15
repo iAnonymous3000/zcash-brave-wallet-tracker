@@ -148,3 +148,40 @@ test('the rendered dialog exposes a polite atomic status and describes its keybo
   assert.match(out, /id="sd-q"[^>]*aria-describedby="sd-hint"/);
   assert.match(out, /id="sd-hint"/);
 });
+
+test('search discloses partial result lists and makes later matches keyboard accessible', async () => {
+  const b = await boot(async () => Array.from({ length: 49 }, (_, i) =>
+    ({ k: 'Work', t: `migrate ${i}`, s: `issue ${i}`, u: `/tracker/work/${i}/`, x: `migrate ${i}` })));
+  b.q.value = 'migrate';
+  b.win.zbtOpenSearch();
+  await tick();
+  assert.match(b.status.textContent, /^Showing 40 of 49 results/);
+  assert.equal(b.list.querySelectorAll('a').length, 40);
+  const more = b.list.children.at(-1)!.children[0];
+  assert.equal(more.textContent, 'Show 9 more results');
+  more.click();
+  assert.equal(b.list.querySelectorAll('a').length, 49);
+  assert.equal(b.active.element, b.list.querySelectorAll('a')[40]);
+  assert.match(b.status.textContent, /^49 results/);
+  b.q.fire('input');
+  assert.equal(b.list.querySelectorAll('a').length, 40);
+});
+
+test('search validates optional exact-match keys and context flags', () => {
+  assert.ok(isSearchEntry({ ...entries[0], keys: ['123'], exactOnly: true }));
+  for (const malformed of [{ keys: 12 }, { keys: [true] }, { exactOnly: 'yes' }]) {
+    assert.ok(!isSearchEntry({ ...entries[0], ...malformed }));
+  }
+});
+
+test('brand contains its visible text and warnings scroll separately from navigation', () => {
+  const out = page({ title: 'Search test', description: '', path: '', active: 'home' }, { generatedAt: '2026-10-09T00:00:00Z', lastRunAt: null, lastRunOutcome: null, sources: [], mode: 'fixture' }, html``);
+  const brand = out.match(/<a class="brand"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+  assert.doesNotMatch(brand, /aria-label=/);
+  assert.match(brand, /Zcash × Brave Wallet<\/span> <span class="brand-sub">Personal project/);
+  assert.match(brand, /<span class="vh">Overview/);
+  const header = out.split('<header class="top">')[1].split('</header>')[0];
+  assert.match(header, /class="fresh/);
+  assert.doesNotMatch(header, /banner/);
+  assert.match(out.slice(out.indexOf('</header>')), /class="wrap stale-banner"/);
+});

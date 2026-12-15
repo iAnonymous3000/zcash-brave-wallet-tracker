@@ -1,14 +1,17 @@
 // Pure view-model helpers: plain-language wording and page data built from derived data.
 // No markup here; every function is deterministic and unit-tested (tests/site-view.test.ts).
 
+import { searchKey, type SearchEntry as ClientSearchEntry } from './client/logic.ts';
+import { networkUpgrades } from '../lib/network-upgrades.ts';
 import { CAPABILITIES, dependencies } from '../../config/capabilities.ts';
 import { serviceChecks, type SiteData, type SiteGroup } from '../derive/index.ts';
+import { REVIEWED_RPCS } from '../derive/changes.ts';
 import { STAGE_LABEL } from '../derive/status.ts';
 import { CELL_LABEL, SERVICE_UNKNOWN_TEXT as DERIVED_SERVICE_UNKNOWN } from '../derive/capabilities.ts';
 import type { Channel, EvidenceRecord, Platform, WorkItem } from '../lib/types.ts';
 import { compareSemver, compareVersions } from '../lib/util.ts';
 import { ZCASH_TEXT } from '../ingest/parsers.ts';
-import { pendingNotesIssue } from '../ingest/sources/changelogs.ts';
+import { pendingNotesIssue, releaseLineage, type EarlierCapture } from '../ingest/sources/changelogs.ts';
 
 export const PLATFORMS: Platform[] = ['desktop', 'android', 'ios'];
 export const CHANNELS: Channel[] = ['release', 'beta', 'nightly'];
@@ -55,6 +58,7 @@ const shortName = (n: string) => n.replace(/\s*\(.*\)$/, '');
  * `short` is for compact cards.
  */
 export function statusExplain(cell: CellLike, short = false): string {
+  if ('scope' in cell && typeof cell.scope === 'string' && cell.scope === cell.summary) return cell.scope;
   const p = PLATFORM_LABEL[cell.platform];
   const v = cell.version ? ` ${cell.version}` : '';
   const sum = cell.summary ?? '';
@@ -348,9 +352,10 @@ export function workIsOpen(g: SiteGroup, d: SiteData): boolean {
 
 /** Overview counts computed with exactly the predicates of the Work links they point to. */
 export function overviewCounts(d: SiteData): { total: number; open: number; openBugs: number; regressions: number } {
-  const open = d.groups.filter((g) => workIsOpen(g, d));
+  const primary = d.groups.filter((g) => g.relevance !== 'context');
+  const open = primary.filter((g) => workIsOpen(g, d));
   const bugs = open.filter((g) => g.status.kind === 'bug' && g.relevance === 'direct');
-  return { total: d.groups.length, open: open.length, openBugs: bugs.length, regressions: bugs.filter((g) => g.status.regression).length };
+  return { total: primary.length, open: open.length, openBugs: bugs.length, regressions: bugs.filter((g) => g.status.regression).length };
 }
 
 /** Only same-site paths and https links may be used as search result targets. */
@@ -381,6 +386,11 @@ export function evidenceShort(e: { kind: string; text: string; version?: string 
     case 'flag':
       return `flag ${e.text.split(/\s|\(/)[0]}`;
     case 'source':
+      if (/: (?:absent|unknown|not checked)\b/.test(e.text)) {
+        const label = e.text.split(': ')[0].replace('Meld chain list includes ZEC', 'Meld ZEC mapping');
+        return `${label} — ${e.text.includes(': absent') ? 'absent' : 'unverified'}`;
+      }
+      return e.text.split(': ')[0].slice(0, 60);
     case 'doc':
       return e.text.split(': ')[0].slice(0, 60);
     default:
@@ -447,6 +457,10 @@ function ownDecidingEvidence(cell: ShownCell): EvidenceLike | null {
       e = first(pro('release-note'));
       break;
     case 'in-build': {
+      if (cell.scope) {
+        e = first(pro('source'));
+        if (e) break;
+      }
       // The most specific default-on flag (definitions list flags from general to specific), read at this exact tag.
       const flag = [...linked].reverse().find(pro('flag')) ?? null;
       e = flag ?? first(included, pro('source'), pro('release-note'));
@@ -590,17 +604,8 @@ export function gate3Facts(disabled: boolean | null | undefined): { state: Gate3
   return { state: 'unknown', glyph: 'not-verified', headline: 'ZEC swaps: unknown whether Brave’s swap backend switches them off', big: 'Unknown: the routing switch was not found' };
 }
 
-/** NU7 readiness wording: a known yes, a known no, or unknown, each with its own glyph. */
-export function nu7Facts(n: { name: string; braveHasBranchId: boolean | null; upstreamHasBranchId: boolean | null }): { glyph: 'available' | 'warn' | 'not-verified'; headline: string; upstream: string } {
-  const b = n.braveHasBranchId;
-  return {
-    glyph: b === true ? 'available' : b === false ? 'warn' : 'not-verified',
-    headline: `${n.name} network upgrade: ${b === true ? 'Brave’s Zcash library has the branch ID' : b === false ? 'Brave’s Zcash library lacks the branch ID' : 'whether Brave’s Zcash library has the branch ID is unknown'}`,
-    upstream: n.upstreamHasBranchId === true ? 'has it' : n.upstreamHasBranchId === false ? 'does not have it yet' : 'is unknown',
-  };
-}
-
 export interface ReleaseNoteLine {
+  earlier?: EarlierCapture[];
   text: string;
   permalink: string;
   source: string;
@@ -619,14 +624,13 @@ export interface ReleaseVersion {
 /** Captured release-note evidence grouped by platform and version, newest first. Removed lines are kept and flagged. */
 export function groupReleaseNotes(evidence: Pick<EvidenceRecord, 'kind' | 'platform' | 'version' | 'text' | 'permalink' | 'source' | 'goneSince'>[]): ReleaseVersion[] {
   const map = new Map<string, ReleaseVersion>();
-  for (const e of evidence) {
+  for (const { record: e, earlier } of releaseLineage(evidence)) {
     if (!e.platform || !e.version) continue;
-    if (e.kind !== 'changelog' && e.kind !== 'release-notes') continue;
     const key = `${e.platform}@${e.version}`;
     let v = map.get(key);
     if (!v) map.set(key, (v = { platform: e.platform, version: e.version, lines: [] }));
-    if (v.lines.some((l) => l.text === e.text)) continue;
     v.lines.push({
+      ...(earlier.length ? { earlier } : {}),
       text: e.text,
       permalink: e.permalink,
       source: e.source,
@@ -704,41 +708,89 @@ export function knownIssues(d: SiteData): SiteGroup[] {
     .sort((a, b) => prio(a) - prio(b) || b.status.lastUpdated.localeCompare(a.status.lastUpdated));
 }
 
-export interface SearchEntry {
-  /** type label shown in results */
-  k: 'Feature' | 'Work' | 'Release note' | 'Community' | 'Page';
-  t: string;
-  s: string;
-  u: string;
-  /** lowercase haystack */
-  x: string;
+export interface SearchEntry extends ClientSearchEntry {
+  k: 'Feature' | 'Work' | 'Release note' | 'Community' | 'Page' | 'Upgrade' | 'ZIP' | 'Dependency' | 'Server' | 'Advisory' | 'Pull request' | 'Issue';
 }
 
-/** Build-time search index over features, work, release notes, community threads and pages. */
+export function upstreamAnchor(kind: 'crate' | 'advisory' | 'zip' | 'server', id: string): string {
+  return `${kind}-${id.toLowerCase().replace(/[^a-z0-9_-]+/g, '-')}`;
+}
+
+const FEATURE_ALIASES: Record<string, string> = {
+  accounts: 'send receive transfer payment',
+  addresses: 'receive deposit address',
+  shielding: 'shield funds move transparent zec',
+  unshielding: 'unshield deshield',
+  sync: 'recover restore rescan reset',
+  fees: 'transaction cost zip317',
+  bridge: 'swap exchange near intents',
+  buy: 'purchase onramp',
+  migration: 'migrate orchard ironwood',
+};
+
+/** Give each GitHub item one canonical result, including PRs shared by many unrelated groups. */
 export function searchIndex(d: SiteData, notes: ReleaseVersion[], href: { feature: (id: string) => string; work: (id: string) => string; page: (p: string) => string }): SearchEntry[] {
   const out: SearchEntry[] = [];
   const add = (e: Omit<SearchEntry, 'x'>, extra = '') => {
     const u = safeTarget(e.u);
-    if (u) out.push({ ...e, u, x: `${e.t} ${e.s} ${extra}`.toLowerCase() });
+    if (!u) return;
+    const keys = e.keys?.map(searchKey);
+    const x = searchKey(`${e.t} ${e.s} ${extra} ${keys?.join(' ') ?? ''}`);
+    out.push({ ...e, u, keys, x });
   };
   for (const p of [
     ['Overview', ''],
     ['Features: status on every platform and channel', 'features/'],
     ['Releases: what is new in each Brave version', 'releases/'],
     ['Work: issues and pull requests', 'work/'],
-    ['Activity: every recorded change', 'changes/'],
-    ['Upstream: Zcash libraries, advisories, NU7', 'upstream/'],
+    ['Activity: recorded changes', 'changes/'],
+    ['Upstream: Zcash libraries, upgrades and advisories', 'upstream/'],
     ['Community reports', 'reports/'],
     ['Sources, freshness and methods', 'sources/'],
   ]) add({ k: 'Page', t: p[0], s: '', u: href.page(p[1]) });
-  for (const row of d.capabilities) add({ k: 'Feature', t: row.name, s: row.description, u: href.feature(row.id) }, row.id);
+  for (const row of d.capabilities) add({ k: 'Feature', t: row.name, s: row.description, u: href.feature(row.id) }, `${row.id} ${FEATURE_ALIASES[row.id] ?? ''}`);
+  if (d.capabilities.some((row) => row.id === 'addresses')) {
+    const keys = d.upstream?.zips['0320'] ? ['tex'] : ['tex', 'ZIP 320'];
+    add({ k: 'Feature', t: 'Sending to TEX addresses · ZIP 320', s: 'Recipient support and open work', u: href.feature('addresses') + '#tex', keys }, 'send recipient');
+  }
+  const leads = new Set(d.groups.map((g) => g.lead));
+  const identifiers = (id: string) => [id, id.split('#')[1]].filter(Boolean);
   for (const g of d.groups) {
     const ref = g.lead.replace(/^brave\//, '');
-    const members = [...g.members.issues, ...g.members.masterPrs, ...g.members.uplifts, ...g.members.duplicates].map((id) => `#${id.split('#')[1]} ${id.replace(/^brave\//, '')}`);
-    add({ k: 'Work', t: g.title, s: `${ref} · ${stageView(g).label}`, u: href.work(g.id) }, `${members.join(' ')} ${g.topic.name}`);
+    const context = g.relevance === 'context';
+    add({ k: 'Work', t: g.title, s: `${ref} · ${context ? 'Engineering context · ' : ''}${stageView(g).label}`, u: href.work(g.id), keys: identifiers(g.lead), ...(context ? { exactOnly: true } : {}) }, g.topic.name);
   }
-  for (const v of notes) for (const l of v.lines) add({ k: 'Release note', t: l.text, s: `${PLATFORM_LABEL[v.platform]} ${v.version}${l.scope === 'wallet-context' ? ' · Wallet context' : ''}${l.draft ? ' · Release-notes issue' : ''}`, u: `${href.page('releases/')}#${v.platform}-${v.version.replace(/\./g, '-')}` });
+  for (const item of Object.values(d.items ?? {})) {
+    if (leads.has(item.id)) continue;
+    const ref = item.id.replace(/^brave\//, '');
+    add({ k: item.kind === 'pr' ? 'Pull request' : 'Issue', t: item.title, s: `${ref} · GitHub`, u: item.url, keys: identifiers(item.id), exactOnly: true });
+  }
+  for (const v of notes) for (const l of v.lines) add({ k: 'Release note', t: l.text, s: `${PLATFORM_LABEL[v.platform]} ${v.version}${l.scope === 'wallet-context' ? ' · Wallet context' : ''}${l.draft ? ' · Release-notes issue' : ''}${l.removed ? ' · Historical capture' : ''}`, u: `${href.page('releases/')}#${v.platform}-${v.version.replace(/\./g, '-')}` });
   for (const c of d.community) add({ k: 'Community', t: c.title, s: `Brave Community · ${c.postsCount} posts`, u: c.url });
+  const up = d.upstream;
+  if (up) {
+    const target = (anchor: string) => href.page(`upstream/#${anchor}`);
+    for (const z of Object.values(up.zips)) {
+      const label = `ZIP ${Number(z.num)}`;
+      const status = z.missing && z.status ? `Last known status · ${z.status}` : z.status ?? 'Status unknown';
+      add({ k: 'ZIP', t: `${label} · ${z.title ?? 'Protocol specification'}`, s: status, u: target(upstreamAnchor('zip', z.num)), keys: [label] });
+    }
+    for (const n of networkUpgrades(up)) {
+      const zip = n.zip ? `ZIP ${Number(n.zip)}` : '';
+      const freshness = n.retained ? `Last known ${n.checkedAt.slice(0, 10)}` : n.reviewed ? `Reviewed ${n.checkedAt.slice(0, 10)}` : '';
+      add({ k: 'Upgrade', t: `${n.name} · ${n.title}`, s: [freshness, zip, `Mainnet ${n.mainnet.state}`, `Testnet ${n.testnet.state}`].filter(Boolean).join(' · '), u: target(n.id), keys: [n.name, ...(zip ? [zip] : [])] });
+    }
+    add({ k: 'Page', t: 'Light-client protocol', s: 'Compare Brave and upstream capability flags', u: target('light-client') }, 'LightdInfo PQ post-quantum');
+    add({ k: 'Page', t: 'Sync endpoints and transaction explorers', s: 'Network configuration in Brave Wallet', u: target('proto-h'), keys: ['endpoints', 'explorers'] }, 'gRPC servers proxy');
+    add({ k: 'Page', t: 'Security advisories', s: 'Version checks, method use and exposure limits', u: target('adv-h'), keys: ['exposure', 'advisories'] }, 'vulnerabilities');
+    if (up.forkPin) add({ k: 'Dependency', t: 'librustzcash fork', s: up.forkPin.repo, u: target('librustzcash'), keys: ['librustzcash', up.forkPin.repo] }, up.forkPin.sha);
+    for (const r of up.releaseRepos) add({ k: 'Server', t: r.name, s: r.why, u: target(upstreamAnchor('server', r.name)), keys: [r.name, r.repo] });
+    for (const c of up.crates) add({ k: 'Dependency', t: c.crate, s: c.why, u: target(upstreamAnchor('crate', c.crate)), keys: [c.crate, c.crate.replaceAll('_', '-')] }, c.repo);
+    for (const a of up.advisories) {
+      const methods = REVIEWED_RPCS.get(a.id) ?? [];
+      add({ k: 'Advisory', t: `${a.id} · ${a.summary}`, s: [...a.packages, ...methods].join(', '), u: target(upstreamAnchor('advisory', a.id)), keys: [a.id, ...a.aliases, ...methods] });
+    }
+  }
   return out;
 }
 
@@ -918,7 +970,7 @@ export const GATE3_SWITCH = 'gate3-zcash-swaps';
  *    another form) says that it could not be compared, rather than passing as current.
  * Other events keep their title and evidence.
  */
-export function eventView(e: { kind: string; title: string; evidence?: string[] }, rows: { id: string; name: string; cells: { platform: Platform; channel: Channel; status: string }[] }[], href: (id: string) => string, ctx: EventViewContext = {}): EventView {
+export function eventView(e: { kind: string; title: string; evidence?: string[]; capability?: { id: string } }, rows: { id: string; name: string; cells: { platform: Platform; channel: Channel; status: string }[] }[], href: (id: string) => string, ctx: EventViewContext = {}): EventView {
   const evidence = e.evidence ?? [];
   if (e.kind !== 'capability-changed') return { title: e.title, nowShown: null, evidence };
   const featuresHref = ctx.featuresHref ?? href('').replace(/\/{2,}$/, '/');
@@ -949,7 +1001,7 @@ export function eventView(e: { kind: string; title: string; evidence?: string[] 
     const p = x.match(STATUS_PAIR);
     return p && CELL_STATUSES.has(p[1]) && CELL_STATUSES.has(p[2]) ? `${statusLabel(p[1], channel)} → ${statusLabel(p[2], channel)} (recorded as ${x})` : x;
   });
-  const row = rows.find((r) => r.name === name) ?? rows.find((r) => r.id === name);
+  const row = e.capability ? rows.find((r) => r.id === e.capability!.id) : rows.find((r) => r.name === name) ?? rows.find((r) => r.id === name);
   if (!row) return { title, nowShown: unchecked(`No capability is named “${name}” now (it may have been renamed), so this entry could not be compared with the status shown now.`), evidence: shownEvidence };
   const cell = row.cells.find((c) => c.platform === platform && c.channel === channel);
   if (!cell) return { title, nowShown: unchecked(`${name} has no ${pl} ${ch} cell now, so this entry could not be compared with the status shown now.`), evidence: shownEvidence };

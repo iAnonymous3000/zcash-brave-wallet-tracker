@@ -13,6 +13,7 @@ import type { Collector } from '../framework.ts';
 import type { GithubItemsData } from './github-items.ts';
 import type { ReleasesData } from './releases.ts';
 import type { BraveVersionsData } from './brave-versions.ts';
+import { expandBuildTargets } from '../../lib/desktop-targets.ts';
 import { HttpError } from '../../lib/http.ts';
 import { compareVersions } from '../../lib/util.ts';
 import { isReleaseBranch } from '../parsers.ts';
@@ -36,13 +37,30 @@ export interface PrInclusion {
 
 export interface InclusionData {
   byPr: Record<string, PrInclusion>;
-  /** Tags evaluated in the last run (one per platform × channel with a known build). */
+  /** First unresolved attempt per commit and current tag. A successful retry retires the key. */
+  unresolved?: { key: string; since: string }[];
+  /** All distinct published tags, including split desktop versions. */
   targets: { tag: string; version: string; publishedAt: string | null; usedBy: string[] }[];
   pending: number;
   calls: number;
 }
 
 export type InclusionVerdict = { included: boolean | null; exact: boolean; basis: string };
+
+function compareVerdict(status: unknown): boolean | null {
+  if (status === 'behind' || status === 'identical') return true;
+  if (status === 'ahead' || status === 'diverged') return false;
+  return null;
+}
+
+// Older runs could persist an unexpected Compare value as an exact exclusion.
+// Validate on both read and collection so a replay cannot reuse such a bound.
+function usablePoint(point: InclusionPoint | null, included: boolean, sha: string): point is InclusionPoint {
+  if (!point || point.tag !== `v${point.version}` || typeof point.basis !== 'string') return false;
+  if (!point.basis.startsWith('GitHub compare ')) return true; // e.g. merged after publication
+  const prefix = `GitHub compare ${point.tag}...${sha.slice(0, 8)}: `;
+  return point.basis.startsWith(prefix) && compareVerdict(point.basis.slice(prefix.length)) === included;
+}
 
 /** Evaluate inclusion of a PR in a given version using the stored bounds. */
 export function inclusionAt(state: PrInclusion | undefined, version: string): InclusionVerdict {
@@ -51,11 +69,11 @@ export function inclusionAt(state: PrInclusion | undefined, version: string): In
   if (state.domain !== 'master' && state.domain !== line) {
     return { included: false, exact: true, basis: `merged only into the ${state.domain}.x branch` };
   }
-  if (state.minIncluded && compareVersions(state.minIncluded.version, version) <= 0) {
+  if (usablePoint(state.minIncluded, true, state.sha) && compareVersions(state.minIncluded.version, version) <= 0) {
     const exact = state.minIncluded.version === version;
     return { included: true, exact, basis: exact ? state.minIncluded.basis : `in ${state.minIncluded.tag} (${state.minIncluded.basis}); later builds of the same history include it` };
   }
-  if (state.maxExcluded && compareVersions(version, state.maxExcluded.version) <= 0) {
+  if (usablePoint(state.maxExcluded, false, state.sha) && compareVersions(version, state.maxExcluded.version) <= 0) {
     const exact = state.maxExcluded.version === version;
     return { included: false, exact, basis: exact ? state.maxExcluded.basis : `not in ${state.maxExcluded.tag} (${state.maxExcluded.basis}); earlier builds cannot include it` };
   }
@@ -83,14 +101,23 @@ export const buildInclusion: Collector<InclusionData> = {
       t.usedBy.push(who);
       targetMap.set(tag, t);
     };
-    for (const c of cur) addTarget(c.tag, c.version, `${c.platform}/${c.channel}`);
+    for (const c of expandBuildTargets(cur)) addTarget(c.tag, c.version, `${c.platform}/${c.channel}`);
     for (const l of rel?.latest ?? []) addTarget(l.tag, l.version, `github/${l.channel}`);
     const targets = [...targetMap.values()].sort((a, b) => compareVersions(a.version, b.version));
     if (!targets.length) throw new Error('no build targets available (brave-versions and brave-releases both empty)');
 
     const byPr: Record<string, PrInclusion> = structuredClone(prev?.byPr ?? {});
     const limitations: string[] = [];
-    let pending = 0;
+    for (const state of Object.values(byPr)) {
+      if (!usablePoint(state.minIncluded, true, state.sha)) state.minIncluded = null;
+      if (!usablePoint(state.maxExcluded, false, state.sha)) state.maxExcluded = null;
+    }
+    const previouslyUnresolved = new Map((prev?.unresolved ?? []).map((x) => [x.key, x.since]));
+    const unresolved: NonNullable<InclusionData['unresolved']> = [];
+    const defer = (key: string, reason?: string) => {
+      unresolved.push({ key, since: previouslyUnresolved.get(key) ?? ctx.now });
+      if (reason && limitations.length < 8) limitations.push(reason);
+    };
     let calls = 0;
     let stop = false;
 
@@ -113,30 +140,41 @@ export const buildInclusion: Collector<InclusionData> = {
           setExcluded(st, { version: t.version, tag: t.tag, checkedAt: ctx.now, basis: `merged ${pr.mergedAt.slice(0, 16)}Z, after ${t.tag} was published` });
           continue;
         }
+        const key = `${sha}@${t.tag}`;
         if (stop) {
-          pending += 1;
+          defer(key);
           continue;
         }
         try {
           calls += 1;
-          const { data } = await ctx.http.json<{ status: string }>(`https://api.github.com/repos/brave/brave-core/compare/${encodeURIComponent(t.tag)}...${sha}?per_page=1`, { scope: 'github-core' });
-          const point = { version: t.version, tag: t.tag, checkedAt: ctx.now, basis: `GitHub compare ${t.tag}...${sha.slice(0, 8)}: ${data.status}` };
-          if (data.status === 'behind' || data.status === 'identical') setIncluded(st, point);
+          const { data } = await ctx.http.json<{ status?: unknown } | null>(`https://api.github.com/repos/brave/brave-core/compare/${encodeURIComponent(t.tag)}...${sha}?per_page=1`, { scope: 'github-core' });
+          const included = compareVerdict(data?.status);
+          if (included === null) {
+            defer(key, `compare ${t.tag}...${sha.slice(0, 8)} returned an unknown or missing status`);
+            continue;
+          }
+          const point = { version: t.version, tag: t.tag, checkedAt: ctx.now, basis: `GitHub compare ${t.tag}...${sha.slice(0, 8)}: ${data?.status}` };
+          if (included) setIncluded(st, point);
           else setExcluded(st, point);
         } catch (err) {
           if (err instanceof HttpError && (err.status === 404 || err.status === 422)) {
-            limitations.push(`compare ${t.tag}...${sha.slice(0, 8)} returned ${err.status}`);
+            defer(key, `compare ${t.tag}...${sha.slice(0, 8)} returned ${err.status}`);
           } else if ((err as Error).name === 'BudgetExceededError' || (err as Error).name === 'RateLimitError') {
             stop = true;
-            pending += 1;
+            defer(key);
           } else {
             throw err;
           }
         }
       }
     }
-    if (pending) limitations.push(`${pending} ancestry check(s) deferred to a later run (request budget)`);
-    return { data: { byPr, targets, pending, calls }, partial: pending > 0, limitations, itemCount: prs.length };
+    const pending = unresolved.length;
+    if (pending) limitations.push(`${pending} ancestry check(s) pending retry${stop ? ' (request or rate limit reached)' : ''}`);
+    const staleSince = unresolved.map((x) => x.since).sort()[0];
+    return {
+      data: { byPr, targets, pending, calls, unresolved }, partial: pending > 0, limitations, itemCount: prs.length,
+      ...(staleSince ? { staleSince, staleWhat: 'unresolved GitHub build ancestry checks' } : {}),
+    };
   },
 };
 

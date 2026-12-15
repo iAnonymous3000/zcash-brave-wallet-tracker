@@ -34,13 +34,25 @@
 // "not-verified", keeping their app-side status as `appStatus`. buildCapabilities() alone returns the app-side
 // statuses.
 
-import { dependencies, SOURCE_CHECKS, type CapabilityDef } from '../../config/capabilities.ts';
+import { checkSig, dependencies, SOURCE_CHECKS, type CapabilityDef } from '../../config/capabilities.ts';
 import type { ChangelogEntry, Channel, ChannelVersion, DocPage, FlagSnapshot, Platform, WorkItem } from '../lib/types.ts';
 import { compareVersions } from '../lib/util.ts';
 import type { GroupStatus } from './status.ts';
+import type { CellClaim, FactTimes } from './claim.ts';
 
 /** What each source check looks for, by id (config/capabilities.ts SOURCE_CHECKS). */
 const SOURCE_CHECK_TEXT = new Map(SOURCE_CHECKS.map((c) => [c.id, c.describe]));
+const STRICT_READERS = new Map(SOURCE_CHECKS.filter((sc) => sc.reader).map((sc) => [sc.id, checkSig(sc)]));
+
+/** Re-derivation can run on retained data even when the new collector has never completed. */
+function checkedResult(inp: CapabilityInputs, tag: string, id: string): SourceCheckResult | undefined {
+  const sig = STRICT_READERS.get(id);
+  const result = inp.sourceChecks[tag]?.find((x) => x.id === id && x.tag === tag && (!sig || x.sig === sig));
+  if (!result || (typeof result.present !== 'boolean' && result.present !== null)) return undefined;
+  // A changed formula prompts review. It cannot establish the removal of automatic fees.
+  if (id.startsWith('zip317-') && result.present === false) return { ...result, present: null };
+  return result;
+}
 
 export type CellStatus = 'available' | 'in-build' | 'opt-in' | 'off' | 'hidden' | 'service-off' | 'absent' | 'not-planned' | 'not-verified';
 
@@ -71,7 +83,11 @@ export const CELL_HELP: Record<CellStatus, string> = {
 /** Statuses that say the feature can be used (or turned on) in that build. */
 const USABLE: ReadonlySet<CellStatus> = new Set<CellStatus>(['available', 'in-build', 'opt-in']);
 
-export interface Evidence {
+export interface Evidence extends Partial<FactTimes> {
+  /** Implementing PR for ancestry evidence, separate from the issue URL. */
+  via?: string;
+  /** The actual bound that was checked, when the tag itself was inferred. */
+  verifiedTag?: string;
   kind: 'release-note' | 'flag' | 'source' | 'build' | 'doc' | 'not-planned' | 'qa' | 'service' | 'note';
   text: string;
   url: string | null;
@@ -87,6 +103,8 @@ export interface Evidence {
 }
 
 export interface Cell {
+  /** Added when assembling a site generation, after prerequisites and service switches. */
+  claim?: CellClaim;
   platform: Platform;
   channel: Channel;
   version: string | null;
@@ -102,6 +120,8 @@ export interface Cell {
   appStatus?: CellStatus;
   /** Id of the prerequisite (requires or cappedBy) whose status capped this cell; its evidence decides the status. */
   limitedBy?: string;
+  /** Action-specific wording that must survive all compact and full renderers. */
+  scope?: string;
 }
 
 export interface CapabilityRow {
@@ -110,6 +130,9 @@ export interface CapabilityRow {
   description: string;
   cells: Cell[];
   notes: string[];
+  milestones?: { action: string; platform: Platform; version: string; text: string; url: string }[];
+  openIssues?: string[];
+  moreOpenIssues?: string[];
 }
 
 export interface SourceCheckResult {
@@ -119,6 +142,11 @@ export interface SourceCheckResult {
   file: string;
   line: number | null;
   url: string;
+  sig?: string;
+  detail?: string;
+  supporting?: { text: string; url: string };
+  checkedAt?: string;
+  unresolvedSince?: string;
 }
 
 export interface CapabilityInputs {
@@ -156,6 +184,16 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
   for (const def of inp.defs) {
     const cells: Cell[] = [];
     const notes: string[] = [...(def.notes ?? [])];
+    const milestones: NonNullable<CapabilityRow['milestones']> = [];
+    for (const action of def.milestones ?? []) {
+      for (const platform of ['desktop', 'android', 'ios'] as const) {
+        const bound = noteBound(inp.current.find((c) => c.platform === platform && c.channel === 'release')?.version);
+        const line = inp.changelog.filter((e) => e.platform === platform && bound?.(e.version) === 'within'
+          && action.issues.some((issue) => e.issueRefs.includes(issue)))
+          .sort((a, b) => compareVersions(a.version, b.version) || a.permalink.localeCompare(b.permalink))[0];
+        if (line) milestones.push({ action: action.action, platform, version: line.version, text: line.text, url: line.permalink });
+      }
+    }
 
     // Explicitly not planned (e.g. ZEC as default base currency).
     const notPlanned = (def.notPlannedIssues ?? []).map((id) => inp.items[id]).filter((it): it is WorkItem => Boolean(it) && it.state === 'closed' && it.stateReason === 'not_planned');
@@ -217,13 +255,14 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         incompleteRequired.set(`${def.id}|${platform}|${channel}`, requiredUnknown);
         for (const sc of def.sourceChecks ?? []) {
           if (sc.platforms && !sc.platforms.includes(platform)) continue;
-          const res = cv?.tag ? inp.sourceChecks[cv.tag]?.find((x) => x.id === sc.id) : undefined;
+          const res = cv?.tag ? checkedResult(inp, cv.tag, sc.id) : undefined;
           if (sc.role === 'required' && (!res || res.present === null)) {
             requiredUnknown.push(sc.describe);
-            if (cv?.tag && !res) ev.push({ kind: 'source', text: `${sc.describe}: not checked at ${cv.tag}`, url: null, version: cv.version, contrary: false, unknown: true });
+            if (cv?.tag && !res) ev.push({ kind: 'source', text: `${sc.describe}: not checked at ${cv.tag} with the current rule`, url: `https://github.com/brave/brave-core/tree/${cv.tag}`, version: cv.version, contrary: false, unknown: true });
           }
           if (!res) continue;
-          ev.push({ kind: 'source', text: `${sc.describe}: ${res.present === null ? 'unknown' : res.present ? 'present' : 'absent'} at ${res.tag}`, url: res.url, version: cv?.version ?? null, contrary: (sc.role === 'required' && res.present === false) || (sc.role === 'blocks' && res.present === true), ...(res.present === null ? { unknown: true } : {}) });
+          ev.push({ kind: 'source', text: `${sc.describe}: ${res.present === null ? 'unknown' : res.present ? 'present' : 'absent'} at ${res.tag}${res.detail ? ' — ' + res.detail : ''}`, url: res.url, verifiedAt: res.checkedAt, version: cv?.version ?? null, contrary: (sc.role === 'required' && res.present === false) || (sc.role === 'blocks' && res.present === true), ...(res.present === null ? { unknown: true } : {}) });
+          if (res.supporting) ev.push({ kind: 'source', ...res.supporting, verifiedAt: res.present === null ? null : res.checkedAt, version: cv?.version ?? null });
           if (sc.role === 'opt-in' && res.present) optIn = true;
           if (sc.role === 'required' && res.present === false) platformCodeMissing = true;
           if (sc.role === 'blocks' && res.present) blocked = sc.describe;
@@ -237,7 +276,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
           if (!b) continue;
           if (b.included === true) built = true;
           else if (b.included === false && built === null) built = false;
-          if (b.included !== null) ev.push({ kind: 'build', text: `${shortId(id)} ${b.included ? 'included' : 'not included'} in ${cv?.tag ?? b.version} (${b.basis})`, url: inp.items[id]?.url ?? null, version: b.version });
+          if (b.included !== null) ev.push({ kind: 'build', text: `${shortId(id)} ${b.included ? 'included' : 'not included'} in ${cv?.tag ?? b.version} (${b.basis})`, url: inp.items[id]?.url ?? null, version: b.version, ...(b.via ? { via: b.via } : {}) });
         }
 
         // Brave QA validation recorded on implementing issues, per platform.
@@ -357,7 +396,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
           }
           for (const sc of def.sourceChecks ?? []) {
             if (sc.platforms && !sc.platforms.includes(platform)) continue;
-            const r = inp.sourceChecks[cv.inferredTag]?.find((x) => x.id === sc.id);
+            const r = checkedResult(inp, cv.inferredTag, sc.id);
             if (r?.present && sc.role === 'opt-in') parts.push('brave://flags option present');
             if (r?.present && sc.role === 'blocks') parts.push('hidden in the iOS wallet UI');
             if (r && r.present === false && sc.role === 'required') parts.push('required code absent');
@@ -368,10 +407,35 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         if (platform === 'ios' && channel === 'release' && cv && !cv.tag) {
           ev.push({ kind: 'note', text: `iOS App Store version ${cv.version} is a marketing version; Brave does not publish its build number, so flag/code checks cannot be pinned for iOS Release.`, url: cv.url });
         }
-        cells.push({ platform, channel, version: v, status, summary, evidence: ev, since: status === 'available' && firstNote ? firstNote.version : null });
+        // A code-only finding must never imply that a provider returns a quote, or that a
+        // historical UI note verified a formula, a revision, or the present-day fee editor.
+        let scope: string | undefined;
+        if (def.id === 'buy') {
+          if (status === 'in-build') scope = 'The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.';
+          if (status === 'not-verified' && requiredUnknown.length) scope = 'Meld support for ZEC could not be verified in this build. The Buy entry point and provider availability are unknown.';
+          if (status === 'absent' && platformCodeMissing) scope = 'The checked Meld chain map excludes ZEC. This check covers only the Meld integration.';
+        }
+        if (def.id === 'fees') {
+          if (status === 'in-build') scope = 'The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified.';
+          if (status === 'not-verified' && requiredUnknown.length) scope = 'The fee calculation or constants need review. The ZIP 317 revision is unverified.';
+        }
+        if (def.id === 'memos' && status === 'available' && firstNote) {
+          scope = `The ${PLATFORM_NAME[platform]} ${firstNote.version} notes mention the memo field. The current send flow depends on Ironwood.`;
+        }
+        if (def.id === 'default-currency') {
+          const pr = inp.items['brave/brave-core#40863'];
+          if (pr?.state === 'merged' && pr.mergedAt) {
+            const b = inp.groupStatus('brave/brave-browser#59539')?.builds.find((x) => x.platform === platform && x.channel === channel && x.version === v);
+            const inclusion = b?.included === true ? 'Included by ancestry' : b?.included === false ? 'Not included by ancestry' : 'Build inclusion unverified';
+            const removal = `PR #40863 removing the setting merged on ${pr.mergedAt.slice(0, 10)}. ${inclusion}${cv?.tag ? ' at ' + cv.tag : ''}.`;
+            ev.push({ kind: 'build', text: removal, url: pr.url, version: v, ...(b?.via && b.included !== null ? { via: b.via } : {}) });
+            if (status === 'not-planned') scope = `The ZEC request was closed as not planned. ${removal}`;
+          }
+        }
+        cells.push({ platform, channel, version: v, status, summary: scope ?? summary, evidence: ev, since: status === 'available' && firstNote && !def.currentRequires?.length ? firstNote.version : null, ...(scope ? { scope } : {}) });
       }
     }
-    rows.push({ id: def.id, name: def.name, description: def.description, cells, notes });
+    rows.push({ id: def.id, name: def.name, description: def.description, cells, notes, ...(milestones.length ? { milestones } : {}) });
   }
   // Prerequisites: a dependent capability is capped at its prerequisite's status (evidence is kept).
   const RANK: Record<CellStatus, number> = { available: 8, 'in-build': 7, 'opt-in': 6, off: 5, hidden: 4, 'service-off': 3, absent: 2, 'not-verified': 1, 'not-planned': 0 };
@@ -413,7 +477,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
       const req = byId.get(reqId);
       if (!req) continue;
       const capCheck = (def.cappedBy ?? []).find((c) => c.id === reqId && !(def.requires ?? []).includes(reqId))?.check ?? null;
-      const capOnly = capCheck !== null;
+      const capOnly = capCheck !== null || def.currentRequires?.includes(reqId);
       for (const cell of row.cells) {
         const rc = req.cells.find((c) => c.platform === cell.platform && c.channel === cell.channel)!;
         if (capCheck) {
@@ -438,7 +502,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
             }
             continue;
           }
-          if (RANK[rc.status] < RANK[cell.status]) cell.evidence.push({ kind: 'source', text: `${describe}: present at ${res.tag}`, url: res.url, contrary: false });
+          if (RANK[rc.status] < RANK[cell.status]) cell.evidence.push({ kind: 'source', text: `${describe}: present at ${res.tag}`, url: res.url, verifiedAt: res.checkedAt, contrary: false });
         }
         // A dependent cannot have been available earlier than its prerequisite.
         if (!capOnly && cell.status === 'available' && rc.status === 'available' && cell.since && rc.since && compareVersions(rc.since, cell.since) > 0) {
@@ -451,6 +515,8 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         if (RANK[rc.status] < RANK[cell.status] && rc.status !== 'not-planned') {
           cell.evidence.push({ kind: 'note', text: `Capped by prerequisite “${req.name}”, which is ${CELL_LABEL[rc.status].toLowerCase()} here. Uncapped: ${CELL_LABEL[cell.status]} — ${cell.summary}`, url: null });
           cell.status = rc.status;
+          delete cell.scope;
+          cell.since = null;
           cell.summary = `Limited by “${req.name}” (${CELL_LABEL[rc.status].toLowerCase()} here): ${rc.summary}`;
           cell.limitedBy = req.id;
         }

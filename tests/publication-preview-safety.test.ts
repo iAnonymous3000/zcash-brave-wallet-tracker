@@ -27,11 +27,11 @@ function stepScript(name: string): string {
   return body.join('\n');
 }
 
-function publicationFixture(options: { failBuild?: number; failScan?: number; changedSource?: boolean; pushSuccess?: number | null } = {}) {
+function publicationFixture(options: { failBuild?: number; failVerify?: number; failScan?: number; changedSource?: boolean; pushSuccess?: number | null } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'zbt-publication-'));
   try {
     const log = join(dir, 'calls');
-    for (const counter of ['push', 'build', 'scan']) writeFileSync(join(dir, counter), '0');
+    for (const counter of ['push', 'build', 'verify', 'scan']) writeFileSync(join(dir, counter), '0');
     const git = `#!/bin/bash
 echo "git $*" >> "$PROBE_DIR/calls"
 case "$1" in
@@ -48,6 +48,7 @@ esac
 echo "node $*" >> "$PROBE_DIR/calls"
 case "$1" in
   src/site/build.ts) kind=build; fail=${options.failBuild ?? 0} ;;
+  scripts/verify-publication.ts) kind=verify; fail=${options.failVerify ?? 0} ;;
   scripts/scan-secrets.ts) kind=scan; fail=${options.failScan ?? 0} ;;
   *) exit 2 ;;
 esac
@@ -76,8 +77,8 @@ n=$(( $(cat "$PROBE_DIR/$kind") + 1 )); echo "$n" > "$PROBE_DIR/$kind"
   }
 }
 
-test('refresh refuses to publish when initial build or secret scan fails', () => {
-  for (const options of [{ failBuild: 1 }, { failScan: 1 }]) {
+test('refresh refuses to publish when initial build, publication verification or secret scan fails', () => {
+  for (const options of [{ failBuild: 1 }, { failVerify: 1 }, { failScan: 1 }]) {
     const result = publicationFixture(options);
     assert.notEqual(result.status, 0, result.output);
     assert.equal(result.pushes, 0, result.calls.join('\n'));
@@ -91,21 +92,21 @@ test('data-only push retry rebuilds and rescans before publishing the rebased st
   assert.equal(result.pushes, 2);
   const pushes = result.calls.flatMap((call, i) => call === 'git push' ? [i] : []);
   assert.deepEqual(result.calls.filter((call) => call.startsWith('node ')), [
-    'node src/site/build.ts', 'node scripts/scan-secrets.ts dist data',
-    'node src/site/build.ts', 'node scripts/scan-secrets.ts dist data',
+    'node src/site/build.ts', 'node scripts/verify-publication.ts', 'node scripts/scan-secrets.ts dist data',
+    'node src/site/build.ts', 'node scripts/verify-publication.ts', 'node scripts/scan-secrets.ts dist data',
   ]);
   assert.ok(result.calls.slice(pushes[0] + 1, pushes[1]).includes('node scripts/scan-secrets.ts dist data'));
   assert.ok(result.calls.includes('git diff --quiet reviewed-revision HEAD -- . :(exclude)data'));
 });
 
 test('push retry rejects changed source or a failing validation of rebased data', () => {
-  for (const options of [{ changedSource: true }, { failBuild: 2 }, { failScan: 2 }]) {
+  for (const options of [{ changedSource: true }, { failBuild: 2 }, { failVerify: 2 }, { failScan: 2 }]) {
     const result = publicationFixture({ pushSuccess: 2, ...options });
     assert.notEqual(result.status, 0, result.output);
     assert.equal(result.pushes, 1, result.calls.join('\n'));
     if ('changedSource' in options) {
       assert.match(result.output, /Source changed during the push retry/);
-      assert.equal(result.calls.filter((call) => call.startsWith('node ')).length, 2, 'unverified source was not executed');
+      assert.equal(result.calls.filter((call) => call.startsWith('node ')).length, 3, 'unverified source was not executed');
     }
   }
 });

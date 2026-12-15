@@ -22,6 +22,7 @@ import { GitHub } from '../src/lib/github.ts';
 import { Http } from '../src/lib/http.ts';
 import { detailPage } from '../src/site/pages/work.ts';
 import { wi } from './helpers.ts';
+import { exercise } from './parser-benchmark.ts';
 import { scrubDeep, SECRET_PATTERNS } from '../src/lib/secret-patterns.ts';
 import type { Channel, ChannelVersion, ChangelogEntry, DocPage, FlagSnapshot, Platform, WorkItem } from '../src/lib/types.ts';
 import { decidingEvidence, docConflict, docQuote, presentSite, scheduledCadence, statusExplain, statusLabel, type ShownRow } from '../src/site/view.ts';
@@ -165,7 +166,8 @@ const HELP: DocPage = {
 test('ACC-4: the help article is contrary evidence on Android and iOS, shown beside the status, never decisive', () => {
   const current = [DESKTOP, ANDROID, cv('ios', 'release', '1.96.62')];
   const iosNote = note('ios', '1.89.144', 'Added "Unshield funds" button on the token menu. (#53710)', 53710);
-  const rows = buildCapabilities(inputs({ defs: defs('accounts', 'shielded', 'addresses'), current, changelog: [...NOTES, note('android', '1.81.131', 'Added a "Shield Account" alert on the "Account Details" panel for Zcash accounts. (#46598)', 46598), iosNote], docs: [HELP] }));
+  const fixture = inputs({ defs: defs('accounts', 'shielded', 'addresses'), current, changelog: [...NOTES, note('android', '1.81.131', 'Added a "Shield Account" alert on the "Account Details" panel for Zcash accounts. (#46598)', 46598), iosNote] });
+  const rows = buildCapabilities({ ...fixture, docs: [HELP] });
   for (const id of ['shielded', 'addresses']) {
     for (const platform of ['android', 'ios'] as const) {
       const cell = cellOf(rows, id, platform, 'release');
@@ -179,7 +181,8 @@ test('ACC-4: the help article is contrary evidence on Android and iOS, shown bes
     assert.ok(desktop.length && desktop.every((e) => !e.contrary), `${id}: desktop is not contradicted`);
   }
   const android = cellOf(rows, 'shielded', 'android', 'release');
-  assert.equal(android.status, 'available', 'docs never decide a status');
+  assert.equal(android.status, 'in-build', 'the Shield Account alert alone does not announce shielded balances');
+  assert.equal(android.status, cellOf(buildCapabilities(fixture), 'shielded', 'android', 'release').status, 'the doc does not change the build evidence');
   assert.equal(docConflict(android)?.url, HELP.url, 'a usable cell shows the disagreement');
   assert.equal(docQuote(docConflict(android)!, 'android'), JOINED, 'cards quote the source rather than paraphrase it');
   const addresses = cellOf(rows, 'addresses', 'android', 'release');
@@ -271,12 +274,10 @@ test('ACC-7: redaction covers every shape the publication scan fails on', () => 
   }
 });
 
-test('ACC-9: redaction stays fast on hostile public text and leaves other owners\' mirror paths alone', () => {
+test('ACC-9: redaction handles long public text and leaves other owners\' mirror paths alone', () => {
   // Issue bodies are public input of up to about 64 KB. A generous bound: a quadratic pattern took seconds here.
   for (const s of ['a.'.repeat(32768), 'a'.repeat(65536), 'x.'.repeat(30000) + 'github.co', `${GH}/`.repeat(6000), `a.${GH}/`.repeat(5000), 'brave/' + 'reviews'.repeat(9000)]) {
-    const t = performance.now();
-    redactNonPublicLinks(s);
-    assert.ok(performance.now() - t < 2000, `slow on ${s.slice(0, 20)}…`);
+    exercise(`redact ${s.slice(0, 20)}…`, 2000, () => redactNonPublicLinks(s));
   }
   const mirror = `https://chromium.googlesource.com/external/${GH}/google/googletest.git/+/a05c0915`;
   assert.equal(redactNonPublicLinks(mirror), mirror);

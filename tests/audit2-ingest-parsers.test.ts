@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import type { ChangelogEntry, Platform } from '../src/lib/types.ts';
 import { ChangelogStructureError, ZCASH_TEXT, changelogVersions, parseChangelog } from '../src/ingest/parsers.ts';
 import { extractRefs, plainExcerpt } from '../src/lib/util.ts';
+import { exercise } from './parser-benchmark.ts';
 
 const opts = { platform: 'desktop' as const, file: 'C.md', commitSha: 'a' };
 /** "version:text" per captured bullet, in order. */
@@ -501,7 +502,7 @@ test('R-ING-23 repair: structure nested deeper than any real changelog ends the 
   assert.throws(() => changelogVersions(md('## 1.2.3', `${'- '.repeat(150)}x`, '## 1.2.2')), ChangelogStructureError);
 });
 
-test('R-ING-23 repair: unclosed HTML and fence openers are read in linear time (no rescans to the end)', () => {
+test('R-ING-23 repair: unclosed HTML and fence openers are read and oversized nesting is rejected', () => {
   // About 96 KB each (GitHub caps an issue body, such as iOS release notes, at 64 KB). Rescanning to the end
   // for every opener took seconds per call: "<!--" in the round-1 parser; "<?", "<!X", "<pre>" in the first
   // round-2 parser.
@@ -511,20 +512,20 @@ test('R-ING-23 repair: unclosed HTML and fence openers are read in linear time (
       // The top-level "<!--" case is larger so the round-1 parser's quadratic rescans fail it on any machine.
       const bytes = unit === '<!--' && where === 'top level' ? 256 * 1024 : size;
       const body = head + `${line}\n`.repeat(Math.floor(bytes / (line.length + 1)));
-      const t = performance.now();
-      parseChangelog(body, { platform: 'ios', file: 'notes', commitSha: 'issue' });
-      changelogVersions(body);
-      const ms = performance.now() - t;
-      assert.ok(ms < 3000, `${unit} in ${where}: ${Math.round(ms)} ms`);
+      exercise(`${unit} in ${where}`, 3000, (attempt) => {
+        const text = body + '\n'.repeat(attempt);
+        parseChangelog(text, { platform: 'ios', file: 'notes', commitSha: 'issue' });
+        changelogVersions(text);
+      });
     }
   }
   // Deep nesting followed by many blank lines.
   const deep = `${'- '.repeat(16000)}x\n${'\n'.repeat(32000)}## 1.2.3\n- Zcash x.`;
-  const t = performance.now();
   // R3-ING-23 (repair round 2: a partial read never reads as a complete one): nested deeper than the parser reads, so
   // the read fails, quickly, instead of stopping part-way.
-  assert.throws(() => parseChangelog(deep, opts), ChangelogStructureError);
-  assert.ok(performance.now() - t < 3000);
+  exercise('deep nesting with blank lines', 3000, (attempt) => {
+    assert.throws(() => parseChangelog(deep + '\n'.repeat(attempt), opts), ChangelogStructureError);
+  });
 });
 
 test('R-ING-23 repair: the live Android changelog revision (3048552c) parses exactly as with main', () => {

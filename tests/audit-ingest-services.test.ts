@@ -432,8 +432,8 @@ test('ING-15: adoption search outages keep earlier counts; an unread DEPS is unk
   assert.equal(a.prHits, 1);
   assert.equal(a.searchCheckedAt, EARLIER);
   assert.equal(a.depsHits, false, 'earlier DEPS result kept when DEPS is unreadable');
-  const dragon = r.data.items.find((x) => x.id === 'watch-zkdragon')!;
-  assert.equal(dragon.braveAdoption, 'unknown', 'no DEPS and no earlier result: absence is not established');
+  const wallet = r.data.items.find((x) => x.id === 'watch-wallet-libraries')!;
+  assert.equal(wallet.braveAdoption, 'unknown', 'no DEPS and no earlier result: absence is not established');
 });
 
 // ---------------------------------------------------------------------------
@@ -522,6 +522,27 @@ test('ING-17: a title/category/first-post edit without a new post is re-read', a
   assert.equal(t.categoryId, 155);
   assert.deepEqual(t.githubRefs, ['brave/brave-browser#50000']);
   assert.match(t.excerpt, /send fails/);
+});
+
+test('M4: both fresh and carried public topics mask transfer details, including in titles, tags and slugs', async () => {
+  const token = '1a'.repeat(32);
+  const address = 'zs1' + 'b'.repeat(75);
+  const retained = topic(121, { excerpt: 'Zcash send ' + token, tags: [address] });
+  const hit = { id: 122, title: 'Zcash transfer ' + address, category_id: 131, last_posted_at: retained.lastPostedAt, posts_count: 1 };
+  const detail = { ...hit, slug: 'zcash-transfer-' + address, tags: [address],
+    post_stream: { posts: [{ cooked: '<p>Sent ZEC. See https://example.test/tx/' + token + ' to ' + address + '</p>' }] } };
+  const coinList = { ...hit, id: 123, category_id: 7, title: 'Rewards eligibility' };
+  const reply = { ...hit, id: 124, category_id: 131, title: 'Missing payment' };
+  const details = {
+    122: detail,
+    123: { ...coinList, post_stream: { posts: [{ cooked: 'Can I open an account? Available coins: ABC, XYZ, ZEC, BTC, BAT.' }] } },
+    124: { ...reply, post_stream: { posts: [{ cooked: 'How do I fix it?' }, { cooked: 'I sent ZEC to my Brave Wallet.' }] } },
+  };
+  const result = await community.collect(makeCtx(communityRoute([hit, coinList, reply], details, { n: 0 }), {}, {}, '2026-10-08T00:00:00Z'), { topics: [retained], categories: {}, searched: [] });
+  assert.deepEqual(result.data.topics.map((t) => t.id).sort(), [121, 122, 124]);
+  assert.equal(result.data.topics.find((t) => t.id === 122)?.url, 'https://community.brave.app/t/122');
+  assert.match(result.data.topics.find((t) => t.id === 124)!.excerpt, /I sent ZEC/);
+  assert.ok(!JSON.stringify(result).includes(address) && !JSON.stringify(result).includes(token));
 });
 
 test('ING-17: unchanged topics are cached, then revalidated periodically within a bound', async () => {

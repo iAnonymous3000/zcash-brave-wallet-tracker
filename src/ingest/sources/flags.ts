@@ -5,12 +5,15 @@
 // ../framework.ts).
 
 import type { Channel, FlagSnapshot } from '../../lib/types.ts';
-import { compareVersions, errorMessage, sha256 } from '../../lib/util.ts';
+import { compareVersions, errorMessage } from '../../lib/util.ts';
+import { expandBuildTargets } from '../../lib/desktop-targets.ts';
 import type { Collector } from '../framework.ts';
 import type { BraveVersionsData } from './brave-versions.ts';
 import type { ReleasesData } from './releases.ts';
 import { parseFeatureFlags } from '../parsers.ts';
-import { SOURCE_CHECKS } from '../../../config/capabilities.ts';
+import { SOURCE_CHECKS, checkSig } from '../../../config/capabilities.ts';
+import { readCapabilityCode } from './feature-checks.ts';
+export { checkSig };
 import type { SourceCheckResult } from '../../derive/capabilities.ts';
 
 export const FLAGS_FILE = 'components/brave_wallet/common/features.cc';
@@ -36,12 +39,22 @@ export const flags: Collector<FlagsData> = {
     const snapshots: FlagsData['snapshots'] = { ...(prev?.snapshots ?? {}) };
     const checks: FlagsData['checks'] = { ...(prev?.checks ?? {}) };
     const wanted = new Map<string, { channel: Channel; version: string }>();
-    for (const c of ctx.get<BraveVersionsData>('brave-versions')?.data.current ?? []) {
+    for (const c of expandBuildTargets(ctx.get<BraveVersionsData>('brave-versions')?.data.current ?? [])) {
       if (c.tag) wanted.set(c.tag, { channel: c.channel, version: c.version });
       if (c.inferredTag && !wanted.has(c.inferredTag)) wanted.set(c.inferredTag, { channel: c.channel, version: c.inferredTag.replace(/^v/, '') });
     }
     for (const l of ctx.get<ReleasesData>('brave-releases')?.data.latest ?? []) if (l.tag && !wanted.has(l.tag)) wanted.set(l.tag, { channel: l.channel, version: l.version });
-    let fetched = 0;
+    const limitations: string[] = [];
+    let partial = false;
+    let staleSince: string | null = null;
+    let staleWhat: string | null = null;
+    const unresolved = (since: string | null, what: string) => {
+      partial = true;
+      if (since && (!staleSince || since < staleSince)) {
+        staleSince = since;
+        staleWhat = what;
+      }
+    };
     for (const [tag, meta] of wanted) {
       if (snapshots[tag]) continue; // immutable
       const src = await rawFile(ctx, tag, FLAGS_FILE);
@@ -49,15 +62,27 @@ export const flags: Collector<FlagsData> = {
       const flagsAt = parseFeatureFlags(src, ZCASH_FLAG_FILTER);
       if (!flagsAt.some((f) => /ZCash/i.test(f.name))) throw new Error(`no Zcash flags parsed from ${FLAGS_FILE} at ${tag} (format changed?)`);
       snapshots[tag] = { tag, channel: meta.channel, version: meta.version, file: FLAGS_FILE, permalink: `https://github.com/brave/brave-core/blob/${tag}/${FLAGS_FILE}`, flags: flagsAt, retrievedAt: ctx.now, commitSha: null };
-      fetched += 1;
     }
     // Source checks per tag (immutable once complete).
     for (const tag of wanted.keys()) {
       const have = checks[tag] ?? [];
-      const missing = SOURCE_CHECKS.filter((sc) => !have.some((h) => h.id === sc.id && h.present !== null && (h as { sig?: string }).sig === checkSig(sc)));
+      const missing = SOURCE_CHECKS.filter((sc) => !have.some((h) => h.id === sc.id && h.tag === tag && typeof h.present === 'boolean' && h.sig === checkSig(sc)));
       if (!missing.length) continue;
       const results = have.filter((h) => !missing.some((m) => m.id === h.id));
-      for (const sc of missing) results.push(await runSourceCheck(ctx, tag, sc));
+      for (const sc of missing) {
+        const result = await runSourceCheck(ctx, tag, sc);
+        result.checkedAt = ctx.now;
+        if (result.present === null) {
+          // The layout may have changed. Only the unresolved check ages. Successful
+          // immutable tag checks remain usable and do not become stale with it.
+          const prior = have.find((h) => h.id === sc.id && h.tag === tag && h.present === null);
+          result.unresolvedSince = prior?.unresolvedSince ?? ctx.now;
+          const what = `${sc.id} at ${tag}`;
+          unresolved(result.unresolvedSince, what);
+          limitations.push(`${what} unverified since ${result.unresolvedSince}. ${result.detail ?? 'Source check incomplete'}.`);
+        }
+        results.push(result);
+      }
       checks[tag] = results;
     }
     // master moves; always refresh, pinned to the commit we read. A failed or implausible read
@@ -65,15 +90,9 @@ export const flags: Collector<FlagsData> = {
     // collection partial: master flags are never blanked or silently left stale. The kept
     // snapshot's age and identity are reported (staleSince, staleWhat) so a lasting outage shows
     // as a stale source.
-    const limitations: string[] = [];
-    let partial = false;
-    let staleSince: string | null = null;
-    let staleWhat: string | null = null;
     const keepMaster = (why: string) => {
-      partial = true;
       const old = snapshots['master'];
-      staleSince = old?.retrievedAt ?? null;
-      staleWhat = old ? `brave-core master feature flags (${FLAGS_FILE} at commit ${old.commitSha?.slice(0, 10) ?? 'unknown'})` : null;
+      unresolved(old?.retrievedAt ?? null, `brave-core master feature flags (${FLAGS_FILE} at commit ${old?.commitSha?.slice(0, 10) ?? 'unknown'})`);
       limitations.push(`brave-core master: ${why}; ${old ? `master flags kept from ${old.retrievedAt} (commit ${old.commitSha?.slice(0, 10) ?? 'unknown'})` : 'no earlier master snapshot to keep'}`);
     };
     try {
@@ -102,18 +121,13 @@ export const flags: Collector<FlagsData> = {
       delete checks[t];
       removed.push(`checks.${t}`);
     }
-    void fetched;
     return { data: { snapshots, checks }, itemCount: Object.keys(snapshots).length, ...(partial ? { partial } : {}), ...(staleSince ? { staleSince, ...(staleWhat ? { staleWhat } : {}) } : {}), limitations, removed };
   },
 };
 
-/** Signature of a check definition, so cached results are recomputed when the definition changes. */
-export function checkSig(sc: (typeof SOURCE_CHECKS)[number]): string {
-  return sha256(`${sc.files.join('|')}::${sc.pattern.source}::${sc.pattern.flags}${sc.wholeFile ? '::whole' : ''}`).slice(0, 12);
-}
-
 /** Present if ANY candidate file at the tag matches (code moves between files across versions). */
 export async function runSourceCheck(ctx: { http: import('../../lib/http.ts').Http }, tag: string, sc: (typeof SOURCE_CHECKS)[number]): Promise<SourceCheckResult & { sig: string }> {
+  if (sc.reader) return readCapabilityCode(tag, sc, (file) => rawFile(ctx, tag, file));
   let firstExisting: string | null = null;
   for (const file of sc.files) {
     const src = await rawFile(ctx, tag, file);

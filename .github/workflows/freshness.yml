@@ -1,0 +1,28 @@
+name: Published snapshot age
+
+# Independent of refresh and its job outcomes. GitHub can delay both schedules.
+# Run the same command from an external scheduler for independent delivery.
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            config
+            scripts
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.24.0'
+      - name: Check the live site's generation time
+        run: node scripts/check-publication.ts

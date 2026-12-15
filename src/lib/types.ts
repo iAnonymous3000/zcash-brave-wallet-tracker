@@ -328,6 +328,8 @@ export interface SourceStatus {
    * a failed run (which stores nothing).
    */
   staleSince?: string;
+  /** Earliest unresolved input, even in the grace period before staleSince is set. */
+  retainedSince?: string;
   lastOutcome: SourceOutcome | null;
   lastError: string | null;
   consecutiveFailures: number;
@@ -405,9 +407,30 @@ export type ChangeKind =
   | 'doc-changed'
   | 'release-evidence-changed';
 
+export interface CapabilityEvidence {
+  status: string;
+  /** An App Store version without a confirmed build has a null tag. */
+  version: string | null;
+  tag: string | null;
+  reason: string;
+  links: { label: string; url: string }[];
+}
+
+export interface CapabilityChange {
+  id: string;
+  source: 'build-resolved' | 'build-unresolved' | 'version-change' | 'evidence-change' | 'service';
+  before: CapabilityEvidence & { capturedAt: string; rulesVersion: number | null };
+  after: CapabilityEvidence & { capturedAt: string; rulesVersion: number | null };
+}
+
 export interface ChangeEvent {
   id: string;            // deterministic hash; dedupes re-detections
   kind: ChangeKind;
+  /** Stable subject and source-backed transitions, independent of title wording. */
+  capability?: CapabilityChange;
+  build?: { via: string; version: string };
+  /** Date and reason of a correction to the interpretation of existing evidence. */
+  correction?: { at: string; reason: string; originalSource?: string };
   /** Timestamp from the source (merge time, close time, publish time). null if the source has none. */
   sourceAt: string | null;
   /** When this tracker first detected the change. */

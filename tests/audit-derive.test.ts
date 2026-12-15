@@ -12,7 +12,7 @@ import { deriveAll } from '../src/derive/index.ts';
 import { writeJson } from '../src/lib/store.ts';
 import { buildGroups, buildRelations, type WorkGroup } from '../src/derive/relations.ts';
 import { computeGroupStatus, STAGE_HELP } from '../src/derive/status.ts';
-import { CAPABILITIES, type CapabilityDef } from '../config/capabilities.ts';
+import { CAPABILITIES, SOURCE_CHECKS, checkSig, type CapabilityDef } from '../config/capabilities.ts';
 import type { Advisory, ChangeEvent, ChangelogEntry, ChannelVersion, FlagSnapshot, Platform, SourceEnvelope, WorkItem } from '../src/lib/types.ts';
 import type { DepsData } from '../src/ingest/sources/deps.ts';
 import type { PrInclusion } from '../src/ingest/sources/build-inclusion.ts';
@@ -294,7 +294,7 @@ const zecFlags = (tag: string): FlagSnapshot => ({ tag, channel: 'release', vers
 const capInputs = (over: Partial<CapabilityInputs>): CapabilityInputs => ({ defs: [], current: [], changelog: [], flagsByTag: {}, sourceChecks: {}, items: {}, groupStatus: () => null, docs: [], ...over });
 const cellOf = (rows: ReturnType<typeof buildCapabilities>, id: string, platform: Platform, channel: string): Cell => rows.find((r) => r.id === id)!.cells.find((c) => c.platform === platform && c.channel === channel)!;
 const BUY = CAPABILITIES.find((d) => d.id === 'buy')!;
-const meld = (tag: string, present: boolean | null) => ({ [tag]: [{ id: 'meld-zec', tag, present, file: 'meld.cc', line: null, url: 'https://example.invalid' }] });
+const meld = (tag: string, present: boolean | null) => ({ [tag]: [{ id: 'meld-zec', sig: checkSig(SOURCE_CHECKS.find((s) => s.id === 'meld-zec')!), tag, present, file: 'meld.cc', line: null, url: 'https://example.invalid' }] });
 
 test('D4: Buy ZEC with the Zcash flag on but the required Meld check missing or unknown is not verified', () => {
   for (const [label, checks] of [['missing', {}], ['present:null', meld('v1.97.56', null)]] as const) {

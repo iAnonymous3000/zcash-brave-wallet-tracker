@@ -179,6 +179,10 @@ export async function runRefresh(opts: RunOptions = {}): Promise<RunRecord> {
       // These times describe stored data. Do not advance or clear them if the atomic write fails.
       if (outcome === 'ok') st.lastCompleteAt = now;
       else st.lastPartialAt = now;
+      // Preserve the clock for a new partial read. A browser may cross the threshold
+      // before the next collector runs, even though this run is still within the grace period.
+      if (keptSince) st.retainedSince = keptSince;
+      else delete st.retainedSince;
       if (stale) st.staleSince = keptSince!;
       else delete st.staleSince;
       st.lastOutcome = outcome;
@@ -311,6 +315,8 @@ export function staleSinceOf(st: SourceStatus | undefined, now: string): string 
   if (!st) return null;
   const since = validTime(st.staleSince);
   if (since !== null) return since;
+  const retained = validTime(st.retainedSince);
+  if (retained && Date.parse(now) - Date.parse(retained) > FRESHNESS.staleAfterMinutes * 60_000) return retained;
   const last = validTime(st.lastSuccessAt);
   return last !== null && Date.parse(now) - Date.parse(last) > FRESHNESS.staleAfterMinutes * 60_000 ? last : null;
 }
@@ -341,6 +347,7 @@ function isSourceStatus(v: unknown): v is SourceStatus {
     && (v.requests === null || isCount(v.requests)) && isTextList(v.limitations)
     && (v.lastCompleteAt === undefined || isNullableTime(v.lastCompleteAt))
     && (v.lastPartialAt === undefined || isNullableTime(v.lastPartialAt))
+    && (v.retainedSince === undefined || isTime(v.retainedSince))
     && (v.staleSince === undefined || isTime(v.staleSince));
 }
 

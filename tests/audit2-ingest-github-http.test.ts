@@ -98,6 +98,59 @@ const subTask = (repo: string, n: number) => (repo === 'brave/brave-browser' ? i
 const PATHLESS = [{ message: 'Something went wrong while executing your query. This may be the result of a timeout.' }];
 const withPrev = (...items: WorkItem[]): GithubItemsData => ({ ...EMPTY_ITEMS, items: Object.fromEntries(items.map((i) => [i.id, i])) });
 
+test('H8: independent item clocks survive partial reads, unchanged content, and separate recoveries', async () => {
+  const [a, b] = ['brave/brave-browser#100', 'brave/brave-browser#101'];
+  const ids = [100, 101];
+  const two = { [a]: issueNode(100), [b]: issueNode(101) };
+  const collect = (hour: number, nodes: Env['nodes'], prev: GithubItemsData | null) =>
+    githubItems.collect({ ...ctxFor({ labelItems: ids, nodes }), now: new Date(NOW_MS + hour * 3600000).toISOString() }, prev);
+  const initial = await collect(0, two, null);
+  const stable = await collect(1, two, initial.data);
+  assert.equal(stable.data.items[a].retrievedAt, initial.data.items[a].retrievedAt);
+  const first = await collect(2, { [b]: two[b] }, stable.data);
+  assert.equal(first.staleSince, stable.data.verification!.checkedAt);
+  assert.equal(first.data.verification!.unresolved[a].missingSince, first.data.verification!.checkedAt);
+  assert.equal(first.data.verification!.unresolved[a].outcome, 'retained');
+  const both = await collect(9, {}, first.data);
+  assert.deepEqual(both.data.verification!.unresolved[a], first.data.verification!.unresolved[a]);
+  assert.equal(both.data.verification!.unresolved[b].lastVerifiedAt, first.data.verification!.checkedAt);
+  const partly = await collect(24 * 21, { [a]: two[a] }, both.data);
+  assert.equal(partly.partial, true);
+  assert.deepEqual(Object.keys(partly.data.verification!.unresolved), [b]);
+  assert.equal(partly.staleSince, first.data.verification!.checkedAt);
+  assert.equal(partly.staleWhat, b);
+  const ok = await collect(24 * 21 + 1, two, partly.data);
+  assert.deepEqual(ok.data.verification!.unresolved, {});
+  assert.equal(ok.staleSince, undefined);
+  assert.equal(ok.partial, false);
+});
+
+test('H8: first unavailable lookup is timed without fabricating a verification', async () => {
+  const result = await githubItems.collect(ctxFor({ labelItems: [100], nodes: {} }), null);
+  const blocked = result.data.verification!.unresolved['brave/brave-browser#100'];
+  assert.equal(blocked.outcome, 'unavailable');
+  assert.equal(blocked.lastVerifiedAt, null);
+  assert.equal(result.staleSince, NOW);
+});
+
+test('H8: migrating an old partial envelope and a missing record without a prior verification preserves their clocks', async () => {
+  const id = 'brave/brave-browser#100';
+  const data = withPrev(wi(id, { retrievedAt: '2026-08-12T00:00:00Z' }));
+  const completeAt = '2026-09-17T00:00:00Z';
+  const ctx = ctxFor({ labelItems: [100], nodes: {} });
+  const migrated = await githubItems.collect({ ...ctx, get<T>() {
+    return { sourceId: 'github-items', schema: 1, partial: true, data: data as T, completeAt, retrievedAt: '2026-10-08T19:00:00Z' };
+  } }, data);
+  assert.equal(migrated.staleSince, completeAt);
+  assert.equal(migrated.data.verification!.unresolved[id].lastVerifiedAt, completeAt);
+  const previous = { ...data, verification: { checkedAt: '2026-10-08T18:00:00Z', unresolved: {
+    [id]: { outcome: 'retained' as const, missingSince: completeAt, lastVerifiedAt: null },
+  } } };
+  const unresolved = await githubItems.collect(ctx, previous);
+  assert.equal(unresolved.staleSince, completeAt);
+  assert.equal(unresolved.data.verification!.unresolved[id].lastVerifiedAt, null);
+});
+
 // ---------------------------------------------------------------------------
 // (a) nodes:null with a pathless error
 // ---------------------------------------------------------------------------

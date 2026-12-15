@@ -1,28 +1,33 @@
+import { networkUpgrades } from '../lib/network-upgrades.ts';
 // Build the site dataset from persisted source envelopes, then update change history.
 // Pure function of the envelopes + previous snapshot, so it can be re-run at any time.
 
 import { CAPABILITIES } from '../../config/capabilities.ts';
 import { FALLBACK_TOPIC, MOBILE_HINT, TOPICS } from '../../config/topics.ts';
-import { CRATES, RELEASE_REPOS, ZIPS } from '../../config/upstream.ts';
+import { BRAVE_NETWORK_FILE, CRATES, RELEASE_REPOS, ZIPS } from '../../config/upstream.ts';
 import { SEARCHES, CODE_PATHS, ZCASH_LABELS, SITE } from '../../config/tracker.ts';
+import { desktopLines, expandBuildTargets } from '../lib/desktop-targets.ts';
 import { dataPath, readJson, writeJson } from '../lib/store.ts';
 import type { ChangeEvent, Channel, ChannelVersion, CommunityTopic, DocPage, Platform, SourceEnvelope, SourceStatus, WorkItem } from '../lib/types.ts';
 import { compareVersions, uniq } from '../lib/util.ts';
 import { githubItems, type GithubItemsData } from '../ingest/sources/github-items.ts';
 import { releases as releasesCollector, type ReleasesData } from '../ingest/sources/releases.ts';
 import { braveVersions, type BraveVersionsData } from '../ingest/sources/brave-versions.ts';
-import { changelogs as changelogsCollector, type ChangelogsData } from '../ingest/sources/changelogs.ts';
+import { changelogs as changelogsCollector, resolvedReleaseEvidence, type ChangelogsData } from '../ingest/sources/changelogs.ts';
 import { buildInclusion, type InclusionData } from '../ingest/sources/build-inclusion.ts';
 import { flags as flagsCollector, type FlagsData } from '../ingest/sources/flags.ts';
-import { braveDeps, type DepsData } from '../ingest/sources/deps.ts';
+import { braveDeps, networkRoles, BRAVE_ZCASH_RPC_FILE, type DepsData } from '../ingest/sources/deps.ts';
 import { advisories as advisoriesCollector, upstream as upstreamCollector, type AdvisoriesData, type UpstreamData } from '../ingest/sources/upstream.ts';
 import { community as communityCollector, type CommunityData } from '../ingest/sources/community.ts';
+import { sanitizeCommunityHistory, sanitizeCommunityTopics } from '../lib/community-privacy.ts';
 import { docs as docsCollector, type DocsData } from '../ingest/sources/docs.ts';
 import { watch as watchCollector, type WatchData } from '../ingest/sources/watch.ts';
 import { services as servicesCollector, type ServicesData } from '../ingest/sources/services.ts';
-import { buildGroups, buildRelations, isEpic, isUpliftPr, type WorkGroup } from './relations.ts';
+import { buildGroups, buildRelations, groupRelevance, isEpic, isUpliftPr, type WorkGroup } from './relations.ts';
 import { computeGroupStatus, MERGED_LABEL, STAGE_HELP, STAGE_LABEL, type GroupStatus, type Stage } from './status.ts';
 import { applyUnknownServiceSwitches, buildCapabilities, CELL_HELP, CELL_LABEL, type CapabilityRow, type ServiceCheck } from './capabilities.ts';
+import { captureEvidence } from './activity-evidence.ts';
+import { attachClaims } from './claim.ts';
 import { adoptedAtLeast, advisoryVerdicts, braveDependencyAbsence, braveResolves, DERIVE_RULES_VERSION, eventInputsRead, generateEvents, mergeHistory, shortRef, type GroupView, type Snapshot } from './changes.ts';
 
 export const DERIVED_SCHEMA = 1;
@@ -33,8 +38,8 @@ export interface SiteGroup {
   title: string;
   url: string;
   topic: { id: string; name: string };
-  /** 'direct' when any member names Zcash in its title/labels or touches Zcash code; 'mention' when only descriptions do. */
-  relevance: 'direct' | 'mention';
+  /** Context-only sibling issues stay available for engineering lookup. */
+  relevance: ReturnType<typeof groupRelevance>;
   mobileOnly: boolean;
   members: { issues: string[]; masterPrs: string[]; uplifts: string[]; duplicates: string[]; mentions: string[]; children: string[]; epic: string | null };
   status: GroupStatus;
@@ -42,16 +47,21 @@ export interface SiteGroup {
 
 export interface SiteData {
   schema: number;
+  /** The same rules apply to the HTML and published JSON. */
+  rulesVersion?: number;
   generatedAt: string;
   mode: 'live' | 'fixture';
   site: typeof SITE;
   channels: ChannelVersion[];
   lineChannel: Record<string, string>;
   groups: SiteGroup[];
+  githubVerification?: GithubItemsData['verification'];
   items: Record<string, Omit<WorkItem, 'timeline'> & { timelineCount: number }>;
   /** Render evidence from the same derivation, so a later raw-source refresh cannot mix generations. */
   renderInputs?: { timelines: Record<string, WorkItem['timeline']>; changelogs: Pick<ChangelogsData, 'evidence' | 'files'> };
   capabilities: CapabilityRow[];
+  /** Separate rows prevent one desktop tag from inheriting another tag's flags or PRs. */
+  desktopVariants?: { build: ChannelVersion; rows: CapabilityRow[] }[];
   topics: { id: string; name: string; description: string; count: number; open: number }[];
   stages: { id: Stage; label: string; help: string; count: number }[];
   cellLegend: { id: string; label: string; help: string }[];
@@ -61,17 +71,23 @@ export interface SiteData {
      * version when there are several (Cargo compiles each of them in). `possible` lists versions the dependency
      * graph could not rule in or out; when no version is known to be linked, `version` and `linked` are such versions.
      */
-    crates: { crate: string; repo: string; impact: string; why: string; brave: Record<string, { version: string; source: string; linked?: string[]; possible?: string[] } | null>; upstreamStable: string | null; upstreamNewest: string | null; upstreamUpdatedAt: string | null; adoption: string; url: string }[];
+    crates: { crate: string; repo: string; impact: string; why: string; brave: Record<string, { version: string; source: string; linked?: string[]; possible?: string[] } | null>; upstreamStable: string | null; upstreamNewest: string | null; upstreamUpdatedAt: string | null; retainedSince?: string; adoption: string; url: string }[];
     fork: UpstreamData['fork'];
     forkPin: { repo: string; sha: string; comment: string | null } | null;
     endpoints: string[];
+    explorers?: string[];
+    unclassifiedUrls?: string[];
+    networkSource?: string;
+    rpcSource?: string;
+    dependencyCoverage?: { outsideWatchlist: string[]; lockfile: string };
     releases: UpstreamData['releases'];
     zips: UpstreamData['zips'];
     advisories: (AdvisoriesData['advisories'][number] & { verdict: string; verdictDetails: string[]; affected: boolean | null })[];
     watch: WatchData['items'];
     releaseRepos: typeof RELEASE_REPOS;
     services: ServicesData | null;
-    nextUpgrade: UpstreamData['nextUpgrade'];
+    upgrades?: UpstreamData['upgrades'];
+    protocol?: UpstreamData['protocol'];
   };
   community: (CommunityTopic & { linkedTracked: string[] })[];
   docs: DocPage[];
@@ -145,6 +161,19 @@ export function currentVersions(versions: BraveVersionsData | null, releases: Re
 }
 
 export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[]; site: SiteData } {
+  const snapPath = dataPath('derived', 'snapshot.json');
+  const histPath = dataPath('history', 'events.json');
+  const prevSnap = readJson<Snapshot | null>(snapPath, null);
+  const history = readJson<ChangeEvent[]>(histPath, []);
+  const { newEvents, notes, site, events, snapshot } = deriveSnapshot(inp, prevSnap, history);
+  writeJson(histPath, events);
+  writeJson(snapPath, snapshot);
+  writeJson(dataPath('derived', 'site.json'), site);
+  return { newEvents, notes, site };
+}
+
+/** Reevaluate exactly one input generation. No reads from disk or updates to the refresh ledger. */
+export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, history: ChangeEvent[]) {
   const notes: string[] = [];
   const schemaWarnings = new Map<string, string>();
   const envelope = <T>(id: string): SourceEnvelope<T> | null => {
@@ -175,13 +204,13 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
   const services = env<ServicesData>('brave-services');
 
   const current = currentVersions(versions, releases);
-  const lineChannel: Record<string, string> = {};
-  for (const c of current.filter((x) => x.platform === 'desktop')) lineChannel[c.version.split('.').slice(0, 2).join('.')] = c.channel === 'release' ? 'Release' : c.channel === 'beta' ? 'Beta' : 'Nightly';
+  const lineChannel = desktopLines(current);
 
   // Relations, groups, statuses, topics.
   const rel = buildRelations(items);
   const groups = buildGroups(items, rel);
   const changelog = changelogs?.entries ?? [];
+  const goneEvidence = resolvedReleaseEvidence(changelogs?.evidence ?? []).filter((e) => e.goneSince).map((e) => e.id);
   const statusOf = new Map<string, GroupStatus>();
   for (const g of groups) statusOf.set(g.id, computeGroupStatus(g, items, rel, { inclusion: inclusion?.byPr ?? {}, current, changelog }));
 
@@ -195,7 +224,12 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
     topicOf.set(g.id, epicTopic ?? classifyTopic(groupTitles(g), items[g.lead].labels));
   }
   const groupOfItem = new Map<string, string>();
-  for (const g of groups) for (const id of [g.lead, ...g.masterPrs, ...g.uplifts, ...g.duplicates]) if (!groupOfItem.has(id)) groupOfItem.set(id, g.id);
+  const relevance = new Map(groups.map((g) => [g.id, groupRelevance(g, items)]));
+  const priority = { direct: 0, mention: 1, context: 2 };
+  for (const g of groups) for (const id of [g.lead, ...g.masterPrs, ...g.uplifts, ...g.duplicates]) {
+    const previous = groupOfItem.get(id);
+    if (!previous || priority[relevance.get(g.id)!] < priority[relevance.get(previous)!]) groupOfItem.set(id, g.id);
+  }
 
   const siteGroups: SiteGroup[] = groups.map((g) => {
     const lead = items[g.lead];
@@ -207,7 +241,7 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
       title: lead.title,
       url: lead.url,
       topic: topicOf.get(g.id)!,
-      relevance: [g.lead, ...g.masterPrs, ...g.issues, ...g.uplifts].some((id) => items[id]?.relevance === 'direct') ? 'direct' : 'mention',
+      relevance: relevance.get(g.id)!,
       mobileOnly,
       members: { issues: g.issues, masterPrs: g.masterPrs, uplifts: g.uplifts, duplicates: g.duplicates, mentions: g.mentions, children: g.children, epic: g.epic },
       status: st,
@@ -219,30 +253,58 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
   const flagsByTag: Record<string, any> = flags?.snapshots ?? {};
   const switches = serviceChecks(services, items);
   // Published (and diffed) cells: app-side derivation, then switches whose state is unknown (see capabilities.ts).
-  const capabilities = applyUnknownServiceSwitches(buildCapabilities({
+  const deriveRows = (versions: ChannelVersion[]) => applyUnknownServiceSwitches(buildCapabilities({
     defs: CAPABILITIES,
-    current,
+    current: versions,
     changelog,
     flagsByTag,
     sourceChecks: flags?.checks ?? {},
     items,
     groupStatus: (id) => {
       const gid = groupOfItem.get(id);
-      return gid ? (statusOf.get(gid) ?? null) : null;
+      const st = gid ? statusOf.get(gid) : null;
+      if (!st) return null;
+      // Select only the tag whose flags and source checks are being evaluated.
+      return { ...st, builds: st.builds.filter((b) => versions.some((c) => c.platform === b.platform && c.channel === b.channel && c.version === b.version)) };
     },
     docs: docs?.pages ?? [],
     serviceChecks: switches,
   }), CAPABILITIES, switches);
+  const capabilities = deriveRows(current);
+  const desktopVariants = expandBuildTargets(current).filter((c) => !current.includes(c)).map((build) => {
+    const selected = current.map((c) => c.platform === 'desktop' && c.channel === build.channel ? build : c);
+    const rows = deriveRows(selected).map((row) => ({
+      ...row, cells: row.cells.filter((cell) => cell.platform === 'desktop' && cell.channel === build.channel),
+    }));
+    return { build, rows };
+  });
+  const claimSources = { current, versions, flags, changelogs, gi, services, docs, inclusion, rulesVersion: DERIVE_RULES_VERSION };
+  attachClaims(capabilities, claimSources);
+  for (const variant of desktopVariants) attachClaims(variant.rows, claimSources);
   // Known open issues per capability (from tracked inventory).
   for (const row of capabilities) {
     const def = CAPABILITIES.find((d) => d.id === row.id)!;
-    if (!def.openIssueMatch) continue;
-    const open = siteGroups.filter((g) => items[g.lead].kind === 'issue' && items[g.lead].state === 'open' && def.openIssueMatch!.test(g.title) && !g.status.duplicate).slice(0, 8);
-    (row as CapabilityRow & { openIssues?: string[] }).openIssues = open.map((g) => g.id);
+    const linked = new Set([...(def.relatedIssues ?? []), ...(def.implementedBy ?? []), ...(def.releaseNoteIssues ?? [])]);
+    const open = siteGroups.filter((g) => g.relevance !== 'context' && items[g.lead].kind === 'issue' && items[g.lead].state === 'open' && !g.status.duplicate);
+    const direct = open.filter((g) => linked.has(g.lead));
+    const related = open.filter((g) => !linked.has(g.lead) && items[g.lead].relevance !== 'linked'
+      && !/\b(?:weak unit tests|test best-practice violations|(?:db|database) migration)\b/i.test(g.title)
+      && def.openIssueMatch?.test(g.title));
+    const issueIds = [...direct, ...related].map((g) => g.id);
+    row.openIssues = issueIds.slice(0, 8);
+    if (issueIds.length > 8) row.moreOpenIssues = issueIds.slice(8);
   }
 
   // Upstream & adoption.
   const masterSnap = deps?.snapshots['master'] ?? null;
+  const network = networkRoles(masterSnap?.endpoints ?? []);
+  const sourceLink = (key: 'network' | 'rpc', file: string) => {
+    const carried = masterSnap?.carriedFrom?.[key];
+    const sha = carried ? carried.commitSha : masterSnap?.commitSha;
+    return sha ? `https://github.com/brave/brave-core/blob/${sha}/${file}` : undefined;
+  };
+  const reachable = masterSnap?.resolution?.reachablePackages;
+  const watchedNames = new Set(CRATES.map((c) => c.crate));
   const channelSnaps = Object.values(deps?.snapshots ?? {}).filter((s) => s.ref !== 'master' && s.channels.length);
   // Adoption uses the highest version Brave's Zcash crate links at each build, whatever `lock` holds.
   // A version the dependency graph shows only as possibly linked is marked (`possible`), never stated as linked.
@@ -274,7 +336,7 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
       const absent = braveDependencyAbsence(masterSnap, c.crate);
       adoption = absent === 'not-in-lockfile' ? 'not in Brave lockfile' : absent === 'not-linked' ? 'not linked by Brave’s Zcash crate' : 'unknown: Brave’s dependency evidence does not establish whether its Zcash crate links this package';
     }
-    return { crate: c.crate, repo: c.repo, impact: c.impact, why: c.why, brave, upstreamStable: info?.maxStable ?? null, upstreamNewest: info?.newest ?? null, upstreamUpdatedAt: info?.updatedAt ?? null, adoption, url: `https://crates.io/crates/${c.crate}` };
+    return { crate: c.crate, repo: c.repo, impact: c.impact, why: c.why, brave, upstreamStable: info?.maxStable ?? null, upstreamNewest: info?.newest ?? null, upstreamUpdatedAt: info?.updatedAt ?? null, retainedSince: info?.retainedSince, adoption, url: `https://crates.io/crates/${c.crate}` };
   });
   const advisoryViews = (advisories?.advisories ?? []).map((a) => {
     // Strict coverage: "not affected" needs dependency evidence for every current build (see advisoryVerdicts).
@@ -283,7 +345,7 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
   });
 
   // Community: link to tracked items.
-  const communityViews = (community?.topics ?? []).map((t) => ({ ...t, linkedTracked: t.githubRefs.filter((r) => items[r]) }));
+  const communityViews = sanitizeCommunityTopics(community?.topics ?? []).map((t) => ({ ...t, linkedTracked: t.githubRefs.filter((r) => items[r]) }));
 
   // Sources & coverage.
   const sources = Object.values(inp.status).sort((a, b) => a.name.localeCompare(b.name));
@@ -337,7 +399,7 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
   const currentSnap: Snapshot = {
     at: inp.now,
     rulesVersion: DERIVE_RULES_VERSION,
-    builds: Object.fromEntries(siteGroups.map((g) => [g.id, Object.fromEntries(g.status.builds.map((b) => [`${b.platform}/${b.channel}`, b.included]))])),
+    builds: Object.fromEntries(siteGroups.map((g) => [g.id, Object.fromEntries(g.status.builds.filter((b) => !b.alternate).map((b) => [`${b.platform}/${b.channel}`, b.included]))])),
     flags: flagView,
     // Highest linked version per crate, so a change in what `lock` holds when several are linked is not a bump.
     masterDeps: Object.fromEntries(Object.keys(masterSnap?.lock ?? {}).flatMap((k) => {
@@ -345,14 +407,14 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
       return r ? [[k, r.version]] : [];
     })),
     forkPin: masterSnap?.forkPin?.sha ?? null,
+    capabilityEvidence: captureEvidence(capabilities, current),
     capabilities: Object.fromEntries(capabilities.map((r) => [r.id, Object.fromEntries(r.cells.map((c) => [`${c.platform}/${c.channel}`, c.status]))])),
     docs: Object.fromEntries((docs?.pages ?? []).map((d) => [d.id, d.contentHash])),
-    goneEvidence: (changelogs?.evidence ?? []).filter((e) => e.goneSince).map((e) => e.id),
-    services: { gate3ZcashDisabled: services?.gate3?.zcashDisabled ?? null, studies: (services?.studies ?? []).map((s) => `${s.file}:${s.name}`).sort() },
-    nu7: upstream?.nextUpgrade ? { braveHasBranchId: upstream.nextUpgrade.braveHasBranchId, mainnetHeight: upstream.nextUpgrade.mainnetHeight } : undefined,
+    goneEvidence,
+    services: { gate3ZcashDisabled: services?.gate3?.zcashDisabled ?? null, gate3Url: services?.gate3?.url, studies: (services?.studies ?? []).map((s) => `${s.file}:${s.name}`).sort() },
+    upgrades: upstream?.upgrades,
+    protocol: upstream?.protocol,
   };
-  const snapPath = dataPath('derived', 'snapshot.json');
-  const prevSnap = readJson<Snapshot | null>(snapPath, null);
   const releaseDates = new Map<string, string | null>((releases?.releases ?? []).map((r) => [r.version, r.publishedAt]));
   const gviews: GroupView[] = siteGroups.map((g) => ({ group: groups.find((x) => x.id === g.id)!, status: g.status, topic: g.topic, title: g.title, relevance: g.relevance }));
   if (prevSnap && prevSnap.rulesVersion !== DERIVE_RULES_VERSION) notes.push(`derivation rules changed (v${prevSnap.rulesVersion ?? 'none'} → v${DERIVE_RULES_VERSION}); diff-only events suppressed for this run`);
@@ -368,15 +430,13 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
     upstream,
     deps,
     advisories: advisories?.advisories ?? [],
-    community: community?.topics ?? [],
+    community: communityViews,
     docs: docs?.pages ?? [],
     evidence: changelogs?.evidence ?? [],
     capabilityNames: Object.fromEntries(CAPABILITIES.map((c) => [c.id, c.name])),
     lineChannel,
     channels: current,
   }, { refreshCandidates: true });
-  const histPath = dataPath('history', 'events.json');
-  const history = readJson<ChangeEvent[]>(histPath, []);
   const rulesChanged = Boolean(prevSnap) && prevSnap!.rulesVersion !== DERIVE_RULES_VERSION;
   // A source counts as completely read only when this run stored a complete envelope for it: the envelope exists
   // and is not partial, and the last attempt neither failed (the kept envelope is from an earlier run) nor was
@@ -386,10 +446,9 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
     const st = inp.status[id] as (SourceStatus & { staleSince?: string | null }) | undefined;
     return Boolean(e) && !e!.partial && st?.lastOutcome !== 'partial' && st?.lastOutcome !== 'failed' && !st?.staleSince;
   };
-  const { events, added, dropped } = mergeHistory(history, candidates, inp.now, prevSnap?.at ?? null, undefined, { rebuildBackfill: rulesChanged, inputsRead: (e) => eventInputsRead(e, { items, sourceRead }), dropped: prevSnap?.droppedEvents });
+  const safeHistory = sanitizeCommunityHistory(history, community ? communityViews : null);
+  const { events, added, dropped } = mergeHistory(safeHistory, candidates, inp.now, prevSnap?.at ?? null, undefined, { rebuildBackfill: rulesChanged, inputsRead: (e) => eventInputsRead(e, { items, sourceRead }), dropped: prevSnap?.droppedEvents });
   currentSnap.droppedEvents = dropped;
-  writeJson(histPath, events);
-  writeJson(snapPath, currentSnap);
 
   const topicsSummary = [...TOPICS.map((t) => ({ id: t.id, name: t.name, description: t.description })), FALLBACK_TOPIC].map((t) => ({
     ...t,
@@ -399,18 +458,21 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
   const stageIds = Object.keys(STAGE_LABEL) as Stage[];
   const site: SiteData = {
     schema: DERIVED_SCHEMA,
+    rulesVersion: DERIVE_RULES_VERSION,
     generatedAt: inp.now,
     mode: process.env.TRACKER_FIXTURE_MODE === '1' ? 'fixture' : 'live',
     site: SITE,
     channels: current,
     lineChannel,
     groups: siteGroups,
+    ...(gi?.verification ? { githubVerification: gi.verification } : {}),
     items: Object.fromEntries(allItems.map((i) => {
       const { timeline, ...rest } = i;
       return [i.id, { ...rest, timelineCount: timeline.length }];
     })),
     renderInputs: { timelines: Object.fromEntries(allItems.map((i) => [i.id, i.timeline])), changelogs: { evidence: changelogs?.evidence ?? [], files: changelogs?.files ?? [] } },
     capabilities,
+    ...(desktopVariants.length ? { desktopVariants } : {}),
     topics: topicsSummary,
     // The merged stage as a whole does not assert absence; each group carries its own label (see mergedStageLabel).
     stages: stageIds.map((id) => ({ id, label: id === 'merged' ? MERGED_LABEL.partlyUnknown : STAGE_LABEL[id], help: STAGE_HELP[id], count: siteGroups.filter((g) => g.status.stage === id).length })),
@@ -419,14 +481,23 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
       crates,
       fork: upstream?.fork ?? null,
       forkPin: masterSnap?.forkPin ?? null,
-      endpoints: masterSnap?.endpoints ?? [],
+      endpoints: network.sync,
+      explorers: network.explorers,
+      unclassifiedUrls: network.unknown,
+      networkSource: sourceLink('network', BRAVE_NETWORK_FILE),
+      rpcSource: sourceLink('rpc', BRAVE_ZCASH_RPC_FILE),
+      ...(masterSnap && reachable ? { dependencyCoverage: {
+        outsideWatchlist: reachable.filter((name) => !watchedNames.has(name)),
+        lockfile: masterSnap.links.lockfile,
+      } } : {}),
       releases: (upstream?.releases ?? []).slice(0, 120),
       zips: upstream?.zips ?? {},
       advisories: advisoryViews,
-      watch: watch?.items ?? [],
+      watch: (watch?.items ?? []).filter(w => w.id !== 'watch-zkdragon'),
       releaseRepos: RELEASE_REPOS,
       services,
-      nextUpgrade: upstream?.nextUpgrade ?? null,
+      upgrades: networkUpgrades(upstream ?? {}),
+      protocol: upstream?.protocol,
     },
     community: communityViews,
     docs: docs?.pages ?? [],
@@ -440,12 +511,11 @@ export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[
       excluded: Object.entries(gi?.excluded ?? {}).map(([id, reason]) => ({ id, reason })).slice(0, 200),
     },
     evidenceCount: (changelogs?.evidence ?? []).length,
-    evidenceGone: (changelogs?.evidence ?? []).filter((e) => e.goneSince).length,
+    evidenceGone: goneEvidence.length,
   };
-  writeJson(dataPath('derived', 'site.json'), site);
   void ZIPS;
   void shortRef;
   void compareVersions;
   notes.push(`${siteGroups.length} work groups, ${allItems.length} items, ${added} new events`);
-  return { newEvents: added, notes, site };
+  return { newEvents: added, notes, site, snapshot: currentSnap, events };
 }

@@ -9,6 +9,7 @@
 
 import { isPublicRef } from '../../../config/tracker.ts';
 import type { CommunityTopic } from '../../lib/types.ts';
+import { maskTransferDetails, reportExcerpt, sanitizeCommunityTopics } from '../../lib/community-privacy.ts';
 import { decodeEntities, extractRefs, plainExcerpt, uniq } from '../../lib/util.ts';
 import type { Collector } from '../framework.ts';
 import { redactNonPublicLinks } from './github-items.ts';
@@ -20,7 +21,6 @@ export const WALLET_CATEGORIES = new Set([131, 155]);
 const EXCLUDED_CATEGORIES = new Set([98]);
 const TERMS = ['zcash', 'zec', 'ironwood'];
 const CONFIRM = /\bz\s?cash\b|\bzec\b|\bironwood\b/i;
-const WALLET_HINT = /\bwallet\b|\bshield(ed|ing)?\b|\bswap\b|\bsend\b|\bdeposit\b|\baccount\b|\bbalance\b/i;
 /** Per-run cap on detail reads for new or changed topics. */
 const MAX_DETAIL_FETCHES = 100;
 /** Cached details older than this are re-read (bounded per run), so edits without a new post are seen. */
@@ -38,7 +38,7 @@ const errText = (err: unknown) => (err instanceof Error ? err.message : String(e
 /** Why a cached topic must be re-read, judging from its search metadata; null when it looks unchanged. */
 export function searchMetadataChange(old: CommunityTopic, hit: any): string | null {
   if ((hit.last_posted_at ?? null) !== old.lastPostedAt) return 'new post';
-  if (typeof hit.title === 'string' && redactNonPublicLinks(decodeEntities(hit.title)) !== old.title) return 'title changed';
+  if (typeof hit.title === 'string' && maskTransferDetails(redactNonPublicLinks(decodeEntities(hit.title))) !== old.title) return 'title changed';
   if (typeof hit.category_id === 'number' && hit.category_id !== old.categoryId) return 'category changed';
   if (Array.isArray(hit.tags) && Array.isArray(old.tags)) {
     const tags = hit.tags.map((x: any) => (typeof x === 'string' ? x : x?.name)).filter(Boolean).sort().join(',');
@@ -77,7 +77,7 @@ export const community: Collector<CommunityData> = {
       }
     }
 
-    const prevTopics: CommunityTopic[] = Array.isArray(prev?.topics) ? prev!.topics : [];
+    const prevTopics: CommunityTopic[] = Array.isArray(prev?.topics) ? sanitizeCommunityTopics(prev!.topics) : [];
     const prevById = new Map(prevTopics.map((t) => [t.id, t]));
     const topics: CommunityTopic[] = [];
     const limitations: string[] = [];
@@ -146,16 +146,20 @@ export const community: Collector<CommunityData> = {
         throw new Error(`invalid JSON for /t/${t.id}.json`);
       }
       const first = d.post_stream?.posts?.[0];
-      const cooked: string = first?.cooked ?? '';
       const allCooked = (d.post_stream?.posts ?? []).map((p: any) => p.cooked ?? '').join('\n');
       const rawTitle = decodeEntities(String(d.title ?? t.title ?? ''));
-      const title = redactNonPublicLinks(rawTitle);
+      const title = maskTransferDetails(redactNonPublicLinks(rawTitle));
       const text = `${rawTitle}\n${allCooked}`;
       const matched = TERMS.filter((term) => new RegExp(`\\b${term}\\b`, 'i').test(text));
       if (!CONFIRM.test(text)) return 'not-zcash'; // search stemming false positive, or edited
       const categoryId = d.category_id ?? t.category_id;
       if (EXCLUDED_CATEGORIES.has(categoryId)) return 'excluded';
-      if (!WALLET_CATEGORIES.has(categoryId) && !WALLET_HINT.test(text)) return 'not-zcash'; // e.g. general crypto chatter outside wallet context
+      const posts = (d.post_stream?.posts ?? []).map((p: any) => {
+        const raw = redactNonPublicLinks(String(p.cooked ?? ''));
+        return redactNonPublicLinks(plainExcerpt(raw, raw.length + 1));
+      });
+      const excerpt = reportExcerpt(title, posts.length ? posts : [''], WALLET_CATEGORIES.has(categoryId));
+      if (excerpt === null) return 'not-zcash';
       const linkUrls: string[] = (first?.link_counts ?? []).map((l: any) => l.url).filter(Boolean);
       const githubRefs = uniq([...extractRefs(allCooked), ...linkUrls.flatMap((u) => extractRefs(u))]).filter((r) => isPublicRef(r) && r.startsWith('brave/'));
       return {
@@ -173,7 +177,7 @@ export const community: Collector<CommunityData> = {
         archived: Boolean(d.archived),
         hasAcceptedAnswer: Boolean(d.has_accepted_answer ?? t.has_accepted_answer),
         tags: (d.tags ?? []).map((x: any) => (typeof x === 'string' ? x : x?.name)).filter(Boolean),
-        excerpt: redactNonPublicLinks(plainExcerpt(redactNonPublicLinks(cooked), 360)),
+        excerpt,
         githubRefs,
         matchedTerms: matched,
         retrievedAt: ctx.now,
@@ -240,6 +244,7 @@ export const community: Collector<CommunityData> = {
     for (const old of prevTopics) if (!kept.has(old.id) && !dropped.has(old.id)) topics.push(old);
     topics.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
     limitations.push('Discourse search is relevance-ranked and capped at 10 pages × 50 results per term; topics outside wallet categories are kept only with wallet context');
-    return { data: { topics, categories, searched }, limitations: uniq(limitations), partial, itemCount: topics.length };
+    const safe = sanitizeCommunityTopics(topics);
+    return { data: { topics: safe, categories, searched }, limitations: uniq(limitations), partial, itemCount: safe.length };
   },
 };

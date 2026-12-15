@@ -1,7 +1,11 @@
 import type { SiteData } from '../../derive/index.ts';
 import type { ChangeEvent } from '../../lib/types.ts';
 import { ext, featureHref, glyph, html, itemHref, statusBadge, time, u } from '../components.ts';
-import type { SafeHtml } from '../html.ts';
+import { jsonForScript, type SafeHtml } from '../html.ts';
+import { PAGE_SIZE, activityPath, pageFor, type ActivityEntry } from '../activity.ts';
+import { visibleEvents, type VisibleEvent } from '../activity-groups.ts';
+import { HISTORY_DAYS, MAX_EVENTS } from '../../derive/changes.ts';
+export { visibleEvents } from '../activity-groups.ts';
 import { eventView, serviceSwitchStates, shownCapabilities, type EventView } from '../view.ts';
 
 export const KIND_LABEL: Record<string, string> = {
@@ -44,9 +48,26 @@ export function eventScope(e: ChangeEvent): 'brave' | 'upstream' | 'community' {
   return 'brave';
 }
 
-/** The work group an event belongs to, if any. */
+// A build renders many views of the same immutable groups. Prefer an actual
+// Zcash group for shared PRs and avoid scanning every group for each event.
+const groupsByItem = new WeakMap<SiteData['groups'], Map<string, SiteData['groups'][number]>>();
 export function eventGroup(e: ChangeEvent, d: SiteData) {
-  return e.itemIds.map((id) => d.groups.find((g) => g.lead === id || g.members.masterPrs.includes(id) || g.members.uplifts.includes(id) || g.members.duplicates.includes(id))).find(Boolean) ?? null;
+  let index = groupsByItem.get(d.groups);
+  if (!index) {
+    index = new Map();
+    for (const g of d.groups) {
+      for (const id of [g.lead, ...g.members.masterPrs, ...g.members.uplifts, ...g.members.duplicates]) {
+        const prior = index.get(id);
+        if (!prior || (prior.relevance !== 'direct' && g.relevance === 'direct')) index.set(id, g);
+      }
+    }
+    groupsByItem.set(d.groups, index);
+  }
+  for (const id of e.itemIds) {
+    const group = index.get(id);
+    if (group) return group;
+  }
+  return null;
 }
 
 /**
@@ -72,7 +93,8 @@ export function nowShownNote(v: EventView): SafeHtml | '' {
 }
 
 /** The event's title, evidence and "shown now" note against the capability cells and switches as every page presents them. */
-export function presentEvent(e: ChangeEvent, d: SiteData): EventView {
+export function presentEvent(e: VisibleEvent, d: SiteData): EventView {
+  if (e.groupedIds) return { title: e.title, evidence: e.evidence, nowShown: null };
   if (e.kind !== 'capability-changed') return eventView(e, [], featureHref);
   return eventView(e, shownCapabilities(d), featureHref, { switches: serviceSwitchStates(d), switchHref: `${u('upstream/')}#ready-h`, featuresHref: u('features/') });
 }
@@ -85,11 +107,24 @@ export function eventFilterText(e: ChangeEvent, v: Pick<EventView, 'title'>): st
   return [v.title, ...(e.title !== v.title ? [e.title] : []), e.impact].join(' ').toLowerCase();
 }
 
-export function eventCard(e: ChangeEvent, d: SiteData): SafeHtml {
+function activityEntry(e: VisibleEvent, d: SiteData): ActivityEntry {
+  const v = presentEvent(e, d);
+  const group = eventGroup(e, d);
+  return {
+    ids: e.groupedIds ?? [e.id], scope: eventScope(e), topic: e.topic, highlight: e.highlight,
+    kind: e.kind, kindLabel: KIND_LABEL[e.kind] ?? e.kind, highlightLabel: e.highlight ? HIGHLIGHT_LABEL[e.highlight] : undefined,
+    sourceAt: e.sourceAt, detectedAt: e.detectedAt, basis: e.basis, title: v.title,
+    recordedTitle: e.title === v.title ? undefined : e.title,
+    impact: e.impact, groupHref: group ? itemHref(group.id) : undefined,
+    links: e.links, evidence: v.evidence, now: v.nowShown, outdated: e.rulesOutdated, correction: e.correction,
+  };
+}
+
+export function eventCard(e: VisibleEvent, d: SiteData): SafeHtml {
   const group = eventGroup(e, d);
   const at = e.sourceAt ?? e.detectedAt;
   const v = presentEvent(e, d);
-  return html`<li class="ev hl-${e.highlight ?? 'none'}${e.rulesOutdated ? ' is-outdated' : ''}" data-kind="${e.kind}" data-highlight="${e.highlight ?? ''}" data-scope="${eventScope(e)}" data-topic="${e.topic ?? ''}" data-basis="${e.basis}" data-detected="${e.detectedAt}" data-text="${eventFilterText(e, v)}">
+  return html`<li class="ev hl-${e.highlight ?? 'none'}${e.rulesOutdated ? ' is-outdated' : ''}" id="event-${e.id}" data-kind="${e.kind}" data-highlight="${e.highlight ?? ''}" data-scope="${eventScope(e)}" data-topic="${e.topic ?? ''}" data-basis="${e.basis}" data-detected="${e.detectedAt}" data-text="${eventFilterText(e, v)}">
     <div class="ev-when">${e.sourceAt ? time(e.sourceAt, { withTime: true }) : html`detected ${time(e.detectedAt, { withTime: true })}`}</div>
     <div class="ev-body">
       <div class="ev-meta">
@@ -101,9 +136,12 @@ export function eventCard(e: ChangeEvent, d: SiteData): SafeHtml {
       <h3 class="ev-title">${group ? html`<a href="${itemHref(group.id)}">${v.title}</a>` : e.links[0] ? ext(e.links[0].url, v.title) : v.title}</h3>
       ${nowShownNote(v)}
       <p class="ev-impact">${e.impact}</p>
+      ${e.correction ? html`<p class="ev-now">Updated ${time(e.correction.at)} · ${e.correction.reason} ${e.correction.originalSource ? ext(e.correction.originalSource, 'Original source') : ''}</p>` : ''}
       <div class="ev-foot">
-        ${e.links.map((l) => html`${ext(l.url, l.label, 'ref')} `)}
-        <details class="ev-evidence"><summary>Evidence</summary>
+        <a class="ref" href="#event-${e.id}" data-activity-link="${group?.relevance === 'context' ? '' : e.id}">Permalink</a>
+        ${e.links.slice(0, 4).map((l) => html`${ext(l.url, l.label, 'ref')} `)}
+        <details class="ev-evidence"><summary>${e.groupedIds ? 'Evidence for ' + e.groupedIds.length + ' changes' : 'Evidence'}</summary>
+          ${e.links.length > 4 ? html`<p>${e.links.slice(4).map((l) => html`${ext(l.url, l.label, 'ref')} ` )}</p>` : ''}
           <ul>${v.evidence.map((x) => html`<li>${x}</li>`)}</ul>
           <p class="muted">Source time: ${e.sourceAt ? time(e.sourceAt, { withTime: true }) : 'none (detected by comparing refreshes)'} · Detected: ${time(e.detectedAt, { withTime: true })} · ${e.basis === 'backfill' ? 'Backfilled from source history' : 'Observed between refreshes'}</p>
         </details>
@@ -113,16 +151,27 @@ export function eventCard(e: ChangeEvent, d: SiteData): SafeHtml {
   </li>`;
 }
 
-export function changesPage(d: SiteData, events: ChangeEvent[]): SafeHtml {
+export function changesPage(d: SiteData, events: VisibleEvent[], n = 1): SafeHtml {
+  const { start, end, pages } = pageFor(n, events.length);
+  const pager = html`<nav class="activity-pages" aria-label="Activity pages">
+    ${n > 1 ? html`<a href="${u(activityPath(n - 1))}">← Newer</a>` : ''}
+    <span>Page ${n} of ${pages}</span>
+    ${n < pages ? html`<a href="${u(activityPath(n + 1))}">Older →</a>` : ''}
+  </nav>`;
   const topics = d.topics.filter((t) => events.some((e) => e.topic === t.id));
   const counts = (pred: (e: ChangeEvent) => boolean) => events.filter(pred).length;
   return html`
 <div class="page-head">
   <h1>Changes</h1>
-  <p class="lede">A chronological record of meaningful changes: issues closed or reopened, pull requests merged and uplifted, QA passes, regressions, release-note entries, build inclusion, flag defaults, dependency pins, upstream releases, security advisories and new community reports. Edits to titles, descriptions and unrelated labels are not recorded.</p>
-  <p class="muted">Times are the source’s own timestamps where one exists. Items marked “backfilled” were reconstructed from source history when tracking began; others were observed between refreshes. History is kept for 365 days.</p>
+  <p class="lede">Follow wallet changes, network upgrades and community reports. Related updates are grouped together.</p>
+  <p class="muted">History covers up to ${HISTORY_DAYS} days or the latest ${MAX_EVENTS.toLocaleString('en-US')} individual records, whichever is shorter.
+    <a href="${u('data/events.json')}">Individual records</a> · <a href="${u('data/corrections.json')}">Withdrawn entries</a>.</p>
+  <details class="fine"><summary>How to read dates and changes</summary>
+    <p>Dates use the source timestamp when available. Backfilled items come from older records. Observed items were detected between refreshes. A discovery date can be later than the change itself.</p>
+    <p>We track issues and fixes, QA, releases, build inclusion, feature defaults, dependencies, advisories and reports. Edits to titles, descriptions and unrelated labels are omitted.</p>
+  </details>
 </div>
-<form class="filters" id="change-filters" role="search" aria-label="Filter changes">
+${n === 1 ? html`<form class="filters" id="change-filters" role="search" aria-label="Filter changes" hidden>
   <div class="f-field f-grow"><label for="cq">Search changes</label><input id="cq" type="search" placeholder="Filter by text" autocomplete="off"></div>
   <fieldset class="f-field chips-field"><legend>Highlight</legend>
     <label class="chip-toggle"><input type="radio" name="hl" value="" checked> All <span class="mono">${events.length}</span></label>
@@ -131,10 +180,21 @@ export function changesPage(d: SiteData, events: ChangeEvent[]): SafeHtml {
   <div class="f-field"><label for="cscope">Scope</label><select id="cscope"><option value="">Everything</option><option value="brave">Brave work &amp; releases</option><option value="upstream">Upstream &amp; advisories</option><option value="community">Community reports</option></select></div>
   <div class="f-field"><label for="ctopic">Topic</label><select id="ctopic"><option value="">All topics</option>${topics.map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select></div>
   <div class="f-field"><label for="cbasis">Basis</label><select id="cbasis"><option value="">Observed and backfilled</option><option value="observed">Observed between refreshes</option><option value="backfill">Backfilled from history</option></select></div>
+  <button type="reset" class="btn-reset">Clear filters</button>
 </form>
-<div class="result-bar"><p class="result-count" id="change-count" aria-live="polite">${events.length} changes</p><span class="new-count" hidden></span></div>
+<noscript>Use the page links to browse the activity archive. Filtering requires JavaScript.</noscript>` : html`<p><a href="${u('changes/')}">Search all activity</a></p>`}
+<div class="result-bar"><p class="result-count" id="change-count" aria-live="polite" tabindex="-1">${end ? html`${start + 1}–${end} of ` : ''}${events.length} changes</p><span class="new-count" hidden></span></div>
 <h2 class="vh">Change feed</h2>
-<ol class="feed" id="change-feed">${events.map((e) => eventCard(e, d))}</ol>
+<ol class="feed" id="change-feed">${events.slice(start, end).map((e) => eventCard(e, d))}</ol>
+${pager}
 <p class="empty" id="change-empty" hidden>No changes match these filters. Clear the search or choose “All”.</p>
+${n === 1 ? html`<script type="application/json" id="activity-data">${jsonForScript(events.map((e) => activityEntry(e, d)))}</script>` : ''}
 `;
+}
+
+/** Each archive page is independently navigable without a network fetch for JS data. */
+export function* activityPages(d: SiteData, events: ChangeEvent[]) {
+  const feed = visibleEvents(events, d);
+  const pages = Math.max(1, Math.ceil(feed.length / PAGE_SIZE));
+  for (let n = 1; n <= pages; n++) yield { path: activityPath(n), body: changesPage(d, feed, n), n };
 }

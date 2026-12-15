@@ -12,8 +12,8 @@
 //    links too), in the test processes, in their worker threads and in every node process they start (through npm, bash
 //    or an env that leaves NODE_OPTIONS out). It fails on any access inside data/ (the copy's or this repository's), on
 //    any write inside the frozen copy, and on a worker thread that ran without the trace.
-// The runtime run is a second run of the whole suite, and timing tests in the real run (R3-PERF) must not lose their CPU
-// to it: this file starts its work once the runner runs no other test file (the second run takes one file at a time if
+// To limit contention between two runs of the whole suite, this file starts its work once the runner runs no
+// other test file (the second run takes one file at a time if
 // that takes too long), and the second run has the lowest CPU priority (nice 19).
 // Neither check sees a read made by a program that is not node (bash `cat data/…`, the esbuild binary), unless it is
 // started in data/. This file is not in the runtime run (it would run itself) and names data/ through liveDataDir(),
@@ -288,8 +288,7 @@ function runtimeFiles(root: string): string[] {
 /** Not copied: version control, installed packages (linked instead), the live data, and local build output. */
 const NOT_COPIED = new Set(['.git', 'node_modules', 'data', 'dist', '.cache', '.claude', 'fixtures-out']);
 /**
- * The runtime run is a second run of the whole suite, and the real run's timing tests (R3-PERF: 256 KB inputs, a
- * second each) must not lose their CPU to it. So this file waits until the real run's other test files are done (see
+ * To limit resource use, this file waits until the real run's other test files are done (see
  * otherTestFilesDone and the before() hook), and the second run takes one file at a time if they are not; and it runs at
  * the lowest CPU priority. nice is set before node starts, so every thread and every process it starts has it (the
  * guard checks that they do).

@@ -1,8 +1,8 @@
 # Zcash × Brave Wallet Tracker
 
 A personal, automatically refreshed public tracker for Zcash support in Brave Wallet:
-what works today on each platform and release channel, what is being built, what is blocked,
-and what changed — with a source link behind every claim.
+what public evidence supports on each platform and channel, what is being built, what is blocked,
+and what changed. The tracker does not connect to a wallet or perform transactions.
 
 **Live site:** https://ianonymous3000.github.io/zcash-brave-wallet-tracker/
 **Personal project, not an official Brave product.** Not affiliated with Electric Coin Co. or the Zcash Foundation. Public sources only.
@@ -11,17 +11,20 @@ and what changed — with a source link behind every claim.
 
 | Question | Where |
 | --- | --- |
-| What works on my platform, what is ahead in Beta/Nightly, what are the known issues? | Overview (platform + channel picker, feature cards, known issues, readiness) |
-| What is the exact status of one feature on every build, and what backs it? | Features → feature page (status per build, release notes, help articles, open issues, all evidence) |
+| What works on my platform, what is ahead in Beta/Nightly, what are the known issues? | Overview (platform, channel and desktop target, feature cards, known issues, readiness) |
+| What evidence supports each action on a particular build? | Features → feature page (status per build, release notes, help articles, open issues, all evidence) |
 | What did each Brave release change for Zcash? | Releases (release-note lines by platform and version; current version of every channel) |
-| What features, bugs, fixes and proposals are in progress? | Work |
+| What features, bugs, fixes and proposals are in progress? | Work (context is available through filters and exact references) |
 | Which issues and pull requests belong together? | Work item page (key facts, issue → PRs → uplifts → builds → release notes) |
 | What changed since the last update, and why does it matter? | Activity (with “new since your last visit” markers) |
 | Which upstream changes could affect Brave, and has Brave adopted them? | Upstream |
 | What do users report? | Community (labeled as reported behavior) |
-| How fresh is the data, what failed, what can't be seen? | Sources |
+| How fresh is the data, what failed, what is unknown? | Sources |
 
-Search (`/` or ⌘K/Ctrl+K) covers features, work items, release notes and community threads from an index built with the site.
+Search (`/` or ⌘K/Ctrl+K) covers features, work items, releases, community reports, upgrades, ZIPs, servers, dependencies and advisories. Try `brave-core#41583`, `ZIP 280` or `Zaino`. The search index ships with the static site.
+Activity shows 40 groups per page. Filters search the full retained feed. The archive works without JavaScript.
+History is capped at 365 days or the latest 2,500 events, whichever is shorter. Related evidence can appear as one group.
+Individual records and the withdrawal ledger are available as `data/events.json` and `data/corrections.json`.
 
 ## How it works
 
@@ -33,6 +36,7 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
        └─ src/derive/*            relationships, statuses, capabilities, change events
                                   → data/derived/site.json, data/history/events.json
   └─ node src/site/build.ts       static HTML (one page per work group) → dist/
+  └─ verify publication           compare cards and detail badges with JSON, check internal search destinations
   └─ scan dist/ and data/         block publication on sensitive patterns or incomplete scans
   └─ git commit + push data/      auditable history of the published refresh
   └─ deploy to GitHub Pages       served from a CDN; page views never trigger crawls
@@ -45,16 +49,16 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
 | --- | --- | --- |
 | `github-items` | brave/brave-browser issues, brave/brave-core PRs | label `feature/web3/wallet/zcash`, keyword searches (paginated, window-split past 1,000 hits), commit history of `components/brave_wallet/browser/zcash`, one hop of strong relationships; canonical details via GraphQL |
 | `brave-releases` | GitHub releases of brave-browser | channel parsed from the release **name** (the `prerelease` flag is unreliable) |
-| `brave-versions` | versions.brave.com pointers | current version per platform × channel |
+| `brave-versions` | versions.brave.com pointers | versions per platform and channel, with desktop builds grouped by distinct tag |
 | `brave-changelogs` | `CHANGELOG_DESKTOP.md`, `CHANGELOG_DESKTOP_ARCHIVE.md`, `CHANGELOG_ANDROID.md`, `CHANGELOG_iOS.md` | read at an exact commit; lines kept as append-only evidence with permalinks |
 | `build-inclusion` | brave-core tags | is a merged PR's commit an ancestor of each current build's tag (compare API; monotonic bounds, cached) |
-| `brave-flags` | `components/brave_wallet/common/features.cc` + source checks at each build's tag | compile-time defaults per platform, evaluated through `#if BUILDFLAG(...)` guards |
+| `brave-flags` | `components/brave_wallet/common/features.cc` + source checks at each build's tag | platform defaults, Meld ZEC recognition and ZIP 317 constant and formula checks |
 | `brave-deps` | `third_party/rust/chromium_crates_io/Cargo.lock`, root `DEPS`, Zcash `Cargo.toml` | resolved crate versions and the librustzcash fork pin at each tag |
-| `upstream` | crates.io, zcash/lightwalletd, zcash/lightwallet-protocol, zingolabs/zaino, zcash/zips, zcash/librustzcash | releases, fork lag, ZIP status, next network upgrade (NU7) readiness of Brave's pinned fork |
+| `upstream` | crates.io, zcash/lightwalletd, zcash/lightwallet-protocol, zingolabs/zaino, zcash/zips, zcash/librustzcash, Zebra | releases, fork lag, ZIPs and additional indexed deployments, explicit settlement evidence and light-client protocol fields |
 | `advisories` | GitHub Advisory Database, repository advisories, RustSec | compared with Brave's resolved versions |
 | `watch` | zakura-core/zakura, zakura-core/wallet-libraries | watch topics; Brave adoption checked in its own lockfile/DEPS |
 | `brave-services` | brave/gate3, brave/brave-variations | server-side switches: Zcash swap/bridge routing (`SWAP_DISABLED_CHAINS`) and field-trial studies that set Zcash features, with whether each applies to current builds |
-| `community` | community.brave.app (Discourse JSON) | reported behavior, cross-linked to GitHub when the thread links an issue |
+| `community` | community.brave.app (Discourse JSON) | limited, masked excerpts labeled as reports. Cross-links to public GitHub issues |
 | `docs` | support.brave.app (Zendesk JSON API), brave.com pages | Zcash statements with content hashes |
 
 ## Decisions that affect reliability and maintenance
@@ -62,8 +66,7 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
 1. **GitHub Actions + Pages, data committed to the repo.** No servers, no new accounts, no cost for a
    public repo. The repository history is the audit log of every refresh, and committing on each run
    keeps scheduled workflows from being auto-disabled for inactivity.
-2. **Only the built-in `GITHUB_TOKEN`.** It can only read public data, so private repositories can never
-   leak into the site even by mistake. No personal access token exists. References to non-public
+2. **Only the built-in `GITHUB_TOKEN`.** Collection uses public sources and the built-in token scoped to this public repository. References to non-public
    repositories are additionally dropped at ingestion and checked by the publication secret scan.
 3. **Per-source isolation with last-good data.** Each collector writes its own envelope; a failure keeps the
    previous envelope, records the error, and the site shows the source's age (computed in the browser, so a
@@ -79,18 +82,30 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
    cells) are found by diffing refreshes; a `DERIVE_RULES_VERSION` bump suppresses those diffs for one run so that
    tracker changes are never reported as source changes. Events later found to be tracker-caused are withdrawn
    through `config/retractions.ts` (auditable), not deleted silently. Release-note evidence is append-only.
-7. **Static, self-contained site.** Fonts are self-hosted and the CSP is `default-src 'self'`: no third-party
+7. **Upgrade evidence.** Mainnet settlement needs an explicit ZIP index statement. Testnet activation
+   needs its own evidence. A scheduled height never automatically proves activation. Reviewed context in
+   `src/lib/network-upgrades.ts` is dated and links to the supporting sources. Protocol declarations
+   and library versions do not verify deployed wallet behavior.
+8. **Build-specific decisions.** Each feature cell records its rule version, action, tag, matching
+   version pointers and reason. Source dates and verification dates are separate and can be unknown.
+   Desktop summaries and historical comparisons use the lowest listed version. Target-specific cards
+   and work details distinguish alternate versions. Release-note drafts remain in the audit trail
+   when superseded. A missing check never proves absence.
+9. **Static, self-contained site.** Fonts are self-hosted and the CSP is `default-src 'self'`: no third-party
    requests, which matters for a privacy-focused audience. Fetched text is always escaped.
 
 ## Local development
 
-Requirements: Node.js 24+ (runs TypeScript directly), npm.
+Use Node.js 24.24.0, npm and Python 3.15.2 to match the main CI checks. Set `GATE3_ORACLE_PYTHON` if needed.
 
 ```bash
 npm ci
 npm run check                        # typecheck + unit tests
-GITHUB_TOKEN=... npm run refresh     # collect into data/ (any token with public read access)
-npm run build                        # render dist/
+npm run build                        # offline, using the saved generation
+npm run verify:publication           # cross-check the resulting static site
+npm run scan:secrets -- dist data
+npm run benchmark                    # separate timing checks
+npm run review:evidence              # maintenance questions, in JSON
 npm run serve                        # http://localhost:4173/zcash-brave-wallet-tracker/
 ```
 
@@ -103,7 +118,9 @@ Useful environment variables:
 | `TRACKER_BASE_PATH` | base path (default `/zcash-brave-wallet-tracker/`; use `/` for a custom domain) |
 | `TRACKER_FAULT` | **local only** fault injection, e.g. `community.brave.app:503,crates.io:timeout,api.github.com:ratelimit`; refused in GitHub Actions |
 
-Run one collector: `node src/ingest/run.ts --only=community`. Skip some: `--skip=build-inclusion`.
+For isolated experimentation, copy `data/` to a scratch directory and set `TRACKER_DATA_DIR` to that copy.
+Use `node src/ingest/run.ts --only=community` to run one collector. GitHub GraphQL needs authentication.
+The standard build, tests, verification and editorial review require no tokens and no source refresh.
 
 **Privacy note for local runs.** A personal token may be able to read private repositories (for example if you
 belong to the Brave org). The collectors only fetch items from public repositories and drop references to
@@ -112,6 +129,22 @@ anything else, but published data should still come only from the GitHub Actions
 do not commit what it produces.
 
 ## Operations
+
+* **Monitor the published generation.** Run `npm run --silent monitor:freshness` on a scheduler
+  independent of Actions for a separate check. Exit 0 means at most six hours old, 2 means overdue
+  and 1 means unavailable or invalid. The read-only `freshness.yml` check runs hourly at minute 43.
+  Both GitHub schedules can be delayed. The monitor checks the generation age. Individual retained
+  records and failed reads are reported separately by the refresh job and Sources page.
+* **Review changes.** `npm run --silent review:evidence` lists deployment changes, dependency gaps,
+  conflicting documentation and manual review reminders. The 30-day review interval is an editorial
+  reminder. It has no effect on the site’s feature or activation decisions.
+* **Replay rule changes.** A build can re-evaluate a prior generation with matching source envelopes
+  and snapshot without writing to `data/` or advancing the generation time. Mismatched generations
+  stop the replay. A successful refresh then persists the new rules and dated evidence. Inspect
+  `data/corrections.json` under the build output for withdrawn event IDs and reasons.
+* **Support privacy.** Minimize quoted text before storage, including retained older records.
+  Review reported content manually if an identifier escapes masking. Removing a value from the current
+  tree does not remove it from older Git history.
 
 * **Deploy retry.** `actions/deploy-pages` occasionally reports "Found 0 artifact(s)" right after upload;
   the workflow waits 90 s and retries once, and fails visibly if the retry fails. Data is committed before
@@ -124,12 +157,12 @@ do not commit what it produces.
   successfully while showing its failed reads. The refresh process exits 1 when every selected source fails
   or derivation fails, and 2 when a source remains stale beyond that window. Eligible collected or retained
   data is still built, scanned, committed and deployed before the workflow reports that refresh failure.
-  A build, secret scan or push failure blocks deployment; a failed deploy keeps the previous live site.
+  A build, publication verification, secret scan or push failure blocks deployment; a failed deploy keeps the previous live site.
 * **Push retries.** A rejected data push is retried after rebase only when the source tree is unchanged.
-  The exact rebased data is rebuilt and rescanned before another push. A conflict or changed source stops
+  The exact rebased data is rebuilt, verified and rescanned before another push. A conflict or changed source stops
   publication and requires a fresh run.
-* **Rate limits.** Per-source request budgets keep a run well under the `GITHUB_TOKEN` hourly limit; long
-  backlogs (e.g. build-ancestry checks) resume on the next run.
+* **Rate limits.** Collectors have individual request budgets. Blocked or deferred GitHub reads can
+  require multiple runs. Inspect source limitations and the oldest retained record in Sources.
 * **Auditing the data.** Every published refresh has a commit (`data: refresh (<trigger>, run <id>)`), so `git log -p data/`
   shows exactly what changed when.
 
@@ -150,7 +183,7 @@ To change cadence, edit the cron and `SITE.refreshEveryMinutes` in `config/track
 * Topics: `config/topics.ts` (ordered keyword rules)
 * Capability rows and their evidence: `config/capabilities.ts`
 * Upstream crates, servers, ZIPs, advisory repositories: `config/upstream.ts`
-* Withdrawn events (tracker defects): `config/retractions.ts`
+* Withdrawn events and historical capability evidence live in `config/retractions.ts` and `config/activity-provenance.ts`.
 
 When you change derivation logic (capability rules, source checks, build-presence rules), bump
 `DERIVE_RULES_VERSION` in `src/derive/changes.ts`.

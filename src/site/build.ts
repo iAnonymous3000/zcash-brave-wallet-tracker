@@ -6,6 +6,8 @@ import { dirname, join, resolve } from 'node:path';
 import { build as esbuild } from 'esbuild';
 import { SITE } from '../../config/tracker.ts';
 import type { SiteData } from '../derive/index.ts';
+import { renderGeneration } from './generation.ts';
+import { RETRACTED_EVENTS } from '../../config/retractions.ts';
 import { dataPath, readJson, ROOT } from '../lib/store.ts';
 import type { ChangeEvent, RunRecord, SourceEnvelope, SourceStatus, WorkItem } from '../lib/types.ts';
 import type { ChangelogsData } from '../ingest/sources/changelogs.ts';
@@ -16,7 +18,7 @@ import { homePage } from './pages/home.ts';
 import { featurePage, featuresPage } from './pages/features.ts';
 import { releasesPage } from './pages/releases.ts';
 import { groupReleaseNotes, searchIndex, stageView } from './view.ts';
-import { changesPage } from './pages/changes.ts';
+import { activityPages } from './pages/changes.ts';
 import { detailPage, workPage } from './pages/work.ts';
 import { notFoundPage, reportsPage, sourcesPage, upstreamPage } from './pages/other.ts';
 
@@ -25,11 +27,12 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
   const basePath = opts.basePath ?? SITE.basePath;
   setBase(basePath);
 
-  const site = readJson<SiteData | null>(dataPath('derived', 'site.json'), null);
-  if (!site) throw new Error(`No derived data at ${dataPath('derived', 'site.json')}. Run "npm run refresh" first.`);
-  const events = readJson<ChangeEvent[]>(dataPath('history', 'events.json'), []);
+  const stored = readJson<SiteData | null>(dataPath('derived', 'site.json'), null);
+  if (!stored) throw new Error(`No derived data at ${dataPath('derived', 'site.json')}. Run "npm run refresh" first.`);
+  const history = readJson<ChangeEvent[]>(dataPath('history', 'events.json'), []);
   const status = readJson<{ lastRun?: RunRecord; rateLimit?: Record<string, { remaining: number | null; limit: number | null; resetAt: string | null }>; sources: Record<string, SourceStatus> }>(dataPath('status.json'), { sources: {} });
   const runs = readJson<RunRecord[]>(dataPath('history', 'runs.json'), []);
+  const { site, events } = renderGeneration(stored, history);
   // A failed derivation keeps site.json while collectors may already have replaced source
   // envelopes. Render every content fact from the same successful derivation, including
   // member timelines and standalone release notes, rather than mixing those generations.
@@ -45,11 +48,15 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
+  // A retained record can become stale while the generated site is being viewed.
+  // Keep the persisted staleSince semantics (already stale at refresh) unchanged.
+  const freshnessSources = Object.values(status.sources).map((s) => s.retainedSince && !s.staleSince
+    ? { ...s, staleSince: s.retainedSince } : s);
   const fresh: Freshness = {
     generatedAt: site.generatedAt,
     lastRunOutcome: status.lastRun?.outcome ?? null,
     lastRunAt: status.lastRun?.finishedAt ?? null,
-    sources: Object.values(status.sources),
+    sources: freshnessSources,
     mode: site.mode,
   };
   let pages = 0;
@@ -60,7 +67,7 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
     pages += 1;
   };
 
-  write('index.html', page({ title: SITE.title, description: 'What Zcash features work in Brave Wallet on each platform, what is coming, known issues and what changed in each release, with the evidence for every claim.', path: '', active: 'home' }, fresh, homePage(site, events, notes)));
+  write('index.html', page({ title: SITE.title, description: 'Compare Zcash support across Brave Wallet builds with release notes, source checks, known issues and network upgrade evidence.', path: '', active: 'home' }, fresh, homePage(site, events, notes)));
   write('features/index.html', page({ title: 'Features', description: 'Status of every Zcash feature in Brave Wallet on Desktop, Android and iOS, Release, Beta and Nightly.', path: 'features/', active: 'features' }, fresh, featuresPage(site)));
   for (const row of site.capabilities) {
     write(`features/${row.id}/index.html`, page({ title: row.name, description: `${row.description} Status on every platform and channel, release notes, help articles, open issues and evidence.`, path: `features/${row.id}/`, active: 'features' }, fresh, featurePage(row, site)));
@@ -74,10 +81,12 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
     seen.add(s);
     write(`work/${s}/index.html`, page({ title: g.title, description: `${stageView(g).label}. Status, linked pull requests, uplifts, build presence and release notes for ${g.lead}.`, path: `work/${s}/`, active: 'work' }, fresh, detailPage(g, site, full, events, site.community)));
   }
-  write('changes/index.html', page({ title: 'Changes', description: 'Chronological feed of meaningful Zcash changes in Brave Wallet with source links.', path: 'changes/', active: 'changes' }, fresh, changesPage(site, events)));
+  for (const { path, body, n } of activityPages(site, events)) {
+    write(path + 'index.html', page({ title: n === 1 ? 'Changes' : `Changes · Page ${n}`, description: 'Chronological feed of meaningful Zcash changes in Brave Wallet with source links.', path, active: 'changes' }, fresh, body));
+  }
   write('upstream/index.html', page({ title: 'Upstream', description: 'Zcash crates, protocol specs, servers and advisories that Brave Wallet depends on, and whether Brave has adopted them.', path: 'upstream/', active: 'upstream' }, fresh, upstreamPage(site)));
   write('reports/index.html', page({ title: 'Community reports', description: 'Zcash-related reports from the Brave Community forum, labeled as reported behavior.', path: 'reports/', active: 'reports' }, fresh, reportsPage(site)));
-  write('sources/index.html', page({ title: 'Sources & freshness', description: 'Monitored sources, last successful checks, failures, coverage and known gaps.', path: 'sources/', active: 'sources' }, fresh, sourcesPage(site, runs, status.rateLimit ?? {}, Object.values(status.sources), status.lastRun?.finishedAt ?? null)));
+  write('sources/index.html', page({ title: 'Sources & freshness', description: 'Monitored sources, last successful checks, failures, coverage and known gaps.', path: 'sources/', active: 'sources' }, fresh, sourcesPage(site, runs, status.rateLimit ?? {}, freshnessSources, status.lastRun?.finishedAt ?? null)));
   write('404.html', page({ title: 'Page not found', description: 'Page not found.', path: '404.html', active: null }, fresh, notFoundPage()));
 
   // Assets.
@@ -108,6 +117,7 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
   mkdirSync(join(outDir, 'data'), { recursive: true });
   writeFileSync(join(outDir, 'data', 'site.json'), JSON.stringify(site));
   writeFileSync(join(outDir, 'data', 'events.json'), JSON.stringify(events));
+  writeFileSync(join(outDir, 'data', 'corrections.json'), JSON.stringify({ rulesVersion: site.rulesVersion ?? null, withdrawn: RETRACTED_EVENTS }));
   writeFileSync(join(outDir, 'data', 'status.json'), JSON.stringify({ generatedAt: site.generatedAt, lastRun: status.lastRun ?? null, sources: status.sources, rateLimit: status.rateLimit ?? {} }));
   writeFileSync(join(outDir, 'data', 'runs.json'), JSON.stringify(runs.slice(0, 100)));
   writeFileSync(join(assets, 'search.json'), JSON.stringify(searchIndex(site, notes, { feature: featureHref, work: itemHref, page: (p) => u(p) })));

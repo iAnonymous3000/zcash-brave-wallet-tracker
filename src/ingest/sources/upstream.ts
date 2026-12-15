@@ -7,10 +7,14 @@ import { nextLink } from '../../lib/http.ts';
 import type { Advisory, UpstreamRelease } from '../../lib/types.ts';
 import { compareSemver, plainExcerpt, uniq } from '../../lib/util.ts';
 import type { Collector, Ctx } from '../framework.ts';
+import type { Deployment, NetworkUpgrade } from '../../lib/network-upgrades.ts';
+import { collectUpgrades, deploymentFields, fetchUpgradeIndex, readProtocol, type ProtocolCheck } from './network.ts';
 import type { DepsData } from './deps.ts';
 
 export interface CrateInfo {
   crate: string;
+  checkedAt?: string;
+  retainedSince?: string;
   maxStable: string | null;
   newest: string | null;
   updatedAt: string | null;
@@ -33,6 +37,7 @@ export interface ZipInfo {
    * then hold the last good values (or null when never read) and are retried on the next run.
    */
   missing?: boolean;
+  deployment?: Pick<Deployment, 'name' | 'mainnet' | 'testnet'>;
 }
 
 export interface UpstreamData {
@@ -40,49 +45,60 @@ export interface UpstreamData {
   releases: UpstreamRelease[];
   fork: { repo: string; sha: string; aheadBy: number | null; behindBy: number | null; mergeBase: string | null; mergeBaseDate: string | null; compareUrl: string; checkedAt: string } | null;
   zips: Record<string, ZipInfo>;
-  /** Next network upgrade readiness: does Brave's pinned zcash_protocol know the final consensus branch ID? */
-  nextUpgrade: {
-    name: string;
-    zip: string;
-    zipStatus: string | null;
-    testnetHeight: string | null;
-    mainnetHeight: string | null;
-    branchId: string;
-    braveForkSha: string | null;
-    braveHasBranchId: boolean | null;
-    braveGatedUnstable: boolean | null;
-    braveUrl: string | null;
-    upstreamHasBranchId: boolean | null;
-    upstreamUrl: string;
-    checkedAt: string;
-  } | null;
+  upgrades?: NetworkUpgrade[];
+  protocol?: ProtocolCheck;
+  /** Legacy envelope field. Never interpreted as current network state. */
+  nextUpgrade?: unknown;
+}
+
+const version = (v: unknown): v is string => typeof v === 'string' && /^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/.test(v);
+const timestamp = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v) && Number.isFinite(Date.parse(v));
+
+export function parseCrate(name: string, payload: unknown, now: string, previous?: CrateInfo): CrateInfo {
+  const { crate, versions } = (payload ?? {}) as { crate?: Record<string, unknown>; versions?: Record<string, unknown>[] };
+  if (crate?.id !== name || (crate.name !== undefined && crate.name !== name) ||
+      !version(crate.newest_version) || !(version(crate.max_stable_version) || (crate.max_stable_version === null && !previous?.maxStable)) ||
+      (crate.max_stable_version && crate.max_stable_version.includes('-')) ||
+      !timestamp(crate.updated_at) || !Array.isArray(versions) || versions.length < Math.max(1, previous?.recent.length ?? 0) ||
+      (Array.isArray(crate.versions) && crate.versions.length > versions.length)) throw Error('unexpected crate identity or incomplete metadata');
+  const recent = versions.slice(0, 12).map(v => {
+    if (v?.crate !== name || !version(v.num) || !timestamp(v.created_at) || typeof v.yanked !== 'boolean') throw Error('invalid release metadata');
+    return { version: v.num, createdAt: v.created_at, yanked: v.yanked };
+  });
+  if (new Set(recent.map(r => r.version)).size !== recent.length ||
+      !versions.some(v => v?.num === crate.newest_version && v.crate === name) ||
+      (crate.max_stable_version && !versions.some(v => v?.num === crate.max_stable_version && v.crate === name && v.yanked === false))) throw Error('inconsistent release inventory');
+  return { crate: name, maxStable: crate.max_stable_version, newest: crate.newest_version, updatedAt: crate.updated_at,
+    recent, checkedAt: now, url: 'https://crates.io/crates/' + name };
 }
 
 export const upstream: Collector<UpstreamData> = {
   id: 'upstream',
-  name: 'Upstream Zcash releases (crates.io, lightwalletd, Zaino, lightwallet-protocol, ZIPs)',
+  name: 'Upstream Zcash releases (crates.io, lightwalletd, Zaino, Zebra, light-client protocol, ZIPs)',
   url: 'https://crates.io/crates/orchard',
   schema: 1,
   dependsOn: ['brave-deps'],
   // ZIP path discovery may try up to three candidate paths per ZIP when a document has moved.
-  budget: { 'github-core': 60, 'crates.io': 30 },
+  budget: { 'github-core': 80, 'crates.io': 32 },
   async collect(ctx, prev) {
     const limitations: string[] = [];
+    const previous = ctx.get<UpstreamData>('upstream');
+    const fallback = previous?.completeAt ?? previous?.retrievedAt ?? ctx.now;
+    const kept = new Map<string, string>();
     // crates.io (1 req/s politeness).
     const crates: UpstreamData['crates'] = { ...(prev?.crates ?? {}) };
     for (const c of CRATES) {
       try {
-        const { data } = await ctx.http.json<any>(`https://crates.io/api/v1/crates/${c.crate}`, { scope: 'crates.io' });
-        crates[c.crate] = {
-          crate: c.crate,
-          maxStable: data.crate?.max_stable_version ?? null,
-          newest: data.crate?.newest_version ?? null,
-          updatedAt: data.crate?.updated_at ?? null,
-          recent: (data.versions ?? []).slice(0, 12).map((v: any) => ({ version: v.num, createdAt: v.created_at, yanked: Boolean(v.yanked) })),
-          url: `https://crates.io/crates/${c.crate}`,
-        };
+        const { data } = await ctx.http.json<unknown>(`https://crates.io/api/v1/crates/${c.crate}`, { scope: 'crates.io' });
+        crates[c.crate] = parseCrate(c.crate, data, ctx.now, prev?.crates[c.crate]);
       } catch (err) {
-        limitations.push(`crates.io ${c.crate}: ${(err as Error).message.slice(0, 120)} (previous data kept)`);
+        const old = prev?.crates[c.crate];
+        if (old) {
+          const since = old.retainedSince ?? old.checkedAt ?? fallback;
+          crates[c.crate] = { ...old, retainedSince: since };
+          kept.set(c.crate, since);
+        }
+        limitations.push(`crates.io ${c.crate}: ${(err as Error).message.slice(0, 120)} (${old ? 'previous data kept' : 'no previous data'})`);
       }
       await ctx.http.pause(1000);
     }
@@ -143,9 +159,17 @@ export const upstream: Collector<UpstreamData> = {
 
     // ZIPs: status from the document header + last commit touching it.
     const zips: UpstreamData['zips'] = { ...(prev?.zips ?? {}) };
-    for (const z of ZIPS) {
+    const index = await fetchUpgradeIndex(ctx).catch((e: Error) => {
+      limitations.push('ZIP upgrade index unavailable: ' + e.message.slice(0, 100));
+      return null;
+    });
+    const monitored = [...ZIPS];
+    for (const [num, name] of index?.deployments ?? []) {
+      if (!monitored.some(z => z.num === num)) monitored.push({ num, topic: name + ' deployment' });
+    }
+    for (const z of monitored) {
       try {
-        const got = await readZip(ctx, z, zips[z.num]);
+        const got = await readZip(ctx, z, zips[z.num], index?.sha, index?.deployments.get(z.num));
         if (got.zip) {
           zips[z.num] = got.zip;
         } else {
@@ -158,48 +182,32 @@ export const upstream: Collector<UpstreamData> = {
           limitations.push(`ZIP ${z.num}: no readable document in zcash/zips (tried ${got.tried.join(', ')}${got.problems.length ? `; ${got.problems.join('; ')}` : ''}); last good values kept`);
         }
       } catch (err) {
+        if (zips[z.num]) zips[z.num] = { ...zips[z.num], missing: true };
         limitations.push(`ZIP ${z.num}: ${(err as Error).message.slice(0, 100)}`);
       }
     }
-    // NU7 readiness (ZIP 259): final branch ID 0x77190AD9 present in Brave's fork vs upstream main.
-    let nextUpgrade: UpstreamData['nextUpgrade'] = prev?.nextUpgrade ?? null;
-    try {
-      const CONSENSUS = 'components/zcash_protocol/src/consensus.rs';
-      const BRANCH = /0x7719_?0ad9/i;
-      const zipPath = zips['0259']?.path ?? 'zips/zip-0259.md';
-      const zipRes = await ctx.http.text(`https://raw.githubusercontent.com/zcash/zips/main/${zipPath}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
-      const zipFound = zipRes.res.status !== 404;
-      if (!zipFound) limitations.push(`NU7 readiness: ${zipPath} not found in zcash/zips; previous ZIP 259 status and heights kept`);
-      const zip = zipFound ? zipRes.text : '';
-      const after = zip.slice(Math.max(0, zip.indexOf('ACTIVATION_HEIGHT (NU7)')));
-      const up = await ctx.http.text(`https://raw.githubusercontent.com/zcash/librustzcash/main/${CONSENSUS}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
-      const upText = up.res.status === 404 ? null : up.text;
-      let braveText: string | null = null;
-      if (pin) {
-        const br = await ctx.http.text(`https://raw.githubusercontent.com/${pin.repo}/${pin.sha}/${CONSENSUS}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
-        braveText = br.res.status === 404 ? null : br.text;
+    const upgrades = collectUpgrades(index, zips, prev?.upgrades, ctx.now, limitations);
+    for (const row of upgrades) {
+      if (row.retained && row.zip) kept.set(row.name, row.checkedAt);
+    }
+    const master = ctx.get<DepsData>('brave-deps')?.data.snapshots.master;
+    let protocol: ProtocolCheck | undefined;
+    if (master || prev?.protocol) {
+      try {
+        if (master?.retrievedAt !== ctx.now) throw Error('Brave master was not refreshed in this run');
+        protocol = await readProtocol(ctx, master.commitSha ?? '');
+      } catch (err) {
+        limitations.push('Light-client protocol comparison unavailable: ' + (err as Error).message.slice(0, 100));
+        if (prev?.protocol) {
+          protocol = { ...prev.protocol, retained: true };
+          kept.set('light-client protocol', prev.protocol.checkedAt);
+        }
       }
-      const last = prev?.nextUpgrade ?? null;
-      nextUpgrade = {
-        name: 'NU7',
-        zip: '0259',
-        zipStatus: zipFound ? (zip.match(/^\s*Status:\s*(.+)$/m)?.[1]?.trim() ?? null) : (last?.zipStatus ?? null),
-        testnetHeight: zipFound ? (after.match(/Testnet:\s*([^\n]+)/)?.[1]?.trim() ?? null) : (last?.testnetHeight ?? null),
-        mainnetHeight: zipFound ? (after.match(/Mainnet:\s*([^\n]+)/)?.[1]?.trim() ?? null) : (last?.mainnetHeight ?? null),
-        branchId: '0x77190AD9',
-        braveForkSha: pin?.sha ?? null,
-        braveHasBranchId: braveText === null ? null : BRANCH.test(braveText),
-        braveGatedUnstable: braveText === null ? null : /zcash_unstable\s*=\s*"nu7"/.test(braveText),
-        braveUrl: pin ? `https://github.com/${pin.repo}/blob/${pin.sha}/${CONSENSUS}` : null,
-        upstreamHasBranchId: upText === null ? null : BRANCH.test(upText),
-        upstreamUrl: `https://github.com/zcash/librustzcash/blob/main/${CONSENSUS}`,
-        checkedAt: ctx.now,
-      };
-    } catch (err) {
-      limitations.push(`NU7 readiness check failed: ${(err as Error).message.slice(0, 100)}`);
     }
     releases.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '') || compareSemver(b.version.replace(/^\D+/, ''), a.version.replace(/^\D+/, '')));
-    return { data: { crates, releases, fork, zips, nextUpgrade }, limitations, partial: limitations.length > 0, itemCount: releases.length };
+    return { data: { crates, releases, fork, zips, upgrades, ...(protocol ? { protocol } : {}) },
+      removed: ['nextUpgrade'], limitations, partial: limitations.length > 0, itemCount: releases.length,
+      staleSince: [...kept.values()].sort()[0] ?? null, staleWhat: kept.size ? [...kept.keys()].join(', ') : null };
   },
 };
 
@@ -226,12 +234,12 @@ export function parseZipHeader(text: string): { title: string | null; status: st
  * is on main with a parseable Title/Status header. The raw document is re-read unless the same path
  * was read successfully before and has no newer commit. Returns zip=null when nothing was readable.
  */
-async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInfo | undefined): Promise<{ zip: ZipInfo | null; tried: string[]; problems: string[] }> {
+async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInfo | undefined, sha?: string, name?: string): Promise<{ zip: ZipInfo | null; tried: string[]; problems: string[] }> {
   const tried: string[] = [];
   const problems: string[] = [];
   for (const path of zipCandidatePaths(z, last?.path)) {
     tried.push(path);
-    const { data: commits } = await ctx.gh.rest<any[]>(`/repos/zcash/zips/commits?path=${encodeURIComponent(path)}&per_page=1`);
+    const { data: commits } = await ctx.gh.rest<any[]>(`/repos/zcash/zips/commits?path=${encodeURIComponent(path)}&per_page=1${sha ? '&sha=' + sha : ''}`);
     const c = Array.isArray(commits) ? commits[0] : undefined;
     if (!c) continue; // no history at this path
     const commit = {
@@ -239,9 +247,9 @@ async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInf
       lastCommitMessage: plainExcerpt(String(c.commit?.message ?? '').split('\n')[0], 140) || null,
       lastCommitUrl: c.html_url ?? null,
     };
-    const unchanged = last && last.path === path && !last.missing && last.title && last.status && last.lastCommitAt === commit.lastCommitAt;
+    const unchanged = last && last.path === path && !last.missing && last.title && last.status && last.lastCommitUrl && last.lastCommitUrl === commit.lastCommitUrl && last.lastCommitAt === commit.lastCommitAt && (!name || last.deployment?.name === name);
     if (unchanged) return { zip: { ...last, ...commit }, tried, problems };
-    const { text, res } = await ctx.http.text(`https://raw.githubusercontent.com/zcash/zips/main/${path}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
+    const { text, res } = await ctx.http.text(`https://raw.githubusercontent.com/zcash/zips/${sha ?? 'main'}/${path}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
     if (res.status === 404) {
       problems.push(`${path} has history but is not on main`);
       continue;
@@ -251,7 +259,9 @@ async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInf
       problems.push(`${path} has no Title/Status header`);
       continue;
     }
-    return { zip: { num: z.num, title, status, ...commit, url: `https://zips.z.cash/zip-${z.num}`, path }, tried, problems };
+    if (name && (title !== 'Deployment of the ' + name + ' Network Upgrade' || Number(text.match(/^\s*ZIP:\s*(\d+)\s*$/m)?.[1]) !== Number(z.num))) throw Error('deployment identity mismatch');
+    const deployment = name ? { name, ...deploymentFields(text, name) } : undefined;
+    return { zip: { num: z.num, title, status, ...commit, ...(deployment ? { deployment } : {}), url: `https://zips.z.cash/zip-${z.num}`, path }, tried, problems };
   }
   return { zip: null, tried, problems };
 }
@@ -295,7 +305,7 @@ export const advisories: Collector<AdvisoriesData> = {
   name: 'Security advisories (GitHub Advisory Database, RustSec)',
   url: 'https://github.com/advisories?query=ecosystem%3Arust+zcash',
   schema: 1,
-  // 15 global queries + 7 repositories + 1 RustSec tree, with headroom for follow-up pages.
+  // One global query per watched package and one per advisory repository, plus RustSec and pagination.
   budget: { 'github-core': 60 },
   async collect(ctx, prev) {
     // Seeded with the last good list: an advisory is never dropped because a query failed or was cut short.

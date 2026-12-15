@@ -1,3 +1,4 @@
+import { networkChanges } from '../lib/network-upgrades.ts';
 // Change events. Two sources:
 //  1. Source timelines (issue closed/reopened, PR merged, QA labels, changelog entries,
 //     upstream releases, advisories, community topics, doc edits) — timestamped by the source.
@@ -6,11 +7,12 @@
 // Cosmetic changes (titles, descriptions, unrelated labels, milestone renames) never produce events.
 // Explanations are deterministic templates filled only with captured facts.
 
+import { expandBuildTargets } from '../lib/desktop-targets.ts';
 import { CRATES } from '../../config/upstream.ts';
 import { RETRACTED_EVENTS } from '../../config/retractions.ts';
 import { SERVICE_REPOS } from '../../config/tracker.ts';
 import { isReleaseBranch } from '../ingest/parsers.ts';
-import type { ChangeEvent, ChangeKind, Channel, ChannelVersion, CommunityTopic, DocPage, Platform, WorkItem, Advisory, EvidenceRecord } from '../lib/types.ts';
+import type { CapabilityEvidence, ChangeEvent, ChangeKind, Channel, ChannelVersion, CommunityTopic, DocPage, Platform, WorkItem, Advisory, EvidenceRecord } from '../lib/types.ts';
 import { compareSemver, compareVersions, itemUrl, satisfiesRange, shortHash } from '../lib/util.ts';
 import type { GroupStatus } from './status.ts';
 import type { WorkGroup } from './relations.ts';
@@ -18,7 +20,8 @@ import { isUpliftPr } from './relations.ts';
 import type { ChangelogEntry } from '../lib/types.ts';
 import type { UpstreamData } from '../ingest/sources/upstream.ts';
 import { linkedVersions, rangeExposure, type DepsData, type LockSource } from '../ingest/sources/deps.ts';
-import { notesIssueClause, pendingNotesIssue } from '../ingest/sources/changelogs.ts';
+import { captureChange, captureServiceChange, proofFields, recoverProof } from './activity-evidence.ts';
+import { notesIssueClause, pendingNotesIssue, resolvedReleaseEvidence } from '../ingest/sources/changelogs.ts';
 
 export const HISTORY_DAYS = 365;
 /**
@@ -52,8 +55,11 @@ export const HISTORY_DAYS = 365;
  * v17: cap-only dependencies (shielding is capped by Ironwood); help-article availability sentences become doc
  * evidence; release lines from an iOS release-notes issue are described by that source, not as changelog lines;
  * a feature whose code is present but hidden from users is "hidden", never "not present".
+ * v18: reconcile superseded release evidence, scope capability claims to their actions,
+ * preserve mixed build targets and split upstream protocol evidence from runtime behavior.
+ * Replay source events and suppress one round of inferred changes on migration.
  */
-export const DERIVE_RULES_VERSION = 17;
+export const DERIVE_RULES_VERSION = 18;
 export const MAX_EVENTS = 2500;
 
 export interface Snapshot {
@@ -68,10 +74,12 @@ export interface Snapshot {
   forkPin: string | null;
   /** capability id -> "platform/channel" -> status */
   capabilities: Record<string, Record<string, string>>;
+  capabilityEvidence?: Record<string, Record<string, CapabilityEvidence>>;
   docs: Record<string, string>;
   goneEvidence: string[];
-  services?: { gate3ZcashDisabled: boolean | null; studies: string[] };
-  nu7?: { braveHasBranchId: boolean | null; mainnetHeight: string | null };
+  services?: { gate3ZcashDisabled: boolean | null; gate3Url?: string; studies: string[] };
+  upgrades?: UpstreamData['upgrades'];
+  protocol?: UpstreamData['protocol'];
   /**
    * Events that left the history (dropped by a rebuild, or bounded out by size) with their first detection, so an
    * event regenerated later with the same id keeps its original detectedAt and basis (see mergeHistory).
@@ -89,7 +97,7 @@ export interface DroppedEvent {
 
 export interface GroupView {
   group: WorkGroup;
-  relevance?: 'direct' | 'mention';
+  relevance?: 'direct' | 'mention' | 'context';
   status: GroupStatus;
   topic: { id: string; name: string };
   title: string;
@@ -173,7 +181,7 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
   // 1. Item timelines (only for work that is about Zcash; description-only mentions stay browsable but quiet).
   for (const it of Object.values(inp.items)) {
     const g = ctxOf(it.id);
-    const quiet = !g || g.relevance === 'mention';
+    const quiet = !g || g.relevance === 'mention' || g.relevance === 'context';
     if (quiet && !opts.refreshCandidates) continue;
     const first = out.length;
     const topic = g?.topic.id ?? null;
@@ -199,7 +207,7 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
       }
     } else if (it.state === 'merged' && it.mergedAt && recent(it.mergedAt)) {
       const uplift = isUpliftPr(it);
-      const m = mergeText(it, uplift, inp.lineChannel);
+      const m = mergeText(it, uplift, inp.lineChannel, inp.now);
       out.push(ev({
         key: `${it.id}|merged`,
         kind: uplift ? 'uplift-merged' : 'pr-merged',
@@ -234,12 +242,14 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
   // 3. Build inclusion (diff only; no source timestamp for "became part of a build").
   if (inp.prev && diffOk) {
     for (const g of inp.groups) {
+      if (g.relevance === 'context' || g.relevance === 'mention') continue;
       const before = inp.prev.builds[g.group.id] ?? {};
       for (const b of g.status.builds) {
+        if (b.alternate) continue; // The historical diff is per shared reference build.
         const k = `${b.platform}/${b.channel}`;
         // Only a known "not included" turning into "included" is news; unknown -> included is backlog resolution.
         if (b.included === true && before[k] === false) {
-          out.push(ev({ key: `${g.group.id}|${k}|${b.version}`, kind: 'in-build', sourceAt: inp.releaseDates.get(b.version) ?? null, title: `In ${PLATFORM_NAME[b.platform]} ${CHANNEL_NAME[b.channel]} ${b.version}: ${g.title}`, impact: `The merged code (${shortRef(b.via ?? g.group.lead)}) is now part of the ${PLATFORM_NAME[b.platform]} ${CHANNEL_NAME[b.channel]} build ${b.version}. This shows the code is in the build, not that every platform exposes the feature.`, highlight: highlightFor(g.topic.id, g.status, 'in-build'), itemIds: [g.group.lead], topic: g.topic.id, platforms: [b.platform], channel: b.channel, links: [link(g.group.lead, inp.items)], evidence: [b.basis] }));
+          out.push(ev({ key: `${g.group.id}|${k}|${b.version}`, kind: 'in-build', build: { via: b.via ?? g.group.lead, version: b.version }, sourceAt: inp.releaseDates.get(b.version) ?? null, title: `In ${PLATFORM_NAME[b.platform]} ${CHANNEL_NAME[b.channel]} ${b.version}: ${g.title}`, impact: `The merged code (${shortRef(b.via ?? g.group.lead)}) is now part of the ${PLATFORM_NAME[b.platform]} ${CHANNEL_NAME[b.channel]} build ${b.version}. This shows the code is in the build, not that every platform exposes the feature.`, highlight: highlightFor(g.topic.id, g.status, 'in-build'), itemIds: [g.group.lead], topic: g.topic.id, platforms: [b.platform], channel: b.channel, links: [link(g.group.lead, inp.items)], evidence: [b.basis] }));
         }
       }
     }
@@ -304,7 +314,9 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
               : adopted === null
                 ? `${r.project} ${r.version} was published upstream. Brave master resolves ${brave}${fork}${also}, so whether it has adopted this release is unknown.`
                 : `${r.project} ${r.version} was published upstream. Brave master still resolves ${brave}${fork}${also}, so it has not adopted this release.`
-        : `${r.project} ${r.version} was released upstream. Brave talks to light-client servers over this protocol; the operator of Brave's mainnet proxy decides when to upgrade, which is not public.`;
+        : r.project === 'Zebra'
+          ? `Zebra ${r.version} is an upstream node release. The software behind Brave’s proxy is unknown.`
+          : `${r.project} ${r.version} was released upstream. Brave talks to light-client servers over this protocol; the operator of Brave's mainnet proxy decides when to upgrade, which is not public.`;
     const braveEvidence = !resolved ? absent === 'not-in-lockfile' ? 'not in Brave lockfile' : absent === 'not-linked' ? 'in Brave lockfile, not linked by its Zcash crate' : 'Brave dependency reachability unknown' : resolved.certain ? `Brave master: ${brave}${maybe.length ? ` (possibly also ${maybe.join(', ')})` : ''}` : `Brave master: possibly ${resolved.linked.join(', ')} (not established)`;
     out.push(ev({ key: `${r.id}`, kind: 'upstream-release', sourceAt: r.publishedAt, title: `Upstream: ${r.project} ${r.version}`, impact, highlight: null, itemIds: [], topic: 'deps', platforms: [], channel: null, links: [{ label: r.source === 'crates.io' ? 'crates.io' : 'Release', url: r.url }], evidence: [`published ${r.publishedAt}`, braveEvidence] }));
   }
@@ -338,7 +350,7 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
         const old = inp.prev.capabilities[cap]?.[k];
         if (!old || old === status) continue;
         const [platform, channel] = k.split('/') as [Platform, Channel];
-        out.push(ev({ key: `cap|${cap}|${k}|${old}|${status}|${inp.now.slice(0, 10)}`, kind: 'capability-changed', sourceAt: null, title: `${inp.capabilityNames[cap] ?? cap} on ${PLATFORM_NAME[platform]} ${CHANNEL_NAME[channel]}: ${old} → ${status}`, impact: `The evidence for this capability changed for ${PLATFORM_NAME[platform]} ${CHANNEL_NAME[channel]}. See the capability matrix for the supporting evidence.`, highlight: status === 'available' ? 'release' : null, itemIds: [], topic: null, platforms: [platform], channel, links: [], evidence: [`${old} → ${status}`] }));
+        out.push(ev({ key: `cap|${cap}|${k}|${old}|${status}|${inp.now.slice(0, 10)}`, kind: 'capability-changed', sourceAt: null, title: `${inp.capabilityNames[cap] ?? cap} on ${PLATFORM_NAME[platform]} ${CHANNEL_NAME[channel]}: ${old} → ${status}`, impact: 'The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.', highlight: status === 'available' ? 'release' : null, itemIds: [], topic: null, platforms: [platform], channel, ...proofFields(captureChange(cap, k, inp.prev, inp.current), `${old} → ${status}`) }));
       }
     }
   }
@@ -348,25 +360,38 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
     const a = inp.prev.services.gate3ZcashDisabled;
     const b = inp.current.services.gate3ZcashDisabled;
     if (a !== null && b !== null && a !== b) {
-      out.push(ev({ key: `gate3|${b}|${inp.now.slice(0, 13)}`, kind: 'capability-changed', sourceAt: null, title: b ? 'Zcash swap/bridge routing turned off in gate3' : 'Zcash swap/bridge routing turned back on in gate3', impact: b ? 'Brave’s swap backend repository now excludes Zcash, so in-wallet ZEC swaps and bridges stop working once deployed, on every platform.' : 'Brave’s swap backend repository no longer excludes Zcash; ZEC swaps and bridges can work again once deployed.', highlight: b ? 'regression' : 'release', itemIds: [], topic: 'swaps', platforms: [], channel: null, links: [{ label: 'gate3 constants', url: 'https://github.com/brave/gate3/blob/master/app/api/swap/constants.py' }], evidence: [`SWAP_DISABLED_CHAINS contains ZCASH: ${a} → ${b}`] }));
+      out.push(ev({ key: `gate3|${b}|${inp.now.slice(0, 13)}`, kind: 'capability-changed', sourceAt: null, title: b ? 'Zcash swap/bridge routing turned off in gate3' : 'Zcash swap/bridge routing turned back on in gate3', impact: b ? 'Brave’s swap backend repository now excludes Zcash, so in-wallet ZEC swaps and bridges stop working once deployed, on every platform.' : 'Brave’s swap backend repository no longer excludes Zcash; ZEC swaps and bridges can work again once deployed.', highlight: b ? 'regression' : 'release', itemIds: [], topic: 'swaps', platforms: [], channel: null, ...proofFields(captureServiceChange(inp.prev, inp.current), `SWAP_DISABLED_CHAINS contains ZCASH: ${a} → ${b}`) }));
     }
     const before = new Set(inp.prev.services.studies);
     for (const s of inp.current.services.studies) if (!before.has(s)) out.push(ev({ key: `study|${s}`, kind: 'flag-changed', sourceAt: null, title: `New server-side study touching Zcash: ${s}`, impact: 'A Brave field-trial study that sets Zcash features or parameters was added. Whether it applies depends on its version, channel and platform filters (see Upstream).', highlight: null, itemIds: [], topic: null, platforms: [], channel: null, links: [{ label: 'brave-variations studies', url: 'https://github.com/brave/brave-variations/tree/main/studies' }], evidence: [s] }));
   }
 
-  // 11b. Network-upgrade readiness (diff).
-  if (diffOk && inp.prev?.nu7 && inp.current.nu7) {
-    if (inp.prev.nu7.braveHasBranchId === false && inp.current.nu7.braveHasBranchId === true) {
-      out.push(ev({ key: `nu7-ready|${inp.now.slice(0, 10)}`, kind: 'dependency-bumped', sourceAt: null, title: 'Brave master now knows the final NU7 consensus branch ID', impact: 'brave-core master now pins a librustzcash fork that defines NU7 (branch 0x77190AD9). It reaches users once a build with it ships.', highlight: 'migration', itemIds: [], topic: 'deps', platforms: [], channel: 'nightly', links: [], evidence: ['braveHasBranchId: false → true'] }));
+  // 11b. A scheduled height and proof of activation are separate transitions.
+  if (diffOk && inp.prev?.upgrades && inp.current.upgrades) {
+    for (const change of networkChanges(inp.prev.upgrades, inp.current.upgrades)) {
+      out.push(ev({ key: 'network|' + change.key, kind: 'upstream-release', sourceAt: null, title: change.title,
+        impact: 'The network evidence changed. Brave Wallet compatibility requires separate verification.',
+        highlight: 'migration', itemIds: [], topic: 'deps', platforms: [], channel: null,
+        links: [{ label: 'Network evidence', url: change.url }], evidence: change.evidence }));
     }
-    if (inp.prev.nu7.mainnetHeight !== inp.current.nu7.mainnetHeight && inp.current.nu7.mainnetHeight) {
-      out.push(ev({ key: `nu7-height|${inp.current.nu7.mainnetHeight}`, kind: 'upstream-release', sourceAt: null, title: `ZIP 259: NU7 Mainnet activation height is now “${inp.current.nu7.mainnetHeight}”`, impact: 'The next Zcash network upgrade has a new Mainnet activation value. Wallets need the final consensus branch ID before activation to keep creating valid transactions.', highlight: 'migration', itemIds: [], topic: 'deps', platforms: [], channel: null, links: [{ label: 'ZIP 259', url: 'https://zips.z.cash/zip-0259' }], evidence: [`${inp.prev.nu7.mainnetHeight ?? 'unknown'} → ${inp.current.nu7.mainnetHeight}`] }));
+  }
+  if (diffOk && inp.prev?.protocol && inp.current.protocol && !inp.current.protocol.retained) {
+    for (const side of ['brave', 'upstream'] as const) {
+      const before = inp.prev.protocol[side].fields.join(', ');
+      const after = inp.current.protocol[side].fields.join(', ');
+      if (before === after) continue;
+      out.push(ev({ key: 'lightdinfo|' + side + '|' + inp.current.protocol.checkedAt, kind: 'upstream-release', sourceAt: null,
+        title: (side === 'brave' ? 'Brave master' : 'Upstream') + ' · LightdInfo post-quantum fields changed',
+        impact: 'A message definition changed. Client behavior and deployed server support remain unverified.',
+        highlight: null, itemIds: [], topic: 'deps', platforms: [], channel: null,
+        links: [{ label: 'Before', url: inp.prev.protocol[side].url }, { label: 'After', url: inp.current.protocol[side].url }],
+        evidence: [(before || 'none found') + ' → ' + (after || 'none found')] }));
     }
   }
 
   // 11. Release evidence that disappeared upstream (kept, but flagged).
   const prevGone = new Set(inp.prev?.goneEvidence ?? []);
-  for (const r of inp.evidence) {
+  for (const r of resolvedReleaseEvidence(inp.evidence)) {
     if (r.goneSince && diffOk && !prevGone.has(r.id)) {
       out.push(ev({ key: `gone|${r.id}`, kind: 'release-evidence-changed', sourceAt: null, title: `Release note text changed upstream: ${r.text.slice(0, 120)}`, impact: `This ${r.source} line (${r.version}) is no longer present upstream. The captured copy and its permalink are kept as evidence.`, highlight: null, itemIds: [], topic: null, platforms: r.platform ? [r.platform] : [], channel: 'release', links: [{ label: 'Captured permalink', url: r.permalink }], evidence: [`first seen ${r.firstSeenAt}`, `gone since ${r.goneSince}`] }));
     }
@@ -378,13 +403,13 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
  * Merge-event wording from the observed repository and base branch only. A merge is never presented as
  * build availability: whether a published build contains the change is a separate, per-build fact.
  */
-function mergeText(it: WorkItem, uplift: boolean, lineChannel: Record<string, string>): { title: string; impact: string } {
+function mergeText(it: WorkItem, uplift: boolean, lineChannel: Record<string, string>, checkedAt: string): { title: string; impact: string } {
   const date = it.mergedAt!.slice(0, 10);
   const base = it.baseRef;
   const chanOf = (b: string) => lineChannel[b.replace(/\.x$/, '')] ?? null;
   if (uplift) {
     const chan = chanOf(base!);
-    return { title: `Uplifted to ${base}`, impact: `Merged into the ${base} branch${chan ? ` (currently the ${chan} line)` : ''}. It ships when a ${base} build is published; see build presence on the item.` };
+    return { title: `Uplifted to ${base}`, impact: `Merged into the ${base} branch${chan ? ` (${chan} line as of ${checkedAt.slice(0, 10)})` : ''}. It ships when a ${base} build is published; see build presence on the item.` };
   }
   if (SERVICE_REPOS.has(it.repo)) {
     return { title: `Merged in ${it.repo}`, impact: `Merged into ${it.repo}${base ? ` (${base} branch)` : ''} on ${date}. This is a Brave server-side repository: the change takes effect only when Brave deploys it, which is not public, so deployment is unverified. It does not depend on a browser build or version.` };
@@ -398,7 +423,7 @@ function mergeText(it: WorkItem, uplift: boolean, lineChannel: Record<string, st
   }
   if (isReleaseBranch(base)) {
     const chan = chanOf(base);
-    return { title: `Merged into ${base}`, impact: `Merged into the brave-core ${base} release branch on ${date}${chan ? ` (currently the ${chan} line)` : ''}. It ships when a ${base} build is published; see build presence on the item.` };
+    return { title: `Merged into ${base}`, impact: `Merged into the brave-core ${base} release branch on ${date}${chan ? ` (${chan} line as of ${checkedAt.slice(0, 10)})` : ''}. It ships when a ${base} build is published; see build presence on the item.` };
   }
   return { title: `Merged into ${base}`, impact: `Merged into the brave-core feature branch ${base} on ${date}, not into master. It reaches builds only after that branch is itself merged into master by another pull request; this merge alone puts it in no build.` };
 }
@@ -555,7 +580,7 @@ export function advisoryVerdicts(a: Advisory, deps: DepsData | null, channels?: 
   if (!named.size) return { summary: `The advisory names no affected package, so whether Brave is exposed is unknown.`, details, affected: null };
 
   const strict = channels !== undefined;
-  const current = (channels ?? []).filter((c) => c.platform !== 'all');
+  const current = expandBuildTargets(channels ?? []).filter((c) => c.platform !== 'all');
   const currentTags = new Set(current.map((c) => c.tag).filter((t): t is string => Boolean(t)));
   type Snap = DepsSnapshotWithPackages;
   const all: Snap[] = Object.values(deps?.snapshots ?? {});
@@ -1026,24 +1051,31 @@ export function adoptedAtLeast(r: BraveResolved, version: string): boolean | nul
   return false;
 }
 
-/** Server software (lightwalletd, Zaino) is not shipped in Brave; exposure of Brave's proxy is not public. */
+// Explicit protocol names from the publishers' descriptions. The advisory URL is
+// already attached to each event and verdict. An unrecognized title cannot exclude
+// any other affected RPCs, even if it happens to name one of them.
+export const REVIEWED_RPCS: ReadonlyMap<string, readonly string[]> = new Map([
+  ['GHSA-j3f2-h3wv-wfr9', ['SendTransaction']],
+  ['GHSA-h268-r3v6-jqj6', ['GetTreeState', 'GetLatestTreeState']],
+]);
+
+/** Server software (lightwalletd, Zaino) is not shipped in Brave. Exposure of its proxy is unknown. */
 function serverAdvisoryVerdict(a: Advisory, deps: DepsData | null, details: string[]): { summary: string; details: string[]; affected: boolean | null } {
   const server = a.packages.some((p) => /zaino/i.test(p)) ? 'Zaino' : 'lightwalletd';
-  const called = deps?.snapshots['master']?.rpcMethods ?? [];
-  const named = [...new Set([...`${a.summary}`.matchAll(/\b((?:Get|Send)[A-Z]\w+|get_\w+|send_\w+)\b/g)].map((m) => m[1]))];
-  const camel = (s: string) => s.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase()).replace(/^./, (c) => c.toUpperCase());
-  const hits = named.filter((m) => called.includes(m) || called.includes(camel(m)));
-  let methodNote = '';
-  if (named.length && called.length) {
-    methodNote = hits.length
-      ? ` The advisory concerns ${named.join(', ')}; Brave Wallet’s Zcash client calls ${hits.join(', ')}.`
-      : ` The advisory concerns ${named.join(', ')}, which Brave Wallet’s Zcash client does not call (it calls ${called.length} CompactTxStreamer methods), so Brave Wallet’s own requests do not use the affected method; effects on a shared backend cannot be ruled out.`;
-    details.push(`Brave master calls: ${called.join(', ')}`);
-  }
-  return { summary: `Affects ${server} servers (${a.vulnerableRanges.join('; ')}). Brave Wallet does not ship ${server}; it connects to a Brave-operated proxy (zcash.wallet.brave.com) whose backend software and version are not public.${methodNote}`, details, affected: null };
+  const master = deps?.snapshots['master'];
+  const called = master?.rpcMethods ?? [];
+  const reviewed = REVIEWED_RPCS.get(a.id);
+  const named = reviewed ?? [...new Set(a.summary.match(/\b(?:Get|Send)[A-Z]\w+\b/g) ?? [])];
+  const overlap = named.filter((m) => called.includes(m));
+  const methodNote = overlap.length
+    ? ` The ${reviewed ? 'publisher’s advisory' : 'advisory title'} names ${named.join(', ')}. Brave Wallet’s Zcash client calls ${overlap.join(', ')} in the checked source. Method overlap alone cannot establish exposure.`
+    : ' Method overlap with Brave Wallet is unknown.';
+  if (reviewed) details.push(`gRPC methods named by the publisher: ${reviewed.join(', ')}`);
+  if (called.length) details.push(`Brave client source${master?.carriedFrom?.rpc ? ' (last known)' : ''}: ${called.join(', ')}`);
+  return { summary: `Affects ${server} servers (${a.vulnerableRanges.join('; ')}). Brave Wallet does not ship ${server}. The backend software and version are not public. Exposure is unknown.${methodNote}`, details, affected: null };
 }
 
-/** Kinds produced only by diffing two snapshots: a rules rebuild never regenerates them (diffs are suppressed). */
+/** Kinds produced only by diffing two snapshots. A rules rebuild cannot regenerate them. */
 const DIFF_KINDS = new Set<ChangeKind>(['in-build', 'flag-changed', 'dependency-bumped', 'capability-changed', 'doc-changed', 'release-evidence-changed']);
 function diffOnly(e: ChangeEvent): boolean {
   return DIFF_KINDS.has(e.kind) || (e.kind === 'upstream-release' && e.sourceAt === null);
@@ -1091,7 +1123,7 @@ export function eventInputsRead(e: ChangeEvent, ctx: { items: Record<string, Wor
  * counted as added. The returned `dropped` is the ledger to keep for the next run (pruned to the history window).
  */
 export function mergeHistory(history: ChangeEvent[], candidates: CandidateEvent[], now: string, lastRunAt: string | null, retracted: Record<string, string> = RETRACTED_EVENTS, opts: { rebuildBackfill?: boolean; inputsRead?: (e: ChangeEvent) => boolean; dropped?: Record<string, DroppedEvent> } = {}): { events: ChangeEvent[]; added: number; dropped: Record<string, DroppedEvent> } {
-  const kept = history.filter((e) => !retracted[e.id]);
+  const kept = history.filter((e) => !retracted[e.id]).map(recoverProof);
   const ledger = opts.dropped ?? {};
   const generated = new Set(candidates.filter((c) => !c.refreshOnly).map((c) => c.id));
   // Without positive knowledge that an event's inputs were read, a rebuild keeps it (a partial read never erases history).
@@ -1108,8 +1140,13 @@ export function mergeHistory(history: ChangeEvent[], candidates: CandidateEvent[
     const old = prior.get(e.id);
     if (old) {
       seen.add(e.id);
-      if (opts.rebuildBackfill || old.rulesOutdated) {
-        const { rulesOutdated: _o, ...fresh } = { ...e, detectedAt: old.detectedAt, basis: old.basis };
+      const finalNote = e.kind === 'released' && old.links[0]?.label.startsWith('iOS release-notes issue') &&
+        e.links[0]?.label.startsWith('CHANGELOG_iOS.md');
+      if (opts.rebuildBackfill || old.rulesOutdated || finalNote) {
+        const correction = finalNote
+          ? { at: now, reason: 'The draft release note was confirmed in the iOS changelog.', originalSource: old.links[0].url }
+          : old.correction;
+        const { rulesOutdated: _o, ...fresh } = { ...e, ...(correction ? { correction } : {}), detectedAt: old.detectedAt, basis: old.basis };
         byId.set(e.id, fresh);
         replaced.add(e.id);
       }

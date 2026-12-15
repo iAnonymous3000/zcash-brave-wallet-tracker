@@ -133,7 +133,8 @@ test('advisory ranges are compared with Brave pins; server advisories are not ma
   assert.match(lw.summary, /not public/);
   assert.match(lw.summary, /Brave Wallet’s Zcash client calls GetAddressUtxos/);
   const mp = advisoryVerdicts({ id: 'GHSA-9p9r-mggr-8q9g', aliases: [], summary: 'lightwalletd GetMempoolTx holds shared mempool mutex', severity: 'medium', packages: ['go:github.com/zcash/lightwalletd'], vulnerableRanges: ['github.com/zcash/lightwalletd >= 0.4.13, <= 0.5.1'], patched: [], publishedAt: null, updatedAt: null, withdrawnAt: null, url: 'https://example.invalid' }, depsRpc);
-  assert.match(mp.summary, /GetMempoolTx, which Brave Wallet’s Zcash client does not call/);
+  assert.match(mp.summary, /Method overlap with Brave Wallet is unknown/);
+  assert.doesNotMatch(mp.summary, /does not call/);
 });
 
 const emptySnap = (at: string): Snapshot => ({ at, builds: {}, flags: {}, masterDeps: {}, forkPin: null, capabilities: {}, docs: {}, goneEvidence: [] });

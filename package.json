@@ -14,6 +14,10 @@
     "dev": "node src/site/build.ts && node scripts/serve.ts",
     "serve": "node scripts/serve.ts",
     "test": "node --test --test-reporter=spec 'tests/**/*.test.ts'",
+    "benchmark": "TRACKER_BENCHMARK=1 node --test --test-concurrency=1 --test-reporter=spec --test-name-pattern='^(ACC-9:|R-ING-23 repair: unclosed HTML|R3-PERF)' tests/accuracy-round.test.ts tests/audit2-ingest-parsers.test.ts tests/audit3-ingest-parsers.test.ts",
+    "verify:publication": "node scripts/verify-publication.ts",
+    "review:evidence": "node scripts/review-evidence.ts",
+    "monitor:freshness": "node scripts/check-publication.ts",
     "typecheck": "tsc -p tsconfig.json",
     "check": "npm run typecheck && npm test",
     "scan:secrets": "node scripts/scan-secrets.ts"
@@ -26,6 +30,6 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "markdown-it": "15.0.2"
+    "markdown-it": "15.0.3"
   }
 }

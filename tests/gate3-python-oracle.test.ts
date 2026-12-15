@@ -497,7 +497,13 @@ const CONTINUATIONS: [string, Effect][] = [
   ['X = 1 \\ \nY = 2', null],
 ];
 
-const UNCOMPILABLE: string[] = [
+// PEP 750 (template strings) and PEP 798 (unpacking in comprehensions).
+// Preserve these inputs in the same order, including in the seeded mutation corpus.
+const FIRST_VALID_MINOR = new Map([
+  ['X = t"x"', 14],
+  ['X = [*a for a in b]', 15],
+]);
+const SYNTAX_CASES: string[] = [
   'x = (',
   'def f(:',
   'X = 1 +',
@@ -821,10 +827,12 @@ function variants(): Map<string, Case[]> {
       add('comments and strings naming the switch', around(b, snippet, ''), `${snippet} + ${b.name}`, outcome(effect, b));
     }
     for (const [snippet, effect] of CONTINUATIONS) add('line continuations', around(b, '', snippet), `${b.name} + ${snippet}`, outcome(effect, b));
-    for (const snippet of UNCOMPILABLE) {
-      // t-strings compile on 3.14+ only, so that one has no version-independent answer.
-      const expect = snippet.includes('t"') ? undefined : null;
-      add('uncompilable modules', around(b, '', snippet), `${b.name} + ${snippet}`, expect);
+    const [major, minor] = PY.ok ? PY.version.split('.').map(Number) : [0, 0];
+    for (const snippet of SYNTAX_CASES) {
+      const since = FIRST_VALID_MINOR.get(snippet);
+      // An accepted expression leaves the base switch unchanged. Older parsers must reject it.
+      const expect = since !== undefined && (major > 3 || minor >= since) ? b.value : null;
+      add('invalid and version-dependent syntax', around(b, '', snippet), `${b.name} + ${snippet}`, expect);
     }
     for (const [prologue, effect] of PROLOGUES) add('prologues (docstrings, cookies, BOM)', `${named(prologue)}${b.head}${b.def}\n`, `${JSON.stringify(prologue)} + ${b.name}`, outcome(effect, b));
   }
@@ -893,7 +901,7 @@ const FRAGMENTS = [
   'if ', 'else', 'lambda ', 'not ', ' in ', ' is ', 'async ', 'await ', 'yield ', 'global ', 'del ', 'match ', 'case ', 'type ', 'pass',
   'from x import *', 'import ', ' as ', ' ', 'é', 'Ｓ', '\0', '\\N{BULLET}', '\\x4', '{{', '}}', 'Chain.ZCASH', 'Chain.ETH, ',
 ];
-const LINES = [...REBINDINGS, ...NON_BINDINGS, ...STAR_IMPORTS, ...COMMENTS_AND_STRINGS, ...CONTINUATIONS].map(([s]) => s).concat(UNCOMPILABLE);
+const LINES = [...REBINDINGS, ...NON_BINDINGS, ...STAR_IMPORTS, ...COMMENTS_AND_STRINGS, ...CONTINUATIONS].map(([s]) => s).concat(SYNTAX_CASES);
 
 function mutationFuzz(): { src: string; label: string }[] {
   const seeds: [string, string][] = [

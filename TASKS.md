@@ -47,3 +47,12 @@ Concise working checklist. `[x]` done · `[~]` in progress · `[ ]` open · `[!]
 - [x] Direct routes load unauthenticated (200; unknown path → 404 page); secret scan in workflow (clean)
 - [x] Handoff documentation prepared (2026-10-12): release-note scope and source provenance are explained, operations match the workflow's publication order and failure conditions, and scheduled-operation evidence is linked above. Changes require passing checks and review before publication; deployment and live verification are recorded in the pull request and Actions runs.
 - [ ] Send the verified handoff to the Brave team; team delivery has not been sent.
+
+## 6. Evidence and reliability follow-up
+
+- [x] Version 18 corrects unsupported Meld, network, advisory and release-removal claims. The build can replay a matching older generation offline and publish the withdrawal ledger.
+- [x] Preserve build and action provenance, compare distinct desktop targets, and separate evidence dates from verification dates. Show individual retained records and update age warnings in an open tab.
+- [x] Separate deterministic checks from timing benchmarks. Verify published JSON against HTML and search destinations on both the initial build and the data-only retry. Check public generation age in a separate read-only workflow.
+- [x] Keep bulk context available via exact references and filters, group related Activity entries, support paginated history and cross-page filters, minimize community excerpts and expand upstream monitoring.
+- [ ] After release, compare the public generation and representative pages with the reviewed build. Check the first authenticated GitHub collection, alternate build tags, recovered issue relationships, an observed source change and a later scheduled recovery.
+- [ ] Evaluate the six-hour freshness target over 14 continuous days. Aim for at least 95% of the interval within target. Review overdue periods against independent observations and report unobserved intervals separately.

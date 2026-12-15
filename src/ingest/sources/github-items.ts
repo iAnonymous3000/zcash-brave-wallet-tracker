@@ -14,6 +14,8 @@ import { scrubSecretShapes } from '../../lib/secret-patterns.ts';
 
 export interface GithubItemsData {
   items: Record<string, WorkItem>;
+  /** Every present item outside unresolved was checked in this run, even when content was identical. */
+  verification?: ItemVerification;
   /** Per code path: last commit date seen and PR numbers found in its history. */
   pathHistory: Record<string, PathHistory>;
   /** Items seen in discovery but excluded (e.g. matched only in comments). */
@@ -21,6 +23,15 @@ export interface GithubItemsData {
   /** References to items outside tracked repos (recorded, not fetched). */
   externalRefs: string[];
   stats: Record<string, number>;
+}
+
+export interface ItemVerification {
+  checkedAt: string;
+  unresolved: Record<string, {
+    outcome: 'retained' | 'partial' | 'unavailable';
+    missingSince: string;
+    lastVerifiedAt: string | null;
+  }>;
 }
 
 export interface PathHistory {
@@ -168,7 +179,10 @@ export const githubItems: Collector<GithubItemsData> = {
       } else if (prevDirect.has(id) && tags.length === 1) {
         excluded[id] = 'previously tracked, but no longer matches Zcash vocabulary, labels or code paths';
       } else {
-        excluded[id] = `discovered via ${tags.join(', ')} but no Zcash term in title, labels or description (likely a comment-only match)`;
+        const body = stripHtmlComments(String(raw?.node.body ?? ''));
+        excluded[id] = VOCAB.strong.test(body) || VOCAB.contextual.test(body)
+          ? `description match without enough Wallet or dependency context (found via ${tags.join(', ')})`
+          : `no qualifying Zcash term in title, labels or description (found via ${tags.join(', ')})`;
       }
     }
 
@@ -218,7 +232,10 @@ export const githubItems: Collector<GithubItemsData> = {
     if (targets.length > MAX_LINKED_ITEMS) {
       detailsIncomplete = true;
       limitations.push(`${targets.length - MAX_LINKED_ITEMS} linked items beyond the ${MAX_LINKED_ITEMS} cap were not fetched (their last good copy, if any, was kept)`);
-      for (const id of targets.slice(MAX_LINKED_ITEMS)) if (prev.items[id] && !items[id]) items[id] = prev.items[id];
+      for (const id of targets.slice(MAX_LINKED_ITEMS)) if (prev.items[id] && !items[id]) {
+        items[id] = prev.items[id];
+        unrefreshed.add(id);
+      }
       targets = targets.slice(0, MAX_LINKED_ITEMS);
     }
     const linkedDetails = await fetchDetails(ctx, targets, limitations);
@@ -240,6 +257,8 @@ export const githubItems: Collector<GithubItemsData> = {
       }
       if (strongLink || item.relevance === 'direct' || item.relevance === 'mention') {
         items[id] = item;
+        unrefreshed.delete(id);
+        delete excluded[id];
         continue;
       }
       // Weak mention: keep only uplifts of tracked work.
@@ -277,7 +296,27 @@ export const githubItems: Collector<GithubItemsData> = {
     const degraded = Object.values(items).filter((i) => i.incompleteFields?.length || i.subIssuesTruncated || i.closingRefsTruncated || i.labelsTruncated || i.assigneesTruncated);
     if (degraded.length) limitations.push(`${degraded.length} item(s) have relationship or label fields that GitHub did not return completely (see incompleteFields / *Truncated)`);
     const partial = discoveryIncomplete || detailsIncomplete || unrefreshed.size > 0 || degraded.length > 0;
-    return { data, partial, limitations: uniq(limitations), itemCount: Object.keys(items).length };
+    const unresolved: ItemVerification['unresolved'] = {};
+    const legacy = partial && !prev.verification ? ctx.get<GithubItemsData>('github-items') : null;
+    // An old partial envelope can have a recent collection timestamp despite retaining a
+    // record for weeks. Its completeAt is the prior known full read, never the partial run.
+    const checked = prev.verification?.checkedAt ?? (legacy?.partial ? legacy.completeAt : legacy?.retrievedAt) ?? null;
+    for (const id of new Set([...unrefreshed, ...degraded.map((i) => i.id)])) {
+      const old = prev.verification?.unresolved[id];
+      unresolved[id] = {
+        outcome: !items[id] ? 'unavailable' : unrefreshed.has(id) ? 'retained' : 'partial',
+        missingSince: old?.missingSince ?? ctx.now,
+        // An older collector's retrievedAt tracks the last content change, not a successful recheck.
+        lastVerifiedAt: old ? old.lastVerifiedAt ?? null : prev.items[id] ? checked : null,
+      };
+    }
+    data.verification = { checkedAt: ctx.now, unresolved };
+    const staleAt = (id: string) => unresolved[id].lastVerifiedAt ?? unresolved[id].missingSince;
+    const waiting = Object.keys(unresolved).sort((a, b) => Date.parse(staleAt(a)) - Date.parse(staleAt(b)) || a.localeCompare(b));
+    const staleSince = waiting.length ? staleAt(waiting[0]) : null;
+    const staleWhat = waiting.slice(0, 4).join(', ') + (waiting.length > 4 ? ` and ${waiting.length - 4} more GitHub items` : '');
+    if (staleSince) limitations.push(`Incomplete GitHub items · ${staleWhat}. Earliest last verification or initial failed check ${staleSince}.`);
+    return { data, partial, limitations: uniq(limitations), itemCount: Object.keys(items).length, ...(staleSince ? { staleSince, staleWhat } : {}) };
   },
 };
 
@@ -757,11 +796,13 @@ export function relevanceOf(title: string, labels: string[], body: string): { di
   const ct = title.match(VOCAB.contextual);
   if (ct && walletCtx) terms.push(`title:${ct[0].toLowerCase()}`);
   const direct = terms.length > 0;
-  // Description-only matches need wallet context in the labels or title, and never count for meta issues.
+  // Keep technical prerequisites discoverable even if only the body names Zcash. This is
+  // evidence of a mention, never enough by itself to establish an implementation or release.
   const titleWallet = walletLabel || VOCAB.walletContext.test(title);
   const sb = body.match(VOCAB.strong);
   const cb = body.match(VOCAB.contextual);
-  if (sb && (direct || titleWallet)) terms.push(`body:${sb[0].toLowerCase()}`);
+  const technical = /\b(?:wasm|webassembly|orchard|librustzcash|zcash_\w+|crates?|dependencies|dependency)\b/i.test(title + '\n' + body);
+  if (sb && (direct || titleWallet || technical)) terms.push(`body:${sb[0].toLowerCase()}`);
   else if (cb && titleWallet && !sb) terms.push(`body:${cb[0].toLowerCase()}`);
   const mention = !direct && terms.length > 0 && !META_ISSUE_TITLE.test(title);
   return { direct, mention, terms };
@@ -772,7 +813,7 @@ export function toWorkItem(node: any, repoIn: string, discovery: string[], now: 
   const isPr = node.__typename === 'PullRequest';
   const labels: string[] = (node.labels?.nodes ?? []).map((l: any) => l.name);
   const body: string = node.body ?? '';
-  const { direct, mention, terms } = relevanceOf(node.title ?? '', labels, body);
+  const { direct, mention, terms } = relevanceOf(node.title ?? '', labels, stripHtmlComments(body));
   const state: WorkItem['state'] = isPr ? (node.merged ? 'merged' : node.state === 'OPEN' ? 'open' : 'closed') : node.state === 'OPEN' ? 'open' : 'closed';
   const id = itemId(repo, node.number);
   const bodyRefs = extractRefs(stripHtmlComments(body), repo).filter((r) => r !== id && isPublicRef(r));
