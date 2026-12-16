@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-15T11:28:42.649Z",
+ "retrievedAt": "2026-12-16T05:58:44.490Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3807,10 +3807,10 @@
      "basis": "GitHub compare v1.103.31...e509822d: behind"
     },
     "maxExcluded": {
-     "version": "1.102.69",
-     "tag": "v1.102.69",
-     "checkedAt": "2026-12-15T11:28:42.649Z",
-     "basis": "GitHub compare v1.102.69...e509822d: diverged"
+     "version": "1.102.70",
+     "tag": "v1.102.70",
+     "checkedAt": "2026-12-16T05:58:44.490Z",
+     "basis": "GitHub compare v1.102.70...e509822d: diverged"
     }
    },
    "brave/brave-core#30218": {
@@ -3823,6 +3823,22 @@
      "basis": "GitHub compare v1.101.57...c288a805: behind"
     },
     "maxExcluded": null
+   },
+   "brave/brave-core#42503": {
+    "sha": "499ff674b6c9763eb659febd5f5cb26cd127c512",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.103.44",
+     "tag": "v1.103.44",
+     "checkedAt": "2026-12-16T05:58:44.490Z",
+     "basis": "GitHub compare v1.103.44...499ff674: behind"
+    },
+    "maxExcluded": {
+     "version": "1.103.41",
+     "tag": "v1.103.41",
+     "checkedAt": "2026-12-16T05:58:44.490Z",
+     "basis": "merged 2026-12-15T21:10Z, after v1.103.41 was published"
+    }
    }
   },
   "targets": [
@@ -3865,24 +3881,15 @@
     "publishedAt": "2026-12-15T05:10:16Z",
     "usedBy": [
      "desktop/beta",
-     "android/beta",
+     "android/beta"
+    ]
+   },
+   {
+    "tag": "v1.102.70",
+    "version": "1.102.70",
+    "publishedAt": "2026-12-16T05:31:33Z",
+    "usedBy": [
      "github/beta"
-    ]
-   },
-   {
-    "tag": "v1.103.31",
-    "version": "1.103.31",
-    "publishedAt": "2026-12-11T13:18:57Z",
-    "usedBy": [
-     "ios/nightly"
-    ]
-   },
-   {
-    "tag": "v1.103.35",
-    "version": "1.103.35",
-    "publishedAt": "2026-12-14T01:08:47Z",
-    "usedBy": [
-     "desktop/nightly"
     ]
    },
    {
@@ -3902,17 +3909,26 @@
     ]
    },
    {
-    "tag": "v1.103.40",
-    "version": "1.103.40",
-    "publishedAt": "2026-12-15T01:08:36Z",
+    "tag": "v1.103.41",
+    "version": "1.103.41",
+    "publishedAt": "2026-12-15T13:17:55Z",
+    "usedBy": [
+     "desktop/nightly",
+     "ios/nightly"
+    ]
+   },
+   {
+    "tag": "v1.103.44",
+    "version": "1.103.44",
+    "publishedAt": "2026-12-16T01:12:49Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 1,
+  "calls": 3,
   "unresolved": []
  },
- "completeAt": "2026-12-15T11:28:42.649Z"
+ "completeAt": "2026-12-16T05:58:44.490Z"
 }

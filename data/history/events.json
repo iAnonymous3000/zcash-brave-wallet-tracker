@@ -1,6 +1,199 @@
 [
  {
   "kind": "upstream-release",
+  "sourceAt": "2026-12-16T00:12:44Z",
+  "title": "Upstream: lightwalletd v0.7.0",
+  "impact": "lightwalletd v0.7.0 was released upstream. Brave talks to light-client servers over this protocol; the operator of Brave's mainnet proxy decides when to upgrade, which is not public.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Release",
+    "url": "https://github.com/zcash/lightwalletd/releases/tag/v0.7.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-16T00:12:44Z",
+   "not in Brave lockfile"
+  ],
+  "id": "5b1c330bb28a0c99",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "issue-closed",
+  "sourceAt": "2026-12-15T21:10:26Z",
+  "title": "Closed (completed): fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "Closed as completed; linked PR merged 2026-12-15. Not yet confirmed in a Release build.",
+  "highlight": "fix",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   },
+   {
+    "label": "brave-core#42503",
+    "url": "https://github.com/brave/brave-core/pull/42503"
+   }
+  ],
+  "evidence": [
+   "closed by cypt4 at 2026-12-15T21:10:26Z",
+   "state reason: completed"
+  ],
+  "id": "e8d40f881a934a1a",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "pr-merged",
+  "sourceAt": "2026-12-15T21:10:24Z",
+  "title": "Merged: [ZCash] Add additional ZCash validations",
+  "impact": "Merged into brave-core master on 2026-12-15. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
+  "highlight": "fix",
+  "itemIds": [
+   "brave/brave-core#42503"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-core#42503",
+    "url": "https://github.com/brave/brave-core/pull/42503"
+   }
+  ],
+  "evidence": [
+   "merged 2026-12-15T21:10:24Z",
+   "repository brave/brave-core",
+   "base branch master"
+  ],
+  "id": "084d87856f37505d",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-15T17:35:51Z",
+  "title": "New issue: [ZCash] Orchard keys derivation on wasm side",
+  "impact": "Opened in brave-browser#62850. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62850"
+  ],
+  "topic": "shielded",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62850",
+    "url": "https://github.com/brave/brave-browser/issues/62850"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-15T17:35:51Z"
+  ],
+  "id": "b0d75b0b0ec34d40",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-15T17:33:19Z",
+  "title": "New issue: [ZCash] Zcash wams client",
+  "impact": "Opened in brave-browser#62849. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62849"
+  ],
+  "topic": "general",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62849",
+    "url": "https://github.com/brave/brave-browser/issues/62849"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-15T17:33:19Z"
+  ],
+  "id": "e469691aa57d2deb",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-15T17:29:22Z",
+  "title": "New issue: [ZCash] Add zcash_wasm rust dependency",
+  "impact": "Opened in brave-browser#62848. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62848"
+  ],
+  "topic": "deps",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62848",
+    "url": "https://github.com/brave/brave-browser/issues/62848"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-15T17:29:22Z"
+  ],
+  "id": "fa72beb8373c695e",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-15T16:44:37Z",
+  "title": "New issue: [ZCash] Refactor keyring service to allow async keyring creation",
+  "impact": "Opened in brave-browser#62847. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#62847"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#62847",
+    "url": "https://github.com/brave/brave-browser/issues/62847"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-15T16:44:37Z"
+  ],
+  "id": "f589fae24e7b405c",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
   "sourceAt": "2026-12-15T11:01:36Z",
   "title": "Upstream: Zebra v8.0.0",
   "impact": "Zebra v8.0.0 is an upstream node release. The software behind Brave’s proxy is unknown.",
@@ -1685,6 +1878,35 @@
   "id": "82b31789ca266014",
   "detectedAt": "2026-12-08T18:29:07.889Z",
   "basis": "observed"
+ },
+ {
+  "kind": "pr-merged",
+  "sourceAt": "2026-12-08T13:57:48Z",
+  "title": "Merged: Move BackgroundWebContents out of local_ai",
+  "impact": "Merged into brave-core master on 2026-12-08. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-core#42367"
+  ],
+  "topic": "general",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-core#42367",
+    "url": "https://github.com/brave/brave-core/pull/42367"
+   }
+  ],
+  "evidence": [
+   "merged 2026-12-08T13:57:48Z",
+   "repository brave/brave-core",
+   "base branch master"
+  ],
+  "id": "830d81c2635ea34a",
+  "detectedAt": "2026-12-16T05:58:44.490Z",
+  "basis": "backfill"
  },
  {
   "kind": "in-build",
@@ -64826,67 +65048,6 @@
    "base branch master"
   ],
   "id": "cd22b98c25962460",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "issue-closed",
-  "sourceAt": "2025-12-15T12:58:51Z",
-  "title": "Closed (completed): [ZCash] Support S->T transactions",
-  "impact": "Closed as completed. Listed in Desktop Stable 1.87.186 release notes.",
-  "highlight": "feature",
-  "itemIds": [
-   "brave/brave-browser#45875"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#45875",
-    "url": "https://github.com/brave/brave-browser/issues/45875"
-   },
-   {
-    "label": "brave-core#32580",
-    "url": "https://github.com/brave/brave-core/pull/32580"
-   }
-  ],
-  "evidence": [
-   "closed by wknapik at 2025-12-15T12:58:51Z",
-   "state reason: completed"
-  ],
-  "id": "968b8d40932edb1c",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2025-12-15T12:58:49Z",
-  "title": "Merged: [ZCash] Finalize s->t transactions support",
-  "impact": "Merged into brave-core master on 2025-12-15. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": "feature",
-  "itemIds": [
-   "brave/brave-core#32580"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#32580",
-    "url": "https://github.com/brave/brave-core/pull/32580"
-   }
-  ],
-  "evidence": [
-   "merged 2025-12-15T12:58:49Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "c687ba7b5347b8d6",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }

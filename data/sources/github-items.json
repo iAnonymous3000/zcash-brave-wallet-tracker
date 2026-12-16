@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-15T11:28:42.649Z",
+ "retrievedAt": "2026-12-16T05:58:44.490Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -11,12 +11,12 @@
     "kind": "issue",
     "title": "fix: reject malformed Zcash unified addresses before choosing a receiver",
     "url": "https://github.com/brave/brave-browser/issues/58752",
-    "state": "open",
-    "stateReason": null,
+    "state": "closed",
+    "stateReason": "completed",
     "isDraft": null,
     "createdAt": "2026-09-05T03:09:29Z",
-    "updatedAt": "2026-12-11T21:59:50Z",
-    "closedAt": null,
+    "updatedAt": "2026-12-15T21:10:51Z",
+    "closedAt": "2026-12-15T21:10:25Z",
     "mergedAt": null,
     "mergeCommitSha": null,
     "baseRef": null,
@@ -36,7 +36,11 @@
      "feature/web3/wallet/core",
      "feature/web3/wallet/zcash"
     ],
-    "milestone": null,
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
     "bodyExcerpt": "On macOS Nightly 1.97.1, unified addresses with duplicate or out-of-order receivers reach the migration restriction instead of a malformed-address error, while an address with an invalid shielded receiver is accepted as a transparent recipient. Validate the entire unified address before choosing a receiver; the migration restriction still blocks the duplicate and out-of-order cases, and no transaction was sent. cc @kdenhartog",
     "bodyRefs": [],
     "resolvesRefs": [],
@@ -120,7 +124,20 @@
       "actor": "cypt4",
       "detail": "PullRequest",
       "ref": "brave/brave-core#42503",
-      "willClose": true
+      "willClose": false
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-15T21:10:26Z",
+      "actor": "cypt4",
+      "detail": "completed",
+      "ref": "brave/brave-core#42503"
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-15T21:10:39Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
      }
     ],
     "timelineTruncated": false,
@@ -135,7 +152,7 @@
      "title:unified addresses",
      "body:unified addresses"
     ],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-browser#58832": {
     "id": "brave/brave-browser#58832",
@@ -27122,6 +27139,356 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#62454": {
+    "id": "brave/brave-browser#62454",
+    "repo": "brave/brave-browser",
+    "number": 62454,
+    "kind": "issue",
+    "title": "[ZCash] ZCash Web Assembly root feature",
+    "url": "https://github.com/brave/brave-browser/issues/62454",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-03T17:30:58Z",
+    "updatedAt": "2026-12-15T17:36:19Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description This is a root feature for moving zcash to renderer process 1) https://github.com/brave/brave-browser/issues/62455 2) https://github.com/brave/brave-browser/issues/62847 3) https://github.com/brave/brave-browser/issues/62848 4) https://github.com/brave/brave-browser/issues/62849 5) https://github.com/brave/brave-browser/issues/62850 Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info)…",
+    "bodyRefs": [
+     "brave/brave-browser#62455",
+     "brave/brave-browser#62847",
+     "brave/brave-browser#62848",
+     "brave/brave-browser#62849",
+     "brave/brave-browser#62850"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-03T17:31:00Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:40:52Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-browser#62850": {
+    "id": "brave/brave-browser#62850",
+    "repo": "brave/brave-browser",
+    "number": 62850,
+    "kind": "issue",
+    "title": "[ZCash] Orchard keys derivation on wasm side",
+    "url": "https://github.com/brave/brave-browser/issues/62850",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-15T17:35:51Z",
+    "updatedAt": "2026-12-15T17:35:56Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Use wasm client and wasm compiled orchard crate to extract orchard related keys for zcash keyring Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:35:52Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:35:52Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T17:36:20Z",
+      "actor": "cypt4",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62454",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "title:orchard",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-browser#62849": {
+    "id": "brave/brave-browser#62849",
+    "repo": "brave/brave-browser",
+    "number": 62849,
+    "kind": "issue",
+    "title": "[ZCash] Zcash wams client",
+    "url": "https://github.com/brave/brave-browser/issues/62849",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-15T17:33:19Z",
+    "updatedAt": "2026-12-15T17:33:20Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Wasm client starts hidden web contents and establishes mojom bridge. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:33:22Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:33:22Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T17:33:40Z",
+      "actor": "cypt4",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62454",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-browser#62848": {
+    "id": "brave/brave-browser#62848",
+    "repo": "brave/brave-browser",
+    "number": 62848,
+    "kind": "issue",
+    "title": "[ZCash] Add zcash_wasm rust dependency",
+    "url": "https://github.com/brave/brave-browser/issues/62848",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-15T17:29:22Z",
+    "updatedAt": "2026-12-15T17:29:23Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description Separate dependency folder that contains latest orchard crate to compile and run in wasm Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:29:24Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T17:29:24Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T17:30:36Z",
+      "actor": "cypt4",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62454",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:orchard"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-browser#62847": {
+    "id": "brave/brave-browser#62847",
+    "repo": "brave/brave-browser",
+    "number": 62847,
+    "kind": "issue",
+    "title": "[ZCash] Refactor keyring service to allow async keyring creation",
+    "url": "https://github.com/brave/brave-browser/issues/62847",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-15T16:44:37Z",
+    "updatedAt": "2026-12-15T16:44:53Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "QA/No",
+     "feature/web3/wallet",
+     "OS/Desktop"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "Description ZCash keyring will require async creation to extract spending keys from seed in renderer page. Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": "Task",
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:44:38Z",
+      "actor": "cypt4",
+      "detail": "OS/Desktop"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:44:47Z",
+      "actor": "cypt4",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:44:53Z",
+      "actor": "cypt4",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T16:45:10Z",
+      "actor": "cypt4",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62454",
+      "willClose": false
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
    "brave/brave-browser#62455": {
     "id": "brave/brave-browser#62455",
     "repo": "brave/brave-browser",
@@ -27133,15 +27500,19 @@
     "stateReason": "completed",
     "isDraft": null,
     "createdAt": "2026-12-03T17:52:16Z",
-    "updatedAt": "2026-12-08T13:57:49Z",
+    "updatedAt": "2026-12-15T16:42:56Z",
     "closedAt": "2026-12-08T13:57:49Z",
     "mergedAt": null,
     "mergeCommitSha": null,
     "baseRef": null,
     "headRef": null,
     "author": "cypt4",
-    "assignees": [],
+    "assignees": [
+     "cypt4"
+    ],
     "labels": [
+     "QA/No",
+     "release-notes/exclude",
      "OS/Desktop"
     ],
     "milestone": null,
@@ -27149,7 +27520,7 @@
     "bodyRefs": [],
     "resolvesRefs": [],
     "upliftOfRefs": [],
-    "issueType": null,
+    "issueType": "Task",
     "branchRefs": [],
     "commentDuplicateOf": null,
     "closingRefs": [],
@@ -27168,6 +27539,34 @@
       "actor": "cypt4",
       "detail": "completed",
       "ref": null
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T16:42:40Z",
+      "actor": "cypt4",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42367",
+      "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:42:53Z",
+      "actor": "cypt4",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:42:53Z",
+      "actor": "cypt4",
+      "detail": "release-notes/exclude"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-15T16:43:15Z",
+      "actor": "cypt4",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#62454",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -27179,7 +27578,7 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-08T18:29:07.889Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-browser#61179": {
     "id": "brave/brave-browser#61179",
@@ -27319,58 +27718,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-12-07T15:24:11.119Z"
-   },
-   "brave/brave-browser#62454": {
-    "id": "brave/brave-browser#62454",
-    "repo": "brave/brave-browser",
-    "number": 62454,
-    "kind": "issue",
-    "title": "[ZCash] ZCash Web Assembly root feature",
-    "url": "https://github.com/brave/brave-browser/issues/62454",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-12-03T17:30:58Z",
-    "updatedAt": "2026-12-03T17:30:58Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "cypt4",
-    "assignees": [],
-    "labels": [
-     "OS/Desktop"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "Description This is a root feature for moving zcash to renderer process Steps to reproduce - Actual result - Expected result - Reproduces how often Easily reproduced Brave version (brave://version info) - Channel information - [ ] release (stable) - [ ] beta - [ ] nightly Reproducibility - [ ] with Brave Shields disabled - [ ] with Brave Rewards disabled - [ ] in the latest version of Chrome Miscellaneous information _No response_",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-03T17:31:00Z",
-      "actor": "cypt4",
-      "detail": "OS/Desktop"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-03T18:11:20.502Z"
    },
    "brave/brave-browser#61217": {
     "id": "brave/brave-browser#61217",
@@ -45774,14 +46121,14 @@
     "kind": "pr",
     "title": "[ZCash] Add additional ZCash validations",
     "url": "https://github.com/brave/brave-core/pull/42503",
-    "state": "open",
+    "state": "merged",
     "stateReason": null,
     "isDraft": false,
     "createdAt": "2026-12-07T21:28:31Z",
-    "updatedAt": "2026-12-14T20:59:08Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
+    "updatedAt": "2026-12-16T00:06:41Z",
+    "closedAt": "2026-12-15T21:10:24Z",
+    "mergedAt": "2026-12-15T21:10:24Z",
+    "mergeCommitSha": "499ff674b6c9763eb659febd5f5cb26cd127c512",
     "baseRef": "master",
     "headRef": "brave_58752_1",
     "author": "cypt4",
@@ -45798,7 +46145,11 @@
      "pr/risk/funds",
      "pr/risk/security"
     ],
-    "milestone": null,
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
     "bodyExcerpt": "[ZCash] Add additional ZCash validations Validate the whole Unified Address per ZIP-316 before routing a tx: - parse CompactSize as canonical little-endian - require strictly increasing typecodes, reject P2PKH + P2SH pairs - validate Orchard receivers via orchard crate, Sapling by length - require an Orchard receiver and reject unknown typecodes Add kIronwoodRecipientNotSupported to separate disabled Ironwood from unsupported receiver types, and show the latter in the send…",
     "bodyRefs": [
      "brave/brave-browser#58752"
@@ -45817,9 +46168,96 @@
     ],
     "subIssues": [],
     "parent": null,
-    "timeline": [],
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "CI/run-audit-deps"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T21:28:49Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-08T21:49:49Z",
+      "actor": "github-actions",
+      "detail": "chromium-version-mismatch"
+     },
+     {
+      "type": "unlabeled",
+      "at": "2026-12-11T13:10:17Z",
+      "actor": "github-actions",
+      "detail": "chromium-version-mismatch"
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-11T21:59:50Z",
+      "actor": "cypt4",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-11T22:07:41Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/dependencies"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-11T22:07:41Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/funds"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-11T22:07:41Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/security"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-14T19:03:26Z",
+      "actor": "github-actions",
+      "detail": "puLL-Merge"
+     },
+     {
+      "type": "merged",
+      "at": "2026-12-15T21:10:24Z",
+      "actor": "cypt4",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-15T21:10:24Z",
+      "actor": "cypt4",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-15T21:10:34Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     }
+    ],
     "timelineTruncated": false,
     "discovery": [
+     "path:components/brave_wallet/browser/zcash",
      "search:ironwood is:pr",
      "search:orchard is:pr",
      "search:shielded is:pr",
@@ -45831,7 +46269,304 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-15T03:12:25.157Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-core#42733": {
+    "id": "brave/brave-core#42733",
+    "repo": "brave/brave-core",
+    "number": 42733,
+    "kind": "pr",
+    "title": "[ZCash] Present zcash wasm core client",
+    "url": "https://github.com/brave/brave-core/pull/42733",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-15T18:53:07Z",
+    "updatedAt": "2026-12-15T19:04:30Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_62849",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/storybook-url",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core",
+     "unverified-commits"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "This PR adds web page to execute zcash wasm library in the future along with client to start it on using background web contents and establish communication protocol. For now communication protocol just allows to resolve mocked response without further wallet integration.",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62849"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:56:02Z",
+      "actor": "github-actions",
+      "detail": "unverified-commits"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-core#42731": {
+    "id": "brave/brave-core#42731",
+    "repo": "brave/brave-core",
+    "number": 42731,
+    "kind": "pr",
+    "title": "Zcash wasm 1 phase",
+    "url": "https://github.com/brave/brave-core/pull/42731",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-15T16:20:14Z",
+    "updatedAt": "2026-12-15T16:43:06Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "zcash_wasm_1_phase",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/run-audit-deps",
+     "CI/storybook-url",
+     "CI/run-upstream-tests",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core",
+     "unverified-commits"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:21:57Z",
+      "actor": "github-actions",
+      "detail": "CI/run-audit-deps"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:21:57Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:21:57Z",
+      "actor": "github-actions",
+      "detail": "CI/run-upstream-tests"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:21:57Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:21:57Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T16:24:30Z",
+      "actor": "github-actions",
+      "detail": "unverified-commits"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-core#42367": {
+    "id": "brave/brave-core#42367",
+    "repo": "brave/brave-core",
+    "number": 42367,
+    "kind": "pr",
+    "title": "Move BackgroundWebContents out of local_ai",
+    "url": "https://github.com/brave/brave-core/pull/42367",
+    "state": "merged",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-03T17:53:50Z",
+    "updatedAt": "2026-12-15T16:42:39Z",
+    "closedAt": "2026-12-08T13:57:48Z",
+    "mergedAt": "2026-12-08T13:57:48Z",
+    "mergeCommitSha": "e509822de19f8cbb27ac1ad9e2172067de7a33ba",
+    "baseRef": "master",
+    "headRef": "brave_62455",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "pr/risk/dependencies"
+    ],
+    "milestone": {
+     "title": "1.103.x - Nightly",
+     "dueOn": "2027-01-19T00:00:00Z",
+     "state": "OPEN"
+    },
+    "bodyExcerpt": "Makes the hidden background WebContents host reusable by other features (the Zcash wasm core). The speech-specific factory and network throttle stay in local_ai. Resolves https://github.com/brave/brave-browser/issues/62455",
+    "bodyRefs": [
+     "brave/brave-browser#62455"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#62455"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62455"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#62455"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-03T19:00:09Z",
+      "actor": "cypt4",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-04T04:38:36Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/dependencies"
+     },
+     {
+      "type": "merged",
+      "at": "2026-12-08T13:57:48Z",
+      "actor": "cypt4",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-08T13:57:48Z",
+      "actor": "cypt4",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-08T13:57:58Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "mention",
+    "matchedTerms": [
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
+   },
+   "brave/brave-core#42726": {
+    "id": "brave/brave-core#42726",
+    "repo": "brave/brave-core",
+    "number": 42726,
+    "kind": "pr",
+    "title": "Zcash wasm prototype ios",
+    "url": "https://github.com/brave/brave-core/pull/42726",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-15T14:21:25Z",
+    "updatedAt": "2026-12-15T14:21:25Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "zcash_wasm_prototype_ios",
+    "author": "cypt4",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42454": {
     "id": "brave/brave-core#42454",
@@ -45874,7 +46609,38 @@
     "closingRefs": [],
     "subIssues": [],
     "parent": null,
-    "timeline": [],
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "CI/run-audit-deps"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T16:05:00Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-05T18:18:24Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-08T21:50:16Z",
+      "actor": "github-actions",
+      "detail": "chromium-version-mismatch"
+     }
+    ],
     "timelineTruncated": false,
     "discovery": [
      "search:zcash is:pr"
@@ -45884,59 +46650,7 @@
      "title:zcash",
      "body:unified addresses"
     ],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
-   },
-   "brave/brave-core#42367": {
-    "id": "brave/brave-core#42367",
-    "repo": "brave/brave-core",
-    "number": 42367,
-    "kind": "pr",
-    "title": "Move BackgroundWebContents out of local_ai",
-    "url": "https://github.com/brave/brave-core/pull/42367",
-    "state": "merged",
-    "stateReason": null,
-    "isDraft": false,
-    "createdAt": "2026-12-03T17:53:50Z",
-    "updatedAt": "2026-12-08T16:06:36Z",
-    "closedAt": "2026-12-08T13:57:48Z",
-    "mergedAt": "2026-12-08T13:57:48Z",
-    "mergeCommitSha": "e509822de19f8cbb27ac1ad9e2172067de7a33ba",
-    "baseRef": "master",
-    "headRef": "brave_62455",
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "pr/risk/dependencies"
-    ],
-    "milestone": {
-     "title": "1.103.x - Nightly",
-     "dueOn": "2027-01-19T00:00:00Z",
-     "state": "OPEN"
-    },
-    "bodyExcerpt": "Makes the hidden background WebContents host reusable by other features (the Zcash wasm core). The speech-specific factory and network throttle stay in local_ai. - Resolves",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [
-     "brave/brave-browser#62455"
-    ],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash is:pr"
-    ],
-    "relevance": "mention",
-    "matchedTerms": [
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-15T03:12:25.157Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42088": {
     "id": "brave/brave-core#42088",
@@ -46036,12 +46750,37 @@
       "willClose": false
      },
      {
+      "type": "merged",
+      "at": "2026-11-26T18:21:28Z",
+      "actor": "bbondy",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-26T18:21:28Z",
+      "actor": "bbondy",
+      "detail": null,
+      "ref": null
+     },
+     {
       "type": "cross_referenced",
       "at": "2026-11-27T22:03:00Z",
       "actor": "netzenbot",
       "detail": "PullRequest",
       "ref": "brave/brave-core#42171",
       "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:25Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:25Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
      }
     ],
     "timelineTruncated": false,
@@ -46053,7 +46792,7 @@
     "matchedTerms": [
      "body:zcash_shield_sync_service_unittest"
     ],
-    "retrievedAt": "2026-12-15T03:12:25.157Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42171": {
     "id": "brave/brave-core#42171",
@@ -46153,12 +46892,43 @@
       "willClose": false
      },
      {
+      "type": "merged",
+      "at": "2026-11-30T17:37:48Z",
+      "actor": "brian-brave",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T17:37:48Z",
+      "actor": "brian-brave",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T17:37:59Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
       "type": "cross_referenced",
       "at": "2026-11-30T19:21:25Z",
       "actor": "netzenbot",
       "detail": "PullRequest",
       "ref": "brave/brave-core#42203",
       "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:18Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-07T14:11:18Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
      }
     ],
     "timelineTruncated": false,
@@ -46171,7 +46941,7 @@
     "matchedTerms": [
      "body:zcashwalletservice"
     ],
-    "retrievedAt": "2026-12-15T03:12:25.157Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42254": {
     "id": "brave/brave-core#42254",
@@ -46222,7 +46992,63 @@
     ],
     "subIssues": [],
     "parent": null,
-    "timeline": [],
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:50:34Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:50:34Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:55:24Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/funds"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-01T20:55:24Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/security"
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-01T23:34:36Z",
+      "actor": "cmazakas",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-02T22:11:54Z",
+      "actor": "github-actions",
+      "detail": "puLL-Merge"
+     },
+     {
+      "type": "merged",
+      "at": "2026-12-04T15:21:16Z",
+      "actor": "cmazakas",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-04T15:21:16Z",
+      "actor": "cmazakas",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-04T15:21:22Z",
+      "actor": "brave-builds",
+      "detail": "1.103.x - Nightly"
+     }
+    ],
     "timelineTruncated": false,
     "discovery": [
      "path:components/brave_wallet/browser/zcash",
@@ -46231,7 +47057,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42352": {
     "id": "brave/brave-core#42352",
@@ -46321,7 +47147,39 @@
     ],
     "subIssues": [],
     "parent": null,
-    "timeline": [],
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-30T17:02:20Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-30T17:02:20Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "merged",
+      "at": "2026-11-30T19:39:36Z",
+      "actor": "Douglashdaniel",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-30T19:39:36Z",
+      "actor": "Douglashdaniel",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-30T19:39:48Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     }
+    ],
     "timelineTruncated": false,
     "discovery": [
      "search:zcash is:pr"
@@ -46330,7 +47188,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#41957": {
     "id": "brave/brave-core#41957",
@@ -46455,12 +47313,49 @@
       "willClose": false
      },
      {
+      "type": "labeled",
+      "at": "2026-11-22T02:39:10Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/dependencies"
+     },
+     {
       "type": "cross_referenced",
       "at": "2026-11-22T04:37:16Z",
       "actor": "brave-builds",
       "detail": "PullRequest",
       "ref": "brave/brave-core#41960",
       "willClose": false
+     },
+     {
+      "type": "merged",
+      "at": "2026-11-23T16:29:09Z",
+      "actor": "bbondy",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-23T16:29:09Z",
+      "actor": "bbondy",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-23T16:29:52Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-23T16:35:57Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-23T16:35:57Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
      }
     ],
     "timelineTruncated": false,
@@ -46470,7 +47365,7 @@
     ],
     "relevance": "direct",
     "matchedTerms": [],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#41534": {
     "id": "brave/brave-core#41534",
@@ -46705,6 +47600,12 @@
     "parent": null,
     "timeline": [
      {
+      "type": "labeled",
+      "at": "2026-11-11T15:02:24Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/chromium-overrides"
+     },
+     {
       "type": "cross_referenced",
       "at": "2026-11-11T20:57:41Z",
       "actor": "brave-builds",
@@ -46729,12 +47630,43 @@
       "willClose": false
      },
      {
+      "type": "merged",
+      "at": "2026-11-12T12:23:21Z",
+      "actor": "brian-brave",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-12T12:23:21Z",
+      "actor": "brian-brave",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-11-12T12:23:34Z",
+      "actor": "brave-builds",
+      "detail": "1.102.x - Nightly"
+     },
+     {
       "type": "cross_referenced",
       "at": "2026-11-15T22:25:31Z",
       "actor": "netzenbot",
       "detail": "PullRequest",
       "ref": "brave/brave-core#41702",
       "willClose": false
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-23T15:10:49Z",
+      "actor": "netzenbot",
+      "detail": "QA/No"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-23T15:10:49Z",
+      "actor": "netzenbot",
+      "detail": "release-notes/exclude"
      }
     ],
     "timelineTruncated": false,
@@ -46746,7 +47678,7 @@
     "matchedTerms": [
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-15T03:12:25.157Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#41715": {
     "id": "brave/brave-core#41715",
@@ -46790,7 +47722,33 @@
     ],
     "subIssues": [],
     "parent": null,
-    "timeline": [],
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-11-16T18:16:08Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-11-16T18:16:08Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "merged",
+      "at": "2026-11-16T21:00:37Z",
+      "actor": "Douglashdaniel",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-11-16T21:00:37Z",
+      "actor": "Douglashdaniel",
+      "detail": null,
+      "ref": null
+     }
+    ],
     "timelineTruncated": false,
     "discovery": [
      "search:ironwood is:pr",
@@ -46805,7 +47763,7 @@
      "title:shielded",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-11T23:32:49.559Z"
+    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#41066": {
     "id": "brave/brave-core#41066",
@@ -126354,7 +127312,7 @@
   },
   "pathHistory": {
    "components/brave_wallet/browser/zcash": {
-    "lastCommitAt": "2026-12-04T15:21:14Z",
+    "lastCommitAt": "2026-12-15T21:10:23Z",
     "prs": [
      19783,
      20351,
@@ -126525,7 +127483,8 @@
      41957,
      42088,
      42171,
-     42254
+     42254,
+     42503
     ],
     "commitsWithoutPr": 23,
     "shasWithoutPr": [
@@ -126607,7 +127566,6 @@
    "brave/brave-browser#61167": "no qualifying Zcash term in title, labels or description (found via search:orchard wallet)",
    "brave/brave-browser#61166": "no qualifying Zcash term in title, labels or description (found via search:orchard wallet)",
    "brave/brave-browser#58443": "Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)",
-   "brave/brave-core#27796": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
    "brave/brave-core#42551": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
    "brave/brave-core#41872": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
    "brave/brave-core#42178": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr)",
@@ -126695,10 +127653,7 @@
    "brave/gate3#213": "description match without enough Wallet or dependency context (found via search:zcash)",
    "brave/gate3#163": "description match without enough Wallet or dependency context (found via search:zcash)",
    "brave/gate3#169": "description match without enough Wallet or dependency context (found via search:zcash)",
-   "brave/gate3#62": "description match without enough Wallet or dependency context (found via search:zcash)",
-   "brave/brave-core#41826": "no qualifying Zcash term in title, labels or description (found via search:zcash is:pr, search:zec is:pr, tracked:previous)",
-   "brave/brave-core#41748": "no qualifying Zcash term in title, labels or description (found via search:zec is:pr, tracked:previous)",
-   "brave/brave-core#41825": "previously tracked, but no longer matches Zcash vocabulary, labels or code paths"
+   "brave/gate3#62": "description match without enough Wallet or dependency context (found via search:zcash)"
   },
   "externalRefs": [
    "brave/brave-variations#1527",
@@ -126706,19 +127661,19 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 923,
-   "searchHits": 1331,
-   "tracked": 1100,
-   "direct": 682,
+   "discovered": 926,
+   "searchHits": 1337,
+   "tracked": 1107,
+   "direct": 689,
    "mention": 82,
    "linked": 336,
-   "excluded": 143,
+   "excluded": 139,
    "mentionsDropped": 48
   },
   "verification": {
-   "checkedAt": "2026-12-15T11:28:42.649Z",
+   "checkedAt": "2026-12-16T05:58:44.490Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-15T11:28:42.649Z"
+ "completeAt": "2026-12-16T05:58:44.490Z"
 }
