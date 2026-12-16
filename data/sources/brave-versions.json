@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-versions",
  "schema": 1,
- "retrievedAt": "2026-12-16T05:58:44.490Z",
+ "retrievedAt": "2026-12-16T17:16:07.127Z",
  "data": {
   "current": [
    {
@@ -93,19 +93,19 @@
    {
     "channel": "nightly",
     "platform": "desktop",
-    "version": "1.103.36",
-    "tag": "v1.103.36",
+    "version": "1.103.41",
+    "tag": "v1.103.41",
     "publishedAt": null,
-    "basis": "lowest of 7 desktop OS pointers on versions.brave.com (nightly-linux-x64)",
-    "url": "https://versions.brave.com/latest/nightly-linux-x64.version",
+    "basis": "lowest of 7 desktop OS pointers on versions.brave.com (nightly-macos-x64)",
+    "url": "https://versions.brave.com/latest/nightly-macos-x64.version",
     "detail": {
-     "nightly-windows-x64": "1.103.41",
-     "nightly-windows-x86": "1.103.41",
-     "nightly-windows-arm64": "1.103.41",
+     "nightly-windows-x64": "1.103.45",
+     "nightly-windows-x86": "1.103.45",
+     "nightly-windows-arm64": "1.103.45",
      "nightly-macos-x64": "1.103.41",
      "nightly-macos-arm64": "1.103.41",
-     "nightly-linux-x64": "1.103.36",
-     "nightly-linux-arm64": "1.103.41"
+     "nightly-linux-x64": "1.103.45",
+     "nightly-linux-arm64": "1.103.45"
     }
    },
    {
@@ -123,13 +123,13 @@
    {
     "channel": "nightly",
     "platform": "ios",
-    "version": "1.103.41",
-    "tag": "v1.103.41",
+    "version": "1.103.45",
+    "tag": "v1.103.45",
     "publishedAt": null,
     "basis": "versions.brave.com/latest/nightly-ios.version",
     "url": "https://versions.brave.com/latest/nightly-ios.version",
     "detail": {
-     "nightly-ios": "1.103.41"
+     "nightly-ios": "1.103.45"
     }
    }
   ],
@@ -559,114 +559,114 @@
   "pointers": {
    "release-windows-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-windows-x86": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-windows-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-macos-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-macos-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-linux-x64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-linux-arm64": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-android-google-play": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "release-ios-app-store": {
     "version": "1.101",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-windows-x64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-windows-x86": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-windows-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-macos-x64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-macos-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-linux-x64": {
     "version": "1.102.66",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-linux-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-android-google-play": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "beta-ios": {
     "version": "1.102.61",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-windows-x64": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-windows-x86": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-windows-arm64": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-macos-x64": {
     "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-macos-arm64": {
     "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-linux-x64": {
-    "version": "1.103.36",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-linux-arm64": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-android-google-play": {
     "version": "1.103.39",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z"
    },
    "nightly-ios": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T05:58:44.490Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-16T17:16:07.127Z"
    }
   },
-  "iosNotesReadAt": "2026-12-16T05:58:44.490Z"
+  "iosNotesReadAt": "2026-12-16T17:16:07.127Z"
  },
- "completeAt": "2026-12-16T05:58:44.490Z"
+ "completeAt": "2026-12-16T17:16:07.127Z"
 }

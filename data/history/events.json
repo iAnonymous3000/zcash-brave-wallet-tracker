@@ -1,5 +1,36 @@
 [
  {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42503",
+   "version": "1.103.45"
+  },
+  "sourceAt": "2026-12-16T13:15:50Z",
+  "title": "In iOS Nightly 1.103.45: fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "The merged code (brave-core#42503) is now part of the iOS Nightly build 1.103.45. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "ios"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   }
+  ],
+  "evidence": [
+   "in v1.103.44 (GitHub compare v1.103.44...499ff674: behind); later builds of the same history include it"
+  ],
+  "id": "35dec7350cd7feac",
+  "detectedAt": "2026-12-16T17:16:07.127Z",
+  "basis": "observed"
+ },
+ {
   "kind": "upstream-release",
   "sourceAt": "2026-12-16T00:12:44Z",
   "title": "Upstream: lightwalletd v0.7.0",
@@ -65021,33 +65052,6 @@
    "base branch master"
   ],
   "id": "f379c027bf4568ac",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2025-12-16T14:01:07Z",
-  "title": "Merged: [IWYU] Dropping several superfluous std inclusions",
-  "impact": "Merged into brave-core master on 2025-12-16. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#32830"
-  ],
-  "topic": "general",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#32830",
-    "url": "https://github.com/brave/brave-core/pull/32830"
-   }
-  ],
-  "evidence": [
-   "merged 2025-12-16T14:01:07Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "cd22b98c25962460",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }

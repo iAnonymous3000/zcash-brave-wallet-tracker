@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-16T05:58:44.490Z",
+ "retrievedAt": "2026-12-16T17:16:07.127Z",
  "data": {
   "gate3": {
    "commitSha": "4558cfe8ffd7e95b8b89a32436fe52846ee7160f",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/4558cfe8ffd7e95b8b89a32436fe52846ee7160f/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-16T05:58:44.490Z"
+   "checkedAt": "2026-12-16T17:16:07.127Z"
   },
   "studies": [
    {
@@ -88,12 +88,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.36 (160.1.103.36) / 1.103.41 (160.1.103.41)",
+      "build": "Desktop nightly 1.103.41 (160.1.103.41) / 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.36",
-      "reason": "160.1.103.41 (Windows, macOS, Linux arm64) and 160.1.103.36 (Linux x64) are outside the version range 139.1.81.129 – 152.*"
+      "version": "1.103.41",
+      "reason": "160.1.103.45 (Windows, Linux) and 160.1.103.41 (macOS) are outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -104,15 +104,15 @@
       "reason": "160.1.103.39 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "iOS nightly 1.103.41 (160.1.103.41)",
+      "build": "iOS nightly 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.103.41",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.103.41 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.103.45",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.103.45 is outside the version range 139.1.81.129 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/911b652928d2e298f5534609222a0a4797fe5c35/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/a2985b864353974e6df775d1dbcfa9758587c50e/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -150,8 +150,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-15T03:12:25.157Z",
-    "verifiedAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z",
+    "verifiedAt": "2026-12-16T17:16:07.127Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -227,12 +227,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 159.1.102.61 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Desktop nightly 1.103.36 (160.1.103.36) / 1.103.41 (160.1.103.41)",
+      "build": "Desktop nightly 1.103.41 (160.1.103.41) / 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.36",
-      "reason": "160.1.103.41 (Windows, macOS, Linux arm64) and 160.1.103.36 (Linux x64) are outside the version range any – 139.1.81.128"
+      "version": "1.103.41",
+      "reason": "160.1.103.45 (Windows, Linux) and 160.1.103.41 (macOS) are outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -243,15 +243,15 @@
       "reason": "160.1.103.39 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "iOS nightly 1.103.41 (160.1.103.41)",
+      "build": "iOS nightly 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.103.41",
-      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.103.41 is outside the version range any – 139.1.81.128"
+      "version": "1.103.45",
+      "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.103.45 is outside the version range any – 139.1.81.128"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/911b652928d2e298f5534609222a0a4797fe5c35/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/a2985b864353974e6df775d1dbcfa9758587c50e/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "Disabled",
@@ -286,8 +286,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-15T03:12:25.157Z",
-    "verifiedAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z",
+    "verifiedAt": "2026-12-16T17:16:07.127Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -361,12 +361,12 @@
       "reason": "159.1.102.61 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.36 (160.1.103.36) / 1.103.41 (160.1.103.41)",
+      "build": "Desktop nightly 1.103.41 (160.1.103.41) / 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.36",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.103.41 (Windows, macOS, Linux arm64) and 160.1.103.36 (Linux x64) are outside the version range 146.1.89.116 – 152.*"
+      "version": "1.103.41",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.103.45 (Windows, Linux) and 160.1.103.41 (macOS) are outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -377,15 +377,15 @@
       "reason": "platform filter (IOS) excludes Android; 160.1.103.39 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "iOS nightly 1.103.41 (160.1.103.41)",
+      "build": "iOS nightly 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.103.41",
-      "reason": "160.1.103.41 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.103.45",
+      "reason": "160.1.103.45 is outside the version range 146.1.89.116 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/911b652928d2e298f5534609222a0a4797fe5c35/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/a2985b864353974e6df775d1dbcfa9758587c50e/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -419,8 +419,8 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-15T03:12:25.157Z",
-    "verifiedAt": "2026-12-16T05:58:44.490Z"
+    "readAt": "2026-12-16T17:16:07.127Z",
+    "verifiedAt": "2026-12-16T17:16:07.127Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -485,12 +485,12 @@
       "reason": "channel filter (RELEASE) excludes beta; 159.1.102.61 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.36 (160.1.103.36) / 1.103.41 (160.1.103.41)",
+      "build": "Desktop nightly 1.103.41 (160.1.103.41) / 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.36",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.103.41 (Windows, macOS, Linux arm64) and 160.1.103.36 (Linux x64) are outside the version range 147.1.89.144 – 152.*"
+      "version": "1.103.41",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.103.45 (Windows, Linux) and 160.1.103.41 (macOS) are outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -501,15 +501,24 @@
       "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes nightly; 160.1.103.39 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "iOS nightly 1.103.41 (160.1.103.41)",
+      "build": "iOS nightly 1.103.45 (160.1.103.45)",
       "applies": false,
       "platform": "ios",
       "channel": "nightly",
-      "version": "1.103.41",
-      "reason": "channel filter (RELEASE) excludes nightly; 160.1.103.41 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.103.45",
+      "reason": "channel filter (RELEASE) excludes nightly; 160.1.103.45 is outside the version range 147.1.89.144 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/911b652928d2e298f5534609222a0a4797fe5c35/studies/iOSWalletWebUIStudy.json5",
+    "appliesUnknown": [
+     {
+      "build": "iOS release 1.101",
+      "platform": "ios",
+      "channel": "release",
+      "version": "1.101",
+      "reason": "the Chromium-based version of 1.101 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
+     }
+    ],
+    "url": "https://github.com/brave/brave-variations/blob/a2985b864353974e6df775d1dbcfa9758587c50e/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -542,22 +551,13 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-15T03:12:25.157Z",
-    "verifiedAt": "2026-12-16T05:58:44.490Z",
-    "appliesUnknown": [
-     {
-      "build": "iOS release 1.101",
-      "platform": "ios",
-      "channel": "release",
-      "version": "1.101",
-      "reason": "the Chromium-based version of 1.101 is not known, so the version range 147.1.89.144 – 152.* cannot be checked"
-     }
-    ]
+    "readAt": "2026-12-16T17:16:07.127Z",
+    "verifiedAt": "2026-12-16T17:16:07.127Z"
    }
   ],
-  "studiesCommit": "911b652928d2e298f5534609222a0a4797fe5c35",
-  "studiesReadAt": "2026-12-16T05:58:44.490Z",
-  "studiesDigest": "23c3e4ab4585d07bcc7fdd74ce25b07e5b22993ee37daa943dd619d92a1ea8ee"
+  "studiesCommit": "a2985b864353974e6df775d1dbcfa9758587c50e",
+  "studiesReadAt": "2026-12-16T17:16:07.127Z",
+  "studiesDigest": "5354de37013e5fc746b13003013cfff701c555a058bc3db5f3dc6ab1c8ca310b"
  },
- "completeAt": "2026-12-16T05:58:44.490Z"
+ "completeAt": "2026-12-16T17:16:07.127Z"
 }
