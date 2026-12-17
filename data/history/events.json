@@ -1,5 +1,1059 @@
 [
  {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Memos on shielded sends on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "memos",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/41986"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/41986"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/41986"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/41986"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "061f80f2bf72d285",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Orchard → Ironwood migration on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "migration",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; brave://flags option present.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/58408"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/58408"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/58408"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/58408"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; brave://flags option present.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "4e8e99e8edc92fb3",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Shield transparent funds on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "shielding",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/46596"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/46596"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/46596"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/46596"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "91b9d197b46c9358",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Buy ZEC (on-ramp via Meld) on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "buy",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "Meld support for ZEC could not be verified in this build. The Buy entry point and provider availability are unknown.",
+    "links": [
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/brave_wallet_constants.h#L130"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/brave_wallet_constants.h#L130"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. Meld support for ZEC could not be verified in this build. The Buy entry point and provider availability are unknown.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified."
+  ],
+  "id": "9e1476084589a5b6",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Cross-chain swaps / bridge (NEAR Intents) on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "bridge",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/52555"
+     },
+     {
+      "label": "service",
+      "url": "https://github.com/brave/gate3/blob/4558cfe8ffd7e95b8b89a32436fe52846ee7160f/app/api/swap/constants.py#L11"
+     },
+     {
+      "label": "service",
+      "url": "https://github.com/brave/gate3/pull/345"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L113"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/52555"
+     },
+     {
+      "label": "service",
+      "url": "https://github.com/brave/gate3/blob/4558cfe8ffd7e95b8b89a32436fe52846ee7160f/app/api/swap/constants.py#L11"
+     },
+     {
+      "label": "service",
+      "url": "https://github.com/brave/gate3/pull/345"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/52555"
+   },
+   {
+    "label": "Before · service",
+    "url": "https://github.com/brave/gate3/blob/4558cfe8ffd7e95b8b89a32436fe52846ee7160f/app/api/swap/constants.py#L11"
+   },
+   {
+    "label": "Before · service",
+    "url": "https://github.com/brave/gate3/pull/345"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L113"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/52555"
+   },
+   {
+    "label": "After · service",
+    "url": "https://github.com/brave/gate3/blob/4558cfe8ffd7e95b8b89a32436fe52846ee7160f/app/api/swap/constants.py#L11"
+   },
+   {
+    "label": "After · service",
+    "url": "https://github.com/brave/gate3/pull/345"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "aab91fc00426b089",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Ironwood pool (NU6.3) on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "ironwood",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; brave://flags option present.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/56872"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/56872"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/56872"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/56872"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; brave://flags option present.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "ac028b43c8b0f298",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Shielded deposit addresses on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "addresses",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/45185"
+     },
+     {
+      "label": "doc",
+      "url": "https://support.brave.app/hc/en-us/articles/26390040705165-Zcash-and-Address-Types"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/45185"
+     },
+     {
+      "label": "doc",
+      "url": "https://support.brave.app/hc/en-us/articles/26390040705165-Zcash-and-Address-Types"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/45185"
+   },
+   {
+    "label": "Before · doc",
+    "url": "https://support.brave.app/hc/en-us/articles/26390040705165-Zcash-and-Address-Types"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/45185"
+   },
+   {
+    "label": "After · doc",
+    "url": "https://support.brave.app/hc/en-us/articles/26390040705165-Zcash-and-Address-Types"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "e35c80dcfc86e005",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Zcash testnet on iOS Release: not-verified → hidden",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "testnet",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; hidden in the iOS wallet UI.",
+    "links": [
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "hidden",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "The code is in v1.101.65, but the iOS wallet hides it from ordinary users (testnet hidden behind iOS debug toggle).",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+   }
+  ],
+  "evidence": [
+   "not-verified → hidden",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default; hidden in the iOS wallet UI.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · hidden. The code is in v1.101.65, but the iOS wallet hides it from ordinary users (testnet hidden behind iOS debug toggle)."
+  ],
+  "id": "f2b5dcf8ece31e5e",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Automatic fees (ZIP 317) on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "fees",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "The fee calculation or constants need review. The ZIP 317 revision is unverified.",
+    "links": [
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/zcash_utils.h#L34"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/zcash_utils.h#L34"
+   },
+   {
+    "label": "After · source",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. The fee calculation or constants need review. The ZIP 317 revision is unverified.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified."
+  ],
+  "id": "f48a3c8aaf1431d1",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "capability-changed",
+  "sourceAt": null,
+  "title": "Reset shielded sync state on iOS Release: not-verified → in-build",
+  "impact": "The tracker recorded a different status. Compare the two dated checks below. This alone does not establish a product change.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [
+   "ios"
+  ],
+  "channel": "release",
+  "capability": {
+   "id": "sync",
+   "source": "build-resolved",
+   "before": {
+    "status": "not-verified",
+    "version": "1.101",
+    "tag": null,
+    "reason": "No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+    "links": [
+     {
+      "label": "qa",
+      "url": "https://github.com/brave/brave-browser/issues/44782"
+     },
+     {
+      "label": "note",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "note",
+      "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+     }
+    ],
+    "capturedAt": "2026-12-16T17:16:07.127Z",
+    "rulesVersion": 18
+   },
+   "after": {
+    "status": "in-build",
+    "version": "1.101.65",
+    "tag": "v1.101.65",
+    "reason": "Flag on and code present at v1.101.65; no iOS release note.",
+    "links": [
+     {
+      "label": "build evidence",
+      "url": "https://github.com/brave/brave-browser/issues/62905"
+     },
+     {
+      "label": "flag",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "build",
+      "url": "https://github.com/brave/brave-browser/issues/44782"
+     }
+    ],
+    "capturedAt": "2026-12-17T00:06:33.944Z",
+    "rulesVersion": 18
+   }
+  },
+  "links": [
+   {
+    "label": "Before · qa",
+    "url": "https://github.com/brave/brave-browser/issues/44782"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "Before · note",
+    "url": "https://versions.brave.com/latest/release-ios-app-store.version"
+   },
+   {
+    "label": "After · build evidence",
+    "url": "https://github.com/brave/brave-browser/issues/62905"
+   },
+   {
+    "label": "After · flag",
+    "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/common/features.cc"
+   },
+   {
+    "label": "After · build",
+    "url": "https://github.com/brave/brave-browser/issues/44782"
+   }
+  ],
+  "evidence": [
+   "not-verified → in-build",
+   "Before · 2026-12-16T17:16:07.127Z · 1.101 (build unknown) · rules v18 · not-verified. No iOS release note lists it, and the 1.101 store build number is not published, so its code and flags cannot be checked. Likely build v1.101.65: flags on by default.",
+   "After · 2026-12-17T00:06:33.944Z · v1.101.65 · rules v18 · in-build. Flag on and code present at v1.101.65; no iOS release note."
+  ],
+  "id": "f59407e3efb9dc12",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-16T20:41:28Z",
+  "title": "Upstream: Zebra v8.0.1",
+  "impact": "Zebra v8.0.1 is an upstream node release. The software behind Brave’s proxy is unknown.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Release",
+    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.1"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-16T20:41:28Z",
+   "not in Brave lockfile"
+  ],
+  "id": "3877054e011bc068",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
+  "basis": "observed"
+ },
+ {
   "kind": "in-build",
   "build": {
    "via": "brave/brave-core#42503",
@@ -28,6 +1082,37 @@
   ],
   "id": "35dec7350cd7feac",
   "detectedAt": "2026-12-16T17:16:07.127Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42503",
+   "version": "1.103.45"
+  },
+  "sourceAt": "2026-12-16T13:15:50Z",
+  "title": "In Desktop Nightly 1.103.45: fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "The merged code (brave-core#42503) is now part of the Desktop Nightly build 1.103.45. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   }
+  ],
+  "evidence": [
+   "in v1.103.44 (GitHub compare v1.103.44...499ff674: behind); later builds of the same history include it"
+  ],
+  "id": "b335fd7514cd0dc9",
+  "detectedAt": "2026-12-17T00:06:33.944Z",
   "basis": "observed"
  },
  {
@@ -65025,33 +66110,6 @@
    "created 2025-12-17T19:22:58Z"
   ],
   "id": "056b7ffabb8a926c",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2025-12-16T17:55:40Z",
-  "title": "Merged: Consolidate wallet pref files into pref_names.h",
-  "impact": "Merged into brave-core master on 2025-12-16. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#32825"
-  ],
-  "topic": "testing",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#32825",
-    "url": "https://github.com/brave/brave-core/pull/32825"
-   }
-  ],
-  "evidence": [
-   "merged 2025-12-16T17:55:40Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "f379c027bf4568ac",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }

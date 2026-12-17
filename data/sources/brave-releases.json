@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-16T17:16:07.127Z",
+ "retrievedAt": "2026-12-17T00:06:33.944Z",
  "data": {
   "releases": [
    {
@@ -13,7 +13,10 @@
     "publishedAt": "2026-12-16T17:11:29Z",
     "url": "https://github.com/brave/brave-browser/releases/tag/v1.103.47",
     "assetPlatforms": [
-     "android"
+     "android",
+     "linux",
+     "macos",
+     "windows"
     ],
     "prereleaseFlag": true
    },
@@ -41,6 +44,7 @@
     "assetPlatforms": [
      "ios",
      "linux",
+     "macos",
      "windows"
     ],
     "prereleaseFlag": false
@@ -1756,7 +1760,7 @@
      "macos",
      "windows"
     ],
-    "prereleaseFlag": true
+    "prereleaseFlag": false
    },
    {
     "tag": "v1.101.65",
@@ -10471,5 +10475,5 @@
   ],
   "unrecognized": []
  },
- "completeAt": "2026-12-16T17:16:07.127Z"
+ "completeAt": "2026-12-17T00:06:33.944Z"
 }

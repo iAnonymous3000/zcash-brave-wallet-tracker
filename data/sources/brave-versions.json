@@ -1,25 +1,25 @@
 {
  "sourceId": "brave-versions",
  "schema": 1,
- "retrievedAt": "2026-12-16T17:16:07.127Z",
+ "retrievedAt": "2026-12-17T00:06:33.944Z",
  "data": {
   "current": [
    {
     "channel": "release",
     "platform": "desktop",
-    "version": "1.101.63",
-    "tag": "v1.101.63",
+    "version": "1.101.66",
+    "tag": "v1.101.66",
     "publishedAt": null,
     "basis": "lowest of 7 desktop OS pointers on versions.brave.com (release-windows-x64)",
     "url": "https://versions.brave.com/latest/release-windows-x64.version",
     "detail": {
-     "release-windows-x64": "1.101.63",
-     "release-windows-x86": "1.101.63",
-     "release-windows-arm64": "1.101.63",
-     "release-macos-x64": "1.101.63",
-     "release-macos-arm64": "1.101.63",
-     "release-linux-x64": "1.101.63",
-     "release-linux-arm64": "1.101.63"
+     "release-windows-x64": "1.101.66",
+     "release-windows-x86": "1.101.66",
+     "release-windows-arm64": "1.101.66",
+     "release-macos-x64": "1.101.66",
+     "release-macos-arm64": "1.101.66",
+     "release-linux-x64": "1.101.66",
+     "release-linux-arm64": "1.101.66"
     }
    },
    {
@@ -37,16 +37,17 @@
    {
     "channel": "release",
     "platform": "ios",
-    "version": "1.101",
-    "tag": null,
+    "version": "1.101.65",
+    "tag": "v1.101.65",
     "publishedAt": null,
-    "basis": "App Store marketing version (release-ios-app-store); the matching build number is not published",
+    "basis": "App Store version 1.101 (release-ios-app-store) = build 1.101.65 per Brave’s draft iOS release-notes issue #62905, opened by GitHub user id 17885425 (Uni-verse), a listed Brave iOS release-notes author; GitHub release v1.101.65 carries the iOS build",
     "url": "https://versions.brave.com/latest/release-ios-app-store.version",
     "detail": {
-     "release-ios-app-store": "1.101"
+     "release-ios-app-store": "1.101",
+     "ios-release-notes-issue": "https://github.com/brave/brave-browser/issues/62905"
     },
-    "inferredTag": "v1.101.65",
-    "inferredBasis": "newest 1.101.x Release on GitHub with iOS assets (4 candidate builds); Brave does not publish which build the App Store 1.101 is"
+    "inferredTag": null,
+    "inferredBasis": null
    },
    {
     "channel": "beta",
@@ -93,17 +94,17 @@
    {
     "channel": "nightly",
     "platform": "desktop",
-    "version": "1.103.41",
-    "tag": "v1.103.41",
+    "version": "1.103.45",
+    "tag": "v1.103.45",
     "publishedAt": null,
-    "basis": "lowest of 7 desktop OS pointers on versions.brave.com (nightly-macos-x64)",
-    "url": "https://versions.brave.com/latest/nightly-macos-x64.version",
+    "basis": "lowest of 7 desktop OS pointers on versions.brave.com (nightly-windows-x64)",
+    "url": "https://versions.brave.com/latest/nightly-windows-x64.version",
     "detail": {
      "nightly-windows-x64": "1.103.45",
      "nightly-windows-x86": "1.103.45",
      "nightly-windows-arm64": "1.103.45",
-     "nightly-macos-x64": "1.103.41",
-     "nightly-macos-arm64": "1.103.41",
+     "nightly-macos-x64": "1.103.45",
+     "nightly-macos-arm64": "1.103.45",
      "nightly-linux-x64": "1.103.45",
      "nightly-linux-arm64": "1.103.45"
     }
@@ -135,6 +136,18 @@
   ],
   "missing": [],
   "iosNotes": [
+   {
+    "number": 62905,
+    "url": "https://github.com/brave/brave-browser/issues/62905",
+    "title": "Release Notes for iOS Release 1.101 [changelog]",
+    "marketing": "1.101",
+    "build": "1.101.65",
+    "updatedAt": "2026-12-16T21:22:46Z",
+    "body": "## [1.101.65](https://github.com/brave/brave-browser/releases/tag/v1.101.65)\n\n### Web3\n\n - [Security] Added a warning in Brave Wallet when a site requests approval to manage all NFTs (\"setApprovalForAll\") in a collection. ([#61924](https://github.com/brave/brave-browser/issues/61924))\n - Fixed Brave Wallet icon sizing in the URL bar for non-English locales. ([#59698](https://github.com/brave/brave-browser/issues/59698))\n\n### General\n\n - Added \"Enable Toolbar Gestures\" preference to Settings. ([#62487](https://github.com/brave/brave-browser/issues/62487))\n - Added \"Picture in Picture” option to the browser menu. ([#60416](https://github.com/brave/brave-browser/issues/60416))\n - [Security] Disabled autofill on CSP-sandboxed (opaque origin) pages as reported on HackerOne by syarif07. ([#62150](https://github.com/brave/brave-browser/issues/62150))\n - [Security] Removed metadata for staged attached tabs when sharing Leo conversations as reported on HackerOne by givmeinj. ([#61846](https://github.com/brave/brave-browser/issues/61846))\n - [Security] Updated shortcut links to respect Private Browsing Only mode as reported on HackerOne by syarif07. ([#60279](https://github.com/brave/brave-browser/issues/60279))\n - [Security] Fixed navigations from Reader Mode to privileged URLs as reported on HackerOne by miauuu. ([#60256](https://github.com/brave/brave-browser/issues/60256))\n - Updated the \"Clear data\" button copy in Privacy Hub. ([#61593](https://github.com/brave/brave-browser/issues/61593))\n - Fixed importing News Feed OPML files exported from Brave Desktop on Linux. ([#60131](https://github.com/brave/brave-browser/issues/60131))\n - Fixed saving PDFs created from blobs or createObjectURL. ([#53681](https://github.com/brave/brave-browser/issues/53681))\n - Fixed swipe to go back not working on iPadOS 26 with Stage Manager enabled. ([#47194](https://github.com/brave/brave-browser/issues/47194))\n - Upgraded Chromium to 159.0.8154.59. ([#62427](https://github.com/brave/brave-browser/issues/62427))([Changelog for 159.0.8154.59](https://chromium.googlesource.com/chromium/src/+log/158.0.8127.92..159.0.8154.59?pretty=fuller&n=10000))",
+    "authorAssociation": "CONTRIBUTOR",
+    "authorId": 17885425,
+    "authorLogin": "Uni-verse"
+   },
    {
     "number": 62702,
     "url": "https://github.com/brave/brave-browser/issues/62702",
@@ -558,115 +571,115 @@
   ],
   "pointers": {
    "release-windows-x64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-windows-x86": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-windows-arm64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-macos-x64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-macos-arm64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-linux-x64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-linux-arm64": {
-    "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.101.66",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-android-google-play": {
     "version": "1.101.63",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "release-ios-app-store": {
     "version": "1.101",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-windows-x64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-windows-x86": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-windows-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-macos-x64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-macos-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-linux-x64": {
     "version": "1.102.66",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-linux-arm64": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-android-google-play": {
     "version": "1.102.69",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "beta-ios": {
     "version": "1.102.61",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-windows-x64": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-windows-x86": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-windows-arm64": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-macos-x64": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-macos-arm64": {
-    "version": "1.103.41",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "version": "1.103.45",
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-linux-x64": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-linux-arm64": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-android-google-play": {
     "version": "1.103.39",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    },
    "nightly-ios": {
     "version": "1.103.45",
-    "readAt": "2026-12-16T17:16:07.127Z"
+    "readAt": "2026-12-17T00:06:33.944Z"
    }
   },
-  "iosNotesReadAt": "2026-12-16T17:16:07.127Z"
+  "iosNotesReadAt": "2026-12-17T00:06:33.944Z"
  },
- "completeAt": "2026-12-16T17:16:07.127Z"
+ "completeAt": "2026-12-17T00:06:33.944Z"
 }
