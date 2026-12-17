@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-17T00:06:33.944Z",
+ "retrievedAt": "2026-12-17T05:54:12.514Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3807,10 +3807,10 @@
      "basis": "GitHub compare v1.103.31...e509822d: behind"
     },
     "maxExcluded": {
-     "version": "1.102.70",
-     "tag": "v1.102.70",
-     "checkedAt": "2026-12-16T05:58:44.490Z",
-     "basis": "GitHub compare v1.102.70...e509822d: diverged"
+     "version": "1.102.71",
+     "tag": "v1.102.71",
+     "checkedAt": "2026-12-17T05:54:12.514Z",
+     "basis": "GitHub compare v1.102.71...e509822d: diverged"
     }
    },
    "brave/brave-core#30218": {
@@ -3876,14 +3876,6 @@
     ]
    },
    {
-    "tag": "v1.102.66",
-    "version": "1.102.66",
-    "publishedAt": "2026-12-10T05:13:15Z",
-    "usedBy": [
-     "desktop/beta"
-    ]
-   },
-   {
     "tag": "v1.102.69",
     "version": "1.102.69",
     "publishedAt": "2026-12-15T05:10:16Z",
@@ -3893,10 +3885,11 @@
     ]
    },
    {
-    "tag": "v1.102.70",
-    "version": "1.102.70",
-    "publishedAt": "2026-12-16T05:31:33Z",
+    "tag": "v1.102.71",
+    "version": "1.102.71",
+    "publishedAt": "2026-12-17T05:13:00Z",
     "usedBy": [
+     "desktop/beta",
      "github/beta"
     ]
    },
@@ -3918,17 +3911,17 @@
     ]
    },
    {
-    "tag": "v1.103.47",
-    "version": "1.103.47",
-    "publishedAt": "2026-12-16T17:11:29Z",
+    "tag": "v1.103.48",
+    "version": "1.103.48",
+    "publishedAt": "2026-12-17T01:10:18Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 0,
+  "calls": 1,
   "unresolved": []
  },
- "completeAt": "2026-12-17T00:06:33.944Z"
+ "completeAt": "2026-12-17T05:54:12.514Z"
 }

@@ -1,5 +1,77 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-17T00:17:18.704787Z",
+  "title": "Upstream: zcash_client_backend 0.26.0",
+  "impact": "zcash_client_backend 0.26.0 was published upstream. Brave master still resolves 0.24.0-rc.1 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_client_backend/0.26.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-17T00:17:18.704787Z",
+   "Brave master: 0.24.0-rc.1"
+  ],
+  "id": "c1510d30c84e2079",
+  "detectedAt": "2026-12-17T05:54:12.514Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-17T00:16:07.055029Z",
+  "title": "Upstream: zcash_primitives 0.32.1",
+  "impact": "zcash_primitives 0.32.1 was published upstream. Brave master still resolves 0.29.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.1"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-17T00:16:07.055029Z",
+   "Brave master: 0.29.0"
+  ],
+  "id": "781c7bb441505b2e",
+  "detectedAt": "2026-12-17T05:54:12.514Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-17T00:13:25.602891Z",
+  "title": "Upstream: zcash_protocol 0.12.1",
+  "impact": "zcash_protocol 0.12.1 was published upstream. Brave master still resolves 0.10.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_protocol/0.12.1"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-17T00:13:25.602891Z",
+   "Brave master: 0.10.0"
+  ],
+  "id": "a2a88dc6c68a3c19",
+  "detectedAt": "2026-12-17T05:54:12.514Z",
+  "basis": "observed"
+ },
+ {
   "kind": "capability-changed",
   "sourceAt": null,
   "title": "Memos on shielded sends on iOS Release: not-verified → in-build",
