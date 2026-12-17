@@ -1,5 +1,36 @@
 [
  {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42503",
+   "version": "1.103.50"
+  },
+  "sourceAt": "2026-12-17T13:42:43Z",
+  "title": "In Android Nightly 1.103.50: fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "The merged code (brave-core#42503) is now part of the Android Nightly build 1.103.50. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "android"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   }
+  ],
+  "evidence": [
+   "in v1.103.44 (GitHub compare v1.103.44...499ff674: behind); later builds of the same history include it"
+  ],
+  "id": "c2f8584a85a6f574",
+  "detectedAt": "2026-12-17T23:39:33.532Z",
+  "basis": "observed"
+ },
+ {
   "kind": "upstream-release",
   "sourceAt": "2026-12-17T00:17:18.704787Z",
   "title": "Upstream: zcash_client_backend 0.26.0",
@@ -66154,34 +66185,6 @@
    "1 post(s), closed"
   ],
   "id": "6929d2277b7b8b21",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2025-12-17T19:22:58Z",
-  "title": "New bug report: Unable to hide Cardano and ZCash (Shielded) tokens",
-  "impact": "Opened in brave-browser#51542. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51542"
-  ],
-  "topic": "shielded",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51542",
-    "url": "https://github.com/brave/brave-browser/issues/51542"
-   }
-  ],
-  "evidence": [
-   "created 2025-12-17T19:22:58Z"
-  ],
-  "id": "056b7ffabb8a926c",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  }
