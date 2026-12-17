@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-17T13:08:41.475Z",
+ "retrievedAt": "2026-12-17T19:01:43.744Z",
  "data": {
   "gate3": {
    "commitSha": "59ad532f98d1d7ae6fb7f754501682ad11f7add7",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/59ad532f98d1d7ae6fb7f754501682ad11f7add7/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-17T13:08:41.475Z"
+   "checkedAt": "2026-12-17T19:01:43.744Z"
   },
   "studies": [
    {
@@ -88,12 +88,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.102.71 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.45 (160.1.103.45)",
+      "build": "Desktop nightly 1.103.49 (160.1.103.49)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.45",
-      "reason": "160.1.103.45 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.103.49",
+      "reason": "160.1.103.49 is outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -151,7 +151,7 @@
      ]
     },
     "readAt": "2026-12-17T05:54:12.514Z",
-    "verifiedAt": "2026-12-17T13:08:41.475Z"
+    "verifiedAt": "2026-12-17T19:01:43.744Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -227,12 +227,12 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.102.71 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Desktop nightly 1.103.45 (160.1.103.45)",
+      "build": "Desktop nightly 1.103.49 (160.1.103.49)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.45",
-      "reason": "160.1.103.45 is outside the version range any – 139.1.81.128"
+      "version": "1.103.49",
+      "reason": "160.1.103.49 is outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -287,7 +287,7 @@
      ]
     },
     "readAt": "2026-12-17T05:54:12.514Z",
-    "verifiedAt": "2026-12-17T13:08:41.475Z"
+    "verifiedAt": "2026-12-17T19:01:43.744Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -361,12 +361,12 @@
       "reason": "160.1.102.71 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.45 (160.1.103.45)",
+      "build": "Desktop nightly 1.103.49 (160.1.103.49)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.45",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.103.45 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.103.49",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.103.49 is outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -420,7 +420,7 @@
      ]
     },
     "readAt": "2026-12-17T05:54:12.514Z",
-    "verifiedAt": "2026-12-17T13:08:41.475Z"
+    "verifiedAt": "2026-12-17T19:01:43.744Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -493,12 +493,12 @@
       "reason": "channel filter (RELEASE) excludes beta; 160.1.102.71 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.103.45 (160.1.103.45)",
+      "build": "Desktop nightly 1.103.49 (160.1.103.49)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.103.45",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.103.45 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.103.49",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.103.49 is outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android nightly 1.103.39 (160.1.103.39)",
@@ -551,12 +551,12 @@
      ]
     },
     "readAt": "2026-12-17T05:54:12.514Z",
-    "verifiedAt": "2026-12-17T13:08:41.475Z"
+    "verifiedAt": "2026-12-17T19:01:43.744Z"
    }
   ],
   "studiesCommit": "119d20d8733e727c55aed57522b893d06267b3a6",
-  "studiesReadAt": "2026-12-17T13:08:41.475Z",
+  "studiesReadAt": "2026-12-17T19:01:43.744Z",
   "studiesDigest": "ad94bf4b22e0485bdcdf682662e00f997f6a79b896d6afd60f0982492904ca25"
  },
- "completeAt": "2026-12-17T13:08:41.475Z"
+ "completeAt": "2026-12-17T19:01:43.744Z"
 }

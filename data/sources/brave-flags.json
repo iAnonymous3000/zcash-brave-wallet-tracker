@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-flags",
  "schema": 1,
- "retrievedAt": "2026-12-17T13:08:41.475Z",
+ "retrievedAt": "2026-12-17T19:01:43.744Z",
  "data": {
   "snapshots": {
    "master": {
@@ -9,7 +9,7 @@
     "channel": "nightly",
     "version": "master",
     "file": "components/brave_wallet/common/features.cc",
-    "permalink": "https://github.com/brave/brave-core/blob/8af63be92e781cd646d6c91e7cc4abdf9c7b88ce/components/brave_wallet/common/features.cc",
+    "permalink": "https://github.com/brave/brave-core/blob/22b418d7c92612fdbe1f9404931388422b9021e1/components/brave_wallet/common/features.cc",
     "flags": [
      {
       "name": "kBraveWalletZCashFeature",
@@ -45,8 +45,8 @@
       }
      }
     ],
-    "retrievedAt": "2026-12-17T13:08:41.475Z",
-    "commitSha": "8af63be92e781cd646d6c91e7cc4abdf9c7b88ce"
+    "retrievedAt": "2026-12-17T19:01:43.744Z",
+    "commitSha": "22b418d7c92612fdbe1f9404931388422b9021e1"
    },
    "v1.101.63": {
     "tag": "v1.101.63",
@@ -98,50 +98,6 @@
     "version": "1.103.26",
     "file": "components/brave_wallet/common/features.cc",
     "permalink": "https://github.com/brave/brave-core/blob/v1.103.26/components/brave_wallet/common/features.cc",
-    "flags": [
-     {
-      "name": "kBraveWalletZCashFeature",
-      "kind": "feature",
-      "feature": null,
-      "key": "BraveWalletZCash",
-      "defaults": {
-       "desktop": true,
-       "android": true,
-       "ios": true
-      }
-     },
-     {
-      "name": "kZCashIronwoodEnabled",
-      "kind": "param",
-      "feature": "kBraveWalletZCashFeature",
-      "key": "zcash_ironwood_enabled",
-      "defaults": {
-       "desktop": true,
-       "android": true,
-       "ios": true
-      }
-     },
-     {
-      "name": "kZCashShieldedTransactionsEnabled",
-      "kind": "param",
-      "feature": "kBraveWalletZCashFeature",
-      "key": "zcash_shielded_transactions_enabled",
-      "defaults": {
-       "desktop": true,
-       "android": true,
-       "ios": true
-      }
-     }
-    ],
-    "retrievedAt": "2026-12-11T05:53:54.465Z",
-    "commitSha": null
-   },
-   "v1.103.25": {
-    "tag": "v1.103.25",
-    "channel": "nightly",
-    "version": "1.103.25",
-    "file": "components/brave_wallet/common/features.cc",
-    "permalink": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/common/features.cc",
     "flags": [
      {
       "name": "kBraveWalletZCashFeature",
@@ -883,6 +839,94 @@
     ],
     "retrievedAt": "2026-12-17T05:54:12.514Z",
     "commitSha": null
+   },
+   "v1.103.49": {
+    "tag": "v1.103.49",
+    "channel": "nightly",
+    "version": "1.103.49",
+    "file": "components/brave_wallet/common/features.cc",
+    "permalink": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/common/features.cc",
+    "flags": [
+     {
+      "name": "kBraveWalletZCashFeature",
+      "kind": "feature",
+      "feature": null,
+      "key": "BraveWalletZCash",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     },
+     {
+      "name": "kZCashIronwoodEnabled",
+      "kind": "param",
+      "feature": "kBraveWalletZCashFeature",
+      "key": "zcash_ironwood_enabled",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     },
+     {
+      "name": "kZCashShieldedTransactionsEnabled",
+      "kind": "param",
+      "feature": "kBraveWalletZCashFeature",
+      "key": "zcash_shielded_transactions_enabled",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     }
+    ],
+    "retrievedAt": "2026-12-17T19:01:43.744Z",
+    "commitSha": null
+   },
+   "v1.104.1": {
+    "tag": "v1.104.1",
+    "channel": "nightly",
+    "version": "1.104.1",
+    "file": "components/brave_wallet/common/features.cc",
+    "permalink": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/common/features.cc",
+    "flags": [
+     {
+      "name": "kBraveWalletZCashFeature",
+      "kind": "feature",
+      "feature": null,
+      "key": "BraveWalletZCash",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     },
+     {
+      "name": "kZCashIronwoodEnabled",
+      "kind": "param",
+      "feature": "kBraveWalletZCashFeature",
+      "key": "zcash_ironwood_enabled",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     },
+     {
+      "name": "kZCashShieldedTransactionsEnabled",
+      "kind": "param",
+      "feature": "kBraveWalletZCashFeature",
+      "key": "zcash_shielded_transactions_enabled",
+      "defaults": {
+       "desktop": true,
+       "android": true,
+       "ios": true
+      }
+     }
+    ],
+    "retrievedAt": "2026-12-17T19:01:43.744Z",
+    "commitSha": null
    }
   },
   "checks": {
@@ -1068,89 +1112,6 @@
      "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
      "line": 870,
      "url": "https://github.com/brave/brave-core/blob/v1.103.26/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
-     "sig": "e4f72d9220fa"
-    }
-   ],
-   "v1.103.25": [
-    {
-     "id": "ironwood-option-desktop-android",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "browser/about_flags.cc",
-     "line": 191,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/browser/about_flags.cc#L191",
-     "sig": "2acd1965583c"
-    },
-    {
-     "id": "ironwood-option-ios",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "ios/browser/flags/about_flags.mm",
-     "line": 54,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/ios/browser/flags/about_flags.mm#L54",
-     "sig": "f41618fb5cab"
-    },
-    {
-     "id": "zip317-constants",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "components/brave_wallet/common/zcash_utils.h",
-     "line": 34,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/common/zcash_utils.h#L34",
-     "sig": "1779248d4f93"
-    },
-    {
-     "id": "orchard-to-ironwood-task",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc",
-     "line": 6,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6",
-     "sig": "883216b986c5"
-    },
-    {
-     "id": "meld-zec",
-     "tag": "v1.103.25",
-     "present": false,
-     "file": "components/brave_wallet/browser/meld_integration_service.cc",
-     "line": null,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/browser/meld_integration_service.cc",
-     "sig": "7a765a1c7d6d"
-    },
-    {
-     "id": "bridge-hidden-ios",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx",
-     "line": 522,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522",
-     "sig": "355aeb5b0bb0"
-    },
-    {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2"
-    },
-    {
-     "id": "shield-all-requires-ironwood",
-     "tag": "v1.103.25",
-     "present": true,
-     "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
-     "line": 870,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.25/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
      "sig": "e4f72d9220fa"
     }
    ],
@@ -2805,8 +2766,226 @@
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-17T05:54:12.514Z"
     }
+   ],
+   "v1.103.49": [
+    {
+     "id": "ironwood-option-desktop-android",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "browser/about_flags.cc",
+     "line": 191,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/browser/about_flags.cc#L191",
+     "sig": "2acd1965583c",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "ironwood-option-ios",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "ios/browser/flags/about_flags.mm",
+     "line": 55,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/ios/browser/flags/about_flags.mm#L55",
+     "sig": "f41618fb5cab",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "zip317-constants",
+     "sig": "389a5165a6d2",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "5000 marginal zatoshis and 2 grace actions",
+     "file": "components/brave_wallet/common/zcash_utils.h",
+     "line": 35,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/common/zcash_utils.h#L35",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "zip317-formula",
+     "sig": "c2db2c1c5e3f",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "Marginal fee times the larger of grace and logical action counts",
+     "file": "components/brave_wallet/browser/zcash/zcash_transaction_utils.cc",
+     "line": 141,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "orchard-to-ironwood-task",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc",
+     "line": 6,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6",
+     "sig": "883216b986c5",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "meld-zec",
+     "sig": "6c8a4824b8b6",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "ZEC maps to Zcash mainnet",
+     "file": "components/brave_wallet/browser/brave_wallet_constants.h",
+     "line": 126,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/brave_wallet_constants.h#L126",
+     "supporting": {
+      "text": "Meld response parser checks the chain map",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+     },
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "bridge-hidden-ios",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx",
+     "line": 522,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522",
+     "sig": "355aeb5b0bb0",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "sig": "43ecb71e1e28",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L109",
+     "sig": "21ca4cdb93e2",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "shield-all-requires-ironwood",
+     "tag": "v1.103.49",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
+     "line": 895,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
+     "sig": "e4f72d9220fa",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    }
+   ],
+   "v1.104.1": [
+    {
+     "id": "ironwood-option-desktop-android",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "browser/about_flags.cc",
+     "line": 191,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/browser/about_flags.cc#L191",
+     "sig": "2acd1965583c",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "ironwood-option-ios",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "ios/browser/flags/about_flags.mm",
+     "line": 55,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/ios/browser/flags/about_flags.mm#L55",
+     "sig": "f41618fb5cab",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "zip317-constants",
+     "sig": "389a5165a6d2",
+     "tag": "v1.104.1",
+     "present": true,
+     "detail": "5000 marginal zatoshis and 2 grace actions",
+     "file": "components/brave_wallet/common/zcash_utils.h",
+     "line": 35,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/common/zcash_utils.h#L35",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "zip317-formula",
+     "sig": "c2db2c1c5e3f",
+     "tag": "v1.104.1",
+     "present": true,
+     "detail": "Marginal fee times the larger of grace and logical action counts",
+     "file": "components/brave_wallet/browser/zcash/zcash_transaction_utils.cc",
+     "line": 141,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "orchard-to-ironwood-task",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc",
+     "line": 6,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6",
+     "sig": "883216b986c5",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "meld-zec",
+     "sig": "6c8a4824b8b6",
+     "tag": "v1.104.1",
+     "present": true,
+     "detail": "ZEC maps to Zcash mainnet",
+     "file": "components/brave_wallet/browser/brave_wallet_constants.h",
+     "line": 126,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/brave_wallet_constants.h#L126",
+     "supporting": {
+      "text": "Meld response parser checks the chain map",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+     },
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "bridge-hidden-ios",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx",
+     "line": 522,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522",
+     "sig": "355aeb5b0bb0",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "sig": "43ecb71e1e28",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/swap_service.cc#L109",
+     "sig": "21ca4cdb93e2",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "shield-all-requires-ironwood",
+     "tag": "v1.104.1",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
+     "line": 895,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.1/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
+     "sig": "e4f72d9220fa",
+     "checkedAt": "2026-12-17T19:01:43.744Z"
+    }
    ]
   }
  },
- "completeAt": "2026-12-17T13:08:41.475Z"
+ "completeAt": "2026-12-17T19:01:43.744Z"
 }

@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-17T13:12:44.708Z",
+ "updatedAt": "2026-12-17T19:05:55.710Z",
  "lastRun": {
-  "id": "334fcc2c07ff",
-  "startedAt": "2026-12-17T13:08:41.475Z",
-  "finishedAt": "2026-12-17T13:12:44.708Z",
+  "id": "79265fa30e0c",
+  "startedAt": "2026-12-17T19:01:43.744Z",
+  "finishedAt": "2026-12-17T19:05:55.710Z",
   "trigger": "schedule",
   "outcome": "success",
   "sources": {
@@ -21,7 +21,7 @@
    "community": "ok",
    "docs": "ok"
   },
-  "requests": 243,
+  "requests": 278,
   "events": 0,
   "notes": [
    "738 work groups, 1107 items, 0 new events"
@@ -33,19 +33,19 @@
  },
  "rateLimit": {
   "core": {
-   "remaining": 4939,
+   "remaining": 4985,
    "limit": 5000,
-   "resetAt": "2026-12-17T14:08:41.000Z"
+   "resetAt": "2026-12-17T20:00:36.000Z"
   },
   "search": {
    "remaining": 26,
    "limit": 30,
-   "resetAt": "2026-12-17T13:13:11.000Z"
+   "resetAt": "2026-12-17T19:06:22.000Z"
   },
   "graphql": {
-   "remaining": 4971,
+   "remaining": 4906,
    "limit": 5000,
-   "resetAt": "2026-12-17T14:10:01.000Z"
+   "resetAt": "2026-12-17T20:02:56.000Z"
   }
  },
  "sources": {
@@ -53,151 +53,151 @@
    "id": "brave-releases",
    "name": "Brave browser GitHub releases",
    "url": "https://github.com/brave/brave-browser/releases",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 685,
+   "itemCount": 688,
    "requests": 4,
    "limitations": [
     "only the 400 most recent GitHub releases are read each run"
    ],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "brave-versions": {
    "id": "brave-versions",
    "name": "versions.brave.com current version pointers",
    "url": "https://versions.brave.com/",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 9,
    "requests": 28,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "github-items": {
    "id": "github-items",
    "name": "GitHub issues & pull requests (brave-browser, brave-core)",
    "url": "https://github.com/brave/brave-browser/issues?q=label%3Afeature%2Fweb3%2Fwallet%2Fzcash",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 1107,
    "requests": 87,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z",
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z",
    "lastPartialAt": "2026-12-10T10:25:43.908Z"
   },
   "brave-changelogs": {
    "id": "brave-changelogs",
    "name": "Brave platform changelogs (Desktop, Android, iOS)",
    "url": "https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 64,
    "requests": 8,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "build-inclusion": {
    "id": "build-inclusion",
    "name": "Build inclusion (brave-core tag ancestry)",
    "url": "https://github.com/brave/brave-core/tags",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 370,
    "requests": 0,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "brave-flags": {
    "id": "brave-flags",
    "name": "Zcash feature flags in brave-core (features.cc at channel tags)",
    "url": "https://github.com/brave/brave-core/blob/master/components/brave_wallet/common/features.cc",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 20,
-   "requests": 2,
+   "itemCount": 21,
+   "requests": 26,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "brave-deps": {
    "id": "brave-deps",
    "name": "Brave Zcash dependency pins (Cargo.lock, DEPS) at channel tags",
    "url": "https://github.com/brave/brave-core/blob/master/third_party/rust/chromium_crates_io/Cargo.lock",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
-   "itemCount": 20,
-   "requests": 6,
+   "itemCount": 21,
+   "requests": 16,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "upstream": {
    "id": "upstream",
    "name": "Upstream Zcash releases (crates.io, lightwalletd, Zaino, Zebra, light-client protocol, ZIPs)",
    "url": "https://crates.io/crates/orchard",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 218,
-   "requests": 48,
+   "requests": 49,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "advisories": {
    "id": "advisories",
    "name": "Security advisories (GitHub Advisory Database, RustSec)",
    "url": "https://github.com/advisories?query=ecosystem%3Arust+zcash",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 35,
    "requests": 25,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "watch": {
    "id": "watch",
    "name": "Watch topics (Zakura and wallet-libraries) and Brave adoption checks",
    "url": "https://github.com/zakura-core",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
    "itemCount": 2,
    "requests": 8,
    "limitations": [],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "community": {
    "id": "community",
    "name": "Brave Community (Discourse) Zcash reports",
    "url": "https://community.brave.app/c/wallet/131",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
@@ -206,14 +206,14 @@
    "limitations": [
     "Discourse search is relevance-ranked and capped at 10 pages × 50 results per term; topics outside wallet categories are kept only with wallet context"
    ],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "docs": {
    "id": "docs",
    "name": "Official docs (Brave Help Center, brave.com)",
    "url": "https://support.brave.app/hc/en-us/categories/360001062531-Wallet",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
@@ -222,14 +222,14 @@
    "limitations": [
     "Help Center HTML is behind a Cloudflare challenge for automated clients; the public Zendesk JSON API is used instead"
    ],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   },
   "brave-services": {
    "id": "brave-services",
    "name": "Brave server-side signals (gate3 swap routing, brave-variations studies)",
    "url": "https://github.com/brave/gate3",
-   "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-   "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+   "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+   "lastSuccessAt": "2026-12-17T19:01:43.744Z",
    "lastOutcome": "ok",
    "lastError": null,
    "consecutiveFailures": 0,
@@ -238,12 +238,12 @@
    "limitations": [
     "Repository state is shown; the deployed service could differ and its deployment time is not public"
    ],
-   "lastCompleteAt": "2026-12-17T13:08:41.475Z"
+   "lastCompleteAt": "2026-12-17T19:01:43.744Z"
   }
  },
  "derive": {
-  "lastAttemptAt": "2026-12-17T13:08:41.475Z",
-  "lastSuccessAt": "2026-12-17T13:08:41.475Z",
+  "lastAttemptAt": "2026-12-17T19:01:43.744Z",
+  "lastSuccessAt": "2026-12-17T19:01:43.744Z",
   "lastError": null,
   "consecutiveFailures": 0
  }
