@@ -1,9 +1,24 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-17T23:39:33.532Z",
+ "retrievedAt": "2026-12-18T05:25:42.894Z",
  "data": {
   "releases": [
+   {
+    "tag": "v1.104.3",
+    "version": "1.104.3",
+    "channel": "nightly",
+    "name": "Nightly v1.104.3 (Chromium 160.0.8195.60)",
+    "chromium": "160.0.8195.60",
+    "publishedAt": "2026-12-18T01:11:39Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.3",
+    "assetPlatforms": [
+     "android",
+     "linux",
+     "windows"
+    ],
+    "prereleaseFlag": true
+   },
    {
     "tag": "v1.104.2",
     "version": "1.104.2",
@@ -30,6 +45,19 @@
      "linux",
      "macos",
      "windows"
+    ],
+    "prereleaseFlag": true
+   },
+   {
+    "tag": "v1.103.51",
+    "version": "1.103.51",
+    "channel": "beta",
+    "name": "Beta v1.103.51 (Chromium 160.0.8195.60)",
+    "chromium": "160.0.8195.60",
+    "publishedAt": "2026-12-18T05:10:10Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.103.51",
+    "assetPlatforms": [
+     "android"
     ],
     "prereleaseFlag": true
    },
@@ -10548,23 +10576,23 @@
    {
     "channel": "beta",
     "platform": "all",
-    "version": "1.102.71",
-    "tag": "v1.102.71",
-    "publishedAt": "2026-12-17T05:13:00Z",
-    "basis": "GitHub release name \"Beta v1.102.71 (Chromium 160.0.8195.35)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.71"
+    "version": "1.103.51",
+    "tag": "v1.103.51",
+    "publishedAt": "2026-12-18T05:10:10Z",
+    "basis": "GitHub release name \"Beta v1.103.51 (Chromium 160.0.8195.60)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.103.51"
    },
    {
     "channel": "nightly",
     "platform": "all",
-    "version": "1.104.2",
-    "tag": "v1.104.2",
-    "publishedAt": "2026-12-17T23:22:08Z",
-    "basis": "GitHub release name \"Nightly v1.104.2 (Chromium 160.0.8195.60)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.2"
+    "version": "1.104.3",
+    "tag": "v1.104.3",
+    "publishedAt": "2026-12-18T01:11:39Z",
+    "basis": "GitHub release name \"Nightly v1.104.3 (Chromium 160.0.8195.60)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.3"
    }
   ],
   "unrecognized": []
  },
- "completeAt": "2026-12-17T23:39:33.532Z"
+ "completeAt": "2026-12-18T05:25:42.894Z"
 }

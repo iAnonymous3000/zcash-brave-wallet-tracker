@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-17T23:39:33.532Z",
+ "retrievedAt": "2026-12-18T05:25:42.894Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3874,8 +3874,7 @@
     "usedBy": [
      "desktop/beta",
      "android/beta",
-     "ios/beta",
-     "github/beta"
+     "ios/beta"
     ]
    },
    {
@@ -3903,9 +3902,17 @@
     ]
    },
    {
-    "tag": "v1.104.2",
-    "version": "1.104.2",
-    "publishedAt": "2026-12-17T23:22:08Z",
+    "tag": "v1.103.51",
+    "version": "1.103.51",
+    "publishedAt": "2026-12-18T05:10:10Z",
+    "usedBy": [
+     "github/beta"
+    ]
+   },
+   {
+    "tag": "v1.104.3",
+    "version": "1.104.3",
+    "publishedAt": "2026-12-18T01:11:39Z",
     "usedBy": [
      "github/nightly"
     ]
@@ -3915,5 +3922,5 @@
   "calls": 0,
   "unresolved": []
  },
- "completeAt": "2026-12-17T23:39:33.532Z"
+ "completeAt": "2026-12-18T05:25:42.894Z"
 }
