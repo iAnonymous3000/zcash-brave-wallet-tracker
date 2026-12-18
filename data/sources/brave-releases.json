@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-18T05:25:42.894Z",
+ "retrievedAt": "2026-12-18T12:47:39.584Z",
  "data": {
   "releases": [
    {
@@ -57,7 +57,9 @@
     "publishedAt": "2026-12-18T05:10:10Z",
     "url": "https://github.com/brave/brave-browser/releases/tag/v1.103.51",
     "assetPlatforms": [
-     "android"
+     "android",
+     "linux",
+     "windows"
     ],
     "prereleaseFlag": true
    },
@@ -1864,6 +1866,22 @@
      "windows"
     ],
     "prereleaseFlag": false
+   },
+   {
+    "tag": "v1.101.67",
+    "version": "1.101.67",
+    "channel": "release",
+    "name": "Release v1.101.67 (Chromium 159.0.8154.113)",
+    "chromium": "159.0.8154.113",
+    "publishedAt": "2026-12-18T07:25:15Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.101.67",
+    "assetPlatforms": [
+     "android",
+     "linux",
+     "macos",
+     "windows"
+    ],
+    "prereleaseFlag": true
    },
    {
     "tag": "v1.101.66",
@@ -10567,11 +10585,11 @@
    {
     "channel": "release",
     "platform": "all",
-    "version": "1.101.66",
-    "tag": "v1.101.66",
-    "publishedAt": "2026-12-16T06:05:07Z",
-    "basis": "GitHub release name \"Release v1.101.66 (Chromium 159.0.8154.107)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.101.66"
+    "version": "1.101.67",
+    "tag": "v1.101.67",
+    "publishedAt": "2026-12-18T07:25:15Z",
+    "basis": "GitHub release name \"Release v1.101.67 (Chromium 159.0.8154.113)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.101.67"
    },
    {
     "channel": "beta",
@@ -10594,5 +10612,5 @@
   ],
   "unrecognized": []
  },
- "completeAt": "2026-12-18T05:25:42.894Z"
+ "completeAt": "2026-12-18T12:47:39.584Z"
 }
