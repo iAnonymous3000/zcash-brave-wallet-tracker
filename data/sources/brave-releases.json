@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-18T18:56:46.840Z",
+ "retrievedAt": "2026-12-18T23:43:57.465Z",
  "data": {
   "releases": [
    {
@@ -15,6 +15,7 @@
     "assetPlatforms": [
      "android",
      "linux",
+     "macos",
      "windows"
     ],
     "prereleaseFlag": true
@@ -849,6 +850,22 @@
      "android",
      "linux",
      "macos",
+     "windows"
+    ],
+    "prereleaseFlag": true
+   },
+   {
+    "tag": "v1.102.72",
+    "version": "1.102.72",
+    "channel": "release",
+    "name": "Release v1.102.72 (Chromium 160.0.8195.60)",
+    "chromium": "160.0.8195.60",
+    "publishedAt": "2026-12-18T22:09:19Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.72",
+    "assetPlatforms": [
+     "android",
+     "ios",
+     "linux",
      "windows"
     ],
     "prereleaseFlag": true
@@ -10630,11 +10647,11 @@
    {
     "channel": "release",
     "platform": "all",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
-    "publishedAt": "2026-12-18T07:25:15Z",
-    "basis": "GitHub release name \"Release v1.101.67 (Chromium 159.0.8154.113)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.101.67"
+    "version": "1.102.72",
+    "tag": "v1.102.72",
+    "publishedAt": "2026-12-18T22:09:19Z",
+    "basis": "GitHub release name \"Release v1.102.72 (Chromium 160.0.8195.60)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.102.72"
    },
    {
     "channel": "beta",
@@ -10657,5 +10674,5 @@
   ],
   "unrecognized": []
  },
- "completeAt": "2026-12-18T18:56:46.840Z"
+ "completeAt": "2026-12-18T23:43:57.465Z"
 }

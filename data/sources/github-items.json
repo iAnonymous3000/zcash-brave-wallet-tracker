@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-18T18:56:46.840Z",
+ "retrievedAt": "2026-12-18T23:43:57.465Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -46114,6 +46114,115 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-core#42733": {
+    "id": "brave/brave-core#42733",
+    "repo": "brave/brave-core",
+    "number": 42733,
+    "kind": "pr",
+    "title": "[ZCash] Present zcash wasm core client",
+    "url": "https://github.com/brave/brave-core/pull/42733",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-15T18:53:07Z",
+    "updatedAt": "2026-12-18T23:28:44Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_62849",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "CI/storybook-url",
+     "feature/web3/wallet",
+     "feature/web3/wallet/core",
+     "puLL-Merge",
+     "pr/chromium-overrides",
+     "pr/risk/security"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "This PR adds web page to execute zcash wasm library in the future along with client to start it on using background web contents and establish communication protocol. For now communication protocol just allows to resolve mocked response without further wallet integration.",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62849"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "CI/storybook-url"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:53:26Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-15T18:56:02Z",
+      "actor": "github-actions",
+      "detail": "unverified-commits"
+     },
+     {
+      "type": "unlabeled",
+      "at": "2026-12-18T19:30:03Z",
+      "actor": "github-actions",
+      "detail": "unverified-commits"
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-18T22:25:28Z",
+      "actor": "cypt4",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-18T22:34:31Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/chromium-overrides"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-18T22:34:31Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/security"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-18T23:25:11Z",
+      "actor": "github-actions",
+      "detail": "puLL-Merge"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-18T23:43:57.465Z"
+   },
    "brave/brave-core#42503": {
     "id": "brave/brave-core#42503",
     "repo": "brave/brave-core",
@@ -46270,83 +46379,6 @@
      "body:zcash"
     ],
     "retrievedAt": "2026-12-17T19:01:43.744Z"
-   },
-   "brave/brave-core#42733": {
-    "id": "brave/brave-core#42733",
-    "repo": "brave/brave-core",
-    "number": 42733,
-    "kind": "pr",
-    "title": "[ZCash] Present zcash wasm core client",
-    "url": "https://github.com/brave/brave-core/pull/42733",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": true,
-    "createdAt": "2026-12-15T18:53:07Z",
-    "updatedAt": "2026-12-15T19:04:30Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": "master",
-    "headRef": "brave_62849",
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "CI/storybook-url",
-     "feature/web3/wallet",
-     "feature/web3/wallet/core",
-     "unverified-commits"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "This PR adds web page to execute zcash wasm library in the future along with client to start it on using background web contents and establish communication protocol. For now communication protocol just allows to resolve mocked response without further wallet integration.",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [
-     "brave/brave-browser#62849"
-    ],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-15T18:53:26Z",
-      "actor": "github-actions",
-      "detail": "CI/storybook-url"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-15T18:53:26Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-15T18:53:26Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet/core"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-15T18:56:02Z",
-      "actor": "github-actions",
-      "detail": "unverified-commits"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "body:zcash"
-    ],
-    "retrievedAt": "2026-12-16T05:58:44.490Z"
    },
    "brave/brave-core#42731": {
     "id": "brave/brave-core#42731",
@@ -127671,9 +127703,9 @@
    "mentionsDropped": 48
   },
   "verification": {
-   "checkedAt": "2026-12-18T18:56:46.840Z",
+   "checkedAt": "2026-12-18T23:43:57.465Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-18T18:56:46.840Z"
+ "completeAt": "2026-12-18T23:43:57.465Z"
 }

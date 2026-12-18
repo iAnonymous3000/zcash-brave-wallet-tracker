@@ -1,5 +1,29 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": "2026-12-18T19:16:41.655634Z",
+  "title": "Upstream: zcash_primitives 0.32.1-keystone.0",
+  "impact": "zcash_primitives 0.32.1-keystone.0 was published upstream. Brave master still resolves 0.29.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "crates.io",
+    "url": "https://crates.io/crates/zcash_primitives/0.32.1-keystone.0"
+   }
+  ],
+  "evidence": [
+   "published 2026-12-18T19:16:41.655634Z",
+   "Brave master: 0.29.0"
+  ],
+  "id": "86cb1368f32d3421",
+  "detectedAt": "2026-12-18T23:43:57.465Z",
+  "basis": "observed"
+ },
+ {
   "kind": "in-build",
   "build": {
    "via": "brave/brave-core#42503",
