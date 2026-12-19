@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T17:07:29.733Z",
+ "at": "2026-12-19T21:20:25.730Z",
  "rulesVersion": 18,
  "builds": {
   "brave/brave-browser#62849": {
@@ -11238,7 +11238,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-19T17:07:29.733Z",
+   "checkedAt": "2026-12-19T21:20:25.730Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/f495053860b72a96f16c29a9f7f3ea36d85cd9ca/zips/zip-0259.md",
@@ -11246,7 +11246,7 @@
     "state": "settled",
     "height": 3543405,
     "evidence": "https://github.com/zcash/zips/blob/f495053860b72a96f16c29a9f7f3ea36d85cd9ca/README.rst",
-    "checkedAt": "2026-12-19T17:07:29.733Z"
+    "checkedAt": "2026-12-19T21:20:25.730Z"
    },
    "testnet": {
     "state": "activated",
@@ -11259,7 +11259,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-19T17:07:29.733Z",
+   "checkedAt": "2026-12-19T21:20:25.730Z",
    "zip": "0280",
    "status": "Draft",
    "document": "https://github.com/zcash/zips/blob/f495053860b72a96f16c29a9f7f3ea36d85cd9ca/zips/zip-0280.md",
@@ -11267,7 +11267,7 @@
     "state": "scheduled",
     "height": 3685000,
     "evidence": "https://github.com/zcash/zips/blob/f495053860b72a96f16c29a9f7f3ea36d85cd9ca/zips/zip-0280.md",
-    "checkedAt": "2026-12-19T17:07:29.733Z"
+    "checkedAt": "2026-12-19T21:20:25.730Z"
    },
    "testnet": {
     "state": "activated",
@@ -11324,7 +11324,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-19T17:07:29.733Z",
+  "checkedAt": "2026-12-19T21:20:25.730Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11333,7 +11333,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/a52aa49736e3e2f1ca5767ed83683fe3fff807c3/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/732a95308cecf0b24b55916aaf244a28a9e23069/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },
