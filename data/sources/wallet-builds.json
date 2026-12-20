@@ -1,7 +1,7 @@
 {
  "sourceId": "wallet-builds",
  "schema": 1,
- "retrievedAt": "2026-12-20T20:36:06.200Z",
+ "retrievedAt": "2026-12-20T23:36:00.795Z",
  "data": {
   "byTag": {
    "v1.102.72": {
@@ -208,16 +208,17 @@
    },
    "v1.101.63": {
     "tag": "v1.101.63",
-    "version": 1,
-    "checkedAt": "2026-12-20T03:06:14.226Z",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
     "forkPin": {
      "repo": "brave/librustzcash",
      "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
     },
     "depsUrl": "https://github.com/brave/brave-core/blob/v1.101.63/DEPS#L61",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
     "consensus": {
      "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
-     "checkedAt": "2026-12-20T03:06:14.226Z",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
      "upgrades": [
       {
        "name": "NU5",
@@ -292,10 +293,16 @@
      },
      "pqFields": [],
      "protoUrl": "https://github.com/brave/brave-core/blob/v1.101.63/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
      "pqRecipient": {
       "state": "legacy-only",
       "url": "https://github.com/brave/brave-core/blob/v1.101.63/components/brave_wallet/common/zcash_utils.cc#L321"
-     }
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
     },
     "gaps": [],
     "partial": false
@@ -4325,11 +4332,704 @@
     },
     "gaps": [],
     "partial": false
+   },
+   "v1.96.60": {
+    "tag": "v1.96.60",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.96.60/DEPS#L35",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.96.60/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L446",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.96.60/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.96.60/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.96.60/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.96.60/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.96.60/components/brave_wallet/common/zcash_utils.cc#L321"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.104.7": {
+    "tag": "v1.104.7",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.104.7/DEPS",
+    "depsCheckedAt": "2026-12-19T05:14:56.392Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.104.7/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L473",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.104.7/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.104.7/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.104.7/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.104.7/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.7/components/brave_wallet/common/zcash_utils.cc#L469"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.102.70": {
+    "tag": "v1.102.70",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.102.70/DEPS#L61",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.102.70/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L450",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.102.70/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.102.70/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.102.70/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.102.70/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.70/components/brave_wallet/common/zcash_utils.cc#L321"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.92.135": {
+    "tag": "v1.92.135",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f34cb36d9287b76b52ba1a2ab58e50db96706dc8"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.92.135/DEPS#L36",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L755",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L756",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L757",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L758",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L760",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f34cb36d9287b76b52ba1a2ab58e50db96706dc8/components/zcash_protocol/src/consensus.rs#L497"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.92.135/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L363",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.92.135/components/brave_wallet/browser/zcash/zcash_serializer.cc#L338",
+     "versions": [
+      5
+     ],
+     "runtimeBranch": [
+      5
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.92.135/components/brave_wallet/browser/zcash/zcash_complete_transaction_task.cc#L130"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.92.135/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L114",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.92.135/components/brave_wallet/common/zcash_utils.cc#L313"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.96.59": {
+    "tag": "v1.96.59",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.96.59/DEPS#L35",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.96.59/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L446",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.96.59/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.96.59/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.96.59/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.96.59/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.96.59/components/brave_wallet/common/zcash_utils.cc#L321"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.96.58": {
+    "tag": "v1.96.58",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.96.58/DEPS#L35",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.96.58/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L446",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.96.58/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.96.58/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.96.58/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.96.58/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.96.58/components/brave_wallet/common/zcash_utils.cc#L321"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
+   },
+   "v1.96.57": {
+    "tag": "v1.96.57",
+    "version": 2,
+    "checkedAt": "2026-12-20T23:36:00.795Z",
+    "forkPin": {
+     "repo": "brave/librustzcash",
+     "sha": "f01f50d64214278552edbe4a34b9049244ce03c1"
+    },
+    "depsUrl": "https://github.com/brave/brave-core/blob/v1.96.57/DEPS#L35",
+    "depsCheckedAt": "2026-12-20T23:36:00.795Z",
+    "consensus": {
+     "url": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "upgrades": [
+      {
+       "name": "NU5",
+       "branchId": "0xc2d6d0b4",
+       "mainnetHeight": 1687104,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L748",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L492"
+      },
+      {
+       "name": "NU6",
+       "branchId": "0xc8e71055",
+       "mainnetHeight": 2726400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L749",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L493"
+      },
+      {
+       "name": "NU6.1",
+       "branchId": "0x4dec4df0",
+       "mainnetHeight": 3146400,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L750",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L494"
+      },
+      {
+       "name": "NU6.2",
+       "branchId": "0x5437f330",
+       "mainnetHeight": 3364600,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L751",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L495"
+      },
+      {
+       "name": "NU6.3",
+       "branchId": "0x37a5165b",
+       "mainnetHeight": 3428143,
+       "unstable": false,
+       "placeholder": false,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L752",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L496"
+      },
+      {
+       "name": "NU7",
+       "branchId": "0xffffffff",
+       "mainnetHeight": null,
+       "unstable": true,
+       "placeholder": true,
+       "branchUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L754",
+       "heightUrl": "https://github.com/brave/librustzcash/blob/f01f50d64214278552edbe4a34b9049244ce03c1/components/zcash_protocol/src/consensus.rs#L498"
+      }
+     ]
+    },
+    "send": {
+     "url": "https://github.com/brave/brave-core/blob/v1.96.57/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L446",
+     "serializerUrl": "https://github.com/brave/brave-core/blob/v1.96.57/components/brave_wallet/browser/zcash/zcash_serializer.cc#L45",
+     "versions": [
+      5,
+      6
+     ],
+     "runtimeBranch": [
+      5,
+      6
+     ],
+     "taskUrls": {
+      "5": "https://github.com/brave/brave-core/blob/v1.96.57/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v5.cc#L130",
+      "6": "https://github.com/brave/brave-core/blob/v1.96.57/components/brave_wallet/browser/zcash/zcash_complete_transaction_task_v6.cc#L144"
+     },
+     "pqFields": [],
+     "protoUrl": "https://github.com/brave/brave-core/blob/v1.96.57/components/services/brave_wallet/public/proto/zcash_grpc_data.proto#L124",
+     "taskReadAt": {
+      "5": "2026-12-20T23:36:00.795Z",
+      "6": "2026-12-20T23:36:00.795Z"
+     },
+     "protoReadAt": "2026-12-20T23:36:00.795Z",
+     "pqRecipient": {
+      "state": "legacy-only",
+      "url": "https://github.com/brave/brave-core/blob/v1.96.57/components/brave_wallet/common/zcash_utils.cc#L321"
+     },
+     "recipientReadAt": "2026-12-20T23:36:00.795Z"
+    },
+    "gaps": [],
+    "partial": false
    }
   },
   "currentTags": [
    "v1.101.67",
-   "v1.101.66",
    "v1.101.65",
    "v1.102.71",
    "v1.103.49",
@@ -4337,10 +5037,6 @@
    "v1.103.50"
   ],
   "archiveQueue": [
-   "v1.96.60",
-   "v1.96.59",
-   "v1.96.58",
-   "v1.96.57",
    "v1.96.56",
    "v1.96.55",
    "v1.95.104",
@@ -4379,7 +5075,6 @@
    "v1.92.139",
    "v1.92.138",
    "v1.91.181",
-   "v1.104.7",
    "v1.104.6",
    "v1.104.5",
    "v1.104.3",
@@ -4432,7 +5127,6 @@
    "v1.103.3",
    "v1.103.2",
    "v1.103.1",
-   "v1.102.70",
    "v1.102.69",
    "v1.102.68",
    "v1.102.67",
@@ -4987,7 +5681,6 @@
    "v1.93.116",
    "v1.93.115",
    "v1.93.114",
-   "v1.92.135",
    "v1.92.134",
    "v1.91.180",
    "v1.91.179",
@@ -5142,7 +5835,6 @@
    "v1.63.174",
    "v1.63.169",
    "v1.63.165",
-   "v1.101.63",
    "v1.101.62",
    "v1.100.62",
    "v1.100.61",
@@ -5173,8 +5865,8 @@
    "v1.97.55",
    "v1.97.54"
   ],
-  "pendingTags": 835,
+  "pendingTags": 827,
   "unresolvedSince": {}
  },
- "completeAt": "2026-12-20T20:36:06.200Z"
+ "completeAt": "2026-12-20T23:36:00.795Z"
 }
