@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SiteData } from '../src/derive/index.ts';
-import { nuStatements } from '../src/derive/nu-statements.ts';
+import { isFinalNuLine, nuStatements } from '../src/derive/nu-statements.ts';
 import { isIndexedVersion } from '../src/ingest/sources/changelogs.ts';
 import { desktopTargets, expandBuildTargets } from '../src/lib/desktop-targets.ts';
-import { CHANNELS, PLATFORMS, type ChangelogEntry } from '../src/lib/types.ts';
+import { CHANNELS, PLATFORMS } from '../src/lib/types.ts';
 import { NU_LABELS, walletId, type WalletBuild, type WalletDecision } from '../src/lib/wallet-compatibility.ts';
 import { CHANNEL_NAME, PLATFORM_NAME } from '../src/site/components.ts';
 import { escapeHtml } from '../src/site/html.ts';
@@ -23,25 +23,61 @@ function https(url: string) {
   return parsed.href;
 }
 
-/** Reconcile a public citation against the retained release archive and the active
- * changelog revision. Its first-captured permalink can precede the current revision. */
+/** Check original scope, text, source revision and exact line including negative and
+ * qualified statements. The display label is never treated as a source document. */
 function declarations(site: SiteData, build: WalletBuild, decision: WalletDecision) {
-  const entries: ChangelogEntry[] = [];
-  const archive = site.renderInputs?.changelogs;
-  for (const { label, url } of decision.evidence) {
-    const m = /^https:\/\/github\.com\/brave\/brave-browser\/blob\/([a-f\d]{40})\/(CHANGELOG_\w+\.md)#L([1-9]\d*)$/i.exec(url);
-    if (!m || !build.version || !archive) continue;
-    const [, commitSha, file, line] = m;
-    const captured = archive.evidence.find(e => !e.goneSince && e.kind === 'changelog' && e.platform === build.platform &&
-      e.version === build.version && e.source === file && e.text === label);
-    if (!captured || !(captured.permalink === url || archive.files.some(f =>
-      f.platform === build.platform && f.file === file && f.commitSha === commitSha))) continue;
-    // The archive doesn't preserve section headings. Check the grammar in the
-    // most permissive eligible section, never manufacture an affirmative verdict.
-    entries.push({ platform: build.platform, version: build.version, file, commitSha, line: Number(line),
-      text: label, permalink: url, section: 'Wallet', issueRefs: [], zcashRelated: true });
+  const notes = site.renderInputs?.changelogs;
+  const live = (notes?.entries ?? []).filter(line => line.platform === build.platform && line.version === build.version
+    && notes!.files.some(f => f.platform === line.platform && f.file === line.file && f.commitSha === line.commitSha)
+    && notes!.evidence.some(e => !e.goneSince && e.kind === 'changelog' && e.source === line.file &&
+      e.platform === line.platform && e.version === line.version && e.text === line.text));
+  const result = nuStatements(live, build, decision.nu);
+  const expected = result.evidence.map(e => JSON.stringify([e.url, e.text])).sort();
+  const cited = decision.evidence.filter(e => e.url.startsWith('https://github.com/brave/brave-browser/blob/'))
+    .map(e => JSON.stringify([e.url, e.label])).sort();
+  assert.deepEqual(cited, expected, 'missing scoped release evidence or invalid citation ' + build.id + ' ' + decision.nu);
+  return result.state;
+}
+
+/** Build a second inventory from package platforms and pinned headings. Comparing
+ * the rendered pages with their own model cannot reveal an omitted archive. */
+function verifyArchive(site: SiteData) {
+  const model = site.compatibility!;
+  const inputs = site.renderInputs;
+  assert.ok(inputs?.packages && inputs.changelogs.entries, 'missing source inventory');
+  const current = new Set(model.current.map(b => b.id));
+  const expected = new Map<string, { source: string; prerelease?: boolean }>();
+  const unmapped: string[] = [];
+  const exact = /^\d{1,5}\.\d{1,5}\.\d{1,5}$/;
+  for (const row of inputs.packages) {
+    if (!exact.test(row.version)) continue;
+    const assets = new Set(row.walletPlatforms);
+    const platforms = PLATFORMS.filter(p => p === 'desktop'
+      ? ['windows', 'macos', 'linux'].some(os => assets.has(os)) : assets.has(p));
+    if (!row.channel || !CHANNELS.includes(row.channel) || row.tag !== 'v' + row.version || !platforms.length) {
+      unmapped.push(row.tag);
+      continue;
+    }
+    for (const p of platforms) {
+      const id = walletId(p, row.channel, row.version);
+      if (!current.has(id)) expected.set(id, {
+        source: 'https://github.com/brave/brave-browser/releases/tag/' + row.tag, prerelease: row.prereleaseFlag,
+      });
+    }
   }
-  return nuStatements(entries, build, decision.nu).state;
+  const headings = inputs.changelogs.versionIndex ?? inputs.changelogs.entries.filter(e => e.zcashRelated && isFinalNuLine(e));
+  for (const h of headings) {
+    if (!isIndexedVersion(h)) continue;
+    const id = walletId(h.platform, 'release', h.version);
+    if (!current.has(id) && !expected.has(id)) expected.set(id, { source: h.permalink });
+  }
+  equalKeys(model.unmappedTags, unmapped, 'unmapped package coverage');
+  equalKeys(model.history.map(b => b.id), [...expected.keys()], 'archive inventory');
+  for (const b of model.history) {
+    const source = expected.get(b.id)!;
+    assert.equal(b.source, source.source, 'archive source ' + b.id);
+    assert.equal(!!b.prerelease, !!source.prerelease, 'archive package status ' + b.id);
+  }
 }
 
 function hasTaggedEvidence(site: SiteData, build: WalletBuild, d: WalletDecision) {
@@ -74,11 +110,14 @@ function verifyDecision(site: SiteData, b: WalletBuild, d: WalletDecision) {
       assert.ok(b.tag && link.startsWith('https://github.com/brave/brave-core/blob/' + b.tag + '/'), 'cross-build evidence ' + key);
     }
   }
-  if (d.status === 'unknown') return;
+  if (d.status === 'unknown') {
+    assert.equal(declarations(site, b, d), 'unknown', 'missing release decision ' + key);
+    return;
+  }
   assert.ok(b.version && /^\d+\.\d+\.\d+$/.test(b.version) && b.tag === 'v' + b.version && d.evidence.length, 'unproven verdict ' + key);
   const stated = declarations(site, b, d);
   if (d.status === 'partial') {
-    assert.ok(stated === 'partial' || hasTaggedEvidence(site, b, d), 'missing direct feature evidence ' + key);
+    assert.ok(stated === 'partial' || (stated === 'unknown' && hasTaggedEvidence(site, b, d)), 'missing direct feature evidence ' + key);
   } else {
     assert.equal(stated, d.status === 'announced' ? 'supported' : d.status, 'missing scoped release evidence ' + key);
   }
@@ -97,7 +136,7 @@ function verifyLinks(html: string, path: string, base: string, main: Set<string>
   for (const [, href] of body.matchAll(/<a href="([^"]+)"/g)) {
     if (href.startsWith('https://')) continue;
     const [route, id] = href.split('#');
-    if (route === base + 'data/compatibility.json' && !id) continue;
+    if ((route === base + 'data/compatibility.json' || route === base + 'data/wallet-actions.json') && !id) continue;
     if (route === base + 'compatibility/' && !id) continue;
     if (!id && PLATFORMS.some(p => CHANNELS.some(c => route === base + 'compatibility/' + p + '/' + c + '/'))) continue;
     const target = !route ? here : route === base + 'compatibility/' ? main : route === base + 'upstream/' ? upstream : null;
@@ -148,6 +187,7 @@ function verifyPage(root: string, path: string, builds: WalletBuild[], main: Set
     assert.ok(body.includes('<span class="nu-tag">' + heading), 'wrong version or channel ' + id);
     assert.equal(body.includes('<span class="warn-text">Last known</span>'), b.retained, 'retained status ' + id);
     assert.equal(body.includes('<small>Tag check pending</small>'), !!b.pending, 'pending status ' + id);
+    assert.equal(body.includes('<small>GitHub prerelease</small>'), !!b.prerelease, 'prerelease marker ' + id);
     assert.ok(body.includes(escapeHtml(b.targets.join(', '))), 'missing build targets ' + id);
     assert.ok(body.includes('href="#' + id + '"'), 'missing permalink ' + id);
     if (b.source) assert.ok(body.includes('href="' + escapeHtml(https(b.source)) + '"'), 'missing source ' + id);
@@ -225,6 +265,7 @@ export function verifyCompatibility(root: string, site: SiteData): number {
     equalKeys(b.decisions.map(d => d.nu), matrix.upgrades, 'wallet decision coverage ' + b.id);
     for (const d of b.decisions) verifyDecision(site, b, d);
   }
+  verifyArchive(site);
   const expanded = expandBuildTargets(site.channels);
   const main = anchors(readFileSync(join(root, 'compatibility/index.html'), 'utf8'));
   const upstream = anchors(readFileSync(join(root, 'upstream/index.html'), 'utf8'));

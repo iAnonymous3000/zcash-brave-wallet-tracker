@@ -14,8 +14,9 @@ interface Index {
 /** The ZIP editors explicitly identify the latest settled mainnet upgrade. The document table
  * alone says nothing about activation. Match only live deployment links, excluding withdrawn ZIPs. */
 export function parseUpgradeIndex(text: string, sha: string): Index {
-  const settled = /The most recent (?:`settled <[^>]+>`__|settled) Network Upgrade on Mainnet is (NU\d+(?:\.\d+)?),\s+which activated at Mainnet block height (\d{6,10})\b/i.exec(text);
-  if (!settled) throw Error('No verified mainnet settlement statement in the ZIP index');
+  const settlements = [...text.matchAll(/The most recent (?:`settled <[^>]+>`__|settled) Network Upgrade on Mainnet is (NU\d+(?:\.\d+)?),\s+which activated at Mainnet block height ([1-9]\d{5,9})\b/gi)];
+  if (settlements.length !== 1) throw Error('Missing or ambiguous mainnet settlement statement in the ZIP index');
+  const [settled] = settlements;
   const deployments = new Map<string, string>();
   for (const m of text.matchAll(/href="zips\/zip-(\d{4})\.(?:md|rst)">Deployment of the (NU\d+(?:\.\d+)?) Network Upgrade<\/a>/g)) {
     if (Number.parseInt(m[2].slice(2), 10) < 7) continue;
@@ -55,11 +56,15 @@ export function activationReports(posts: unknown, now: string): ActivationReport
     if (!Number.isFinite(date) || date > cutoff || new Date(date).toISOString().slice(0, 19) !== date_gmt) continue;
     const titleMatch = /^(NU\d+(?:\.\d+)?) (?:is live|activated)(?:$|[.:!]| on )/i.exec(title.rendered);
     if (!titleMatch) continue;
+    if (/\b(?:retract\w*|correction|incorrect\w*|mistak\w*|false|erroneous|unconfirmed|rumou?r|premature|not|alleg\w*|rolled back|reorg\w*)\b/i
+      .test(title.rendered + ' ' + excerpt.rendered)) continue;
     const match = /^(?:<p>)?(NU\d+(?:\.\d+)?) (?:has )?activated on (?:Zcash )?(Mainnet|Testnet) at (?:block(?: height)?|height) (\d{1,3}(?:,\d{3}){1,3}|\d{6,10})(?=,\s|\.(?:\s|<|$)|<\/p>|$)/i.exec(excerpt.rendered.trim());
     if (!match || titleMatch[1].toUpperCase() !== match[1].toUpperCase()) continue;
     const network = match[2].toLowerCase() === 'mainnet' ? 'mainnet' : 'testnet';
     if (title.rendered.toLowerCase().includes(network === 'mainnet' ? 'testnet' : 'mainnet')) continue;
-    reports.push({ name: match[1].toUpperCase(), network, height: Number(match[3].replaceAll(',', '')), evidence: link, reportedAt });
+    const height = match[3].replaceAll(',', '');
+    if (!/^[1-9]\d{5,9}$/.test(height)) continue;
+    reports.push({ name: match[1].toUpperCase(), network, height: Number(height), evidence: link, reportedAt });
   }
   return reports;
 }
@@ -79,22 +84,29 @@ export async function fetchUpgradeIndex(ctx: Ctx): Promise<Index> {
 }
 
 /** Read only the named activation block. Protocol-version and funding heights share the same labels. */
-export function deploymentFields(text: string, name: string): Pick<Deployment, 'mainnet' | 'testnet'> {
+export function deploymentFields(text: string, name: string): Pick<Deployment, 'mainnet' | 'testnet' | 'postponed'> {
   const lines = text.split(/\r?\n/).map(s => s.trim());
   const positions = lines.flatMap((s, i) => s === 'ACTIVATION_HEIGHT (' + name + ')' ? [i] : []);
   if (positions.length !== 1) throw Error('Missing or ambiguous activation block for ' + name);
   const values = new Map<string, number | null>();
+  const postponed: NonNullable<Deployment['postponed']> = [];
   for (const line of lines.slice(positions[0] + 1)) {
+    if (!line) continue;
     const field = /^:?\s*(Testnet|Mainnet):\s*(.+)$/.exec(line);
     if (!field) break;
     const [, network, value] = field;
     if (values.has(network)) throw Error('Duplicate activation height for ' + network);
     if (/^[1-9]\d{5,9}$/.test(value)) values.set(network, Number(value));
-    else if (/^(?:TBD|unassigned|postponed|to be determined)$/i.test(value)) values.set(network, null);
+    else if (/^(?:TBD|unassigned|postponed|to be determined)$/i.test(value)) {
+      values.set(network, null);
+      if (/^postponed$/i.test(value)) postponed.push(network === 'Mainnet' ? 'mainnet' : 'testnet');
+    }
     else throw Error('Unrecognized activation height for ' + network);
   }
-  if (!values.size) throw Error('Empty activation block for ' + name);
-  return { mainnet: values.get('Mainnet') ?? null, testnet: values.get('Testnet') ?? null };
+  // Missing and explicitly unassigned heights have different semantics. Throwing
+  // retains the previous successful read and marks the collection partial.
+  if (values.size !== 2) throw Error('Incomplete activation block for ' + name);
+  return { mainnet: values.get('Mainnet') ?? null, testnet: values.get('Testnet') ?? null, ...(postponed.length ? { postponed } : {}) };
 }
 
 export function collectUpgrades(index: Index | null, zips: Record<string, ZipInfo>, prior: NetworkUpgrade[] | undefined,

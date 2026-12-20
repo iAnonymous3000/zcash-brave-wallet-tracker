@@ -1,6 +1,7 @@
 // Relationship map between tracked items: issue <-> PR, master PR <-> uplift PRs,
 // duplicate -> canonical, epic -> children. Deterministic and evidence-based.
 
+import { VOCAB, zcashFileReference } from '../../config/tracker.ts';
 import type { WorkItem } from '../lib/types.ts';
 import { isReleaseBranch } from '../ingest/parsers.ts';
 
@@ -200,13 +201,12 @@ export function buildRelations(items: Record<string, WorkItem>): Relations {
   // PR -> issues (closing refs from GraphQL for master PRs; body closing keywords for all PRs).
   for (const pr of Object.values(items)) {
     if (pr.kind !== 'pr') continue;
-    // Branch-name links ("brave_<issue>") are weaker: accept them only when the titles share a significant word.
-    const branch = (pr.branchRefs ?? []).filter((x) => items[x] && titlesOverlap(pr.title, items[x].title));
-    // A prerequisite named only in a PR description can suggest a relationship. A
-    // branch convention alone must not give its candidate issue a confirmed merged fix.
-    const tentative = pr.relevance === 'mention' ? branch : [];
-    for (const iss of tentative) push(r.mentionedBy, iss, pr.id);
-    const refs = new Set([...pr.closingRefs, ...pr.resolvesRefs, ...branch.filter((iss) => !tentative.includes(iss))].filter((x) => x.startsWith('brave/brave-browser#')));
+    // A reused branch may name a related issue even when this PR resolves a different one.
+    // Keep the candidate out of both the implementation graph and inherited uplift links.
+    for (const id of pr.branchRefs ?? []) {
+      if (items[id]?.kind === 'issue' && titlesOverlap(pr.title, items[id].title)) push(r.mentionedBy, id, pr.id);
+    }
+    const refs = new Set([...pr.closingRefs, ...pr.resolvesRefs].filter((x) => x.startsWith('brave/brave-browser#')));
     for (const iss of refs) {
       if (!has(iss)) continue;
       push(r.prIssues, pr.id, iss);
@@ -283,16 +283,16 @@ export function groupRelevance(group: Pick<WorkGroup, 'lead' | 'masterPrs'>, ite
   const lead = items[group.lead];
   if (!lead) return 'context';
   if (lead.relevance === 'direct') return 'direct';
-  // An underscore is a word character. A real Orchard filename can fail the plain-word
-  // vocabulary check. Require the very same filename in the issue title and Wallet path.
-  const file = lead.bodyExcerpt.match(/\bcomponents\/brave_wallet\/(?:[\w-]+\/)*((?:orchard|zcash|ironwood)_[\w-]+\.(?:cc|h|rs|ts))\b/i)?.[1];
-  if (file && lead.title.includes(file)) return 'direct';
+  if (zcashFileReference(lead.title, lead.labels, lead.bodyExcerpt)) return 'direct';
   const targeted = group.masterPrs.some((id) => {
     const pr = items[id];
     if (!pr || pr.closingRefsTruncated || pr.incompleteFields?.length) return false;
     const issues = new Set([...pr.closingRefs, ...pr.resolvesRefs]);
     if (issues.size !== 1 || !issues.has(group.lead)) return false;
-    if (pr.discovery.some((d) => d.startsWith('path:'))) return true;
+    // A shared refactor can touch Zcash while implementing a different asset.
+    // Require an independent signal in the issue before promoting its entire group.
+    if (pr.discovery.some((d) => d.startsWith('path:')) &&
+      (VOCAB.strong.test(lead.bodyExcerpt) || VOCAB.contextual.test(lead.bodyExcerpt) || /Orchard[A-Z]/.test(lead.title))) return true;
     // Confirm Shield is also a generic browser phrase. Only accept a targeted Wallet PR
     // that identifies the same action and names the asset in its own description.
     return lead.labels.includes('feature/web3/wallet') && /\bconfirm shield\b/i.test(lead.title)

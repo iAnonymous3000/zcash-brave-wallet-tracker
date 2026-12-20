@@ -9,8 +9,12 @@ export const MELD_RETRACTIONS = [
   'd6ed0c04058514a3', '0feb6085d8a16ea9', 'c091aed2eb5e7344',
 ] as const;
 export const IOS_DRAFT_RETRACTION = '1c31986d5206af33';
+// Closures remain true. Correct the old implementation claim in place during history replay.
+export const INFERRED_CLOSURES = new Set(['bf42804b13b964e9', '0c285169b964795b', '6a453094b0f9e7be']);
 
 export const RETRACTED_EVENTS: Record<string, string> = {
+  '62dcd46c4717abc2': 'The branch name and title of brave-core#39877 suggested a relationship with brave-browser#58957. They did not establish that its fix shipped.',
+  'c7c1e1ce49428b88': 'A branch-name inference associated brave-browser#58832 with brave-core#39726 and its uplift #40152. The issue-level build claim was unconfirmed.',
   // 2026-12-14. Brave moved network filtering into its response parser. A literal-search miss
   // on the old paths did not establish that support had been removed.
   ...Object.fromEntries(MELD_RETRACTIONS.map((id) => [id, 'Meld filtering moved to the response parser. ZEC recognition was still present. Provider availability is unknown.'])),

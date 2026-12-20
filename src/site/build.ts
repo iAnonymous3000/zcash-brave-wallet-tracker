@@ -6,9 +6,11 @@ import { dirname, join, resolve } from 'node:path';
 import { build as esbuild } from 'esbuild';
 import { SITE } from '../../config/tracker.ts';
 import type { SiteData } from '../derive/index.ts';
+import { walletActionData } from './wallet-actions.ts';
 import { renderGeneration } from './generation.ts';
 import { RETRACTED_EVENTS } from '../../config/retractions.ts';
-import { dataPath, readJson, ROOT } from '../lib/store.ts';
+import { verifyReceipt } from '../lib/generation-receipt.ts';
+import { dataDir, dataPath, readJson, ROOT } from '../lib/store.ts';
 import type { ChangeEvent, RunRecord, SourceEnvelope, SourceStatus, WorkItem } from '../lib/types.ts';
 import type { ChangelogsData } from '../ingest/sources/changelogs.ts';
 import type { GithubItemsData } from '../ingest/sources/github-items.ts';
@@ -24,6 +26,7 @@ import { detailPage, workPage } from './pages/work.ts';
 import { notFoundPage, reportsPage, sourcesPage, upstreamPage } from './pages/other.ts';
 
 export async function buildSite(opts: { outDir?: string; basePath?: string } = {}): Promise<{ pages: number; outDir: string }> {
+  verifyReceipt(dataDir(), process.env.TRACKER_REFRESH_ATTEMPT, process.env.TRACKER_REFRESH_EXIT);
   const outDir = resolve(opts.outDir ?? process.env.TRACKER_OUT_DIR ?? join(ROOT, 'dist'));
   const basePath = opts.basePath ?? SITE.basePath;
   setBase(basePath);
@@ -126,6 +129,7 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
 
   // Public data (read-only JSON API).
   mkdirSync(join(outDir, 'data'), { recursive: true });
+  if (site.compatibility) writeFileSync(join(outDir, 'data', 'wallet-actions.json'), JSON.stringify(walletActionData(site)));
   if (site.compatibility) writeFileSync(join(outDir, 'data', 'compatibility.json'), JSON.stringify({
     generatedAt: site.generatedAt, rulesVersion: site.rulesVersion, ...site.compatibility,
   }));

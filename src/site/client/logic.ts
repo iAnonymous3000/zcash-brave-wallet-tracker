@@ -113,11 +113,20 @@ export interface SearchEntry {
   keys?: string[];
   /** Linked context is available by exact ID without crowding topical queries. */
   exactOnly?: boolean;
+  /** Only alternate desktop builds need a version suffix on feature pages. */
+  variant?: { channel: string; version: string; targets: string[] };
 }
+
+const versionToken = /^v?\d+\.\d+\.\d+$/;
 
 export function isSearchEntry(value: unknown): value is SearchEntry {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const entry = value as Record<string, unknown>;
+  if (entry.variant !== undefined) {
+    const v = entry.variant as Record<string, unknown> | null;
+    if (!v || typeof v.channel !== 'string' || typeof v.version !== 'string' || !versionToken.test(v.version)
+      || !Array.isArray(v.targets) || !v.targets.every((t) => typeof t === 'string')) return false;
+  }
   return ['k', 't', 's', 'u', 'x'].every((key) => typeof entry[key] === 'string')
     && (entry.keys === undefined || (Array.isArray(entry.keys) && entry.keys.every((k) => typeof k === 'string')))
     && (entry.exactOnly === undefined || typeof entry.exactOnly === 'boolean');
@@ -126,11 +135,26 @@ export function isSearchEntry(value: unknown): value is SearchEntry {
 /** Normalise ZIP-0259, ZIP259, NU-8, and GitHub references pasted with the Brave owner. */
 export function searchKey(value: string): string {
   return value.trim().toLowerCase()
-    .replace(/^https?:\/\/github\.com\/brave\/([\w-]+)\/(?:pull|issues)\/(\d+)\/?(?:[#?].*)?$/, '$1#$2')
+    .replace(/^https?:\/\/github\.com\/brave\/([\w-]+)\/(?:pull|issues)\/(\d+)(?:\/[^?#\s]*)?(?:[#?].*)?$/, '$1#$2')
     .replace(/^brave\//, '')
+    .replace(/^(?:pr|pull request|issue)\s*#?\s*(\d+)$/, '$1')
     .replace(/\b(zip|nu)[\s-]*(\d+)\b/g, (_, kind: string, number: string) => kind + number.replace(/^0+(?=\d)/, ''))
     .replace(/\s+/g, ' ').replace(/ ?# ?/g, '#')
     .replace(/^#(?=\d+$)/, '');
+}
+
+/** Match group membership by repository and full number, never by a title substring. */
+export function workReference(query: string): string | null {
+  const key = searchKey(query);
+  return /^(?:[\w-]+#)?\d+$/.test(key) ? key : null;
+}
+
+export function hasReference(refs: string, key: string): boolean {
+  return refs.split(' ').some((ref) => ref === key || ref.endsWith('#' + key));
+}
+
+export function queryVersion(query: string): string | undefined {
+  return tokens(query).find(t => versionToken.test(t))?.replace(/^v/, '');
 }
 
 const KIND_ORDER: Record<string, number> = { Feature: 0, Upgrade: 1, ZIP: 2, Page: 3, Build: 3.5, Work: 4, 'Release note': 5, Server: 6, Dependency: 7, Advisory: 8, Community: 9 };
@@ -140,11 +164,32 @@ export function rankSearch<T extends SearchEntry>(entries: T[], query: string, l
   const key = searchKey(query);
   const terms = tokens(key);
   if (!terms.length || limit < 1) return [];
+  const version = queryVersion(key);
+  const qualifiers = version ? terms.filter(t => t !== version && t !== 'v' + version) : [];
   const exact: T[] = [];
   const buckets = new Map<string, { titles: T[]; body: T[] }>();
   for (const e of entries) {
-    if (e.keys?.includes(key)) { exact.push(e); continue; }
-    if (e.exactOnly || !terms.every((term) => e.x.includes(term))) continue;
+    // A complete tag is an identity check. A longer patch, or an incidental mention in
+    // another release's notes, must never win even if the requested tag is missing.
+    if (version) {
+      if (e.k === 'Build') {
+        if (!e.keys?.includes(version)) continue;
+      } else if (e.k !== 'Release note' || queryVersion(e.s) !== version) continue;
+      const words = tokens(e.x);
+      if (!qualifiers.every(t => {
+        if (e.k === 'Release note') {
+          // A line may name a different platform or channel in its prose.
+          if (['desktop', 'android', 'ios'].includes(t)) return e.s.toLowerCase().startsWith(t + ' ');
+          if (['beta', 'nightly'].includes(t)) return false;
+          if (t === 'stable' || t === 'release') return true;
+        }
+        return words.includes(t === 'stable' ? 'release' : t);
+      })) continue;
+      if (e.k === 'Build') { exact.push(e); continue; }
+    } else {
+      if (e.keys?.includes(key)) { exact.push(e); continue; }
+      if (e.exactOnly || !terms.every((term) => e.x.includes(term))) continue;
+    }
     const bucket = buckets.get(e.k) ?? { titles: [], body: [] };
     const title = e.t.toLowerCase();
     if (terms.every((term) => title.includes(term))) bucket.titles.push(e);

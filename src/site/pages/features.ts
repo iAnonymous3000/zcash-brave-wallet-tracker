@@ -1,6 +1,8 @@
 import { desktopTargets } from '../../lib/desktop-targets.ts';
 import type { SiteData, SiteGroup } from '../../derive/index.ts';
 import type { Channel, Platform } from '../../lib/types.ts';
+import { walletId } from '../../lib/wallet-compatibility.ts';
+import { walletFeatureSummary } from '../wallet-actions.ts';
 import { ext, featureHref, glyph, html, itemHref, shortRef, statusBadge, time, u } from '../components.ts';
 import type { SafeHtml } from '../html.ts';
 import { CHANNELS, CHANNEL_LABEL, EVIDENCE_LABEL, PLATFORMS, decidingEvidence, docConflict, docPublisher, evidenceShort, PLATFORM_LABEL, fixFacts, groupFeatures, presentSite, statusExplain, statusLabel } from '../view.ts';
@@ -9,11 +11,12 @@ import { groupStageBadge } from './work.ts';
 
 type Row = SiteData['capabilities'][number];
 
-const LEGEND = ['available', 'in-build', 'opt-in', 'hidden', 'service-off', 'absent', 'not-verified', 'not-planned'];
+const LEGEND = ['available', 'in-build', 'opt-in', 'off', 'hidden', 'service-off', 'absent', 'not-verified', 'not-planned'];
 const LEGEND_HELP: Record<string, string> = {
   available: 'Announced in that platform’s Stable release notes.',
   'in-build': 'The code is in that build and on by default, but no release note announces it (Release) or it is a pre-release build (Beta, Nightly).',
-  'opt-in': 'Present but off by default; an option exists in brave://flags.',
+  'opt-in': 'A setting in brave://flags can enable this feature.',
+  off: 'Off by default. Some actions require a setting.',
   hidden: 'The code is in that build, but the app hides it from ordinary users (for example behind a developer-only setting).',
   'service-off': 'Brave’s public server-side code switches it off for everyone; the deployed service could differ.',
   absent: 'Not present in that build.',
@@ -55,7 +58,9 @@ ${d.desktopVariants?.length ? html`<p class="fine">Desktop has mixed versions. T
         ${PLATFORMS.map((p) => html`<div class="fx-cell" role="cell"><span class="fx-p">${PLATFORM_LABEL[p]}</span>
           ${CHANNELS.map((c) => {
             const cell = row.cells.find((x) => x.platform === p && x.channel === c)!;
-            return html`<span class="fx-line" title="${PLATFORM_LABEL[p]} ${CHANNEL_LABEL[c]} ${cell.version ?? ''}: ${cell.summary}"><span class="fx-ch">${CHANNEL_LABEL[c]}</span>${statusBadge(cell.status, statusLabel(cell.status, c))}</span>`;
+            const warning = docConflict(cell) ? 'Help article disagrees' : withdrawal(cell) ? 'Release warning' : null;
+            return html`<span class="fx-line" title="${PLATFORM_LABEL[p]} ${CHANNEL_LABEL[c]} ${cell.version ?? ''}: ${cell.summary}"><span class="fx-ch">${CHANNEL_LABEL[c]}</span><span class="fx-version">${cell.version ?? '?'}</span>${statusBadge(cell.status, statusLabel(cell.status, c))}</span>
+              ${warning ? html`<small><a class="warn-text" href="${featureHref(row.id)}#build-${p}-${c}">${warning}<span class="vh"> · ${PLATFORM_LABEL[p]} ${CHANNEL_LABEL[c]}</span></a></small>` : ''}`;
           })}
         </div>`)}
       </div>`;
@@ -64,6 +69,10 @@ ${d.desktopVariants?.length ? html`<p class="fine">Desktop has mixed versions. T
 </div>
 <p class="fine">Hover a status for the exact basis, or open a feature for its full evidence, release notes, help articles and open issues.</p>
 `;
+}
+
+function withdrawal(cell: Row['cells'][number]) {
+  return cell.evidence.find(e => e.contrary && (e.kind === 'note' || e.kind === 'release-note') && e.url);
 }
 
 export function featurePage(input: Row, data: SiteData): SafeHtml {
@@ -114,11 +123,15 @@ export function featurePage(input: Row, data: SiteData): SafeHtml {
           const own = cell.evidence.filter((e) => e.url && e !== dec?.e);
           const ev = [...(dec ? [{ e: dec.e, via: dec.via }] : []), ...own.map((e) => ({ e, via: null }))].slice(0, 3);
           const conflict = docConflict(cell);
+          const negative = withdrawal(cell);
+          const wallet = d.compatibility?.current.find(b => b.id === walletId(p, c, cell.version));
           return html`<li id="build-${p}-${c}${suffix}">
-            <p class="pc-head"><span class="pc-ch" title="Version: ${build?.basis ?? 'unknown'}">${CHANNEL_LABEL[c]} <span class="mono">${cell.version ?? '?'}</span></span>${statusBadge(cell.status, statusLabel(cell.status, c))}</p>
+            <p class="pc-head"><span class="pc-ch" title="Version: ${build?.basis ?? 'unknown'}">${PLATFORM_LABEL[p]} ${CHANNEL_LABEL[c]} <span class="mono">${cell.version ?? '?'}</span></span>${statusBadge(cell.status, statusLabel(cell.status, c))}</p>
             ${targets.length ? html`<p class="pc-why">${targets.filter((t) => t.version === cell.version).map((t, i) => html`${i ? ', ' : ''}${ext(t.url, t.label)}${t.carried ? ' (last known)' : ''}`)}</p>` : ''}
             <p class="pc-why">${statusExplain(cell)}</p>
-            ${conflict?.url ? html`<p class="pc-conflict">${glyph('warn')}<span>${docPublisher(conflict.url)} disagrees: ${ext(conflict.url, conflict.text)}</span></p>` : ''}
+            ${conflict?.url ? html`<p class="pc-conflict">${glyph('warn')}<span>${docPublisher(conflict.url)} disagrees. ${ext(conflict.url, conflict.text)}</span></p>` : ''}
+            ${negative ? html`<p class="pc-conflict">${glyph('warn')}<span>Release warning · ${ext(negative.url, negative.text)}</span></p>` : ''}
+            ${wallet ? walletFeatureSummary(d, wallet, row.id) : ''}
             ${ev.length ? html`<p class="pc-ev">${ev.map(({ e, via }, i) => html`${i ? ' · ' : ''}${ext(e.url, `${evidenceShort(e)}${via ? ` (${via})` : ''}`, e.contrary ? 'ev-contrary' : '')}`)}</p>` : ''}
           </li>`;
         });
@@ -129,6 +142,7 @@ export function featurePage(input: Row, data: SiteData): SafeHtml {
 
 ${row.notes.length ? html`<section class="block" aria-labelledby="nt-h"><h2 id="nt-h">Good to know</h2><ul class="notes">${row.notes.map((x) => html`<li>${x}</li>`)}</ul></section>` : ''}
 
+${row.id === 'shielded' || row.id === 'unshielding' ? iosRollout() : ''}
 ${actionContext(row.id, d)}
 ${row.milestones?.length ? html`<section class="panel" aria-labelledby="milestones-h">
   <div class="panel-head"><h2 id="milestones-h">Related release milestones</h2></div>
@@ -179,6 +193,14 @@ ${related.length ? html`<section class="panel" aria-labelledby="rw-h">
 `;
 }
 
+function iosRollout(): SafeHtml {
+  const core = 'https://github.com/brave/brave-core/blob/';
+  return html`<p class="fine"><strong>iOS rollout</strong> · The ${ext('https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226', '1.89.144 release note')} announced the Unshield button.
+    At that version ${ext(core + 'v1.89.144/components/brave_wallet/common/common_utils.cc#L54-L62', 'shielding required both switches')}, and ${ext(core + 'v1.89.144/components/brave_wallet/common/features.cc#L62-L80', 'shielding and Wallet WebUI were off by default')}.
+    Brave’s ${ext('https://github.com/brave/brave-variations/blob/16779d9227d3c52e8376d197435f4f949d132257/studies/iOSWalletWebUIStudy.json5#L61-L124', 'field trial')} enabled both for eligible iOS builds. Individual enrollment is unknown.
+    ${ext(core + 'v1.92.144/components/brave_wallet/common/features.cc#L57-L78', 'Both defaults were on in 1.92.144')}.</p>`;
+}
+
 function actionContext(id: string, d: SiteData): SafeHtml {
   const core = 'https://github.com/brave/brave-core/blob/';
   const send = '/components/brave_wallet_ui/page/screens/send/send_screen/send_screen.tsx';
@@ -191,6 +213,7 @@ function actionContext(id: string, d: SiteData): SafeHtml {
       ${sendNotes.length ? html`<ul class="plain-list">${sendNotes.map((n) => html`<li>${PLATFORM_LABEL[n.platform]} ${n.version} · ${ext(n.permalink, n.text)}</li>`)}</ul>`
         : html`<p>${statusBadge('not-verified', 'Not verified')} No final release note linked to this issue confirms sending to TEX recipients. Displaying a deposit address is a separate action.</p>`}
       <p>${ext('https://zips.z.cash/zip-0320', 'ZIP 320')} · ${ext(core + 'v1.101.63/components/brave_wallet/common/zcash_utils.cc#L127-L152', 'Recipient validation in 1.101.63')} · ${ext('https://github.com/brave/brave-browser/issues/61975', `Brave #61975${issue ? ' (' + issue.state + ')' : ''}`)}</p>
+      <p>${ext('https://zips.z.cash/zip-0273#unified-address-receiver', 'Post-quantum receivers')} use a different address format beginning with <code>tu</code>. The mainnet QA links above track sending to those addresses separately.</p>
     </section>`;
   }
   if (id === 'fees') return html`<p class="fine">${ext('https://zips.z.cash/zip-0317#revisions', 'ZIP 317 revisions')} distinguish the original 5,000-zatoshi marginal fee, the 1,000-zatoshi change in revision 2 and transparent input weights in revision 3. The source checks compare the constants and final multiplication only. They do not determine the active network policy.</p>`;

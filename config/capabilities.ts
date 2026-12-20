@@ -14,7 +14,7 @@ export interface SourceCheckDef {
   files: string[];
   pattern: RegExp;
   /** Structured checks also verify the active context and invalidate earlier literal searches. */
-  reader?: 'meld-v2' | 'fee-constants-v2' | 'fee-formula-v1';
+  reader?: 'meld-v2' | 'fee-constants-v2' | 'fee-formula-v1' | 'testnet-v1' | 'ios-testnet-v1' | 'near-intents-v1';
   describe: string;
   /** Match the pattern against the whole file (for code that spans lines) instead of line by line. */
   wholeFile?: boolean;
@@ -41,6 +41,10 @@ export interface CapabilityDef {
   releaseNoteIssues?: string[];
   releaseNoteMatch?: RegExp;
   releaseNoteExclude?: RegExp;
+  /** Require an explicit action even if the note references a known issue. */
+  requireActionMatch?: boolean;
+  /** Action named by a removal or disablement, even when it has a new issue number. */
+  removalSubject?: RegExp;
   /** Earlier or related changes, never release proof for the entire row. */
   milestones?: { action: string; issues: string[] }[];
   /** A dependency for the current flow only. Its release date does not date the original action. */
@@ -77,8 +81,9 @@ export const SOURCE_CHECKS: SourceCheckDef[] = [
   { id: 'orchard-to-ironwood-task', files: ['components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc'], pattern: /OrchardToIronwood|orchard_to_ironwood|ZCashCreateOrchardToIronwood/i, describe: 'Orchard → Ironwood migration transaction task' },
   { id: 'meld-zec', reader: 'meld-v2', files: ['components/brave_wallet/browser/brave_wallet_constants.h', 'components/brave_wallet/browser/meld_integration_response_parser.cc', 'components/brave_wallet_ui/common/slices/endpoints/meld_integration.endpoints.ts'], pattern: /\{\s*"ZEC"\s*,\s*\{\s*mojom::CoinType::ZEC\s*,\s*mojom::kZCashMainnet\s*\}\s*\}/, describe: 'Meld support for the ZEC chain code' },
   { id: 'bridge-hidden-ios', files: ['components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx'], pattern: /!isIOS\s*&&\s*isBridgeSupported/, describe: 'Bridge action hidden on iOS in the wallet UI' },
-  { id: 'testnet-ios-debug-only', files: ['ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift'], pattern: /isZcashTestnetEnabled/, describe: 'iOS shows Zcash testnet only behind a developer debug toggle' },
-  { id: 'near-intents-zec', files: ['components/brave_wallet/browser/swap_service.cc'], pattern: /kZCashMainnet/, describe: 'NEAR Intents (gate3) supports the Zcash mainnet network' },
+  { id: 'testnet-account', reader: 'testnet-v1', files: ['components/brave_wallet/browser/pref_names.cc', 'components/brave_wallet_ui/options/create-account-options.ts'], pattern: /\bzec_hidden\.Append\(\s*mojom::kZCashTestnet\s*\)/, describe: 'Zcash testnet visibility and account option' },
+  { id: 'testnet-ios-debug-only', reader: 'ios-testnet-v1', files: ['ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift', 'ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift'], pattern: /isZcashTestnetEnabled\s*=\s*Option<Bool>\(\s*key:\s*,\s*default:\s*false\s*\)/, describe: 'iOS testnet preference and settings filter' },
+  { id: 'near-intents-zec', reader: 'near-intents-v1', files: ['components/brave_wallet/browser/swap_service.cc'], pattern: /\bchain_id\s*==\s*mojom::kZCashMainnet\b/, describe: 'NEAR Intents network list includes Zcash mainnet' },
   // The body of CreateShieldAllTransaction (up to its first closing brace) checks IsZCashIronwoodEnabled().
   { id: 'shield-all-requires-ironwood', files: ['components/brave_wallet/browser/zcash/zcash_wallet_service.cc'], pattern: /ZCashWalletService::CreateShieldAllTransaction\([^{]*\{[^}]*IsZCashIronwoodEnabled\(\)/, wholeFile: true, describe: 'Shielding transparent funds requires Ironwood to be enabled' },
 ];
@@ -94,6 +99,9 @@ export const CAPABILITIES: CapabilityDef[] = [
     description: 'Create Zcash accounts and send/receive transparent ZEC.',
     releaseNoteIssues: [bb(36613), bb(48171)],
     releaseNoteMatch: /enabled z\s?cash (support |feature flag )?by default/i,
+    removalSubject: /\b(?:z\s?cash|zec)(?: (?:support|feature flag|accounts?|transparent transactions?))?(?: by default)?[. (]*$/i,
+    relatedIssues: [bb(55371), bb(52199)],
+    openIssueMatch: /\b(?:zcash|zec)\b.{0,50}\b(?:transparent (?:send|receiv|account)|account creation)|\brestor\w*.*\b(?:zcash|zec)\b.*accounts?\b/i,
     flags: [ZEC],
     docMatch: /zcash|zec/i,
   },
@@ -103,6 +111,7 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Shielded accounts & balances',
     description: '“Shield Account” sets up a shielded account and starts sync. Existing transparent funds stay transparent until a separate transfer.',
     releaseNoteIssues: [bb(44432)],
+    removalSubject: /\bshielded (?:support|transactions?|accounts?)\b/i,
     releaseNoteMatch: /\b(?:added|enabled) zcash shielded support(?: by default)?\.?(?:\s*\(#\d+\))?$/i,
     milestones: [
       { action: 'Account setup dialog', issues: [bb(41780)] },
@@ -121,6 +130,7 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Shield transparent funds',
     description: '“Shield Funds” opens a send flow to a shielded address. Account setup alone does not transfer ZEC.',
     releaseNoteIssues: [bb(46596)],
+    removalSubject: /\b(?:shield funds|shielding)\b/i,
     milestones: [{ action: 'Confirmation panel update', issues: [bb(49621)] }],
     relatedIssues: [bb(39089), bb(39320)],
     openIssueMatch: /\b(?:shield funds|shielding|autoshielding)\b/i,
@@ -133,6 +143,7 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Unshield to transparent',
     description: 'Send from shielded balance to a transparent address (deshielding).',
     releaseNoteIssues: [bb(45875), bb(53718)],
+    removalSubject: /\b(?:unshield\w*|deshield\w*)\b/i,
     releaseNoteMatch: /\badded\b.*\b(?:unshield funds|deshielding)\b/i,
     relatedIssues: [bb(51179), bb(51767)],
     openIssueMatch: /\b(?:unshield\w*|deshield\w*)\b/i,
@@ -145,7 +156,8 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Ironwood pool (NU6.3)',
     description: 'Ironwood shielded pool support: Ironwood balances, v6 transactions, sends to/from Ironwood.',
     releaseNoteIssues: [bb(56872)],
-    releaseNoteMatch: /\bironwood support\b/i,
+    releaseNoteMatch: /^(?:added|enabled|restored) (?:zcash )?ironwood support(?: by default| for zcash)?\.?(?:\s*\(#\d+\))?$/i,
+    removalSubject: /\bironwood\b/i,
     releaseNoteExclude: /migration banner/i,
     flags: [ZEC, SHIELDED, IRONWOOD],
     sourceChecks: [
@@ -166,6 +178,7 @@ export const CAPABILITIES: CapabilityDef[] = [
     description: 'Move funds from the legacy Orchard pool into Ironwood (required after NU6.3 for new shielded value).',
     // Migration (o→i task #58408) is part of the Ironwood root issue #56872, whose release note announced default-on.
     releaseNoteIssues: [bb(56872)],
+    removalSubject: /\bironwood\b/i,
     releaseNoteExclude: /migration banner/i,
     flags: [ZEC, SHIELDED, IRONWOOD],
     sourceChecks: [
@@ -185,6 +198,7 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Memos on shielded sends',
     description: 'Attach a memo (up to 512 bytes) to shielded outputs.',
     releaseNoteIssues: [bb(41986)],
+    removalSubject: /\bmemos?\b/i,
     milestones: [
       { action: 'Memo field on the send screen', issues: [bb(41986)] },
       { action: 'Memo on the confirmation screen', issues: [bb(42078), bb(52303)] },
@@ -207,13 +221,16 @@ export const CAPABILITIES: CapabilityDef[] = [
     ],
     flags: [ZEC, SHIELDED],
     implementedBy: [bb(44782)],
-    openIssueMatch: /sync|birthday|scan/i,
+    relatedIssues: [bb(46023)],
+    removalSubject: /\breset\b.*\bsync\b/i,
+    openIssueMatch: /\b(?:re-?)?sync\w*|ResetSyncState|OrchardSyncState|birthday|\bscan\w*/i,
   },
   {
     id: 'addresses',
     name: 'Shielded deposit addresses',
     description: 'The build status covers the shielded deposit screen. Sending to a TEX recipient (ZIP 320) is a separate operation.',
     releaseNoteIssues: [bb(45185)],
+    removalSubject: /\bdeposit\w*\b/i,
     milestones: [
       { action: 'Deposit dialog', issues: [bb(42221)] },
       { action: 'Shielded deposits', issues: [bb(45185)] },
@@ -241,10 +258,12 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Cross-chain swaps / bridge (NEAR Intents)',
     description: 'Bridge ZEC to and from other chains through NEAR Intents. ZEC has no same-chain swap.',
     releaseNoteIssues: [bb(52555)],
-    releaseNoteMatch: /\bbridge\b|\bnear intents\b/i,
+    requireActionMatch: true,
+    releaseNoteMatch: /^(?:added|enabled|restored) (?:support for )?(?:(?:the )?(?:zcash|zec) (?:bridg(?:e|ing)|near intents)|bridging (?:zcash|zec)(?: through near intents)?|["“]?bridge["”]? buttons? for BTC, ZEC and ADA)(?: support)?\.?(?:\s*\(#\d+\))?$/i,
+    removalSubject: /\b(?:bridg(?:e|ing)|near intents)\b/i,
     flags: [ZEC],
     sourceChecks: [
-  { id: 'near-intents-zec', describe: 'NEAR Intents network list includes Zcash', role: 'supports' },
+      { id: 'near-intents-zec', describe: 'NEAR Intents network list includes Zcash', role: 'required' },
       { id: 'bridge-hidden-ios', describe: 'Bridge buttons hidden on iOS (the shared swap screen can still pick a cross-chain route)', role: 'supports', platforms: ['ios'] },
     ],
     implementedBy: [bb(52555)],
@@ -264,9 +283,16 @@ export const CAPABILITIES: CapabilityDef[] = [
     name: 'Zcash testnet',
     description: 'Testnet accounts for development and testing.',
     releaseNoteIssues: [bb(50116)],
-    releaseNoteMatch: /\btestnet\b/i,
+    requireActionMatch: true,
+    releaseNoteMatch: /^(?:added|enabled|restored) (?:support for )?(?:zcash|zec) testnet(?: support)?\.?(?:\s*\(#\d+\))?$/i,
+    removalSubject: /\btestnet\b/i,
+    relatedIssues: [bb(51303)],
+    openIssueMatch: /\b(?:zcash|zec) testnet\b|\btestnet\b.*\b(?:zcash|zec)\b/i,
     flags: [ZEC],
-    sourceChecks: [{ id: 'testnet-ios-debug-only', describe: 'testnet hidden behind iOS debug toggle', role: 'blocks', platforms: ['ios'] }],
+    sourceChecks: [
+      { id: 'testnet-account', describe: 'Zcash testnet visibility and account option', role: 'required' },
+      { id: 'testnet-ios-debug-only', describe: 'testnet hidden behind iOS debug toggle', role: 'blocks', platforms: ['ios'] },
+    ],
   },
   {
     id: 'default-currency',

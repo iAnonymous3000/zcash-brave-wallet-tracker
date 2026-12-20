@@ -22,6 +22,8 @@ export interface CrateInfo {
   url: string;
 }
 
+const DEPLOYMENT_PARSER = 2;
+
 export interface ZipInfo {
   num: string;
   title: string | null;
@@ -37,7 +39,7 @@ export interface ZipInfo {
    * then hold the last good values (or null when never read) and are retried on the next run.
    */
   missing?: boolean;
-  deployment?: Pick<Deployment, 'name' | 'mainnet' | 'testnet'>;
+  deployment?: Pick<Deployment, 'name' | 'mainnet' | 'testnet' | 'postponed'> & { version?: number };
 }
 
 export interface UpstreamData {
@@ -247,7 +249,8 @@ async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInf
       lastCommitMessage: plainExcerpt(String(c.commit?.message ?? '').split('\n')[0], 140) || null,
       lastCommitUrl: c.html_url ?? null,
     };
-    const unchanged = last && last.path === path && !last.missing && last.title && last.status && last.lastCommitUrl && last.lastCommitUrl === commit.lastCommitUrl && last.lastCommitAt === commit.lastCommitAt && (!name || last.deployment?.name === name);
+    const unchanged = last && last.path === path && !last.missing && last.title && last.status && last.lastCommitUrl && last.lastCommitUrl === commit.lastCommitUrl && last.lastCommitAt === commit.lastCommitAt &&
+      (!name || (last.deployment?.name === name && last.deployment.version === DEPLOYMENT_PARSER));
     if (unchanged) return { zip: { ...last, ...commit }, tried, problems };
     const { text, res } = await ctx.http.text(`https://raw.githubusercontent.com/zcash/zips/${sha ?? 'main'}/${path}`, { okStatuses: [404], scope: 'raw.githubusercontent.com' });
     if (res.status === 404) {
@@ -260,7 +263,7 @@ async function readZip(ctx: Ctx, z: { num: string; file?: string }, last: ZipInf
       continue;
     }
     if (name && (title !== 'Deployment of the ' + name + ' Network Upgrade' || Number(text.match(/^\s*ZIP:\s*(\d+)\s*$/m)?.[1]) !== Number(z.num))) throw Error('deployment identity mismatch');
-    const deployment = name ? { name, ...deploymentFields(text, name) } : undefined;
+    const deployment = name ? { name, version: DEPLOYMENT_PARSER, ...deploymentFields(text, name) } : undefined;
     return { zip: { num: z.num, title, status, ...commit, ...(deployment ? { deployment } : {}), url: `https://zips.z.cash/zip-${z.num}`, path }, tried, problems };
   }
   return { zip: null, tried, problems };

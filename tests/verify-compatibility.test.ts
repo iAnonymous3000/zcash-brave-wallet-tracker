@@ -47,7 +47,11 @@ function fixture(t: TestContext) {
     upstream: { upgrades }, capabilities: [],
     channels: [{ platform: 'desktop', channel: 'beta', version: desktop.version, tag: desktop.tag, basis: 'Public pointers',
       url: desktop.source, publishedAt: null, detail: { 'beta-windows-x64': desktop.version, 'beta-macos-arm64': other.version } }],
-    renderInputs: { timelines: {}, changelogs: { files: [], evidence: [{ kind: 'changelog', source: 'CHANGELOG_iOS.md',
+    renderInputs: { timelines: {},
+      packages: [{ tag: archive.tag, version: archive.version, channel: 'release', walletPlatforms: ['ios'], prereleaseFlag: false }],
+      changelogs: { files: [{ file: 'CHANGELOG_iOS.md', platform: 'ios', commitSha: 'b'.repeat(40) }],
+      entries: [{ platform: 'ios', version: archive.version, text, permalink: url, file: 'CHANGELOG_iOS.md', commitSha: 'b'.repeat(40),
+        section: 'Wallet', line: 9, issueRefs: [], zcashRelated: true }], versionIndex: [], evidence: [{ kind: 'changelog', source: 'CHANGELOG_iOS.md',
       text, platform: 'ios', version: archive.version, permalink: url, goneSince: null }] } },
   } as unknown as SiteData;
   other.source = 'https://versions.brave.com/latest/beta-macos-arm64.version';
@@ -174,6 +178,7 @@ test('cross-platform release lines, a missing tag, and a network document cannot
   assert.throws(f.verify, /scoped release evidence/);
   f.announcement.status = 'partial';
   f.announcement.evidence[0].url = 'https://zips.z.cash/zip-0998';
+  f.site.renderInputs!.changelogs.entries = [];
   f.render();
   assert.throws(f.verify, /direct feature evidence/);
   f.announcement.status = 'unknown';
@@ -194,4 +199,25 @@ test('only an older generation without compatibility artifacts can skip wallet v
   f.render();
   delete f.site.compatibility;
   assert.throws(f.verify, /missing wallet compatibility/);
+});
+
+
+test('independent package inventory and verbatim changelog scope survive renderer agreement', t => {
+  const f = fixture(t);
+  f.model.history.splice(0);
+  f.render();
+  assert.throws(f.verify, /archive inventory/);
+  const other = fixture(t);
+  const link = other.announcement.evidence[0];
+  link.url = link.url.replace('#L9', '#L99999');
+  other.render();
+  assert.throws(other.verify, /invalid citation/);
+  link.url = link.url.replace('#L99999', '#L9');
+  const line = other.site.renderInputs!.changelogs.entries![0];
+  line.uncertainNu = true;
+  other.render();
+  assert.throws(other.verify, /scoped release evidence/);
+  line.uncertainNu = false;
+  other.render();
+  assert.ok(other.verify() > 0);
 });

@@ -3,15 +3,56 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { SiteData } from '../src/derive/index.ts';
 import { networkUpgrades } from '../src/lib/network-upgrades.ts';
-import { rankSearch } from '../src/site/client/logic.ts';
+import { walletId, type WalletBuild } from '../src/lib/wallet-compatibility.ts';
+import { rankSearch, hasReference, workReference } from '../src/site/client/logic.ts';
 import { upstreamPage } from '../src/site/pages/other.ts';
 import { searchIndex } from '../src/site/view.ts';
 
 const frozen = JSON.parse(readFileSync(new URL('./fixtures/frozen/derived/site.json', import.meta.url), 'utf8')) as SiteData;
 const href = { feature: (id: string) => `/features/${id}/`, work: (id: string) => `/work/${id}/`, page: (path: string) => `/${path}` };
 
+test('complete tags must match separately from platform, channel and upgrade, including archives', () => {
+  const data = structuredClone(frozen);
+  const build = (platform: WalletBuild['platform'], channel: WalletBuild['channel'], version: string): WalletBuild => ({
+    id: walletId(platform, channel, version), platform, channel, version, tag: 'v' + version, source: null,
+    targets: [], basis: 'fixture', retained: false, checkedAt: null, decisions: [],
+  });
+  const current = [build('ios', 'release', '1.101.65'), build('desktop', 'nightly', '1.103.49'), build('android', 'nightly', '1.103.50'), build('android', 'beta', '1.102.71')];
+  const history = current.map(b => ({ ...build(b.platform, 'nightly', b.version!.slice(0, -1)), pending: true }));
+  data.compatibility = { current, history, focus: 'NU8', upgrades: ['NU6.3', 'NU8', 'NU10'], pendingTags: history.length, unmappedTags: [] };
+  const index = searchIndex(data, [{ platform: 'ios', version: '1.101.65', lines: [{ text: 'Earlier than v1.101.6', permalink: 'p', source: 'changelog', scope: 'zcash', draft: false, removed: false, issueRefs: [] }] }], href);
+  for (const b of [...current, ...history]) {
+    const { platform: p, channel: c, version: v, id } = b;
+    for (const q of [v!, 'v' + v, p + ' ' + v, p + ' ' + c + ' ' + v, 'NU8 ' + v, 'NU-6.3 V' + v + ' ' + p]) {
+      assert.equal(rankSearch(index, q)[0]?.u.split('#')[1], id, q);
+    }
+    if (b.pending) {
+      const result = rankSearch(index, v!);
+      assert.equal(result.length, 1);
+      assert.match(result[0].s, /Archived · Check pending/);
+    }
+  }
+  for (const q of ['NU1 1.101.6', 'iOS release 1.101.6', '1.103.40', 'v1.103.4 android', 'iOS 1.101.0']) {
+    assert.deepEqual(rankSearch(index, q), [], q);
+  }
+  assert.ok(rankSearch(index, 'NU8').every(e => !e.exactOnly));
+});
+
+test('Work matches exact GitHub members and PR URLs without title or prefix collisions', () => {
+  const refs = 'brave-browser#58752 brave-core#42503';
+  for (const q of ['42503', '#42503', 'PR #42503', 'brave-core#42503', 'Brave/brave-core #42503',
+    'https://github.com/brave/brave-core/pull/42503/files#diff-123', 'https://github.com/brave/brave-core/pull/42503?foo=1']) {
+    assert.ok(hasReference(refs, workReference(q)!), q);
+  }
+  for (const q of ['brave-browser#42503', '#4250', '#2503']) assert.ok(!hasReference(refs, workReference(q)!));
+  assert.equal(workReference('Zcash sync'), null);
+});
+
 test('structured search prioritizes exact matches and links to an actual upstream anchor', () => {
   const data = structuredClone(frozen);
+  // The frozen site's October capture predates the reviewed upgrade records.
+  data.generatedAt = '2026-12-20T12:00:00Z';
+  data.upstream.upgrades = networkUpgrades({}, data.generatedAt);
   data.upstream.crates[0].retainedSince = '2026-12-12T12:30:00Z';
   const index = searchIndex(data, [], href);
   const doc = upstreamPage(data).value;
@@ -56,8 +97,9 @@ test('publisher-mapped RPCs find the matching advisory without assuming exposure
 
 test('ZIP and upgrade results disclose retained readings and dated reviews', () => {
   const data = structuredClone(frozen);
+  data.generatedAt = '2026-12-20T12:00:00Z';
   data.upstream.zips['0259'].missing = true;
-  data.upstream.upgrades = networkUpgrades({});
+  data.upstream.upgrades = networkUpgrades({}, data.generatedAt);
   const row = data.upstream.upgrades.find(n => n.name === 'NU7')!;
   row.retained = true;
   const index = searchIndex(data, [], href);

@@ -23,7 +23,7 @@ export function pointerNames(channel: Channel, platform: Platform): string[] {
 /** Newest Release-named GitHub release with iOS assets in the marketing line (e.g. "1.96" -> v1.96.62). */
 export function inferBuild(rel: ReleasesData | null, marketing: string, channel: Channel): { inferredTag: string | null; inferredBasis: string | null } {
   const line = marketing.split('.').slice(0, 2).join('.');
-  const cands = (rel?.releases ?? []).filter((r) => r.channel === channel && r.version.startsWith(`${line}.`) && r.assetPlatforms.includes('ios')).sort((a, b) => compareVersions(b.version, a.version));
+  const cands = (rel?.releases ?? []).filter((r) => r.channel === channel && r.tag === 'v' + r.version && r.version.startsWith(`${line}.`) && r.walletPlatforms?.includes('ios')).sort((a, b) => compareVersions(b.version, a.version));
   if (!cands.length) return { inferredTag: null, inferredBasis: null };
   return { inferredTag: cands[0].tag, inferredBasis: `newest ${line}.x Release on GitHub with iOS assets (${cands.length} candidate build${cands.length > 1 ? 's' : ''}); Brave does not publish which build the App Store ${marketing} is` };
 }
@@ -33,6 +33,8 @@ export interface IosNotes {
   url: string;
   title: string;
   marketing: string;
+  /** Last successful read of this issue, even when the search was partial. */
+  readAt?: string | null;
   build: string | null;
   updatedAt: string | null;
   body: string;
@@ -151,9 +153,16 @@ export interface BraveVersionsData {
 
 /** Parse "Release Notes for iOS Release 1.96 [Changelog]" + body "## [1.96.62](...)". */
 export function parseIosNotesIssue(title: string, body: string): { marketing: string | null; build: string | null } {
-  const marketing = title.match(/^Release Notes for iOS Release\s+(\d+\.\d+(?:\.\d+)?)/i)?.[1] ?? null;
-  const build = body.match(/^##\s*\[?(\d+\.\d+\.\d+)\]?/m)?.[1] ?? null;
-  return { marketing, build: marketing && build && build.startsWith(`${marketing.split('.').slice(0, 2).join('.')}.`) ? build : null };
+  const marketing = title.trim().match(/^Release Notes for iOS Release\s+(\d+\.\d+(?:\.(?:\d+|x))?)(?:\s+\[changelog\])?$/i)?.[1] ?? null;
+  const headings = body.split(/\r?\n/).filter(line => /^##[ \t]+/.test(line));
+  const heading = headings.length === 1 ? headings[0].trim() : '';
+  const linked = /^##[ \t]+\[(\d+\.\d+\.\d+)\]\(https:\/\/github\.com\/brave\/brave-browser\/releases\/tag\/v\1\)$/.exec(heading);
+  // Early notes sometimes put the same-line App Store version in parentheses.
+  const legacy = /^##[ \t]+(\d+\.\d+\.\d+) \((\d+\.\d+)\.\d+\)$/.exec(heading);
+  const legacyBuild = legacy && legacy[1] === marketing && marketing.startsWith(legacy[2] + '.') ? legacy[1] : null;
+  const build = linked?.[1] ?? legacyBuild ?? /^##[ \t]+(\d+\.\d+\.\d+)$/.exec(heading)?.[1];
+  // App Store patch numbers can differ from Brave's internal build number.
+  return { marketing, build: marketing && build && build.startsWith(marketing.split('.').slice(0, 2).join('.') + '.') ? build : null };
 }
 
 export interface PointerValue {
@@ -162,7 +171,7 @@ export interface PointerValue {
   missingSince?: string | null;
 }
 
-const VERSION_RE = /^\d+\.\d+(\.\d+)?$/;
+const VERSION_RE = /^\d{1,5}\.\d{1,5}(\.\d{1,5})?$/;
 const CHANNELS: Channel[] = ['release', 'beta', 'nightly'];
 const PLATFORMS: Platform[] = ['desktop', 'android', 'ios'];
 const ALL_POINTERS = new Set(CHANNELS.flatMap((c) => PLATFORMS.flatMap((p) => pointerNames(c, p))));
@@ -223,6 +232,7 @@ export const braveVersions: Collector<BraveVersionsData> = {
     const lastGood = lastGoodPointers(prev, prevReadAt);
     const pointers: NonNullable<BraveVersionsData['pointers']> = {};
     const current: ChannelVersion[] = [];
+    const retained = new Map<string, string>();
     const missing: string[] = [];
     let carriedCount = 0;
     let expiredCount = 0;
@@ -245,7 +255,7 @@ export const braveVersions: Collector<BraveVersionsData> = {
           try {
             const res = await ctx.http.request(url, { okStatuses: [403, 404], scope: 'versions.brave.com' });
             const body = (await res.text()).trim();
-            if (res.ok && VERSION_RE.test(body)) {
+            if (res.ok && VERSION_RE.test(body) && (name === 'release-ios-app-store' || body.split('.').length === 3)) {
               detail[name] = body;
               readNow.push(name);
               pointers[name] = { version: body, readAt: ctx.now };
@@ -277,8 +287,12 @@ export const braveVersions: Collector<BraveVersionsData> = {
         const known = names.filter((n) => n in detail);
         if (!known.length) continue;
         // Desktop: the lowest version is the summary floor. Other tags are checked separately. A pointer that
-        // answered "not published" does not lower it while another desktop OS pointer was read in this run.
-        const used = platform === 'desktop' && readNow.length ? known.filter((n) => !carriedNotPublished.includes(n)) : known;
+        // answered "not published" cannot serve as its source.
+        const used = platform === 'desktop' ? known.filter(n => !carriedNotPublished.includes(n)) : known;
+        if (!used.length) continue;
+        for (const name of used) {
+          if (Object.hasOwn(carried, name)) retained.set(name, carried[name] ?? pointers[name].missingSince ?? ctx.now);
+        }
         const version = used.map((n) => detail[n]).sort(compareVersions)[0];
         // The pointer the version comes from (one read this run when several agree): the source link opens it.
         const source = used.find((n) => detail[n] === version && readNow.includes(n)) ?? used.find((n) => detail[n] === version) ?? known[0];
@@ -295,8 +309,6 @@ export const braveVersions: Collector<BraveVersionsData> = {
             if (outageCarried.length) notes.push(`${outageCarried.join(', ')} not readable this run; value(s) last read ${readTimes(outageCarried.map((n) => carried[n]))} included`);
             const excluded = carriedNotPublished.filter((n) => !used.includes(n));
             if (excluded.length) notes.push(`${excluded.join(', ')} answered "not published" this run; earlier value(s) ${excluded.map((n) => detail[n]).join(', ')} (read ${readTimes(excluded.map((n) => carried[n]))}) not used`);
-            const keptNotPublished = carriedNotPublished.filter((n) => used.includes(n));
-            if (keptNotPublished.length) notes.push(`${keptNotPublished.join(', ')} answered "not published" this run; value(s) last read ${readTimes(keptNotPublished.map((n) => carried[n]))}`);
             if (unavailable.length) {
               const byWhy = new Map<string, string[]>();
               for (const n of unavailable) byWhy.set(unavailableWhy[n], [...(byWhy.get(unavailableWhy[n]) ?? []), n]);
@@ -344,12 +356,14 @@ export const braveVersions: Collector<BraveVersionsData> = {
     // GitHub's author_association, or a listed Brave iOS release-notes author by numeric user id) are stored and used;
     // any other issue never maps a build or contributes release notes.
     let iosNotes: IosNotes[] = [];
+    const carriedIssues = new Set<number>();
     let iosNotesReadAt: string | null = prev?.iosNotesReadAt ?? (prev?.iosNotes ? prevReadAt : null);
     const prevNotes: IosNotes[] = Array.isArray(prev?.iosNotes) ? prev!.iosNotes : [];
     /** Earlier notes that may stand in for issues this run could not re-read, and the count not kept for lack of a trusted author. */
     const carryNotes = (reread: Set<number>) => {
       const unread = prevNotes.filter((x) => x && !reread.has(x.number));
       const kept = unread.filter(keepableNote);
+      for (const issue of kept) carriedIssues.add(issue.number);
       const dropped = unread.length - kept.length;
       return { kept, droppedNote: dropped ? `; ${dropped} earlier note(s) not kept because their author is not trusted or was never recorded` : '' };
     };
@@ -370,7 +384,7 @@ export const braveVersions: Collector<BraveVersionsData> = {
           ignored.push({ number: h.number, association: authorAssociation ?? 'not reported', authorId, authorLogin });
           continue;
         }
-        iosNotes.push({ number: h.number, url: h.html_url, title: h.title, marketing, build, updatedAt: h.updated_at ?? null, body: (h.body ?? '').slice(0, 40000), authorAssociation, authorId, authorLogin });
+        iosNotes.push({ readAt: ctx.now, number: h.number, url: h.html_url, title: h.title, marketing, build, updatedAt: h.updated_at ?? null, body: (h.body ?? '').slice(0, 40000), authorAssociation, authorId, authorLogin });
       }
       // Ignoring an issue by its author is a determinate answer (the issue was read), not a coverage gap.
       if (ignored.length) limitations.push(ignoredIssuesNote(ignored));
@@ -390,14 +404,41 @@ export const braveVersions: Collector<BraveVersionsData> = {
     }
     const iosRel = current.find((c) => c.platform === 'ios' && c.channel === 'release');
     if (iosRel && !iosRel.tag) {
-      const rel = ctx.get<ReleasesData>('brave-releases')?.data;
-      // Only trusted notes reach this point; the check is repeated so an untrusted note can never map the build.
-      const n = iosNotes.filter((x) => x.marketing === iosRel.version && x.build && keepableNote(x)).sort((a, b) => b.number - a.number)[0];
-      const hasIosRelease = Boolean(n?.build && rel?.releases?.some((r) => r.version === n.build && r.tag === 'v' + n.build && r.channel === 'release' && (r.walletPlatforms ?? r.assetPlatforms).includes('ios')));
-      if (n?.build && !hasIosRelease) limitations.push(`iOS release-notes issue #${n.number} names build ${n.build}, but no GitHub release with iOS assets exists for it; not used`);
-      if (n?.build && hasIosRelease) {
+      const rel = ctx.get<ReleasesData>('brave-releases');
+      // Re-parse carried issues too. An old cache may predate link validation.
+      const candidates = iosNotes.filter(n => {
+        if (n.marketing !== iosRel.version || !n.build || !keepableNote(n)
+            || n.url !== 'https://github.com/brave/brave-browser/issues/' + n.number) return false;
+        const parsed = parseIosNotesIssue(n.title, n.body);
+        return parsed.marketing === n.marketing && parsed.build === n.build;
+      });
+      const conflict = new Set(candidates.map(n => n.build)).size > 1;
+      if (conflict) limitations.push('Conflicting iOS release-notes issues name different builds for ' + iosRel.version);
+      const n = conflict ? undefined : candidates.sort((a, b) =>
+        Number(carriedIssues.has(a.number)) - Number(carriedIssues.has(b.number)) || b.number - a.number)[0];
+      const pkg = n && rel?.data.releases.find(r => r.version === n.build && r.tag === 'v' + n.build
+        && r.channel === 'release' && r.walletPlatforms?.includes('ios'));
+      if (n?.build && !pkg) limitations.push('iOS release-notes issue #' + n.number + ' names build ' + n.build + ', but no verified iOS package matches it');
+      if (n?.build && pkg && rel) {
+        const previous = prev?.current.find(c => c.iosMapping?.issue === n.number)?.iosMapping;
+        const missingSince = previous?.missingSince ?? ctx.now;
+        const issueAt = n.readAt ?? iosNotesReadAt;
+        const packageAt = pkg.checkedAt ?? rel.retrievedAt;
+        const checkedAt = issueAt && packageAt ? [issueAt, packageAt].sort((a, b) => Date.parse(a) - Date.parse(b))[0] : null;
+        const carried = carriedIssues.has(n.number) || packageAt !== ctx.now;
+        if (carriedIssues.has(n.number)) retained.set('iOS release-notes issue #' + n.number, issueAt ?? missingSince);
+        if (packageAt !== ctx.now) retained.set('iOS package ' + pkg.tag, packageAt ?? missingSince);
+        if (carried) {
+          partial = true;
+          limitations.push('iOS build mapping uses the last known ' +
+            [carriedIssues.has(n.number) ? 'release-notes issue #' + n.number : '',
+              packageAt !== ctx.now ? 'iOS package ' + pkg.tag : ''].filter(Boolean).join(' and ') +
+            ' (' + readTimes([checkedAt]) + ')');
+        }
+        iosRel.iosMapping = { issue: n.number, checkedAt, retained: carried, ...(carried ? { missingSince } : {}) };
         const pointerNote = iosRel.carriedPointers ? ` (App Store pointer not readable this run; value last read ${readTimes(Object.values(iosRel.carriedPointers))})` : '';
         iosRel.basis = `App Store version ${iosRel.version} (release-ios-app-store) = build ${n.build} per Brave’s draft iOS release-notes issue #${n.number}${provenanceText(n)}; GitHub release v${n.build} carries the iOS build${pointerNote}`;
+        if (carried) iosRel.basis += ' (last known mapping, ' + readTimes([checkedAt]) + ')';
         iosRel.detail = { ...(iosRel.detail ?? {}), 'ios-release-notes-issue': n.url };
         iosRel.version = n.build;
         iosRel.tag = `v${n.build}`;
@@ -405,6 +446,10 @@ export const braveVersions: Collector<BraveVersionsData> = {
         iosRel.inferredBasis = null;
       }
     }
-    return { data: { current, missing, iosNotes, pointers, iosNotesReadAt }, limitations, partial, itemCount: current.length };
+    const staleSince = [...retained.values()].sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    return {
+      data: { current, missing, iosNotes, pointers, iosNotesReadAt }, limitations, partial, itemCount: current.length,
+      ...(staleSince ? { staleSince, staleWhat: [...retained.keys()].join(', ') } : {}),
+    };
   },
 };

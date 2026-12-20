@@ -48,7 +48,18 @@ export function walletPlatforms(assets: string[]): string[] {
 
 function checkedPackages(r: GitHubRelease): string[] | undefined {
   if (!Array.isArray(r.assets)) return undefined;
-  return walletPlatforms(r.assets.filter((a) => !a.state || a.state === 'uploaded').map((a) => a.name));
+  const { channel, version } = parseReleaseName(r.name);
+  if (!channel || !version || r.tag_name !== 'v' + version) return [];
+  return walletPlatforms(r.assets.filter(a => {
+    if (a.state && a.state !== 'uploaded') return false;
+    // Some installer names omit the version or channel. Where present,
+    // neither may disagree with the release whose assets we are checking.
+    const embedded = /\d+\.\d+\.\d+/.exec(a.name)?.[0];
+    if (embedded && embedded !== version) return false;
+    if (!/^brave-?browser/i.test(a.name)) return true;
+    const named = /nightly/i.test(a.name) ? 'nightly' : /beta/i.test(a.name) ? 'beta' : 'release';
+    return named === channel;
+  }).map(a => a.name));
 }
 
 export const releases: Collector<ReleasesData> = {
@@ -75,6 +86,7 @@ export const releases: Collector<ReleasesData> = {
         url: r.html_url,
         assetPlatforms: assetPlatforms((r.assets ?? []).map((a) => a.name)),
         walletPlatforms: checkedPackages(r),
+        ...(Array.isArray(r.assets) ? { checkedAt: ctx.now } : {}),
         prereleaseFlag: Boolean(r.prerelease),
       });
     }
@@ -114,7 +126,7 @@ export const releases: Collector<ReleasesData> = {
             if (parsed.version !== all[i].version || parsed.channel !== all[i].channel) continue;
             const platforms = checkedPackages(r);
             if (!platforms) continue;
-            all[i] = { ...all[i], walletPlatforms: platforms };
+            all[i] = { ...all[i], walletPlatforms: platforms, checkedAt: ctx.now };
             pending.delete(r.tag_name);
           }
           if (!older.truncated) break;

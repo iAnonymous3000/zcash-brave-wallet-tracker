@@ -9,7 +9,7 @@ import { CAPABILITIES } from '../../config/capabilities.ts';
 import { FALLBACK_TOPIC, MOBILE_HINT, TOPICS } from '../../config/topics.ts';
 import { BRAVE_NETWORK_FILE, CRATES, RELEASE_REPOS, ZIPS } from '../../config/upstream.ts';
 import { SEARCHES, CODE_PATHS, ZCASH_LABELS, SITE } from '../../config/tracker.ts';
-import { desktopLines, expandBuildTargets } from '../lib/desktop-targets.ts';
+import { desktopLines, expandBuildTargets, hasBuildPointer } from '../lib/desktop-targets.ts';
 import { dataPath, readJson, writeJson } from '../lib/store.ts';
 import type { ChangeEvent, Channel, ChannelVersion, CommunityTopic, DocPage, Platform, SourceEnvelope, SourceStatus, WorkItem } from '../lib/types.ts';
 import { compareVersions, uniq } from '../lib/util.ts';
@@ -62,7 +62,13 @@ export interface SiteData {
   githubVerification?: GithubItemsData['verification'];
   items: Record<string, Omit<WorkItem, 'timeline'> & { timelineCount: number }>;
   /** Render evidence from the same derivation, so a later raw-source refresh cannot mix generations. */
-  renderInputs?: { timelines: Record<string, WorkItem['timeline']>; changelogs: Pick<ChangelogsData, 'evidence' | 'files'> };
+  renderInputs?: {
+    timelines: Record<string, WorkItem['timeline']>;
+    changelogs: Pick<ChangelogsData, 'evidence' | 'files' | 'versionIndex'> & Partial<Pick<ChangelogsData, 'entries'>>;
+    // Keep the independently collected package inventory, not just the rows selected for display.
+    packages?: Pick<ReleasesData['releases'][number], 'tag' | 'version' | 'channel' | 'walletPlatforms' | 'prereleaseFlag'>[];
+    eventIds?: string[];
+  };
   capabilities: CapabilityRow[];
   /** Separate rows prevent one desktop tag from inheriting another tag's flags or PRs. */
   desktopVariants?: { build: ChannelVersion; rows: CapabilityRow[] }[];
@@ -117,7 +123,7 @@ export interface DeriveInput {
 
 const PLATFORMS: Platform[] = ['desktop', 'android', 'ios'];
 const CHANNELS: Channel[] = ['release', 'beta', 'nightly'];
-const SOURCE_SCHEMAS = new Map([githubItems, releasesCollector, braveVersions, changelogsCollector, buildInclusion, flagsCollector, braveDeps, walletBuilds, upstreamCollector, advisoriesCollector, communityCollector, docsCollector, watchCollector, servicesCollector].map((c) => [c.id, c.schema]));
+export const SOURCE_SCHEMAS = new Map([githubItems, releasesCollector, braveVersions, changelogsCollector, buildInclusion, flagsCollector, braveDeps, walletBuilds, upstreamCollector, advisoriesCollector, communityCollector, docsCollector, watchCollector, servicesCollector].map((c) => [c.id, c.schema]));
 
 export function classifyTopic(titles: string[], labels: string[]): { id: string; name: string } {
   const lead = titles[0] ?? '';
@@ -151,17 +157,10 @@ export function serviceChecks(services: ServicesData | null, items: Record<strin
   return out;
 }
 
-export function currentVersions(versions: BraveVersionsData | null, releases: ReleasesData | null): ChannelVersion[] {
-  const out: ChannelVersion[] = [...(versions?.current ?? [])];
-  // Fallback when versions.brave.com is unavailable: GitHub release names, clearly labeled.
-  for (const ch of CHANNELS) {
-    for (const p of PLATFORMS) {
-      if (out.some((c) => c.channel === ch && c.platform === p)) continue;
-      const l = releases?.latest.find((x) => x.channel === ch);
-      if (l && !(p === 'ios' && ch === 'release')) out.push({ ...l, platform: p, basis: `${l.basis} (fallback: versions.brave.com pointer unavailable)` });
-    }
-  }
-  return out;
+export function currentVersions(versions: BraveVersionsData | null, _releases?: ReleasesData | null): ChannelVersion[] {
+  // A GitHub package is a historical observation. Only a platform pointer can
+  // identify the current build or set a ceiling on release-note comparisons.
+  return (versions?.current ?? []).filter(hasBuildPointer);
 }
 
 export function deriveAll(inp: DeriveInput): { newEvents: number; notes: string[]; site: SiteData } {
@@ -206,6 +205,7 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
   const docs = env<DocsData>('docs');
   const watch = env<WatchData>('watch');
   const services = env<ServicesData>('brave-services');
+  const builds = env<WalletBuildsData>('wallet-builds');
 
   const current = currentVersions(versions, releases);
   const lineChannel = desktopLines(current);
@@ -352,6 +352,7 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
   const communityViews = sanitizeCommunityTopics(community?.topics ?? []).map((t) => ({ ...t, linkedTracked: t.githubRefs.filter((r) => items[r]) }));
 
   // Sources & coverage.
+  const upstreamFailed = inp.status.upstream?.lastOutcome === 'failed';
   const sources = Object.values(inp.status).sort((a, b) => a.name.localeCompare(b.name));
   const limitations = uniq([...sources.flatMap((s) => s.limitations.map((l) => `${s.name}: ${l}`)), ...schemaWarnings.values()]);
   const allItems = Object.values(items);
@@ -474,7 +475,15 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
       const { timeline, ...rest } = i;
       return [i.id, { ...rest, timelineCount: timeline.length }];
     })),
-    renderInputs: { timelines: Object.fromEntries(allItems.map((i) => [i.id, i.timeline])), changelogs: { evidence: changelogs?.evidence ?? [], files: changelogs?.files ?? [] } },
+    renderInputs: {
+      timelines: Object.fromEntries(allItems.map(i => [i.id, i.timeline])),
+      changelogs: { evidence: changelogs?.evidence ?? [], files: changelogs?.files ?? [],
+        entries: changelogs?.entries ?? [], versionIndex: changelogs?.versionIndex },
+      packages: (releases?.releases ?? []).map(({ tag, version, channel, walletPlatforms, prereleaseFlag }) =>
+        ({ tag, version, channel, walletPlatforms, prereleaseFlag })),
+      // A source outage may retain internal records whose topic context cannot be published.
+      eventIds: sanitizeCommunityHistory(events, communityViews).map(event => event.id),
+    },
     capabilities,
     ...(desktopVariants.length ? { desktopVariants } : {}),
     topics: topicsSummary,
@@ -500,8 +509,8 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
       watch: (watch?.items ?? []).filter(w => w.id !== 'watch-zkdragon'),
       releaseRepos: RELEASE_REPOS,
       services,
-      upgrades: networkUpgrades(upstream ?? {}, inp.now),
-      protocol: upstream?.protocol,
+      upgrades: networkUpgrades(upstream ?? {}, inp.now).map(row => upstreamFailed ? { ...row, retained: true } : row),
+      protocol: upstreamFailed && upstream?.protocol ? { ...upstream.protocol, retained: true } : upstream?.protocol,
     },
     community: communityViews,
     docs: docs?.pages ?? [],
@@ -518,8 +527,8 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
     evidenceGone: goneEvidence.length,
   };
   site.compatibility = deriveCompatibility({
-    site, versions, releases, changelogs,
-    builds: env<WalletBuildsData>('wallet-builds'),
+    site, versions, releases, changelogs, deps,
+    builds,
     notesReadAt: envelope('brave-changelogs')?.retrievedAt ?? null,
   });
   void ZIPS;

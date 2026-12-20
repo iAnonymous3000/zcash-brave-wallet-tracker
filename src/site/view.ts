@@ -479,6 +479,8 @@ function ownDecidingEvidence(cell: ShownCell): EvidenceLike | null {
       e = first((x) => x.kind === 'not-planned');
       break;
     case 'not-verified':
+      e = first(against('note'));
+      if (e) break;
       // Only the check whose result is unknown (derivation marks it), never a check that succeeded. Data derived
       // before the marker existed: a source check whose recorded result reads unknown or not checked.
       e = first((x) => x.unknown === true, (x) => x.unknown === undefined && x.kind === 'source' && /: (?:unknown|not checked) at\b/.test(x.text));
@@ -761,9 +763,19 @@ export function searchIndex(d: SiteData, notes: ReleaseVersion[], href: { featur
         if (!b.version) continue;
         const focus = b.decisions.find(r => r.nu === compatibility.focus);
         const title = PLATFORM_LABEL[b.platform] + ' ' + CHANNEL_LABEL[b.channel] + ' ' + b.version;
-        add({ k: 'Build', t: title, s: 'NU support' + (focus ? ' · ' + focus.nu + ' ' + NU_LABELS[focus.status] : ''),
-          u: href.page(walletPath(b, historical)), keys: [b.version, 'v' + b.version, title],
-          ...(historical ? { exactOnly: true } : {}) }, historical ? '' : 'wallet compatibility ' + names.join(' ') + ' ' + b.targets.join(' '));
+        const variant = !historical && b.platform === 'desktop' &&
+          d.desktopVariants?.some(v => v.build.channel === b.channel && v.build.version === b.version);
+        const targets = b.targets.map(t => t.toLowerCase().replaceAll(' ', '-'));
+        const summary = [
+          historical ? 'Archived' : !b.retained && 'Current',
+          b.pending && (b.retrying ? 'Check retrying' : 'Check pending'),
+          b.retained && 'Last known',
+          focus && focus.nu + ' ' + NU_LABELS[focus.status],
+        ].filter(Boolean).join(' · ');
+        add({ k: 'Build', t: title, s: summary, u: href.page(walletPath(b, historical)), keys: [b.version],
+          ...(variant ? { variant: { channel: b.channel, version: b.version, targets } } : {}),
+          ...(historical ? { exactOnly: true } : {}) },
+          ['wallet compatibility NU support', ...names, ...b.targets, ...targets].join(' '));
       }
     }
   }

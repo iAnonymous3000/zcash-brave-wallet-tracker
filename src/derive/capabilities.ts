@@ -37,6 +37,7 @@
 import { checkSig, dependencies, SOURCE_CHECKS, type CapabilityDef } from '../../config/capabilities.ts';
 import type { ChangelogEntry, Channel, ChannelVersion, DocPage, FlagSnapshot, Platform, WorkItem } from '../lib/types.ts';
 import { compareVersions } from '../lib/util.ts';
+import { pendingNotesIssue } from '../ingest/sources/changelogs.ts';
 import type { GroupStatus } from './status.ts';
 import type { CellClaim, FactTimes } from './claim.ts';
 
@@ -72,7 +73,7 @@ export const CELL_HELP: Record<CellStatus, string> = {
   available: 'Listed in this platform’s Stable release notes at or below the current Stable version, with no contrary flag evidence at the current build and every required source check completed there.',
   'in-build': 'The code and an enabled-by-default flag are in this build (Beta/Nightly, or Stable without a release note). Not a release announcement.',
   'opt-in': 'Present but disabled by default; can be turned on in brave://flags.',
-  off: 'The feature flag is disabled by default in this build.',
+  off: 'The feature flag is off or this network is hidden by default in the wallet settings.',
   hidden: 'The code is in this build, but the wallet hides it from ordinary users (for example, only a developer setting shows it). Code presence is not availability.',
   'service-off': 'The app code may be present, but Brave’s public server-side code (e.g. its swap backend repository, brave/gate3) switches this off for Zcash, for every client. The deployed service is not public and could differ.',
   absent: 'The flag or code this capability depends on is not present in this build.',
@@ -147,6 +148,8 @@ export interface SourceCheckResult {
   supporting?: { text: string; url: string };
   checkedAt?: string;
   unresolvedSince?: string;
+  /** Network visibility preference, distinct from the parent Zcash feature flag. */
+  hiddenByDefault?: boolean;
 }
 
 export interface CapabilityInputs {
@@ -179,6 +182,9 @@ const CHANNEL_NAME: Record<Channel, string> = { release: 'Release', beta: 'Beta'
 
 export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
   const rows: CapabilityRow[] = [];
+  // A draft or a qualified fragment can be displayed in release history, but
+  // cannot by itself establish availability or date a milestone.
+  const finalNotes = inp.changelog.filter((e) => e.commitSha !== 'issue' && pendingNotesIssue(e.file) === null && !e.uncertainScope);
   /** "capability|platform|channel" -> required source checks left unknown at that cell's build. */
   const incompleteRequired = new Map<string, string[]>();
   for (const def of inp.defs) {
@@ -188,7 +194,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
     for (const action of def.milestones ?? []) {
       for (const platform of ['desktop', 'android', 'ios'] as const) {
         const bound = noteBound(inp.current.find((c) => c.platform === platform && c.channel === 'release')?.version);
-        const line = inp.changelog.filter((e) => e.platform === platform && bound?.(e.version) === 'within'
+        const line = finalNotes.filter((e) => e.platform === platform && bound?.(e.version) === 'within'
           && action.issues.some((issue) => e.issueRefs.includes(issue)))
           .sort((a, b) => compareVersions(a.version, b.version) || a.permalink.localeCompare(b.permalink))[0];
         if (line) milestones.push({ action: action.action, platform, version: line.version, text: line.text, url: line.permalink });
@@ -205,11 +211,18 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
 
         // Release notes on THIS platform at or below the current Stable version (see the header for the policy).
         const stable = inp.current.find((c) => c.platform === platform && c.channel === 'release') ?? null;
-        const matching = inp.changelog.filter((e) => e.platform === platform && matchesDef(def, e)).sort((a, b) => compareVersions(a.version, b.version));
+        const matching = finalNotes.filter((e) => e.platform === platform && matchesDef(def, e)).sort((a, b) => compareVersions(a.version, b.version));
         const bound = noteBound(stable?.version);
-        const notes = bound ? matching.filter((e) => bound(e.version) === 'within') : [];
+        const withdrawal = bound ? finalNotes.filter((e) => e.platform === platform && bound(e.version) === 'within'
+          && withdraws(def, e)).sort((a, b) => compareVersions(b.version, a.version))[0] : undefined;
+        // Only a later, affirmative announcement resolves an explicit withdrawal.
+        const notes = bound ? matching.filter((e) => bound(e.version) === 'within'
+          && (!withdrawal || compareVersions(e.version, withdrawal.version) > 0)) : [];
         const sameLine = bound ? matching.filter((e) => bound(e.version) === 'same-line') : [];
         const firstNote = notes[0] ?? null;
+        const conflict = withdrawal && !firstNote && (channel === 'release' || (cv && compareVersions(cv.version, withdrawal.version) >= 0));
+        if (conflict) ev.push({ kind: 'note', text: `${PLATFORM_NAME[platform]} ${withdrawal.version}: “${withdrawal.text}”`,
+          url: withdrawal.permalink, version: withdrawal.version, contrary: true });
         if (firstNote) ev.push({ kind: 'release-note', text: `${PLATFORM_NAME[platform]} ${firstNote.version}: “${firstNote.text}”`, url: firstNote.permalink, version: firstNote.version });
         for (const n of notes.slice(1, 3)) ev.push({ kind: 'release-note', text: `${PLATFORM_NAME[platform]} ${n.version}: “${n.text}”`, url: n.permalink, version: n.version });
         const pendingNote = !firstNote && sameLine.length ? sameLine[0] : null;
@@ -228,7 +241,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         const noNote = (lead: boolean) => noteGap ?? `${lead ? 'No' : 'no'} ${PLATFORM_NAME[platform]} release note lists it`;
 
         // Flags at this build's tag.
-        const snap = cv?.tag ? inp.flagsByTag[cv.tag] : undefined;
+        const snap = cv?.tag && inp.flagsByTag[cv.tag]?.tag === cv.tag ? inp.flagsByTag[cv.tag] : undefined;
         let flagState: 'on' | 'off' | 'missing' | 'unknown' | 'n/a' = 'n/a';
         if (def.flags?.length) {
           if (!snap) flagState = 'unknown';
@@ -249,6 +262,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
 
         // Source checks (e.g. brave://flags option, platform UI code).
         let optIn = false;
+        let networkHidden = false;
         let platformCodeMissing = false;
         let blocked: string | null = null; // what hides it from users, when a blocking check is present
         const requiredUnknown: string[] = [];
@@ -256,12 +270,18 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         for (const sc of def.sourceChecks ?? []) {
           if (sc.platforms && !sc.platforms.includes(platform)) continue;
           const res = cv?.tag ? checkedResult(inp, cv.tag, sc.id) : undefined;
-          if (sc.role === 'required' && (!res || res.present === null)) {
+          const testnet = sc.id === 'testnet-account';
+          const gate = sc.id === 'testnet-ios-debug-only';
+          const invalid = !res || (testnet && res.present && typeof res.hiddenByDefault !== 'boolean');
+          if ((sc.role === 'required' || gate) && (invalid || res.present === null)) {
             requiredUnknown.push(sc.describe);
-            if (cv?.tag && !res) ev.push({ kind: 'source', text: `${sc.describe}: not checked at ${cv.tag} with the current rule`, url: `https://github.com/brave/brave-core/tree/${cv.tag}`, version: cv.version, contrary: false, unknown: true });
+            if (invalid && cv?.tag) ev.push({ kind: 'source', text: `${sc.describe}: not checked at ${cv.tag} with the current rule`, url: `https://github.com/brave/brave-core/tree/${cv.tag}`, version: cv.version, contrary: false, unknown: true });
+            if (invalid) continue;
           }
           if (!res) continue;
-          ev.push({ kind: 'source', text: `${sc.describe}: ${res.present === null ? 'unknown' : res.present ? 'present' : 'absent'} at ${res.tag}${res.detail ? ' — ' + res.detail : ''}`, url: res.url, verifiedAt: res.checkedAt, version: cv?.version ?? null, contrary: (sc.role === 'required' && res.present === false) || (sc.role === 'blocks' && res.present === true), ...(res.present === null ? { unknown: true } : {}) });
+          const hidden = testnet && res.hiddenByDefault === true;
+          if (hidden) networkHidden = true;
+          ev.push({ kind: 'source', text: `${sc.describe}: ${res.present === null ? 'unknown' : res.present ? 'present' : 'absent'} at ${res.tag}${res.detail ? ' — ' + res.detail : ''}`, url: res.url, verifiedAt: res.checkedAt, version: cv?.version ?? null, contrary: (sc.role === 'required' && res.present === false) || (sc.role === 'blocks' && res.present === true) || (hidden && platform !== 'ios'), ...(res.present === null ? { unknown: true } : {}) });
           if (res.supporting) ev.push({ kind: 'source', ...res.supporting, verifiedAt: res.present === null ? null : res.checkedAt, version: cv?.version ?? null });
           if (sc.role === 'opt-in' && res.present) optIn = true;
           if (sc.role === 'required' && res.present === false) platformCodeMissing = true;
@@ -301,12 +321,13 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
 
         // Docs (shown, never decisive).
         for (const d of inp.docs) {
-          // Help Center dates are ISO; brave.com pages may only send an HTTP Last-Modified date.
+          // Publication dates and HTTP metadata do not prove an editorial change.
           const edited = d.updatedAt && Number.isFinite(Date.parse(d.updatedAt)) ? new Date(Date.parse(d.updatedAt)).toISOString().slice(0, 10) : null;
+          const dateLabel = d.dateKind === 'published' ? 'published' : d.dateKind === 'HTTP Last-Modified' ? 'HTTP Last-Modified' : d.source === 'support' ? 'edited' : 'source date';
           for (const s of d.zcashStatements) {
             if (def.docMatch && def.docMatch.test(s)) {
               const contrary = new RegExp(`${PLATFORM_NAME[platform]}[^.]*\\b(unavailable|not (yet )?(available|supported))`, 'i').test(s) || (platform !== 'desktop' && /desktop[- ]only|only (available )?on desktop/i.test(s));
-              if (contrary || platform === 'desktop') ev.push({ kind: 'doc', text: `${d.title}: “${s}”${edited ? ` (edited ${edited})` : ''}`, url: d.url, contrary, date: edited, quote: s });
+              if (contrary || platform === 'desktop') ev.push({ kind: 'doc', text: `${d.title}: “${s}”${edited ? ` (${dateLabel} ${edited})` : ''}`, url: d.url, contrary, date: edited, quote: s });
             }
           }
         }
@@ -325,6 +346,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
           : firstNote && built === false
             ? `${PLATFORM_NAME[platform]} Stable release notes list it (${firstNote.version}), but the implementing PRs were not included in this build`
             : null;
+        const missingDefault = (def.id === 'bridge' || def.id === 'testnet') && flagState === 'unknown' && cv?.tag && !requiredUnknown.length;
         if (serviceOff) {
           // A server-side switch applies to every client, whatever build it runs. Only the public code was checked.
           status = 'service-off';
@@ -340,6 +362,15 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         } else if (platformCodeMissing) {
           status = 'absent';
           summary = `Required ${PLATFORM_NAME[platform]} code was not found at this build.`;
+        } else if (conflict) {
+          status = 'not-verified';
+          summary = `${PLATFORM_NAME[platform]} ${withdrawal.version} release notes report a removal or restriction. Current support needs review.`;
+        } else if (missingDefault) {
+          status = 'not-verified';
+          summary = `The Zcash flag default at ${cv.tag} is unknown. The release notes alone cannot confirm this action.`;
+        } else if (networkHidden && flagState === 'on') {
+          status = 'off';
+          summary = 'Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.';
         } else if (channel === 'release' && firstNote && flagState !== 'off' && flagState !== 'missing') {
           status = 'available';
           summary = `Since ${PLATFORM_NAME[platform]} ${firstNote.version} (release notes).${flagState === 'on' ? ' Flag on at current build.' : ''}`;
@@ -409,7 +440,11 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         }
         // A code-only finding must never imply that a provider returns a quote, or that a
         // historical UI note verified a formula, a revision, or the present-day fee editor.
-        let scope: string | undefined;
+        let scope: string | undefined = status === 'not-verified' && (conflict || missingDefault) ? summary : undefined;
+        if (def.id === 'testnet' && status === 'off' && networkHidden && flagState === 'on') scope = summary;
+        if (def.id === 'unshielding' && status === 'available' && firstNote?.issueRefs.includes('brave/brave-browser#53718')) {
+          scope = `The ${PLATFORM_NAME[platform]} ${firstNote.version} notes announce the Unshield button. The announcement does not establish the first default-on build.`;
+        }
         if (def.id === 'buy') {
           if (status === 'in-build') scope = 'The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.';
           if (status === 'not-verified' && requiredUnknown.length) scope = 'Meld support for ZEC could not be verified in this build. The Buy entry point and provider availability are unknown.';
@@ -432,7 +467,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
             if (status === 'not-planned') scope = `The ZEC request was closed as not planned. ${removal}`;
           }
         }
-        cells.push({ platform, channel, version: v, status, summary: scope ?? summary, evidence: ev, since: status === 'available' && firstNote && !def.currentRequires?.length ? firstNote.version : null, ...(scope ? { scope } : {}) });
+        cells.push({ platform, channel, version: v, status, summary: scope ?? summary, evidence: ev, since: status === 'available' && firstNote && !def.currentRequires?.length && !scope ? firstNote.version : null, ...(scope ? { scope } : {}) });
       }
     }
     rows.push({ id: def.id, name: def.name, description: def.description, cells, notes, ...(milestones.length ? { milestones } : {}) });
@@ -453,7 +488,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
       for (const reqId of def.requires ?? []) {
         const req = byId.get(reqId);
         const rc = req?.cells.find((c) => c.platform === cell.platform && c.channel === cell.channel);
-        if (!req || !rc || !LIFTABLE.includes(rc.status) || rc.evidence.some((e) => e.contrary && (e.kind === 'flag' || e.kind === 'source'))) continue;
+        if (!req || !rc || !LIFTABLE.includes(rc.status) || rc.evidence.some((e) => e.contrary && (e.kind === 'flag' || e.kind === 'source' || e.kind === 'note'))) continue;
         // Same rule as a direct note: a required check of the prerequisite left unknown blocks the lift (it stays
         // "not-verified" and step 2 caps the dependent); an explicit negative made it "absent", which is never lifted.
         const pending = incompleteRequired.get(`${reqId}|${rc.platform}|${rc.channel}`) ?? [];
@@ -464,7 +499,7 @@ export function buildCapabilities(inp: CapabilityInputs): CapabilityRow[] {
         }
         rc.evidence.unshift({ kind: 'release-note', text: `Implied by “${row.name}”: ${note.text}`, url: note.url, version: note.version });
         rc.status = 'available';
-        rc.since = note.version ?? null;
+        rc.since = cell.since ? note.version ?? null : null;
         rc.summary = `Implied by ${PLATFORM_NAME[cell.platform]} release notes for “${row.name}” (${note.version}), which require it.`;
       }
     }
@@ -611,8 +646,19 @@ function noteBound(current: string | null | undefined): ((version: string) => 'w
 
 function matchesDef(def: CapabilityDef, e: ChangelogEntry): boolean {
   if (def.releaseNoteExclude?.test(e.text)) return false;
-  if (def.releaseNoteIssues?.some((i) => e.issueRefs.includes(i))) return true;
-  return Boolean(def.releaseNoteMatch && e.zcashRelated && def.releaseNoteMatch.test(e.text));
+  if (WITHDRAWAL.test(e.text) || /^(?:fixed|corrected|updated|planned|prepared|improved|reverted)\b|\b(?:will|plans?|planning|preparations?|experimental|not yet|coming soon|except|only|preview|warning|banner)\b/i.test(e.text)) return false;
+  if (def.removalSubject && !/^(?:added|enabled|implemented|introduced|restored|re-enabled)\b/i.test(e.text)) return false;
+  const knownIssue = def.releaseNoteIssues?.some((i) => e.issueRefs.includes(i));
+  if (knownIssue && !def.requireActionMatch) return true;
+  return Boolean(def.releaseNoteMatch && (knownIssue || e.zcashRelated) && def.releaseNoteMatch.test(e.text));
+}
+
+const WITHDRAWAL = /\b(?:removed|disabled|dropped|suspended|discontinued|deprecated|reverted|unavailable|unsupported|no longer|(?:does |is )?not (?:yet )?(?:available|supported|support))\b/i;
+
+function withdraws(def: CapabilityDef, e: ChangelogEntry): boolean {
+  if (!WITHDRAWAL.test(e.text) || /^(?:fixed|corrected|resolved)\b/i.test(e.text) || def.releaseNoteExclude?.test(e.text)) return false;
+  if (def.releaseNoteIssues?.some((issue) => e.issueRefs.includes(issue))) return true;
+  return e.zcashRelated && !!def.removalSubject?.test(e.text.replace(/\s*\(#[\d #&,]+\)$/, ''));
 }
 
 function fmt(v: boolean | null): string {

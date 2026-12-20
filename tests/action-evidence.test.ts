@@ -82,12 +82,40 @@ test('Meld comments, missing or unfamiliar layouts and obsolete cached results d
   }
 });
 
+const route = `bool IsNetworkSupportedByNearIntents(const std::string& chain_id) {
+    return (chain_id == mojom::kBitcoinMainnet || chain_id == mojom::kZCashMainnet);
+  }
+  bool SwapService::IsChainIdSupportedBySwap(const std::string& chain_id) {
+    return IsNetworkSupportedByJupiter(chain_id) || IsNetworkSupportedByNearIntents(chain_id);
+  }`;
+const preferences = `base::DictValue GetDefaultHiddenNetworks() {
+  base::ListValue zec_hidden;
+  zec_hidden.Append(mojom::kZCashTestnet);
+  hidden_networks.Set(kZCashPrefKey, std::move(zec_hidden));
+  return hidden_networks;
+}
+void RegisterProfilePrefs(Prefs* registry) {
+  registry->RegisterDictionaryPref(kBraveWalletHiddenNetworks, GetDefaultHiddenNetworks());
+}`;
+const options = `const isNetworkVisible = () => options.visibleNetworks.find(check);
+  if (isNetworkVisible(BraveWallet.CoinType.ZEC, BraveWallet.Z_CASH_TESTNET)) {
+    testnetAccounts.push({ fixedNetwork: BraveWallet.Z_CASH_TESTNET })
+  }
+  return accounts.concat(testnetAccounts)`;
+const preference = 'let isZcashTestnetEnabled = Option<Bool>(key: "wallet.is-zcash-testnet-enabled", default: false)';
+const filter = 'if $0.chainId == BraveWallet.ZCashTestnet { return Preferences.Wallet.isZcashTestnetEnabled.value }';
+
 test('an unresolved source layout ages through partial refreshes and clears only after retry succeeds', async () => {
   const sc = def('meld-zec');
   const files: Record<string, string> = {
     'components/brave_wallet/common/features.cc': 'BASE_FEATURE(kBraveWalletZCashFeature, "BraveWalletZCash", base::FEATURE_ENABLED_BY_DEFAULT);',
     [def('zip317-constants').files[0]]: 'constexpr uint32_t kGraceActionsCount = 2;\nconstexpr uint64_t kMarginalFee = 5000;',
     [def('zip317-formula').files[0]]: 'auto CalculateZCashTxFee(int n) { return base::CheckMul<uint64_t>(kMarginalFee, base::CheckMax(kGraceActionsCount, logical_actions_count)); }',
+    [def('near-intents-zec').files[0]]: route,
+    [def('testnet-account').files[0]]: preferences,
+    [def('testnet-account').files[1]]: options,
+    [def('testnet-ios-debug-only').files[0]]: preference,
+    [def('testnet-ios-debug-only').files[1]]: filter,
   };
   const ctx: Ctx = {
     now, log() {}, trigger: 'fixture', gh: { commitSha: async () => 'a'.repeat(40) } as unknown as Ctx['gh'],
@@ -110,11 +138,65 @@ test('an unresolved source layout ages through partial refreshes and clears only
   assert.equal(recovered.partial, undefined);
   assert.equal(recovered.staleSince, undefined);
   assert.equal(recovered.data.checks[tag].find((x) => x.id === sc.id)!.present, true);
+  const missingTime = recovered.data.checks[tag].find((x) => x.id === 'testnet-ios-debug-only')!;
+  delete missingTime.checkedAt;
+  const retry = '2026-12-15T02:07:57Z';
+  const rechecked = await flags.collect({ ...ctx, now: retry }, recovered.data);
+  assert.equal(rechecked.data.checks[tag].find(x => x.id === missingTime.id)?.checkedAt, retry);
+  assert.equal(rechecked.data.checks[tag].find(x => x.id === sc.id)?.checkedAt, '2026-12-14T23:07:57Z');
 });
 
 const note = (version: string, issue: number, text: string): ChangelogEntry => ({
   platform: 'desktop', version, issueRefs: ['brave/brave-browser#' + issue], text, permalink: 'https://example.invalid/' + issue,
   line: 1, section: 'Wallet', file: 'CHANGELOG_DESKTOP.md', commitSha: 'abc', zcashRelated: true,
+});
+
+test('testnet visibility requires account code and a network preference, with a separate iOS gate', async () => {
+  const hidden = await check('testnet-account', preferences, options);
+  const ios = await check('testnet-ios-debug-only', preference, filter);
+  const visible = await check('testnet-account', preferences.replace('zec_hidden.Append(mojom::kZCashTestnet);', ''), options);
+  const cells = (checks: SourceCheckResult[]) => buildCapabilities(inputs(checks, {
+    changelog: [note('1.86.139', 50116, 'Added support for Zcash Testnet.')],
+  })).find(r => r.id === 'testnet')!.cells;
+  assert.equal(hidden.hiddenByDefault, true);
+  assert.equal(visible.hiddenByDefault, false);
+  for (const cell of cells([hidden, ios])) {
+    assert.equal(cell.status, cell.platform === 'ios' ? 'hidden' : 'off');
+    assert.equal(decidingEvidence(cell)?.e.url, cell.platform === 'ios' ? ios.url : hidden.url);
+    assert.doesNotMatch(statusExplain(cell, true), /on by default/);
+    if (cell.platform !== 'ios') assert.match(statusExplain(cell), /network settings/);
+  }
+  assert.equal(cells([visible])[0].status, 'available');
+  assert.ok(cells([]).every(c => c.status === 'not-verified'));
+  assert.equal(cells([hidden])[6].status, 'not-verified');
+  assert.equal(cells([{ ...hidden, sig: 'obsolete' }])[0].status, 'not-verified');
+  assert.equal((await check('testnet-account', preferences, null)).present, null);
+  assert.equal((await check('testnet-account', '/* ' + preferences + ' */', options)).present, null);
+  assert.equal((await check('testnet-ios-debug-only', preference, '// ' + filter)).present, null);
+  const stale = buildCapabilities(inputs([hidden], { flagsByTag: {}, changelog: [note('1.86.139', 50116, 'Added support for Zcash Testnet.')] }));
+  assert.equal(stale.find(r => r.id === 'testnet')!.cells[0].status, 'not-verified');
+});
+
+test('bridge checks an active NEAR route and distinguishes removals, restoration, drafts and fixes', async () => {
+  const yes = await check('near-intents-zec', route);
+  const no = await check('near-intents-zec', route.replace(' || chain_id == mojom::kZCashMainnet', '') + '\\n// kZCashMainnet');
+  const unknown = await check('near-intents-zec', route.replace('return (', 'return !('));
+  const line = note('1.88.127', 52555, 'Added "Bridge" buttons for BTC, ZEC and ADA.');
+  const removed = note('1.96.1', 99999, 'Removed support for the Zcash bridge.');
+  const restored = note('1.98.1', 99998, 'Restored Zcash bridge support.');
+  const cell = (changelog: ChangelogEntry[], checks = [yes]) => buildCapabilities(inputs(checks, { changelog })).find(r => r.id === 'bridge')!.cells[0];
+  assert.equal(cell([line]).status, 'available');
+  assert.equal(cell([line], [no]).status, 'absent');
+  assert.equal(cell([line], [unknown]).status, 'not-verified');
+  assert.equal(cell([line], []).status, 'not-verified');
+  for (const bad of [removed, { ...line, text: 'Fixed the Zcash bridge.' }, { ...line, text: 'Added a help page for the Zcash bridge.' }, { ...line, uncertainScope: true },
+    { ...line, commitSha: 'issue' }, { ...line, text: 'Disabled the Zcash bridge.' }]) {
+    assert.equal(cell([bad]).status, 'not-verified', bad.text);
+  }
+  assert.equal(cell([line, removed]).status, 'not-verified');
+  assert.match(statusExplain(cell([line, removed])), /removal/);
+  assert.equal(cell([line, { ...removed, version: '1.102.1' }]).since, line.version);
+  assert.equal(cell([restored, line, removed]).since, restored.version);
 });
 
 test('a fee edit change is not a calculation release. A revised fee or unreadable formula requires review', async () => {
@@ -141,7 +223,7 @@ test('UI milestones stay separate from support, prerequisites and transfers', ()
     note('1.75.175', 41986, 'Added a memo field.'),
     note('1.76.73', 42851, 'Out of sync alert.'),
     note('1.77.95', 44432, 'Added Zcash shielded support.'),
-    note('1.79.118', 44782, 'Reset sync state.'),
+    note('1.79.118', 44782, 'Added "Reset ZCash sync state" setting under brave://settings/web3.'),
     note('1.79.118', 45185, 'Added shielded deposits.'),
     note('1.81.131', 46598, 'Shield Account alert.'),
     note('1.94.117', 55611, 'Reset account birthday.'),
@@ -163,6 +245,8 @@ test('UI milestones stay separate from support, prerequisites and transfers', ()
 test('feature pages distinguish setting removal, TEX recipients, related issues and database maintenance', () => {
   const issue = (id: number, title: string) => wi('brave/brave-browser#' + id, { title });
   const items = byId(issue(39089, 'Zcash shielding follow ups'), issue(51179, 'Customize unshielding'), issue(57227, 'Zcash DB migration follow ups'),
+    issue(51303, 'Zcash Testnet transactions missing'), issue(55371, 'Restoring wallet does not load Zcash accounts'),
+    issue(46023, 'Zcash Sync reset popup'), issue(62847, 'Zcash async keyring creation'),
     issue(58958, 'Zcash Orchard to Ironwood migration fee'), issue(61975, 'Send ZEC to TEX addresses'),
     wi('brave/brave-browser#51665', { state: 'closed', stateReason: 'not_planned' }),
     wi('brave/brave-core#40863', { state: 'merged', mergedAt: '2026-11-03T10:21:53Z' }));
@@ -171,6 +255,10 @@ test('feature pages distinguish setting removal, TEX recipients, related issues 
     return sources[id] ? { sourceId: id, schema: 1, retrievedAt: now, data: sources[id] as T } : null;
   } }, null, []);
   const page = (id: string) => featurePage(site.capabilities.find((r) => r.id === id)!, site).value;
+  assert.match(page('testnet'), /51303/);
+  assert.match(page('accounts'), /55371/);
+  assert.match(page('sync'), /46023/);
+  assert.doesNotMatch(page('sync'), /62847/);
   assert.match(page('shielding'), /39089/);
   assert.match(page('unshielding'), /51179/);
   assert.match(page('migration'), /58958/);

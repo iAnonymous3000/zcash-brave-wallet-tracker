@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { upgradeFromDeployment } from '../src/lib/network-upgrades.ts';
+import { upstream } from '../src/ingest/sources/upstream.ts';
 import { deriveAll, type SiteData } from '../src/derive/index.ts';
 import { runRefresh } from '../src/ingest/run.ts';
 import { githubItems, type GithubItemsData } from '../src/ingest/sources/github-items.ts';
@@ -61,6 +63,14 @@ test('a failed derivation renders one retained generation, then a successful ref
     log.data.evidence.push(oldNote);
     writeJson(join(data, 'sources/github-items.json'), source);
     writeJson(join(data, 'sources/brave-changelogs.json'), log);
+    // This frozen capture predates the reviewed fallback and has no upstream envelope.
+    // Give the verifier a dated fixture instead of backdating later observations.
+    const document = 'https://github.com/zcash/zips/blob/' + 'a'.repeat(40) + '/zips/zip-0259.md';
+    const upgrade = upgradeFromDeployment(
+      { name: 'NU7', zip: '0259', status: 'Draft', document, mainnet: null, testnet: null },
+      { name: 'NU6', height: 1, evidence: document }, OLD);
+    writeJson(join(data, 'sources/upstream.json'), { sourceId: upstream.id, schema: upstream.schema, retrievedAt: OLD,
+      data: { crates: {}, releases: [], fork: null, zips: {}, upgrades: [upgrade] } });
     const previous = deriveCached(data);
     assert.ok(previous.renderInputs, 'successful derivation captures the render-only source facts');
     const g = previous.groups.find((g) => [...g.members.issues, ...g.members.duplicates].includes(id))!;
@@ -96,6 +106,23 @@ test('a failed derivation renders one retained generation, then a successful ref
     // Exercise the same pre-publication check as CI, including tampered render and search targets.
     const out = join(root, 'out');
     assert.equal(verifyPublication(out, '/').generatedAt, NEXT);
+    function rejectExport(path: string, change: (text: string) => string, error: RegExp) {
+      const file = join(out, path);
+      const before = readFileSync(file, 'utf8');
+      const after = change(before);
+      assert.notEqual(after, before);
+      writeFileSync(file, after);
+      try { assert.throws(() => verifyPublication(out, '/'), error); }
+      finally { writeFileSync(file, before); }
+    }
+    rejectExport('data/events.json', () => '[]', /event export/);
+    rejectExport('data/site.json', text => {
+      const site: SiteData = JSON.parse(text);
+      site.capabilities[0].cells[0].claim!.tag = 'v1.999.999';
+      return JSON.stringify(site);
+    }, /claim tag mismatch/);
+    rejectExport('index.html', text => text.replace(/data-verdict="[^"]+"/, 'data-verdict="wrong"'), /overview verdict/);
+    rejectExport('data/wallet-actions.json', () => '{}', /action export mismatch/);
     const buy = join(out, 'features/buy/index.html');
     const original = readFileSync(buy, 'utf8');
     writeFileSync(buy, original.replace(/(id="build-desktop-release">[^]*?class="badge s-)[^"]+/, '$1incorrect'));

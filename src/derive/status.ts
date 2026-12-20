@@ -5,7 +5,7 @@
 import type { ChangelogEntry, Channel, ChannelVersion, Platform, WorkItem } from '../lib/types.ts';
 import { SERVICE_REPOS } from '../../config/tracker.ts';
 import { compareVersions } from '../lib/util.ts';
-import { expandBuildTargets } from '../lib/desktop-targets.ts';
+import { expandBuildTargets, isRetainedBuild } from '../lib/desktop-targets.ts';
 import { inclusionAt, type PrInclusion } from '../ingest/sources/build-inclusion.ts';
 import { pendingNotesIssue } from '../ingest/sources/changelogs.ts';
 import { osLabels, parseMilestone, parseQaLabels, qaPlatform } from '../ingest/parsers.ts';
@@ -162,6 +162,14 @@ export function computeGroupStatus(
       platform: cv.platform, channel: cv.channel, version: cv.version,
       ...(ctx.current.includes(cv) ? {} : { alternate: true }),
     };
+    // expandBuildTargets excludes fallback and unavailable pointers. Check a
+    // split target against the original pointer record, which holds carry dates.
+    const pointer = ctx.current.find(c => c.platform === cv.platform && c.channel === cv.channel)!;
+    if (isRetainedBuild(pointer, cv.version)) {
+      builds.push({ ...base, included: null, via: null,
+        basis: 'The version pointer is retained from an earlier check. Current build presence is unknown.' });
+      continue;
+    }
     if (!mergedAll.length) {
       builds.push({ ...base, included: null, via: null, basis: 'no merged PR is linked, so presence in this build is unknown' });
       continue;
@@ -187,7 +195,7 @@ export function computeGroupStatus(
   // Release notes (platform changelogs) for the group's issues, including duplicates.
   const groupIssues = new Set([...g.issues, ...g.duplicates]);
   const releaseNotes = ctx.changelog
-    .filter((e) => e.issueRefs.some((x) => groupIssues.has(x)))
+    .filter((e) => !e.uncertainScope && e.issueRefs.some((x) => groupIssues.has(x)))
     .map((e) => {
       const notesIssue = pendingNotesIssue(e.file);
       return { platform: e.platform, version: e.version, text: e.text, permalink: e.permalink, issue: e.issueRefs.find((x) => groupIssues.has(x))!, ...(notesIssue === null ? {} : { notesIssue }) };

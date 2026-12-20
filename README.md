@@ -38,6 +38,7 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
                                   → data/derived/site.json, data/history/events.json
   └─ node src/site/build.ts       static HTML (one page per work group) → dist/
   └─ verify publication           compare cards and detail badges with JSON, check internal search destinations
+  └─ verify receipt               match generation, attempt, source and output hashes, status and run history
   └─ scan dist/ and data/         block publication on sensitive patterns or incomplete scans
   └─ git commit + push data/      auditable history of the published refresh
   └─ deploy to GitHub Pages       served from a CDN; page views never trigger crawls
@@ -60,8 +61,14 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
 | `advisories` | GitHub Advisory Database, repository advisories, RustSec | compared with Brave's resolved versions |
 | `watch` | zakura-core/zakura, zakura-core/wallet-libraries | watch topics; Brave adoption checked in its own lockfile/DEPS |
 | `brave-services` | brave/gate3, brave/brave-variations | server-side switches: Zcash swap/bridge routing (`SWAP_DISABLED_CHAINS`) and field-trial studies that set Zcash features, with whether each applies to current builds |
-| `community` | community.brave.app (Discourse JSON) | limited, masked excerpts labeled as reports. Cross-links to public GitHub issues |
+| `community` | community.brave.app (Discourse JSON) | masked titles, matched terms and numeric topic links. Cross-links to public GitHub issues |
 | `docs` | support.brave.app (Zendesk JSON API), brave.com pages | Zcash statements with content hashes |
+
+### Has anyone tested the wallet?
+
+On [NU support](https://ianonymous3000.github.io/zcash-brave-wallet-tracker/compatibility/), expand a current build to see public mainnet QA. Submission and mined confirmation are separate outcomes. The tracker distinguishes transparent, shielded and `tu` sends, receipt, scanning, restore, shielding, unshielding and migration. A missing observation leaves that action unverified.
+
+Each build derives `data/wallet-actions.json` from the version pointers, active upgrade and manually reviewed entries in [config/wallet-qa.ts](config/wallet-qa.ts). Add a public Brave QA comment only when it identifies the tested version, platform, target, channel, mainnet upgrade, action, outcome and test time. Record the review time and any prerequisites. Omit transaction IDs, addresses, amounts and recovery details. Results never carry across builds, targets or upgrades. The register can be empty.
 
 ### How to read network upgrade support
 
@@ -72,7 +79,7 @@ The tracker compares Desktop, Android and iOS across Release, Beta and Nightly. 
 * **Version history** includes standard Brave packages from the retained GitHub releases (up to 400 days) and indexed stable changelog versions from the Zcash era. A package can precede the store rollout. Unmapped tags are listed separately. Neither proximity to another version nor a higher version carries a verdict forward.
 * Each refresh checks current tags first and processes up to eight more tags from the archive. Completed checks are reused for the same tag, parser version and matching known pin. Incomplete reads retry. **Tag check pending** keeps the queue visible. Older source layouts can limit available evidence.
 * The Foundation feed and dated sources can confirm activation while the ZIP index still reports an earlier settlement. Deployment proposals are separate. The tracker never connects to a wallet or submits transactions.
-* `data/compatibility.json` contains the generation time, rules version, upgrades, current builds, history and coverage gaps. Each build includes per-upgrade decisions, reasons and evidence links. The publication check compares these with the rendered rows on all ten pages before deployment.
+* `data/compatibility.json` contains the generation time, rules version, upgrades, current builds, history and coverage gaps. Each build includes per-upgrade decisions, reasons and evidence links. Before deployment, the publication check verifies the build inventory, source citations and rendered rows across all ten pages.
 
 ## Decisions that affect reliability and maintenance
 
@@ -146,6 +153,8 @@ do not commit what it produces.
 * **Monitor the published generation.** Run `npm run --silent monitor:freshness` on a scheduler
   independent of Actions for a separate check. Exit 0 means at most six hours old, 2 means overdue
   and 1 means unavailable or invalid. The read-only `freshness.yml` check runs hourly at minute 43.
+  The [macOS observer](docs/monitoring.md) adds a 15-minute check, an offline heartbeat, local notifications
+  and 14-day elapsed freshness and coverage reports. Installation is optional and local.
   Both GitHub schedules can be delayed. The monitor checks the generation age. Individual retained
   records and failed reads are reported separately by the refresh job and Sources page.
 * **Review changes.** `npm run --silent review:evidence` lists deployment changes, dependency gaps,
@@ -155,7 +164,11 @@ do not commit what it produces.
   and snapshot without writing to `data/` or advancing the generation time. Mismatched generations
   stop the replay. A successful refresh then persists the new rules and dated evidence. Inspect
   `data/corrections.json` under the build output for withdrawn event IDs and reasons.
-* **Support privacy.** Minimize quoted text before storage, including retained older records.
+* **Check generation integrity.** `data/generation.json` binds captured inputs, derived files and the run record.
+  The workflow checks the expected attempt and exit code before committing, after a rebase and before upload.
+  A failed derivation or total outage preserves the last complete generation. If a write is interrupted, the
+  builder refuses the incomplete snapshot and the next refresh recovers from the local journal.
+* **Support privacy.** Keep only matched terms from community post bodies, including retained older records.
   Review reported content manually if an identifier escapes masking. Removing a value from the current
   tree does not remove it from older Git history.
 

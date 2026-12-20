@@ -68,12 +68,13 @@ jobs:
 
       # The start time and the process exit code are step outputs, so the failure report below can
       # tell a recorded failure (exit 1) or stale sources (exit 2) from a crash before or after the
-      # run record was written. continue-on-error: the data is committed and the site built and
-      # deployed whatever the exit code; the report at the end then fails the job.
+      # run record was written. Only a completed attempt with its matching exit code can
+      # publish. A recorded failure can still display the last good snapshot and a warning.
       - name: Refresh sources
         id: refresh
         continue-on-error: true
         env:
+          TRACKER_REFRESH_ATTEMPT: ${{ github.run_id }}-${{ github.run_attempt }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRACKER_TRIGGER: ${{ github.event_name }}
         run: |
@@ -85,15 +86,22 @@ jobs:
 
       - name: Build site
         id: build
+        env:
+          TRACKER_REFRESH_ATTEMPT: ${{ github.run_id }}-${{ github.run_attempt }}
+          TRACKER_REFRESH_EXIT: ${{ steps.refresh.outputs.exit_code }}
         run: |
           node src/site/build.ts
           node scripts/verify-publication.ts
+          node scripts/verify-receipt.ts
 
       - name: Scan build output for secrets
         id: scan
         run: node scripts/scan-secrets.ts dist data
 
       - name: Commit refreshed data
+        env:
+          TRACKER_REFRESH_ATTEMPT: ${{ github.run_id }}-${{ github.run_attempt }}
+          TRACKER_REFRESH_EXIT: ${{ steps.refresh.outputs.exit_code }}
         run: |
           verified_source=$(git rev-parse HEAD)
           git config user.name "zcash-tracker-bot"
@@ -119,6 +127,7 @@ jobs:
                 # exact state before the next push and use its rebuilt artifact for deployment.
                 node src/site/build.ts
                 node scripts/verify-publication.ts
+                node scripts/verify-receipt.ts
                 node scripts/scan-secrets.ts dist data
               fi
             done
@@ -129,6 +138,12 @@ jobs:
               exit 1
             fi
           fi
+
+      - name: Verify completed refresh
+        env:
+          TRACKER_REFRESH_ATTEMPT: ${{ github.run_id }}-${{ github.run_attempt }}
+          TRACKER_REFRESH_EXIT: ${{ steps.refresh.outputs.exit_code }}
+        run: node scripts/verify-receipt.ts
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
@@ -164,7 +179,7 @@ jobs:
       # The refresh step exits non-zero when every source failed or when derivation failed (exit 1),
       # when a source has been stale for longer than the staleness window (exit 2: everything read
       # was stored and derived, and the run record lists the stale sources in `stale`), and also when
-      # the process crashed (src/ingest/run.ts refreshExitCode). Its run record was committed above;
+      # the process crashed (src/ingest/run.ts refreshExitCode). Only completed runs can be committed above;
       # when the steps after it succeeded, the site was redeployed: after a failure from the last
       # successfully derived data, which keeps its own generation time and shows a "Latest refresh
       # failed" banner; with stale sources from this run's data, whose Sources page shows those
@@ -228,7 +243,7 @@ jobs:
               reason = `last recorded run ${run.id} started ${run.startedAt}: ` + (derived ? `derivation failed: ${run.derive.error}`
                 : `outcome ${run.outcome}; sources not ok: ${Object.entries(run.sources).filter(([, o]) => o !== "ok").map(([id, o]) => `${id}=${o}`).join(", ") || "none"}`);
               site = (derived ? " The published site keeps the previously derived data and its original generation time."
-                : " The site was derived from the last stored source data and carries a failed-refresh banner.") + staleNote;
+                : " The site keeps the prior snapshot and its original generation time and carries a failed-refresh banner.") + staleNote;
             }
             // What the site shows depends on whether this run deployed. When it did not, a claim above about the
             // site is replaced: always when Build site or the scan blocked publication (nothing was committed

@@ -1091,9 +1091,13 @@ export function rangeExposure(s: Pick<BraveDepsSnapshot, 'lock' | 'resolution' |
 }
 
 export function parseForkPin(deps: string): BraveDepsSnapshot['forkPin'] {
-  const re = new RegExp(`"${BRAVE_DEPS_KEY.replace(/[/.]/g, '\\$&')}"\\s*:\\s*"https://github\\.com/([\\w.-]+/[\\w.-]+?)(?:\\.git)?@([0-9a-f]{40})"\\s*,?\\s*(?:#\\s*(.+))?`);
-  const m = deps.match(re);
-  return m ? { repo: m[1], sha: m[2], comment: m[3]?.trim() ?? null } : null;
+  // Recognize only a literal dictionary entry. A commented or duplicate pin is not a dependency.
+  const key = BRAVE_DEPS_KEY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const field = new RegExp(`^\\s*["']${key}["']\\s*:`);
+  const rows = deps.split(/\r?\n/).filter(line => field.test(line));
+  if (rows.length !== 1) return null;
+  const match = /^\s*(["'])https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?@([a-f0-9]{40})\1\s*,?\s*(?:#\s*(.*))?$/.exec(rows[0].replace(field, ''));
+  return match ? { repo: match[2], sha: match[3], comment: match[4]?.trim() || null } : null;
 }
 
 /** Split reviewed network_manager.cc URLs by role, including older snapshots.

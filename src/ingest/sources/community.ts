@@ -115,8 +115,7 @@ export const community: Collector<CommunityData> = {
     // like any other cached topic, from a stand-in hit built from the stored fields.
     for (const old of prevTopics) {
       if (hits.has(old.id) || dropped.has(old.id) || !isStale(old)) continue;
-      const slug = /\/t\/([^/]+)\/\d+/.exec(old.url ?? '')?.[1];
-      revalidate.push({ t: { id: old.id, title: old.title, category_id: old.categoryId, slug, created_at: old.createdAt, last_posted_at: old.lastPostedAt, posts_count: old.postsCount, reply_count: old.replyCount, has_accepted_answer: old.hasAcceptedAnswer }, old, cached: old });
+      revalidate.push({ t: { id: old.id, title: old.title, category_id: old.categoryId, created_at: old.createdAt, last_posted_at: old.lastPostedAt, posts_count: old.postsCount, reply_count: old.replyCount, has_accepted_answer: old.hasAcceptedAnswer }, old, cached: old });
     }
     revalidate.sort((a, b) => (a.old.retrievedAt ?? '').localeCompare(b.old.retrievedAt ?? ''));
 
@@ -165,7 +164,7 @@ export const community: Collector<CommunityData> = {
       return {
         id: t.id,
         title,
-        url: `${BASE}/t/${d.slug ?? t.slug ?? 'topic'}/${t.id}`,
+        url: `${BASE}/t/${t.id}`,
         categoryId,
         categoryName: categories[categoryId] ?? null,
         createdAt: d.created_at ?? t.created_at,

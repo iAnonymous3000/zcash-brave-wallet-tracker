@@ -5,7 +5,7 @@
 // directly-relevant items. Canonical details always come from GraphQL, never from
 // search snippets.
 
-import { CODE_PATHS, MAX_LINKED_ITEMS, META_ISSUE_TITLE, SEARCHES, TRACKED_REPOS, VOCAB, WALLET_LABEL, ZCASH_LABELS, isPublicRef } from '../../../config/tracker.ts';
+import { CODE_PATHS, MAX_LINKED_ITEMS, META_ISSUE_TITLE, SEARCHES, TRACKED_REPOS, VOCAB, WALLET_LABEL, ZCASH_LABELS, isPublicRef, zcashFileReference } from '../../../config/tracker.ts';
 import { repoFromApiUrl } from '../../lib/github.ts';
 import type { TimelineEntry, WorkItem } from '../../lib/types.ts';
 import { extractRefs, itemId, parseItemId, plainExcerpt, uniq } from '../../lib/util.ts';
@@ -18,6 +18,8 @@ export interface GithubItemsData {
   verification?: ItemVerification;
   /** Per code path: last commit date seen and PR numbers found in its history. */
   pathHistory: Record<string, PathHistory>;
+  /** Changed-file results for weak PR candidates. Never cache file contents or arbitrary paths. */
+  openPaths?: Record<string, PathCheck>;
   /** Items seen in discovery but excluded (e.g. matched only in comments). */
   excluded: Record<string, string>;
   /** References to items outside tracked repos (recorded, not fetched). */
@@ -58,6 +60,42 @@ export interface PathHistory {
 }
 
 const EMPTY: GithubItemsData = { items: {}, pathHistory: {}, excluded: {}, externalRefs: [], stats: {} };
+
+interface PathCheck {
+  head: string;
+  base: string;
+  path: string | null;
+}
+const BATCH = 25;
+const MAX_FILE_CHECKS = 12;
+// Keep enough calls for linked details in every repo and a retry of each
+// batch. One optional request may still consume up to five HTTP attempts.
+const LINK_RESERVE = 2 * (Math.ceil(MAX_LINKED_ITEMS / BATCH) + TRACKED_REPOS.length - 1);
+
+/** Only exact repo-relative paths count. A moving head or incomplete negative
+ * must be checked again, never persisted as evidence that a PR is unrelated. */
+async function checkPaths(ctx: Ctx, number: number, head: string, base: string): Promise<PathCheck | null> {
+  if (![head, base].every(oid => typeof oid === 'string' && /^[0-9a-f]{40}$/.test(oid))) return null;
+  const { data, errors } = await ctx.gh.graphql<{
+    repository: { pullRequest: { headRefOid: string; baseRefOid: string; changedFiles: number;
+      files: { pageInfo: { hasNextPage: boolean }; nodes: { path: string }[] } } }
+  }>(`query($number: Int!) {
+    repository(owner: "brave", name: "brave-core") {
+      pullRequest(number: $number) {
+        headRefOid baseRefOid changedFiles files(first: 100) { pageInfo { hasNextPage } nodes { path } }
+      }
+    }
+  }`, { number });
+  const pr = data.repository?.pullRequest;
+  const files = pr?.files?.nodes;
+  if (errors.length || pr?.headRefOid !== head || pr.baseRefOid !== base ||
+      !Array.isArray(files) || !files.every(f => typeof f?.path === 'string' && f.path) ||
+      !Number.isSafeInteger(pr.changedFiles) || files.length > pr.changedFiles ||
+      new Set(files.map(f => f.path)).size !== files.length) return null;
+  const path = CODE_PATHS.find(dir => files.some(f => f.path.startsWith(dir + '/'))) ?? null;
+  if (!path && (pr.files.pageInfo?.hasNextPage !== false || files.length !== pr.changedFiles)) return null;
+  return { head, base, path };
+}
 
 export const githubItems: Collector<GithubItemsData> = {
   id: 'github-items',
@@ -149,7 +187,12 @@ export const githubItems: Collector<GithubItemsData> = {
     for (const [id, item] of Object.entries(prev.items)) {
       if (item.relevance === 'linked') continue;
       prevDirect.add(id);
-      if (!discovered.has(id)) discovered.set(id, new Set([...item.discovery.filter((d) => d.startsWith('path:') || d.startsWith('label:') || d.startsWith('search:')), 'tracked:previous']));
+      if (!discovered.has(id)) {
+        // File evidence from a pending PR expires with its revision.
+        const tags = item.discovery.filter(d => (d.startsWith('path:') && !prev.openPaths?.[id]) ||
+          d.startsWith('label:') || d.startsWith('search:'));
+        discovered.set(id, new Set([...tags, 'tracked:previous']));
+      }
     }
 
     // 4) Canonical details via GraphQL.
@@ -159,15 +202,49 @@ export const githubItems: Collector<GithubItemsData> = {
     const items: Record<string, WorkItem> = {};
     const excluded: Record<string, string> = {};
     const unrefreshed = new Set<string>();
+    const openPaths: Record<string, PathCheck> = {};
+    let checks = 0;
     for (const id of ids) {
       const tags = [...(discovered.get(id) ?? [])];
       const raw = details.nodes.get(id);
       const item = raw ? buildItem(raw, tags, prev.items[id], ctx.now, limitations) : null;
-      if (!item) {
+      if (!raw || !item) {
         // Keep the last good copy if this item could not be (fully) fetched this run.
         unrefreshed.add(id);
         if (prev.items[id]) items[id] = prev.items[id];
+        if (prev.openPaths?.[id]) openPaths[id] = prev.openPaths[id];
         continue;
+      }
+      const prior = prev.openPaths?.[id];
+      // Pending PRs are absent from commit history. Inspect names only when a
+      // Zcash mention has no other qualifying context, and recheck on revision changes.
+      if (item.repo === 'brave/brave-core' && item.kind === 'pr' && item.relevance === 'linked' &&
+          !tags.some(t => t.startsWith('path:')) &&
+          (prior?.path || (item.state === 'open' && VOCAB.strong.test(stripHtmlComments(raw.node.body ?? ''))))) {
+        const { headRefOid: head, baseRefOid: base } = raw.node;
+        let check = prior && prior.head === head && prior.base === base &&
+          (prior.path === null || CODE_PATHS.includes(prior.path)) ? prior : null;
+        const remaining = ctx.http?.remaining?.('github-graphql') ?? Infinity;
+        if (!check && checks < MAX_FILE_CHECKS && remaining >= LINK_RESERVE + 5) {
+          checks++;
+          try {
+            check = await checkPaths(ctx, item.number, head, base);
+          } catch (err) {
+            if (['BudgetExceededError', 'RateLimitError'].includes((err as Error).name)) checks = MAX_FILE_CHECKS;
+          }
+        }
+        if (!check) {
+          limitations.push(`${id}: PR file coverage incomplete, retry required`);
+          unrefreshed.add(id);
+          if (prev.items[id]) items[id] = prev.items[id];
+          if (prior) openPaths[id] = prior;
+          continue;
+        }
+        openPaths[id] = check;
+        if (check.path) {
+          item.discovery = uniq([...item.discovery, 'path:' + check.path]).sort();
+          item.relevance = 'direct';
+        }
       }
       if (META_ISSUE_TITLE.test(item.title) && !VOCAB.strong.test(item.title)) {
         excluded[id] = 'Brave release-notes or verification meta issue (release evidence is read from the platform changelogs instead)';
@@ -188,8 +265,8 @@ export const githubItems: Collector<GithubItemsData> = {
 
     // 5) One hop of relationships from direct items.
     //    Strong links (closing refs, "Resolves" lines, sub-issues, duplicates, epic body lists, uplift-of)
-    //    are tracked as 'linked'. Plain mentions are fetched only when they are brave-core PRs, and kept
-    //    only if they turn out to be uplifts (release-branch PRs) of tracked work.
+    //    are tracked as 'linked'. A weak cross-reference can still be the PR explicitly
+    //    resolving a tracked issue or carrying it to a release branch.
     const linkTargets = new Map<string, Set<string>>();
     const weakTargets = new Map<string, Set<string>>();
     const add = (map: Map<string, Set<string>>, target: string, tag: string) => {
@@ -255,7 +332,8 @@ export const githubItems: Collector<GithubItemsData> = {
         mentionsDropped += 1;
         continue;
       }
-      if (strongLink || item.relevance === 'direct' || item.relevance === 'mention') {
+      const resolvesTracked = item.kind === 'pr' && [...item.resolvesRefs, ...item.closingRefs].some(ref => items[ref]?.kind === 'issue');
+      if (strongLink || resolvesTracked || item.relevance === 'direct' || item.relevance === 'mention') {
         items[id] = item;
         unrefreshed.delete(id);
         delete excluded[id];
@@ -271,6 +349,7 @@ export const githubItems: Collector<GithubItemsData> = {
     const data: GithubItemsData = {
       items,
       pathHistory,
+      openPaths,
       excluded,
       externalRefs: [...external].filter(isPublicRef).sort(),
       stats: {
@@ -467,7 +546,7 @@ fragment I on Issue {
 const PR_FRAGMENT = `
 fragment P on PullRequest {
   __typename number title url state isDraft createdAt updatedAt closedAt mergedAt merged
-  mergeCommit { oid } baseRefName headRefName
+  mergeCommit { oid } baseRefName headRefName baseRefOid headRefOid
   author { login } assignees(first: 10) { pageInfo { hasNextPage endCursor } nodes { login } } labels(first: 50) { pageInfo { hasNextPage endCursor } nodes { name } }
   milestone { title dueOn state } body
   closingIssuesReferences(first: 25) { pageInfo { hasNextPage endCursor } nodes { number repository { nameWithOwner } } }
@@ -488,7 +567,6 @@ fragment P on PullRequest {
   }
 }`;
 
-const BATCH = 25;
 const EPIC_TITLE = /\broot issue\b|\bmeta(?:[- ]issue)?\b|\bepic\b|\btracking issue\b|\bumbrella\b/i;
 
 /** Connections that are read to completion with follow-up queries when the first page is not enough. */
@@ -787,6 +865,7 @@ function mapTimeline(nodes: any[], self?: string): TimelineEntry[] {
 
 export function relevanceOf(title: string, labels: string[], body: string): { direct: boolean; mention: boolean; terms: string[] } {
   const terms: string[] = [];
+  if (zcashFileReference(title, labels, body)) terms.push('body:zcash-wallet-source');
   const zl = labels.filter((l) => /zcash/i.test(l));
   for (const l of zl) terms.push(`label:${l}`);
   const st = title.match(VOCAB.strong);

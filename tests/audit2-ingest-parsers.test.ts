@@ -239,6 +239,12 @@ function mainParseChangelog(text: string, opts: { platform: Platform; file: stri
   return out;
 }
 
+// Compare every original field. The scope metadata added since that baseline
+// is checked independently in nu-statements.test.ts and in CRLF parity below.
+function originalFields(entries: ChangelogEntry[]) {
+  return entries.map(({ block, uncertainScope, ...original }) => original);
+}
+
 function mainChangelogVersions(text: string): string[] {
   const out: string[] = [];
   for (const m of text.matchAll(/^##\s+\[?v?(\d+\.\d+\.\d+)\]?/gm)) out.push(m[1]);
@@ -266,7 +272,7 @@ test('R-ING-23: real Brave changelogs parse exactly as with main (counts, versio
     const o = { platform: f.platform, file: f.file, commitSha: 'fixture' };
     const entries = parseChangelog(text, o);
     const versions = changelogVersions(text);
-    assert.deepEqual(entries, mainParseChangelog(text, o), f.file);
+    assert.deepEqual(originalFields(entries), mainParseChangelog(text, o), f.file);
     assert.deepEqual(versions, mainChangelogVersions(text), f.file);
     assert.equal(versions.length, f.versions, f.file);
     assert.equal(versions[0], f.latest, f.file);
@@ -274,7 +280,7 @@ test('R-ING-23: real Brave changelogs parse exactly as with main (counts, versio
     assert.equal(entries.length, f.entries, f.file);
     assert.deepEqual(entries.filter((e) => e.zcashRelated).map((e) => e.line), f.zcashLines, f.file);
     // CRLF copies parse to the same entries.
-    assert.deepEqual(parseChangelog(text.replace(/\n/g, '\r\n'), o).map((e) => [e.line, e.version, e.section, e.text]), entries.map((e) => [e.line, e.version, e.section, e.text]), `${f.file} CRLF`);
+    assert.deepEqual(parseChangelog(text.replace(/\n/g, '\r\n'), o), entries, f.file + ' CRLF');
   }
 });
 
@@ -287,7 +293,7 @@ test('R-ING-23: real iOS release-notes issue bodies parse exactly as with main',
   for (const n of notes) {
     const o = { platform: 'ios' as const, file: `pending iOS release notes (draft issue #${n.number})`, commitSha: 'issue' };
     const mine = parseChangelog(n.body, o);
-    assert.deepEqual(mine, mainParseChangelog(n.body, o), `#${n.number}`);
+    assert.deepEqual(originalFields(mine), mainParseChangelog(n.body, o), `#${n.number}`);
     assert.deepEqual(changelogVersions(n.body), mainChangelogVersions(n.body), `#${n.number}`);
     entries += mine.length;
     versions.push(...changelogVersions(n.body));
@@ -322,7 +328,7 @@ test('R-ING-23: real desktop changelog with hashtags and an HTML block still par
   ]);
   const o = { platform: 'desktop' as const, file: 'CHANGELOG_DESKTOP.md', commitSha: 'fixture' };
   const entries = parseChangelog(text, o);
-  assert.deepEqual(entries, mainParseChangelog(text, o));
+  assert.deepEqual(originalFields(entries), mainParseChangelog(text, o));
   assert.deepEqual(changelogVersions(text), mainChangelogVersions(text));
   assert.equal(entries.filter((e) => e.version === '1.97.56').length, 13);
   assert.deepEqual(entries.filter((e) => e.version === '1.97.56').map((e) => e.section), [...Array(3).fill('Web3'), ...Array(10).fill('General')]);
@@ -535,7 +541,7 @@ test('R-ING-23 repair: the live Android changelog revision (3048552c) parses exa
   const o = { platform: 'android' as const, file: 'CHANGELOG_ANDROID.md', commitSha: 'fixture' };
   const entries = parseChangelog(text, o);
   const versions = changelogVersions(text);
-  assert.deepEqual(entries, mainParseChangelog(text, o));
+  assert.deepEqual(originalFields(entries), mainParseChangelog(text, o));
   assert.deepEqual(versions, mainChangelogVersions(text));
   assert.equal(versions.length, 326);
   assert.equal(versions[0], '1.97.56');

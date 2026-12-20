@@ -92,8 +92,8 @@ void Task::OnGetLightdInfo() {
 }`.replaceAll('Task::', 'ZCashCompleteTransactionTaskV' + v + '::');
 
 function files(versions = [5, 6]): Record<string, string> {
-  const dispatch = versions.map(v => 'if (zcash_transaction.is_v' + v + '()) { std::make_unique<ZCashCompleteTransactionTaskV' + v +
-    '>(&ZCashWalletService::OnCompleteTransactionTaskV' + v + 'Done, ptr); }');
+  const dispatch = versions.map(v => 'if (zcash_transaction.is_v' + v + '()) { auto task = std::make_unique<ZCashCompleteTransactionTaskV' + v +
+    '>(); task->Start(base::BindOnce(&ZCashWalletService::OnCompleteTransactionTaskV' + v + 'Done, ptr)); }');
   const callbacks = versions.map(v => 'void ZCashWalletService::OnCompleteTransactionTaskV' + v + 'Done() { OnCompleteTransactionTaskDoneImpl(result); }');
   const serialize = versions.map(v => 'if (zcash_transaction.is_v' + v + '()) return ZCashV' + v + 'Serializer::SerializeRawTransaction(zcash_transaction);');
   return {
@@ -315,4 +315,29 @@ test('historical completion manager is distinct from versioned tasks and fixed-h
   assert.ok(isValidWalletNuFacts(r.facts, target));
   const wrongTarget = { ...old, [manager]: old[manager].replace('params.transaction.', 'transaction_.') };
   assert.deepEqual((await collect(wrongTarget)).facts.send?.runtimeBranch, []);
+});
+
+test('a return before the task or a detached task cannot establish v6 dispatch', async () => {
+  const f = files();
+  for (const edited of [
+    f[serviceFile].replace('is_v6()) {', 'is_v6()) { return;'),
+    f[serviceFile].replace('task->Start', 'task->Skip'),
+  ]) {
+    const r = await collect({...f, [serviceFile]: edited});
+    assert.equal(r.facts.send, null);
+    assert.equal(r.partial, true);
+  }
+  const gate = await collect({...f,'zcash_utils.cc':'bool UnknownGate() { return true; }'});
+  assert.ok(gate.facts.gaps.some(g => g.includes('address prefix')));
+  assert.ok(gate.partial);
+});
+
+test('component retries preserve independent DEPS, old task, and newly read schema dates', async () => {
+  const initial = await collect({...files(),[proto]:503}, [{tag,forkPin:null}]);
+  const retry = await collect({...files(),[taskFile(5)]:503}, [{tag,forkPin:null}], initial.data);
+  assert.equal(retry.facts.depsCheckedAt, now);
+  assert.equal(retry.facts.send?.taskReadAt?.[5],now);
+  assert.equal(retry.facts.send?.taskReadAt?.[6],later);
+  assert.equal(retry.facts.send?.protoReadAt,later);
+  assert.equal(retry.facts.checkedAt,later);
 });

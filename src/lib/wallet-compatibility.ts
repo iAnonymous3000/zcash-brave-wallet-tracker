@@ -29,8 +29,14 @@ export interface WalletBuild {
   source: string | null;
   basis: string;
   retained: boolean;
+  retainedSince?: string;
+  /** Observed limitations of this exact tag, including older source layouts. */
+  gaps?: string[];
+  /** GitHub's package classification, independent of the channel name. */
+  prerelease?: boolean;
   /** An archived source check or retry is scheduled. */
   pending?: boolean;
+  retrying?: boolean;
   checkedAt: string | null;
   protocol?: { names: string[]; url: string; checkedAt: string };
   decisions: WalletDecision[];

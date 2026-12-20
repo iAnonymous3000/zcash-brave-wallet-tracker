@@ -66,7 +66,10 @@ export const flags: Collector<FlagsData> = {
     // Source checks per tag (immutable once complete).
     for (const tag of wanted.keys()) {
       const have = checks[tag] ?? [];
-      const missing = SOURCE_CHECKS.filter((sc) => !have.some((h) => h.id === sc.id && h.tag === tag && typeof h.present === 'boolean' && h.sig === checkSig(sc)));
+      // Legacy checks without an individual read time need one fresh read at their tag.
+      const missing = SOURCE_CHECKS.filter((sc) => !have.some((h) => h.id === sc.id && h.tag === tag
+        && typeof h.present === 'boolean' && h.sig === checkSig(sc) && Number.isFinite(Date.parse(h.checkedAt ?? ''))
+        && (sc.reader !== 'testnet-v1' || typeof h.hiddenByDefault === 'boolean')));
       if (!missing.length) continue;
       const results = have.filter((h) => !missing.some((m) => m.id === h.id));
       for (const sc of missing) {

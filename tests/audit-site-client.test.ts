@@ -322,6 +322,158 @@ const key = (b: Booted, k: string) => b.q.dispatchEvent(new FakeEvent('keydown',
 const ok = (entries: unknown) => async () => ({ ok: true, json: async () => entries });
 const migrate = [0, 1, 2].map((i) => ({ k: 'Work', t: `migrate ${i}`, s: '', u: `/tracker/work/${i}/`, x: `migrate ${i}` }));
 
+test('shared selections ignore local targets and send search to the same build as the card', async () => {
+  const prefs = { 'zbt-platform': 'desktop', 'zbt-channel': 'nightly', 'zbt-target': 'macos-arm64' };
+  const fetcher = ok([
+    { k: 'Feature', t: 'Accounts', x: 'send zec', s: '', u: '/tracker/features/accounts/' },
+    { k: 'Feature', t: 'TEX', x: 'send zec', s: '', u: '/tracker/features/addresses/#tex' },
+    { k: 'Build', t: 'macOS', x: 'nightly', s: '', u: '/tracker/compatibility/', variant: { channel: 'nightly', version: '1.104.4', targets: ['macos-arm64'] } },
+  ]);
+  const setup = (doc: FakeDoc) => {
+    for (const platform of ['desktop', 'ios']) {
+      const button = doc.createElement('button');
+      button.className = 'psel';
+      button.dataset.platform = platform;
+      doc.body.append(button);
+    }
+    for (const channel of ['nightly', 'release']) {
+      const button = doc.createElement('button');
+      button.className = 'csel';
+      button.dataset.channel = channel;
+      doc.body.append(button);
+    }
+    const picker = doc.createElement('label');
+    picker.dataset.targetPicker = 'nightly';
+    const select = doc.createElement('select');
+    for (const value of ['', 'macos-arm64']) {
+      const option = doc.createElement('option');
+      option.value = value;
+      option.dataset.variant = value ? '1.104.4' : '';
+      select.append(option);
+    }
+    Object.assign(select, { options: select.children });
+    picker.append(select);
+    doc.body.append(picker);
+  };
+  const base = 'https://example.test/tracker/';
+  for (const [query, expected] of [
+    ['', 'desktop-nightly-1-104-4'],
+    ['?platform=desktop&channel=nightly', 'desktop-nightly'],
+    ['?platform=desktop&channel=nightly&target=default', 'desktop-nightly'],
+    ['?platform=desktop&channel=nightly&target=macos-arm64', 'desktop-nightly-1-104-4'],
+    ['?platform=ios', 'ios-release'],
+    ['work/', 'desktop-nightly-1-104-4'],
+  ]) {
+    const b = await boot({ setup: query === 'work/' ? undefined : setup, prefs, fetcher, url: base + query });
+    b.q.value = 'send ZEC';
+    b.win.zbtOpenSearch();
+    await tick();
+    assert.deepEqual(b.errors, []);
+    assert.equal(links(b)[0].href, '/tracker/features/accounts/#build-' + expected, query);
+    assert.equal(links(b)[1].href, '/tracker/features/addresses/#tex');
+    if (!query) {
+      const select = b.doc.querySelector('select')!;
+      select.value = '';
+      select.dispatchEvent(new FakeEvent('change'));
+      assert.match(b.loc.search, /target=default/);
+    }
+  }
+});
+
+test('an absent compatibility target rolls forward or back once, or reports unavailable', async () => {
+  const root = 'https://example.test/tracker/compatibility/';
+  const archive = root + 'ios/nightly/';
+  const id = 'nu-ios-nightly-1-101-6';
+  const load = (url: string, present = false, current = false) => boot({
+    url, page: 'compatibility', setup(doc) {
+      const warning = doc.createElement('p');
+      warning.id = 'build-unavailable';
+      doc.body.append(warning);
+      if (current) warning.dataset.currentBuilds = id;
+      if (present) {
+        const row = doc.createElement('details');
+        row.id = id;
+        doc.body.append(row);
+      }
+    },
+  });
+  for (const [from, to, current] of [[root, archive, false], [archive, root, true]] as const) {
+    const old = await load(from + '#' + id, false, current);
+    assert.equal(old.loc.href, to + '?moved=' + id + '#' + id);
+    const fresh = await load(old.loc.href, true);
+    assert.equal(fresh.loc.href, to + '#' + id);
+    assert.equal(fresh.doc.getElementById(id)?.open, true);
+    assert.equal(fresh.doc.getElementById('build-unavailable')?.hidden, true);
+    const mixed = await load(old.loc.href, false, !current);
+    assert.equal(mixed.loc.href, to + '#' + id);
+    assert.match(mixed.doc.getElementById('build-unavailable')!.textContent, /1\.101\.6 is unavailable/);
+  }
+});
+
+test('missing tag gives an explicit notice and no Enter target', async () => {
+  const b = await boot({ fetcher: ok([{ k: 'Build', t: 'iOS 1.101.65', s: '', x: 'ios 1.101.65', u: '/tracker/compatibility/', keys: ['1.101.65'] }]) });
+  b.q.value = 'iOS 1.101.6';
+  b.win.zbtOpenSearch();
+  await tick();
+  key(b, 'Enter');
+  assert.equal(b.dlg.open, true);
+  assert.equal(links(b).length, 0);
+  assert.match(b.list.children[0].textContent, /No tracked build matches/);
+});
+
+test('a current compatibility link keeps its version in feature search, an archive never borrows a saved target', async () => {
+  const id = 'nu-desktop-nightly-1-104-4';
+  const fetcher = ok([
+    { k: 'Feature', t: 'Accounts', x: 'send zec', s: '', u: '/tracker/features/accounts/' },
+    { k: 'Build', t: 'macOS', x: 'nightly', s: '', u: '/tracker/compatibility/', variant: { channel: 'nightly', version: '1.104.4', targets: ['macos-arm64'] } },
+  ]);
+  for (const history of [false, true]) {
+    const b = await boot({
+      page: 'compatibility', url: 'https://example.test/tracker/compatibility/' + (history ? 'desktop/nightly/' : '') + '#' + id,
+      prefs: { 'zbt-platform': 'ios', 'zbt-channel': 'release' }, fetcher, setup(doc) {
+        const row = doc.createElement('details');
+        row.id = id;
+        if (history) row.dataset.currentBuilds = '';
+        doc.body.append(row);
+      },
+    });
+    b.q.value = 'send ZEC';
+    b.win.zbtOpenSearch();
+    await tick();
+    assert.equal(links(b)[0].href, '/tracker/features/accounts/' + (history ? '' : '#build-desktop-nightly-1-104-4'));
+  }
+});
+
+test('Work URL restores an exact PR member in context, while broad words and other repositories do not reveal it', async () => {
+  const b = await boot({
+    page: 'work', url: 'https://example.test/tracker/work/?q=https%3A%2F%2Fgithub.com%2Fbrave%2Fbrave-core%2Fpull%2F42503',
+    setup(doc) {
+      const form = doc.createElement('form');
+      form.id = 'work-filters';
+      const q = doc.createElement('input');
+      q.id = 'wq';
+      const relevance = doc.createElement('select');
+      relevance.id = 'wrel';
+      form.append(q, relevance);
+      const list = doc.createElement('ol');
+      list.id = 'work-list';
+      const row = doc.createElement('li');
+      row.className = 'wrow';
+      row.dataset = { text: 'wallet', refs: 'brave-browser#58752 brave-core#42503', relevance: 'context' };
+      list.append(row);
+      doc.body.append(form, list);
+    },
+  });
+  const row = b.doc.querySelector('.wrow')!;
+  assert.equal(row.hidden, false);
+  for (const value of ['wallet', 'brave-browser#42503', '#4250', '', 'brave-core#42503', '#42503']) {
+    const q = b.doc.getElementById('wq')!;
+    q.value = value;
+    q.dispatchEvent(new FakeEvent('input'));
+    assert.equal(row.hidden, !['brave-core#42503', '#42503'].includes(value), value);
+  }
+});
+
 /** Releases page: the platform filter and three release blocks, as releases.ts renders them. */
 function releasesDom(doc: FakeDoc): void {
   const seg = doc.createElement('div');
@@ -874,8 +1026,17 @@ type Services = SiteData['upstream']['services'];
 async function deriveCapabilities(services: Services): Promise<SiteData['capabilities']> {
   const { buildCapabilities } = await import('../src/derive/capabilities.ts');
   const { serviceChecks } = await import('../src/derive/index.ts');
-  const { CAPABILITIES } = await import('../config/capabilities.ts');
+  const { CAPABILITIES, SOURCE_CHECKS } = await import('../config/capabilities.ts');
+  const { readCapabilityCode } = await import('../src/ingest/sources/feature-checks.ts');
   const flags = sourceData('brave-flags');
+  // Hold the app-side route present in these server-switch simulations. The
+  // frozen data predates the structured reader and cannot establish it alone.
+  const route = SOURCE_CHECKS.find(s => s.id === 'near-intents-zec')!;
+  for (const tag of Object.keys(flags.checks)) {
+    flags.checks[tag].push(await readCapabilityCode(tag, route, async () =>
+      'bool IsNetworkSupportedByNearIntents(const std::string& chain_id) { return (chain_id == mojom::kZCashMainnet); }' +
+      'bool SwapService::IsChainIdSupportedBySwap(const std::string& chain_id) { return IsNetworkSupportedByNearIntents(chain_id); }'));
+  }
   const items = sourceData('github-items').items;
   const groupOf = new Map<string, SiteGroup>();
   for (const g of site.groups) for (const id of [g.lead, ...g.members.masterPrs, ...g.members.uplifts, ...g.members.duplicates]) if (!groupOf.has(id)) groupOf.set(id, g);
@@ -1321,6 +1482,10 @@ test('an open tab expires on the clock, restoration or focus without an upstream
       pill.className = 'fresh';
       pill.dataset.generated = stamp(4 * 3_600_000);
       pill.dataset.staleAfter = '360';
+      const expired = doc.createElement('span');
+      expired.className = 'fresh-expired';
+      expired.textContent = 'Stale';
+      pill.append(expired);
       const banner = doc.createElement('div');
       banner.className = 'stale-banner';
       const text = doc.createElement('span');
@@ -1337,11 +1502,13 @@ test('an open tab expires on the clock, restoration or focus without an upstream
   const pill = b.doc.querySelector('.fresh')!;
   const banner = b.doc.querySelector('.stale-banner')!;
   assert.equal(banner.hidden, true);
+  assert.equal(pill.querySelector('.fresh-expired')!.hidden, true);
   for (const trigger of ['scheduled', 'focus', 'pageshow'] as const) {
     pill.dataset.generated = stamp(8 * 3_600_000);
     if (trigger === 'scheduled') b.win.scheduled!();
     else b.win.fire(trigger);
     assert.ok(pill.classList.contains('is-stale'));
+    assert.equal(pill.querySelector('.fresh-expired')!.hidden, false);
     assert.equal(banner.hidden, false);
     assert.match(b.doc.querySelector('.stale-text')!.textContent, /over 6 hours old/);
     assert.equal(b.doc.querySelector('.new-tag')!.hidden, true);
@@ -1350,6 +1517,7 @@ test('an open tab expires on the clock, restoration or focus without an upstream
     pill.dataset.generated = stamp(3_600_000);
     b.win.fire('pageshow');
     assert.ok(!pill.classList.contains('is-stale'));
+    assert.equal(pill.querySelector('.fresh-expired')!.hidden, true);
     assert.equal(banner.hidden, true);
   }
   assert.equal(b.fetches(), 0);
