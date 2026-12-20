@@ -14,7 +14,7 @@ import { deriveAll } from '../src/derive/index.ts';
 import { buildGroups, buildRelations } from '../src/derive/relations.ts';
 import { computeGroupStatus, STAGE_HELP, STAGE_LABEL } from '../src/derive/status.ts';
 import { writeJson } from '../src/lib/store.ts';
-import { CAPABILITIES, type CapabilityDef } from '../config/capabilities.ts';
+import { CAPABILITIES, SOURCE_CHECKS, checkSig, type CapabilityDef } from '../config/capabilities.ts';
 import type { Advisory, ChangeEvent, ChangelogEntry, ChannelVersion, FlagSnapshot, Platform, SourceEnvelope, SourceStatus, WorkItem } from '../src/lib/types.ts';
 import type { BraveDepsSnapshot, DepResolution, DepsData, LockCandidate } from '../src/ingest/sources/deps.ts';
 import type { PrInclusion } from '../src/ingest/sources/build-inclusion.ts';
@@ -207,9 +207,11 @@ const emptySnap = (at: string, rulesVersion = DERIVE_RULES_VERSION): Snapshot =>
 const BRIDGE_NOTE: ChangelogEntry = { platform: 'desktop', version: '1.88.127', section: 'Web3', text: 'Added support for bridging ZEC through NEAR Intents. (#52555)', issueRefs: ['brave/brave-browser#52555'], line: 1, file: 'CHANGELOG_DESKTOP.md', commitSha: 'x', permalink: 'https://example.invalid', zcashRelated: true };
 const gate3 = (zcashDisabled: boolean | null) => ({ commitSha: '173a2408a66739d5c5204e3bac386fa9d2c2a17c', file: 'app/api/swap/constants.py', zcashDisabled, line: zcashDisabled === null ? null : 18, url: 'https://github.com/brave/gate3/blob/173a2408a66739d5c5204e3bac386fa9d2c2a17c/app/api/swap/constants.py', checkedAt: NOW });
 function bridgeEnvelopes(services: unknown): Record<string, SourceEnvelope<unknown>> {
+  const route = SOURCE_CHECKS.find((s) => s.id === 'near-intents-zec')!;
+  const checks = Object.fromEntries(CURRENT.map(c => [c.tag!, [{ ...check(route.id, c.tag!, true), sig: checkSig(route) }]]));
   return {
     'brave-versions': envelope('brave-versions', { current: CURRENT, missing: [] }),
-    'brave-flags': envelope('brave-flags', { snapshots: Object.fromEntries(CURRENT.map((c) => [c.tag!, { ...flagsAt(c.tag!, { kBraveWalletZCashFeature: true }), commitSha: null }])), checks: {} }),
+    'brave-flags': envelope('brave-flags', { snapshots: Object.fromEntries(CURRENT.map((c) => [c.tag!, { ...flagsAt(c.tag!, { kBraveWalletZCashFeature: true }), commitSha: null }])), checks }),
     'brave-changelogs': envelope('brave-changelogs', { files: [], entries: [BRIDGE_NOTE], latestStable: [], evidence: [] }),
     ...(services === undefined ? {} : { 'brave-services': envelope('brave-services', services) }),
   };

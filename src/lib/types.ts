@@ -115,6 +115,8 @@ export interface BraveRelease {
   assetPlatforms: string[];
   /** Standard browser installers only. Absent on older, unverified asset inventories. */
   walletPlatforms?: string[];
+  /** Last check of the uploaded package names for this tag. */
+  checkedAt?: string;
   prereleaseFlag: boolean;
 }
 
@@ -129,6 +131,11 @@ export interface ChangelogEntry {
   commitSha: string;      // commit of brave-browser the file was read at
   permalink: string;      // https://github.com/brave/brave-browser/blob/<sha>/<file>#L<line>
   zcashRelated: boolean;
+  /** A narrower heading, nested or multi-paragraph item cannot establish build-wide support. */
+  uncertainScope?: boolean;
+  uncertainNu?: boolean; // kept for consumers of earlier captures
+  /** Bounded plain text for inspection. Line range identifies the complete source item. */
+  block?: { headings: string[]; endLine: number; nested: boolean; text: string; qualifier?: string };
 }
 
 /** Immutable, append-only record of release evidence captured from an upstream page. */
@@ -163,6 +170,8 @@ export interface ChannelVersion {
   /** Pointers that could not be read in the latest run and whose value is carried from an earlier successful read
    *  (pointer name -> time of that read; null when the earlier read time was not recorded). */
   carriedPointers?: Record<string, string | null>;
+  /** The iOS build depends on both a release-notes issue and a matching IPA. */
+  iosMapping?: { issue: number; checkedAt: string | null; retained: boolean; missingSince?: string };
   /** Pointers that could not be read in the latest run and have no earlier value (coverage is incomplete). */
   unavailablePointers?: string[];
   /** Carried pointers that answered "not published" (HTTP 403/404) in the latest run; on desktop their earlier
@@ -295,6 +304,9 @@ export interface DocPage {
   contentHash: string;
   zcashStatements: string[];   // sentences mentioning Zcash/ZEC (plain text)
   retrievedAt: string;
+  /** Latest successful verification of this page, independent of first capture. */
+  verifiedAt?: string;
+  dateKind?: 'published' | 'updated' | 'HTTP Last-Modified';
 }
 
 // ---------------------------------------------------------------------------

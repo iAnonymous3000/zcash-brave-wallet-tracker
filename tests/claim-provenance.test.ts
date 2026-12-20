@@ -85,3 +85,28 @@ test('file commit, capture time and retained issue timestamps stay distinct', ()
   assert.equal(decision.sourceAt, published);
   assert.equal(decision.verifiedAt, read);
 });
+
+test('document checks follow the last successful page read, not capture time or a sibling’s refresh', () => {
+  const pages = [
+    { source: 'support', url: 'https://example.org/support', dateKind: 'updated', verifiedAt: read },
+    { source: 'brave.com', url: 'https://example.org/blog', dateKind: 'published', verifiedAt: now },
+    { source: 'brave.com', url: 'https://example.org/legacy', dateKind: 'HTTP Last-Modified' },
+  ].map(p => ({ ...p, title: 'Zcash', updatedAt: published, retrievedAt: published, zcashStatements: ['Zcash is supported.'] }));
+  const site = build({ docs: { pages, history: [] } });
+  const citations = site.capabilities[0].cells[0].evidence.filter(e => e.kind === 'doc');
+  assert.deepEqual(citations.map(e => [e.sourceTimeKind, e.verifiedAt]), [['updated', read], ['published', now], ['HTTP Last-Modified', published]]);
+  assert.doesNotMatch(citations[1].text, /edited/);
+});
+
+test('iOS verification is bound to the specific package mapping and pointer', () => {
+  const url = 'https://github.com/brave/brave-browser/issues/123';
+  const check = (issue: number, retained: boolean) => build({ 'brave-versions': {
+    current: [{ ...base, platform: 'ios', iosMapping: { issue, retained, checkedAt: read },
+      detail: { 'release-ios-app-store': '1.101', 'ios-release-notes-issue': url } }],
+    pointers: { 'release-ios-app-store': { version: '1.101', readAt: now } },
+    iosNotes: [{ number: 123, url, marketing: '1.101', build: base.version }], iosNotesReadAt: now,
+  } }).capabilities[0].cells.find(c => c.platform === 'ios' && c.channel === 'release')?.claim?.versionCheckedAt;
+  assert.equal(check(123, false), read);
+  assert.equal(check(123, true), null);
+  assert.equal(check(124, false), null);
+});

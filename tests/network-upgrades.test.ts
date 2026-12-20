@@ -206,3 +206,39 @@ test('one independent feed request augments a lagging index and a failed feed le
   feed = ' '.repeat(131073) + '[]';
   assert.equal((await fetchUpgradeIndex(ctx)).reportUnavailable, true);
 });
+
+test('whitespace cannot create a postponement, and an omitted field cannot read through to a different section', () => {
+  const header = 'ACTIVATION_HEIGHT (NU9)\n: Testnet: 5000000\n';
+  const fields = deploymentFields(header + '\n    \n: Mainnet: 4000000\n\nMIN_NETWORK_PROTOCOL_VERSION (NU9)\n: Mainnet: 170210', 'NU9');
+  const old = upgradeFromDeployment(synthetic, settled, before);
+  assert.deepEqual(networkChanges([old], [upgradeFromDeployment({ ...synthetic, ...fields }, settled, later, old)]), []);
+  for (const rest of ['', '\nMIN_NETWORK_PROTOCOL_VERSION (NU9)\n: Mainnet: 170210', ': Mainnet:', ': Mainnet: 4000000\n\n: Mainnet: 4000000']) {
+    assert.throws(() => deploymentFields(header + rest, 'NU9'));
+  }
+  const delay = deploymentFields(header + ': Mainnet: postponed', 'NU9');
+  assert.equal(upgradeFromDeployment({ ...synthetic, ...delay }, settled, before).mainnet.state, 'postponed');
+  const proposed = deploymentFields(header + ': Mainnet: TBD', 'NU9');
+  assert.equal(upgradeFromDeployment({ ...synthetic, ...proposed }, settled, before).mainnet.state, 'proposed');
+});
+
+test('conflicting activation evidence remains unresolved after feed rotation, preserving last confirmation', () => {
+  const reports = activationReports([post], later);
+  const active = upgradeFromDeployment(synthetic, settled, later, undefined, reports);
+  const conflict = upgradeFromDeployment(synthetic, settled, later, active, [{ ...reports[0], height: 4000001 }]);
+  const rotated = upgradeFromDeployment(synthetic, settled, later, conflict);
+  assert.equal(rotated.mainnet.state, 'unverified');
+  assert.deepEqual(rotated.mainnet.lastConfirmed, active.mainnet);
+  const corrected = upgradeFromDeployment(synthetic, settled, later, rotated, reports);
+  assert.deepEqual(corrected.mainnet, active.mainnet);
+  const confirmed = upgradeFromDeployment(synthetic, { ...settled, name: 'NU9', height: 4000000 }, later, rotated);
+  assert.equal(confirmed.mainnet.state, 'settled');
+});
+
+test('retractions, contradictory settlements and future reviews cannot supply current evidence', () => {
+  const sentence = 'The most recent settled Network Upgrade on Mainnet is NU7, which activated at Mainnet block height 3543405.';
+  const link = '<a href="zips/zip-0259.md">Deployment of the NU7 Network Upgrade</a>';
+  assert.throws(() => parseUpgradeIndex(sentence + '\n' + sentence.replace('3543405', '3543406') + link, 'a'.repeat(40)));
+  const corrected = post.excerpt.rendered.replace('with new features', 'but this report was retracted');
+  assert.deepEqual(activationReports([{ ...post, excerpt: { rendered: corrected } }], later), []);
+  assert.deepEqual(networkUpgrades({}, '2025-01-01'), []);
+});

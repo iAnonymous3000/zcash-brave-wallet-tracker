@@ -83,6 +83,9 @@ test('uplifts consolidate under the master PR and its issue, keeping their own s
   const changelog: ChangelogEntry[] = [{ platform: 'desktop', version: '1.97.56', section: 'Web3', text: 'Enabled Zcash Ironwood support by default.', issueRefs: [issue.id], line: 7, file: 'CHANGELOG_DESKTOP.md', commitSha: 'abc', permalink: 'https://github.com/brave/brave-browser/blob/abc/CHANGELOG_DESKTOP.md#L7', zcashRelated: true }];
   const st = computeGroupStatus(g, items, r, { inclusion, current, changelog });
   assert.equal(st.stage, 'released');
+  const ambiguous = computeGroupStatus(g, items, r, { inclusion, current, changelog: [{ ...changelog[0], uncertainScope: true }] });
+  assert.deepEqual(ambiguous.releaseNotes, []);
+  assert.equal(ambiguous.stage, 'in-release-build', 'code ancestry remains separate from a qualified announcement');
   assert.equal(st.implementation.state, 'merged');
   const rel = st.builds.find((b) => b.platform === 'desktop' && b.channel === 'release')!;
   assert.equal(rel.included, true);
@@ -103,6 +106,24 @@ test('ancestry bounds are monotonic per domain', () => {
   assert.equal(inclusionAt(up, '1.97.56').included, true);
   assert.equal(inclusionAt(up, '1.98.52').included, false, 'release-branch commit is not in other lines');
   assert.equal(inclusionAt(undefined, '1.97.56').included, null);
+});
+
+test('Work only certifies a current tag for the exact eligible platform target', () => {
+  const p = wi('brave/brave-core#39159', { state: 'merged', mergeCommitSha: 'abc' });
+  const items = byId(p);
+  const r = buildRelations(items);
+  const g = buildGroups(items, r)[0];
+  const inclusion = { [p.id]: { sha: 'abc', domain: 'master', maxExcluded: null,
+    minIncluded: { version: '1.96.0', tag: 'v1.96.0', checkedAt: 'x', basis: 'compare behind' } } };
+  const run = (cv: ChannelVersion) => computeGroupStatus(g, items, r, { current: [cv], inclusion, changelog: [] });
+  const base = current[0];
+  assert.equal(run(base).stage, 'in-release-build');
+  assert.equal(run({ ...base, basis: 'GitHub (fallback: pointer unavailable)' }).builds.length, 0);
+  assert.equal(run({ ...base, tag: 'v1.98.52' }).builds.length, 0);
+  const detail = { 'release-windows-x64': base.version, 'release-macos-arm64': '1.97.59' };
+  assert.equal(run({ ...base, detail, unavailablePointers: ['release-windows-x64'] }).builds.length, 0);
+  const split = run({ ...base, detail, carriedPointers: { 'release-windows-x64': '2026-10-01T18:14:10Z' } });
+  assert.deepEqual(split.builds.map(b => [b.version, b.included]), [[base.version, null], ['1.97.59', true]]);
 });
 
 test('not planned and duplicates are never shipped, even with release-notes/include labels', () => {
@@ -155,7 +176,7 @@ test('epics list their children; QA labels are per platform', () => {
 
 test('branch-name links and "Duplicate of" comments (real Brave cases)', async () => {
   const { branchRefsOf, duplicateFromComments } = await import('../src/ingest/sources/github-items.ts');
-  assert.deepEqual(branchRefsOf('brave_58957'), ['brave/brave-browser#58957'], '#39877 fixes #58957 with an empty Resolves line');
+  assert.deepEqual(branchRefsOf('brave_58957'), ['brave/brave-browser#58957'], '#39877 names #58957 with an empty Resolves line');
   assert.deepEqual(branchRefsOf('brave_57635_2'), ['brave/brave-browser#57635']);
   assert.deepEqual(branchRefsOf('pr39979_brave_59049_1.97.x'), [], 'uplift branches are handled elsewhere');
   assert.deepEqual(branchRefsOf('feature-x'), []);
@@ -169,11 +190,15 @@ test('branch-name links and "Duplicate of" comments (real Brave cases)', async (
   const canon = wi('brave/brave-browser#53219');
   const items = byId(issue, pr, dupe, canon);
   const r = buildRelations(items);
-  assert.deepEqual(r.issuePrs.get(issue.id), [pr.id]);
+  assert.equal(r.issuePrs.get(issue.id), undefined);
+  assert.deepEqual(r.mentionedBy.get(issue.id), [pr.id]);
   assert.equal(r.duplicateOf.get(dupe.id), canon.id);
   const groups = buildGroups(items, r);
   const st = computeGroupStatus(groups.find((g) => g.lead === issue.id)!, items, r, { inclusion: {}, current, changelog: [] });
-  assert.equal(st.implementation.state, 'merged');
+  assert.equal(st.implementation.state, 'none');
+  assert.equal(st.stage, 'open');
+  assert.ok(st.builds.every(b => b.included === null));
+  assert.ok(groups.some(g => g.lead === pr.id), 'the PR keeps its own history');
   const lone = computeGroupStatus(groups.find((g) => g.lead === canon.id)!, items, r, { inclusion: {}, current, changelog: [] });
   assert.ok(lone.builds.every((b) => b.included === null && /unknown/.test(b.basis)), 'no linked PR -> presence unknown, not "not included"');
   assert.deepEqual(groups.find((g) => g.lead === canon.id)!.duplicates, [dupe.id]);

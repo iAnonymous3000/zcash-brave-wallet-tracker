@@ -190,3 +190,56 @@ test('the stable version index includes quiet patches, without importing unrelat
     { version: '1.5.1', line: 3 }, { version: '1.5.0', line: 3 }, { version: '1.4.0', line: 5 },
   ], 'CommonMark lone CR headings map back to physical GitHub line numbers');
 });
+
+test('a narrower heading, nested item or later paragraph qualifies both additions and removals', () => {
+  for (const action of ['Added', 'Removed']) {
+    const line = action + ' support for NU8.';
+    for (const scope of ['Testnet only', 'Upcoming features', 'Linux only']) {
+      const entries = parse('#### ' + scope + '\n\n - ' + line);
+      assert.equal(nuStatements(entries, build(), 'NU8').state, 'unknown', scope);
+      assert.equal(entries[0].uncertainScope, true);
+      assert.deepEqual(entries[0].block?.headings, ['Web3', scope]);
+      assert.equal(nuStatements(entries, build(), 'NU8').evidence[0].text, 'Web3 · ' + scope + ' · ' + line);
+    }
+    const prose = parse('**Testnet only:**\n\n- First item.\n- ' + line);
+    assert.equal(nuStatements(prose, build(), 'NU8').state, 'unknown');
+    assert.match(nuStatements(prose, build(), 'NU8').evidence[0].text, /Testnet only:/);
+    const stripped = prose.map(({ uncertainNu, uncertainScope, ...entry }) => entry);
+    assert.equal(nuStatements(stripped, build(), 'NU8').state, 'unknown');
+    const nested = parse('- Testnet only\n  - First item.\n  - ' + line);
+    assert.equal(nuStatements(nested, build(), 'NU8').state, 'unknown');
+    assert.equal(nested.at(-1)?.block?.nested, true);
+    const paragraphs = parse('- ' + line + '\n\n  Only on testnet.\n\n- Other changes.');
+    assert.equal(nuStatements(paragraphs, build(), 'NU8').state, 'unknown');
+    assert.equal(paragraphs[0].block?.endLine, paragraphs[0].line + 2);
+    assert.match(paragraphs[0].block?.text ?? '', /Only on testnet/);
+  }
+  const reset = parse('#### Upcoming features\n\n- Plans.\n\n### Web3\n\n- Added support for NU8.');
+  assert.equal(nuStatements(reset, build(), 'NU8').state, 'supported');
+  assert.equal(parse('- Added support for Zcash deshielding (Shielded -> Transparent) transactions.')[0].uncertainScope, undefined);
+});
+
+test('explicit network-upgrade statements stand apart from resolved, outstanding and tentative failures', () => {
+  const added = 'Added support for the Zcash NU8 network upgrade.';
+  assert.equal(statement(added).state, 'supported');
+  assert.equal(statement(added.replace('Added', 'Removed')).state, 'unsupported');
+  assert.equal(statement(added.replace('.', ' on testnet only.')).state, 'unknown');
+  const withSibling = (text: string) => nuStatements(parse('- ' + added + '\n- ' + text), build(), 'NU8').state;
+  assert.equal(withSibling('Fixed an issue where NU8 transactions failed.'), 'supported');
+  assert.equal(withSibling('NU8 sends are broken on macOS.'), 'conflict');
+  assert.equal(withSibling('Brave Wallet can’t send NU8 transactions.'), 'conflict');
+});
+
+test('Activity quotes the exact release announcement and omits unqualified fragments of scoped items', async () => {
+  const { generateEvents } = await import('../src/derive/changes.ts');
+  const changelog = parse('- Added support for the Zcash NU8 network upgrade.\n\n#### Testnet only\n\n- Removed support for NU8.');
+  const now = '2026-12-20T00:00:00Z';
+  const released = generateEvents({
+    now, prev: null, current: { at: now, builds: {}, flags: {}, masterDeps: {}, forkPin: null, capabilities: {}, docs: {}, goneEvidence: [] },
+    items: {}, groups: [], groupOfItem: new Map(), changelog, releaseDates: new Map([['1.101.67', now]]),
+    upstream: null, deps: null, advisories: [], community: [], docs: [], evidence: [], capabilityNames: {}, lineChannel: {},
+  }).filter(e => e.kind === 'released');
+  assert.equal(released.length, 1);
+  assert.match(released[0].title, /Added support for the Zcash NU8 network upgrade/);
+  assert.equal(released[0].links[0].url, changelog[0].permalink);
+});

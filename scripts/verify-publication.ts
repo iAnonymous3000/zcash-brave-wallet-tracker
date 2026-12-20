@@ -8,6 +8,9 @@ import { CAPABILITIES } from '../config/capabilities.ts';
 import { SITE } from '../config/tracker.ts';
 import { RETRACTED_EVENTS } from '../config/retractions.ts';
 import type { SiteData } from '../src/derive/index.ts';
+import { expandBuildTargets } from '../src/lib/desktop-targets.ts';
+import { NU_LABELS } from '../src/lib/wallet-compatibility.ts';
+import { walletActionData } from '../src/site/wallet-actions.ts';
 import { verifyCompatibility } from './verify-compatibility.ts';
 import { ROOT } from '../src/lib/store.ts';
 import { CHANNELS, PLATFORMS } from '../src/site/view.ts';
@@ -25,7 +28,13 @@ export function verifyPublication(root: string, basePath: string) {
   const events: { id: string }[] = JSON.parse(read('data/events.json'));
   for (const event of events) assert.ok(!Object.hasOwn(corrections.withdrawn, event.id), 'withdrawn event ' + event.id);
 
-  const home = read('index.html').split('<article class="fcard">').slice(1).map((s) => s.split('</article>')[0]);
+  if (site.rulesVersion !== undefined) {
+    assert.deepEqual(events.map(e => e.id), site.renderInputs?.eventIds, 'event export differs from generation');
+    assert.equal(new Set(events.map(e => e.id)).size, events.length, 'duplicate published events');
+  }
+  const current = expandBuildTargets(site.channels);
+  const page = read('index.html');
+  const home = page.split('<article class="fcard">').slice(1).map((s) => s.split('</article>')[0]);
   const keys = PLATFORMS.flatMap((p) => CHANNELS.map((c) => p + '/' + c));
   const features = CAPABILITIES.map((r) => r.id).sort();
   assert.deepEqual(site.capabilities.map((r) => r.id).sort(), features);
@@ -53,6 +62,9 @@ export function verifyPublication(root: string, basePath: string) {
       const badge = card.split('class="fcard-b" data-k="' + key + '"')[1]?.split('</span>')[0];
       const message = row.id + ' ' + key;
       if (site.rulesVersion !== undefined) {
+        const pointer = current.find(v => v.platform === cell.platform && v.channel === cell.channel && v.version === cell.version);
+        assert.ok(pointer || cell.version == null, 'unmatched feature version ' + message);
+        assert.equal(cell.claim?.tag, pointer?.tag ?? null, 'claim tag mismatch ' + message);
         assert.equal(cell.claim?.action, row.id, 'missing claim ' + message);
         assert.equal(cell.claim?.rulesVersion, site.rulesVersion, 'stale claim ' + message);
         assert.equal(cell.claim?.reason, cell.summary, 'decision mismatch ' + message);
@@ -84,6 +96,31 @@ export function verifyPublication(root: string, basePath: string) {
     }
   }
   const upgradeDecisions = verifyCompatibility(root, site);
+  if (site.compatibility) {
+    assert.deepEqual(JSON.parse(read('data/wallet-actions.json')), walletActionData(site), 'wallet action export mismatch');
+    const models = site.compatibility.current;
+    const heads = page.split('<div class="build-head" data-k="').slice(1);
+    assert.equal(heads.length, models.length, 'overview build count');
+    for (const b of models) {
+      const baseVersion = site.channels.find(c => c.platform === b.platform && c.channel === b.channel)?.version;
+      const key = b.platform + '/' + b.channel + (b.version && baseVersion !== b.version ? '@' + b.version : '');
+      const head = heads.find(h => h.startsWith(key + '"'))?.split('<div class="fgroup">')[0];
+      assert.ok(head && head.includes('data-overview-build="' + b.id + '"') && head.includes('href="' + base + 'compatibility/#' + b.id + '"'),
+        'overview target mismatch ' + b.id);
+      const cells = head.split('<div class="nu-cells">')[1]?.split('</div>')[0] ?? '';
+      const markers = [...cells.matchAll(/<span data-nu="([^"]+)" data-verdict="([^"]+)">([^]*?)<\/span>/g)];
+      const expected = b.decisions.filter(d => {
+        const u = site.upstream.upgrades!.find(u => u.name === d.nu)!;
+        return (!u.historical || d.nu === 'NU6.3') && (u.zip || u.mainnet.state !== 'proposed' || d.nu === site.compatibility!.focus);
+      });
+      assert.deepEqual(markers.map(m => m[1]).sort(), expected.map(d => d.nu).sort(), 'overview upgrade list ' + b.id);
+      for (const decision of expected) {
+        const marker = markers.find(m => m[1] === decision.nu)!;
+        assert.equal(marker[2], decision.status, 'overview verdict ' + b.id + ' ' + decision.nu);
+        assert.ok(marker[3].endsWith(NU_LABELS[decision.status]), 'overview label ' + b.id + ' ' + decision.nu);
+      }
+    }
+  }
   return { generatedAt: site.generatedAt, upgradeDecisions, cells, events: events.length, searchEntries: entries.length };
 }
 

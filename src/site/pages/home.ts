@@ -82,7 +82,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
     return html`<div class="build-head" data-k="${b.k}" ${hidden(b.k)}>
       <div class="bh-main">
         <p class="bh-title">${PLATFORM_LABEL[b.p]} <span class="bh-ch">${CHANNEL_LABEL[b.c]}</span> <span class="bh-v">${b.v ? b.v.version : 'version unknown'}</span></p>
-        <p class="bh-basis">${mixed(b.p, b.c) ? 'These statuses cover only the displayed version. Other desktop builds may differ.' : b.c === 'release' ? 'The version people get from the store or brave.com.' : 'Pre-release channel. Statuses come from the code in this exact build.'}</p>
+        <p class="bh-basis">${!b.v ? 'There is no verified current build for this selection.' : mixed(b.p, b.c) ? 'These statuses cover only the displayed version. Other desktop builds may differ.' : b.c === 'release' ? 'Release channel. Store rollouts may vary.' : 'Pre-release channel. Check the build evidence for coverage and gaps.'}</p>
         <p class="bh-src">Version: ${b.v ? b.v.basis : 'no current version pointer was available'}${b.v?.url ? html` · ${ext(b.v.url, 'source')}` : ''}</p>
       </div>
       <ul class="bh-counts" aria-label="Feature counts">

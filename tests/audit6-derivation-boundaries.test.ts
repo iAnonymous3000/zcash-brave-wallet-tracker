@@ -164,6 +164,7 @@ test('frozen public source data retains every item and embeds matching render ev
   assert.ok(after.groups.find((g) => g.id === 'brave/brave-browser#59049')?.members.uplifts.includes('brave/brave-core#40008'));
   assert.equal(carrierOf(items['brave/brave-core#37122'], items)?.id, 'brave/brave-core#37116');
   assert.deepEqual(after.renderInputs!.timelines, Object.fromEntries(Object.values(items).map((i) => [i.id, i.timeline])));
-  const changelogs = envs['brave-changelogs'].data as { evidence: unknown; files: unknown };
-  assert.deepEqual(after.renderInputs!.changelogs, { evidence: changelogs.evidence, files: changelogs.files });
+  const changelogs = envs['brave-changelogs'].data as { evidence: unknown; files: unknown; entries: unknown; versionIndex?: unknown };
+  assert.deepEqual(after.renderInputs!.changelogs, { evidence: changelogs.evidence, files: changelogs.files,
+    entries: changelogs.entries, versionIndex: changelogs.versionIndex });
 });

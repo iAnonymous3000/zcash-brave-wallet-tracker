@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { deriveCompatibility } from '../src/derive/wallet-compatibility.ts';
+import type { SiteData } from '../src/derive/index.ts';
+import type { DepsData } from '../src/ingest/sources/deps.ts';
+import { networkUpgrades } from '../src/lib/network-upgrades.ts';
 import { BRAVE_DEPS_KEY } from '../config/upstream.ts';
 import type { Ctx } from '../src/ingest/framework.ts';
 import { runRefresh, refreshExitCode } from '../src/ingest/run.ts';
@@ -20,10 +24,10 @@ const tag = 'v1.102.5';
 const pointer = (version = tag.slice(1), platform: ChannelVersion['platform'] = 'android'): ChannelVersion =>
   ({ channel: 'release', version, tag: 'v' + version, platform, publishedAt: null, basis: 'fixture', url: 'https://versions.brave.com/' });
 const release = (n: number, channel: Channel = 'release'): BraveRelease => ({
-  version: '1.101.' + n, tag: 'v1.101.' + n, name: 'Release', channel, assetPlatforms: ['ios'], chromium: null,
+  version: '1.101.' + n, tag: 'v1.101.' + n, name: 'Release', channel, assetPlatforms: ['ios'], walletPlatforms: ['ios'], chromium: null,
   publishedAt: now, prereleaseFlag: false, url: 'https://github.com/brave/brave-browser/releases/tag/v1.101.' + n,
 });
-const deps = (ref: string) => ({ ref, resolver: DEPS_RESOLVER, forkPin: pin, links: { deps: 'https://github.com/brave/brave-core/blob/' + ref + '/DEPS' } });
+const deps = (ref: string) => ({ ref, retrievedAt: now, resolver: DEPS_RESOLVER, forkPin: pin, links: { deps: 'https://github.com/brave/brave-core/blob/' + ref + '/DEPS' } });
 
 // Minimal, synthetic tag representing the older single-task dispatch layout.
 const files: Record<string, string> = {
@@ -38,7 +42,8 @@ const files: Record<string, string> = {
     BranchId::Nu7 => 0x77190ad9,
   }`,
   'zcash_wallet_service.cc': `void ZCashWalletService::SignAndPostTransaction() {
-    auto task = std::make_unique<ZCashCompleteTransactionTask>(&ZCashWalletService::OnCompleteTransactionTaskDone, arg);
+    auto task = std::make_unique<ZCashCompleteTransactionTask>();
+    task->Start(base::BindOnce(&ZCashWalletService::OnCompleteTransactionTaskDone, arg));
   }
   void ZCashWalletService::OnCompleteTransactionTaskDone() {
     auto tx = ZCashSerializer::SerializeRawTransaction(result.value());
@@ -95,7 +100,7 @@ test('wallet builds check distinct current and split desktop tags first, then on
       notPublishedPointers: ['release-macos-arm64'] },
     pointer(), { ...pointer('1.102', 'ios'), tag: null, inferredTag: 'v1.102.12' },
   ];
-  const invalid = [{ ...release(3), assetPlatforms: [] }, { ...release(4), channel: null }, { ...release(5), tag: 'v1.101.6' },
+  const invalid = [{ ...release(3), walletPlatforms: undefined }, { ...release(4), channel: null }, { ...release(5), tag: 'v1.101.6' },
     { ...release(6), walletPlatforms: [] }];
   for (const row of invalid) assert.equal(isWalletRelease(row), false);
   const releases = [release(2, 'nightly'), release(1), release(1), { ...release(9), tag, version: tag.slice(1) }, ...invalid];
@@ -164,7 +169,9 @@ test('a changed exact pin cannot inherit a different consensus, and leaving curr
   assert.equal(archived.staleSince, undefined);
   assert.deepEqual(archived.data.archiveQueue, [tag]);
   assert.deepEqual(archived.data.unresolvedSince, {});
-  assert.deepEqual(archived.data.byTag[tag].send, failed.data.byTag[tag].send);
+  assert.deepEqual(archived.data.byTag[tag].send?.taskUrls, failed.data.byTag[tag].send?.taskUrls);
+  assert.equal(archived.data.byTag[tag].send?.protoReadAt, later);
+  assert.equal(archived.data.byTag[tag].depsCheckedAt, now);
 });
 
 test('wallet archive rotates retries while advancing older tags and admitting new releases', async () => {
@@ -210,19 +217,20 @@ test('legacy layout gaps are visible and cached, never promoted to complete curr
   assert.equal(active.staleSince, later);
 });
 
-test('archive checks use final changelog tags after release assets, deduplicate and cache older layout gaps', async () => {
+test('archive checks include older changelog tags, deduplicate and retry an unavailable tag', async () => {
   const releases = Array.from({ length: 8 }, (_, i) => release(i + 1, 'nightly'));
   const url = 'https://github.com/brave/brave-browser/blob/' + 'b'.repeat(40) + '/CHANGELOG_DESKTOP_ARCHIVE.md#L23';
   const old = { platform: 'desktop', version: '1.64.109', permalink: url };
   const versionIndex = [old, { ...old, version: releases[0].version }, { ...old, version: '1.65.1', permalink: 'https://example.invalid/' }];
-  const first = await collect({ releases, versionIndex });
-  assert.deepEqual(first.data.archiveQueue, ['v1.64.109']);
-  const next = await collect({ releases, versionIndex, status: ref => ref === 'v1.64.109' ? 404 : 200 }, first.data);
-  assert.deepEqual(next.tags, ['v1.64.109']);
+  const first = await collect({ releases, versionIndex, status: ref => ref === 'v1.64.109' ? 404 : 200 });
+  assert.equal(first.partial, true);
+  assert.deepEqual(first.data.archiveQueue, [release(1).tag, 'v1.64.109']);
+  assert.equal(first.staleSince, undefined);
+  assert.ok(first.data.byTag['v1.64.109'].gaps.includes('Tag unavailable, retrying'));
+  const next = await collect({ releases, versionIndex }, first.data);
+  assert.deepEqual(next.tags, ['v1.64.109', release(1).tag]);
   assert.equal(next.partial, false, next.limitations?.join('\n'));
-  assert.equal(next.staleSince, undefined);
   assert.equal(next.data.pendingTags, 0);
-  assert.ok(next.data.byTag['v1.64.109'].gaps.length > 0);
   assert.equal((await collect({ releases, versionIndex }, next.data)).urls.length, 0);
 });
 
@@ -280,4 +288,50 @@ test('expired tags have a bounded cache while current and indexed builds remain 
   assert.ok(after.data.byTag[tag] && after.data.byTag[retained.tag]);
   assert.deepEqual(after.removed, [2, 3, 4].map(n => 'byTag.' + release(n).tag));
   assert.deepEqual(after.urls, []);
+});
+
+test('fresh releases, retries, parser upgrades and every archive channel progress together', async () => {
+  const channels: Channel[] = ['release', 'nightly', 'beta'];
+  const previous = await collect({ releases:[release(1), release(2)] });
+  previous.data.byTag[release(1).tag].version = 1;
+  previous.data.byTag[release(2).tag].partial = true;
+  const all = [release(1),release(2),...Array.from({ length: 45 }, (_,i) => release(i+3,channels[i%3]))];
+  const index = Array.from({length:5}, (_,i) => ({
+    version:'1.64.'+(i+1), platform:'desktop',
+    permalink:'https://github.com/brave/brave-browser/blob/'+'b'.repeat(40)+'/CHANGELOG_DESKTOP_ARCHIVE.md#L'+(i+1),
+  }));
+  let cache = previous.data;
+  for (let turn = 0; turn < 3; turn++) {
+    for (let i = 0; i < 6; i++) all.push(release(100 + turn * 6 + i));
+    const batch = await collect({releases:all, versionIndex:index,
+      status:ref => ref === release(2).tag ? 503 : 200}, cache);
+    assert.equal(batch.tags.length, 8);
+    assert.ok(batch.tags.includes(release(2).tag));
+    assert.ok(batch.tags.includes(release(105 + turn * 6).tag));
+    if (turn === 0) assert.equal(batch.data.byTag[release(1).tag].version, WALLET_NU_VERSION);
+    assert.ok(batch.tags.some(t => t.startsWith('v1.64.')));
+    for (const channel of channels) assert.ok(batch.tags.some(t => all.find(r => r.tag === t)?.channel === channel));
+    cache = batch.data;
+  }
+});
+
+test('derived pin dates come from the exact DEPS component and disappear on a failed check with a changed pin', async () => {
+  const snapshots = { [tag]: deps(tag) };
+  const { data } = await collect({ snapshots, now: later });
+  const site = {
+    generatedAt: later, channels: [pointer()], upstream: { upgrades: networkUpgrades({}, later) },
+    sources: [{id:'wallet-builds',lastOutcome:'failed'}], capabilities:[],
+  } as unknown as SiteData;
+  const row = () => deriveCompatibility({site,versions:{current:[pointer()],missing:[]},builds:data,
+    releases:null,changelogs:null,notesReadAt:null,deps:{snapshots} as unknown as DepsData})
+    .current.find(b => b.tag === tag)!;
+  const proof = () => row().decisions.find(d => d.nu === 'NU7')!.evidence;
+  assert.equal(proof().find(e => e.label === 'Brave dependency pin')?.checkedAt, now);
+  assert.equal(proof().find(e => e.label.startsWith('Send path'))?.checkedAt, later);
+  assert.equal(row().retained, true);
+  snapshots[tag].forkPin = { ...pin, sha: 'b'.repeat(40) };
+  assert.equal(row().protocol, undefined);
+  assert.equal(row().checkedAt, null);
+  assert.ok(row().gaps?.includes('Tag evidence failed validation.'));
+  assert.equal(proof().length, 0);
 });

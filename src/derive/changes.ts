@@ -9,7 +9,7 @@ import { networkChanges } from '../lib/network-upgrades.ts';
 
 import { expandBuildTargets } from '../lib/desktop-targets.ts';
 import { CRATES } from '../../config/upstream.ts';
-import { RETRACTED_EVENTS } from '../../config/retractions.ts';
+import { INFERRED_CLOSURES, RETRACTED_EVENTS } from '../../config/retractions.ts';
 import { SERVICE_REPOS } from '../../config/tracker.ts';
 import { isReleaseBranch } from '../ingest/parsers.ts';
 import type { CapabilityEvidence, ChangeEvent, ChangeKind, Channel, ChannelVersion, CommunityTopic, DocPage, Platform, WorkItem, Advisory, EvidenceRecord } from '../lib/types.ts';
@@ -58,9 +58,10 @@ export const HISTORY_DAYS = 365;
  * v18: reconcile superseded release evidence, scope capability claims to their actions,
  * preserve mixed build targets and split upstream protocol evidence from runtime behavior.
  * v19: distinguish explicit network activation from settlement and qualify wallet evidence by release and tag.
+ * v20: require explicit issue links, preserve release scope and bind per-build verification inputs.
  * Replay source events and suppress one round of inferred changes on migration.
  */
-export const DERIVE_RULES_VERSION = 19;
+export const DERIVE_RULES_VERSION = 20;
 export const MAX_EVENTS = 2500;
 
 export interface Snapshot {
@@ -228,6 +229,8 @@ export function generateEvents(inp: ChangeInputs, opts: { refreshCandidates?: bo
 
   // 2. Release notes (platform changelogs).
   for (const e of inp.changelog) {
+    // A single quoted line would drop its qualifying heading, parent or continuation.
+    if (e.uncertainScope || e.uncertainNu) continue;
     if (!e.zcashRelated && !e.issueRefs.some((r) => inp.groupOfItem.has(r))) continue;
     const at = inp.releaseDates.get(e.version) ?? null;
     if (at && !recent(at)) continue;
@@ -1124,7 +1127,12 @@ export function eventInputsRead(e: ChangeEvent, ctx: { items: Record<string, Wor
  * counted as added. The returned `dropped` is the ledger to keep for the next run (pruned to the history window).
  */
 export function mergeHistory(history: ChangeEvent[], candidates: CandidateEvent[], now: string, lastRunAt: string | null, retracted: Record<string, string> = RETRACTED_EVENTS, opts: { rebuildBackfill?: boolean; inputsRead?: (e: ChangeEvent) => boolean; dropped?: Record<string, DroppedEvent> } = {}): { events: ChangeEvent[]; added: number; dropped: Record<string, DroppedEvent> } {
-  const kept = history.filter((e) => !retracted[e.id]).map(recoverProof);
+  const kept = history.filter((e) => !retracted[e.id]).map(recoverProof).map(e => {
+    if (e.kind !== 'issue-closed' || !INFERRED_CLOSURES.has(e.id) || e.correction || !e.impact.includes('linked PR merged')) return e;
+    // Even when the source is temporarily unavailable, retire the old inference.
+    return { ...e, impact: 'The issue was closed as completed. A shipped fix was unconfirmed.',
+      correction: { at: now, reason: 'The earlier build claim relied on a matching branch name and title alone.' } };
+  });
   const ledger = opts.dropped ?? {};
   const generated = new Set(candidates.filter((c) => !c.refreshOnly).map((c) => c.id));
   // Without positive knowledge that an event's inputs were read, a rebuild keeps it (a partial read never erases history).

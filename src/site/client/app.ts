@@ -3,7 +3,7 @@
 // It never inserts fetched text as HTML (no innerHTML). Pure logic lives in ./logic.ts.
 
 import { setupActivity } from './activity.ts';
-import { agoText, createIndexLoader, nextAgeCheck, filterForTarget, freshCountsTitle, freshShortText, hashId, isSearchEntry, keptDataStale, nextIndex, rankSearch, runIsolated, safeHref, samePageFragment, sourceAgeLine, staleCountText, tokens, type SearchEntry } from './logic.ts';
+import { agoText, createIndexLoader, nextAgeCheck, filterForTarget, freshCountsTitle, freshShortText, hashId, hasReference, isSearchEntry, keptDataStale, nextIndex, queryVersion, rankSearch, runIsolated, safeHref, samePageFragment, sourceAgeLine, staleCountText, tokens, workReference, type SearchEntry } from './logic.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null;
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll(sel)) as T[];
@@ -39,6 +39,8 @@ function freshness(): void {
   const expired = keptDataStale({ staleSince: gen }, now, staleAfter) || !gen;
   el.classList.toggle('has-failing', failing > 0);
   el.classList.toggle('is-stale', expired);
+  const alert = $('.fresh-expired', el);
+  if (alert) alert.hidden = !expired;
   const banner = $('.stale-banner');
   const text = $('.stale-text');
   if (banner) banner.hidden = !expired;
@@ -66,7 +68,7 @@ function freshness(): void {
     // The visible short counts and the title follow the re-checked count too (same helpers as the build).
     const short = $('.fresh-short', el);
     if (short) short.textContent = freshShortText(failing, stale);
-    el.title = freshCountsTitle(failing, stale);
+    el.title = [expired && 'Stale snapshot', freshCountsTitle(failing, stale)].filter(Boolean).join(' · ');
     const banner = $('.source-stale-banner');
     if (banner) banner.hidden = stale === 0;
   }
@@ -144,6 +146,36 @@ function dependencyColumns(): void {
 // Home: platform + channel picker driving every [data-k] / [data-p] variant
 // ---------------------------------------------------------------------------
 
+let overviewBuild: string | undefined;
+const compatibilityId = /^nu-(desktop|android|ios)-(release|beta|nightly)-(\d+-\d+-\d+)$/;
+
+function featureBuild(platform: string, channel: string, variant?: string): string {
+  return `build-${platform}-${channel}${variant ? '-' + variant.replaceAll('.', '-') : ''}`;
+}
+
+/** Use the visible selection first, including a shared link that differs from local preferences. */
+function searchBuild(entries: SearchEntry[]): string | undefined {
+  if (overviewBuild) return overviewBuild;
+  const id = hashId(location.hash);
+  if (id?.startsWith('build-') && document.body.dataset.page === 'features' && document.getElementById(id)) return id;
+  const current = id?.match(compatibilityId);
+  if (current && document.body.dataset.page === 'compatibility') {
+    // Feature pages have current rows only. Do not substitute a saved build
+    // for an archived version or a link whose evidence was not found.
+    if ($('[data-current-builds]') || !document.getElementById(current[0])) return;
+    const [, platform, channel, tag] = current;
+    const version = tag.replaceAll('-', '.');
+    const variant = platform === 'desktop' && entries.some(e => e.variant?.channel === channel && e.variant.version === version);
+    return featureBuild(platform, channel, variant ? version : undefined);
+  }
+  const p = store('zbt-platform');
+  const c = store('zbt-channel');
+  if (!p || !c || !['desktop', 'android', 'ios'].includes(p) || !['release', 'beta', 'nightly'].includes(c)) return;
+  const target = p === 'desktop' && store('zbt-target');
+  const variant = target ? entries.find(e => e.variant?.channel === c && e.variant.targets.includes(target))?.variant : null;
+  return featureBuild(p, c, variant?.version);
+}
+
 function capabilitySelector(): void {
   const pBtns = $$<HTMLButtonElement>('.psel');
   const cBtns = $$<HTMLButtonElement>('.csel');
@@ -151,13 +183,16 @@ function capabilitySelector(): void {
   const ps = pBtns.map((b) => b.dataset.platform ?? '');
   const cs = cBtns.map((b) => b.dataset.channel ?? '');
   const params = new URLSearchParams(location.search);
-  let p = params.get('platform') ?? store('zbt-platform') ?? 'desktop';
-  let c = params.get('channel') ?? store('zbt-channel') ?? 'release';
+  // A shared selection is self-contained. In particular an omitted target on an
+  // old Desktop link means the default build, even with another target saved.
+  const shared = ['platform', 'channel', 'target'].some(key => params.has(key));
+  let p = params.get('platform') ?? (shared ? null : store('zbt-platform')) ?? 'desktop';
+  let c = params.get('channel') ?? (shared ? null : store('zbt-channel')) ?? 'release';
   if (!ps.includes(p)) p = 'desktop';
   if (!cs.includes(c)) c = 'release';
 
   const pickers = $$<HTMLLabelElement>('[data-target-picker]');
-  const requested = params.get('target') ?? store('zbt-target') ?? '';
+  const requested = params.get('target') ?? (shared ? null : store('zbt-target')) ?? '';
   let target = $$<HTMLOptionElement>('[data-target-picker] option').some((o) => o.value === requested) ? requested : '';
   const apply = (persist: boolean) => {
     let selected: HTMLOptionElement | undefined;
@@ -170,9 +205,8 @@ function capabilitySelector(): void {
     }
     const variant = selected?.dataset.variant;
     const k = `${p}/${c}${variant ? '@' + variant : ''}`;
-    for (const a of $$<HTMLAnchorElement>('.fcard-name a')) {
-      a.hash = `build-${p}-${c}${variant ? '-' + variant.replaceAll('.', '-') : ''}`;
-    }
+    overviewBuild = featureBuild(p, c, variant);
+    for (const a of $$<HTMLAnchorElement>('.fcard-name a')) a.hash = overviewBuild;
     for (const b of pBtns) b.setAttribute('aria-pressed', String(b.dataset.platform === p));
     for (const b of cBtns) b.setAttribute('aria-pressed', String(b.dataset.channel === c));
     for (const el of $$('.status-block [data-k]')) el.hidden = el.dataset.k !== k;
@@ -184,7 +218,7 @@ function capabilitySelector(): void {
     const url = new URL(location.href);
     url.searchParams.set('platform', p);
     url.searchParams.set('channel', c);
-    if (selected?.value) url.searchParams.set('target', selected.value);
+    if (selected) url.searchParams.set('target', selected.value || 'default');
     else url.searchParams.delete('target');
     history.replaceState(null, '', url);
   };
@@ -299,17 +333,25 @@ function search(): void {
     }
     const ranked = rankSearch(loader.entries, q.value, loader.entries.length).filter((e) => safeHref(e.u));
     const hits = ranked.slice(0, limit);
+    const version = queryVersion(q.value);
+    if (version && !ranked.some(e => e.k === 'Build')) {
+      const message = `No tracked build matches “${q.value.trim()}”. Check the exact version, platform and channel.`;
+      note(message);
+      if (!hits.length) { announce(message); return; }
+    }
     if (!hits.length) {
       note(`Nothing matches “${q.value.trim()}”. Try an issue number or a shorter word.`);
       announce(`No results for “${q.value.trim()}”.`);
       return;
     }
+    const build = searchBuild(loader.entries);
     for (const e of hits) {
       const safe = safeHref(e.u);
       if (!safe) continue;
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = safe;
+      if (e.k === 'Build') a.className = 'sd-build';
+      a.href = e.k === 'Feature' && build && safe.startsWith('/') && !safe.includes('#') ? safe + '#' + build : safe;
       a.setAttribute('aria-label', `${e.k}: ${e.t}${e.s ? `. ${e.s}` : ''}`);
       if (/^https:/.test(safe)) {
         a.target = '_blank';
@@ -431,7 +473,39 @@ function hashTargets(): void {
     return;
   }
   const sync = () => {
-    const r = revealTarget(hashId(location.hash));
+    const id = hashId(location.hash);
+    const r = revealTarget(id);
+    if (document.body.dataset.page === 'compatibility') {
+      const notice = $('#build-unavailable');
+      if (notice) notice.hidden = true;
+      const url = new URL(location.href);
+      // Bound redirects to one hop even when the two HTML pages were cached
+      // on opposite sides of a rollout. Never silently land on a newer tag.
+      const moved = url.searchParams.get('moved') === id && !!id;
+      if (moved) {
+        url.searchParams.delete('moved');
+        history.replaceState(null, '', url);
+      }
+      const match = id?.match(compatibilityId);
+      if (match && !r) {
+        const prefix = (document.body.dataset.base ?? '/') + 'compatibility/';
+        const current = $('[data-current-builds]')?.dataset.currentBuilds?.split(' ').includes(match[0]);
+        const destination = current ? prefix : prefix + match[1] + '/' + match[2] + '/';
+        if (!moved && url.pathname.replace(/index\.html$/, '') !== destination) {
+          url.pathname = destination;
+          url.searchParams.set('moved', match[0]);
+          location.replace(url.href);
+          return;
+        }
+        if (notice) {
+          const platform = match[1] === 'ios' ? 'iOS' : match[1] === 'android' ? 'Android' : 'Desktop';
+          const channel = match[2][0].toUpperCase() + match[2].slice(1);
+          notice.textContent = `Evidence for ${platform} ${channel} ${match[3].replaceAll('-', '.')} is unavailable in this snapshot. Other builds may differ.`;
+          notice.hidden = false;
+          notice.scrollIntoView();
+        }
+      }
+    }
     // The browser cannot scroll to a target that was hidden when the fragment changed.
     if (r?.changed) r.el.scrollIntoView();
   };
@@ -571,6 +645,11 @@ const textMatch = (el: HTMLElement, v: string) => {
 };
 
 function filters(): void {
+  const workQuery = $<HTMLInputElement>('#wq');
+  const workMatch = (el: HTMLElement, value: string) => {
+    const key = workReference(value);
+    return key && el.dataset.refs !== undefined ? hasReference(el.dataset.refs, key) : textMatch(el, value);
+  };
   setupFilter({
     form: '#work-filters',
     list: '#work-list',
@@ -579,7 +658,7 @@ function filters(): void {
     empty: '#work-empty',
     noun: ['group', 'groups'],
     controls: [
-      { id: 'wq', param: 'q', match: textMatch },
+      { id: 'wq', param: 'q', match: workMatch },
       { id: 'wstage', param: 'stage', match: (el, v) => el.dataset.stage === v },
       { id: 'wtopic', param: 'topic', match: (el, v) => el.dataset.topic === v },
       { id: 'wkind', param: 'kind', match: (el, v) => el.dataset.kind === v },
@@ -588,8 +667,9 @@ function filters(): void {
       { id: 'wrel', param: 'relevance', defaultMatch: true, match: (el, v) => {
         if (v) return v === 'all' || el.dataset.relevance === v;
         if (el.dataset.relevance !== 'context') return true;
-        const exact = /^#?(\d+)$/.exec(($<HTMLInputElement>('#wq')?.value ?? '').trim());
-        return Boolean(exact && exact[1] === el.dataset.number);
+        // The text control already checked membership. Hidden context may
+        // surface only for an exact identifier, never an ordinary word.
+        return Boolean(workReference(workQuery?.value ?? ''));
       } },
     ],
     sort: { id: 'wsort', param: 'sort' },

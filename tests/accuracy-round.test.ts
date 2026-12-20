@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { CAPABILITIES } from '../config/capabilities.ts';
+import { CAPABILITIES, checkSig, SOURCE_CHECKS } from '../config/capabilities.ts';
 import { buildCapabilities, type CapabilityInputs, type CapabilityRow, type Cell } from '../src/derive/capabilities.ts';
 import { generateEvents, type Snapshot } from '../src/derive/changes.ts';
 import type { SiteData } from '../src/derive/index.ts';
@@ -423,6 +423,7 @@ test('ACC-14: an unchanged help article keeps its record but takes statements ex
   const page = r.data.pages.find((p) => p.id === HELP.id)!;
   assert.ok(page.zcashStatements.includes(JOINED), 'statements follow the current extraction rules');
   assert.equal(page.retrievedAt, earlier.retrievedAt, 'unchanged content keeps the time it was first captured');
+  assert.equal(page.verifiedAt, ctx.now, 'rechecking an unchanged article advances its own verification time');
   assert.equal(r.data.history.filter((h) => h.id === HELP.id).length, 0, 'an extraction change is not recorded as a page change');
 });
 
@@ -507,7 +508,7 @@ test('ACC-19: a feature whose code is present but hidden from users is never "no
   const rows = buildCapabilities(inputs({
     defs: defs('accounts', 'testnet'), current, changelog: NOTES.filter((n) => n.platform === 'desktop'),
     flagsByTag: Object.fromEntries(current.map((c) => [c.tag!, flagsAt(c, true)])),
-    sourceChecks: { 'v1.96.62': [{ id: 'testnet-ios-debug-only', tag: 'v1.96.62', present: true, file: 'ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift', line: 84, url: 'https://example.invalid/WalletPreferences.swift#L84' }] },
+    sourceChecks: { 'v1.96.62': [{ id: 'testnet-ios-debug-only', sig: checkSig(SOURCE_CHECKS.find(c => c.id === 'testnet-ios-debug-only')!), tag: 'v1.96.62', present: true, file: 'ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift', line: 84, url: 'https://example.invalid/WalletPreferences.swift#L84' }] },
   }));
   const ios = cellOf(rows, 'testnet', 'ios', 'release') as ShownRow['cells'][number];
   assert.equal(ios.status, 'hidden');

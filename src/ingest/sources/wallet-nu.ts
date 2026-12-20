@@ -7,12 +7,14 @@ import { cppLexicalViews } from '../parsers.ts';
 import { parseForkPin } from './deps.ts';
 import { capabilityFields } from './network.ts';
 
-export const WALLET_NU_VERSION = 1;
+export const WALLET_NU_VERSION = 2;
 type Pin = { repo: string; sha: string };
 export interface WalletNuTarget {
   tag: string;
   forkPin: Pin | null;
   historical?: boolean;
+  /** When the exact pinned DEPS component was read by brave-deps. */
+  pinReadAt?: string | null;
 }
 export interface WalletUpgrade {
   name: string;
@@ -36,6 +38,10 @@ export interface WalletSend {
   /** Subset with an observed assignment from the LightdInfo RPC response. */
   runtimeBranch: number[];
   taskUrls: Record<string, string>;
+  /** A retry can fill one component without rechecking the others. */
+  taskReadAt?: Record<string, string>;
+  protoReadAt?: string;
+  recipientReadAt?: string;
   fixedBranch?: { version: number; branchId: string; url: string };
   /** null means unreadable. [] is a recognized schema with no PQ-prefixed flags. */
   pqFields: string[] | null;
@@ -48,6 +54,7 @@ export interface WalletNuFacts {
   checkedAt: string | null;
   forkPin: Pin | null;
   depsUrl: string;
+  depsCheckedAt?: string | null;
   consensus: WalletConsensus | null;
   send: WalletSend | null;
   gaps: string[];
@@ -163,7 +170,7 @@ function sendDispatch(service: string, serializer: string) {
   if (conditional(wallet) || conditional(raw)) return null;
   const sign = method(wallet, 'ZCashWalletService::SignAndPostTransaction');
   const serialize = method(raw, 'ZCashSerializer::SerializeRawTransaction');
-  if (!sign || !serialize) return null;
+  if (!sign || !serialize || /^\s*return\b/.test(sign.text)) return null;
   const tasks = [...sign.text.matchAll(/\bstd::make_unique<ZCashCompleteTransactionTask(V\d+)?>\s*\(/g)];
   const locations = { dispatch: line(wallet, sign.start), serializer: line(raw, serialize.start) };
   const manager = !tasks.length && sign.text.includes('complete_manager_->CompleteTransaction(')
@@ -184,7 +191,13 @@ function sendDispatch(service: string, serializer: string) {
   for (const [i, v] of versions.entries()) {
     const suffix = legacy ? '' : 'V' + v;
     const handler = legacy ? legacyHandler : 'ZCashWalletService::OnCompleteTransactionTask' + suffix + 'Done';
-    if (!sign.text.slice(tasks[i]?.index, guards[i + 1]?.index).includes('&' + handler + ',')) return null;
+    const branch = sign.text.slice(legacy ? 0 : guards[i].index, guards[i + 1]?.index);
+    const callback = branch.indexOf('&' + handler + ',');
+    if (callback === -1 || /\breturn\b/.test(branch.slice(0, callback))) return null;
+    if (!manager) {
+      const creation = branch.indexOf('std::make_unique<ZCashCompleteTransactionTask');
+      if (creation === -1 || !/\b\w+->Start\(\s*base::BindOnce\(\s*$/.test(branch.slice(creation, callback))) return null;
+    }
     if (!legacy && (Number(guards[i][1]) !== v || guards[i].index > tasks[i].index ||
         !method(wallet, handler)?.text.includes('OnCompleteTransactionTaskDoneImpl('))) return null;
   }
@@ -270,6 +283,10 @@ function validSend(send: WalletSend, tag: string, complete: boolean) {
   const { versions, runtimeBranch, taskUrls, pqFields, pqRecipient, fixedBranch } = send;
   return linked(send.url, url(SERVICE)) && linked(send.serializerUrl, url(SERIALIZER))
     && Array.isArray(versions) && versions.length > 0 && versions.every(v => [5, 6, 7].includes(v))
+    && (send.protoReadAt === undefined || timestamp(send.protoReadAt))
+    && (send.recipientReadAt === undefined || timestamp(send.recipientReadAt))
+    && (send.taskReadAt === undefined || (!!send.taskReadAt && typeof send.taskReadAt === 'object'
+      && Object.values(send.taskReadAt).every(timestamp)))
     && new Set(versions).size === versions.length && Array.isArray(runtimeBranch)
     && new Set(runtimeBranch).size === runtimeBranch.length && !!taskUrls && typeof taskUrls === 'object'
     && Object.keys(taskUrls).length === runtimeBranch.length && runtimeBranch.every(v => versions.includes(v)
@@ -297,6 +314,7 @@ export function isValidWalletNuFacts(
   const { forkPin, consensus, send, checkedAt } = facts;
   const deps = blob(BRAVE, target.tag, 'DEPS');
   return (facts.depsUrl === deps || linked(facts.depsUrl, deps))
+    && (facts.depsCheckedAt == null || timestamp(facts.depsCheckedAt))
     && (timestamp(checkedAt) || (checkedAt === null && !complete && !send && !consensus))
     && (forkPin === null || validPin(forkPin))
     && (!target.forkPin || (target.forkPin.repo === forkPin?.repo && target.forkPin.sha === forkPin?.sha))
@@ -304,10 +322,26 @@ export function isValidWalletNuFacts(
     && (send ? validSend(send, target.tag, complete) : send === null && !complete);
 }
 
+/** Old observations may be shown with their original dates until the bounded
+ * archive queue reaches them. Never reuse them as a successful current read. */
+export function priorWalletObservation(facts: WalletNuFacts | undefined): WalletNuFacts | undefined {
+  if (facts?.version !== 1) return facts;
+  if (!Array.isArray(facts.gaps)) return;
+  return { ...facts, version: WALLET_NU_VERSION, partial: true,
+    gaps: [...facts.gaps, 'Last known tag evidence awaits a new parser check.'] };
+}
+
+export function datedBy(facts: WalletNuFacts, now: string): boolean {
+  const valid = (at: string) => Date.parse(at) <= Date.parse(now);
+  return [facts.checkedAt, facts.depsCheckedAt, facts.consensus?.checkedAt,
+    facts.send?.protoReadAt, facts.send?.recipientReadAt,
+    ...Object.values(facts.send?.taskReadAt ?? {})].every(at => at == null || valid(at));
+}
+
 type Read = (file: string) => Promise<string | null>;
 type Gap = (detail: string, historicalLayout?: boolean) => void;
 
-async function readSend(tag: string, read: Read, gap: Gap): Promise<WalletSend | null> {
+async function readSend(tag: string, read: Read, gap: Gap, now: string): Promise<WalletSend | null> {
   const url = (file: string) => blob(BRAVE, tag, file);
   const [service, serializer] = await Promise.all([read(SERVICE), read(SERIALIZER)]);
   if (service === null || serializer === null) return null;
@@ -335,6 +369,7 @@ async function readSend(tag: string, read: Read, gap: Gap): Promise<WalletSend |
     else {
       send.runtimeBranch.push(v);
       send.taskUrls[v] = url(files[i]) + offset;
+      (send.taskReadAt ??= {})[v] = now;
     }
   }
   if (proto !== null) {
@@ -342,12 +377,16 @@ async function readSend(tag: string, read: Read, gap: Gap): Promise<WalletSend |
     try {
       if (messages.length !== 1) throw Error();
       send.pqFields = capabilityFields(proto);
+      send.protoReadAt = now;
       send.protoUrl = url(BRAVE_PROTO_FILE) + line(proto, messages[0].index);
     } catch { gap('Unrecognized LightdInfo schema', messages.length === 0 && /\bmessage\s+\w+\s*\{/.test(proto)); }
   }
   if (utils !== null) {
     const gate = recipientPrefix(utils, url(UTILS));
-    if (gate) send.pqRecipient = gate;
+    if (gate) {
+      send.pqRecipient = gate;
+      send.recipientReadAt = now;
+    } else gap('Unrecognized unified address prefix check', true);
   }
   return send;
 }
@@ -401,12 +440,16 @@ async function collectTag(
     if (!(historicalLayout && target.historical)) limitations.push(tag + ' ' + detail);
   };
   const start = limitations.length;
+  let braveFileRead = false;
   const read = async (file: string, repo = BRAVE, ref = tag): Promise<string | null> => {
     const name = file.split('/').at(-1);
     try {
       const { res, text } = await ctx.http.text('https://raw.githubusercontent.com/' + repo + '/' + ref + '/' + file,
         { scope: 'wallet-builds', okStatuses: [404] });
-      if (res.status === 200 && text.trim() && !/^\s*<(?:!doctype|html)/i.test(text)) return text;
+      if (res.status === 200 && text.trim() && !/^\s*<(?:!doctype|html)/i.test(text)) {
+        if (repo === BRAVE) braveFileRead = true;
+        return text;
+      }
       // Only previously archived Brave paths may legitimately predate an implementation.
       if (res.status === 404) gap(name + ' missing (404)', repo === BRAVE);
       else gap(name + ' unreadable');
@@ -419,6 +462,7 @@ async function collectTag(
   };
 
   let pin = target.forkPin ?? old?.forkPin ?? null;
+  let depsCheckedAt = target.forkPin ? target.pinReadAt ?? null : old?.depsCheckedAt ?? null;
   let depsUrl = old?.depsUrl ?? blob(BRAVE, tag, 'DEPS');
   if (!pin) {
     const deps = await read('DEPS');
@@ -426,7 +470,10 @@ async function collectTag(
       // Exclude examples in comments and reject ambiguous declarations.
       const lines = [...deps.matchAll(/^.*$/gm)].filter(l => l[0].trimStart().startsWith('"' + BRAVE_DEPS_KEY + '"'));
       pin = lines.length === 1 ? parseForkPin(lines[0][0]) : null;
-      if (pin) depsUrl += line(deps, lines[0].index);
+      if (pin) {
+        depsCheckedAt = ctx.now;
+        depsUrl += line(deps, lines[0].index);
+      }
       else gap('No unique DEPS fork pin', lines.length === 0 && /^\s*deps\s*=\s*\{/m.test(deps));
     }
   }
@@ -446,25 +493,36 @@ async function collectTag(
     consensus = cache.get(url) ?? null;
     if (!consensus && !gaps.length) gap('Shared consensus.rs read failed');
   }
-  let send = await readSend(tag, file => read(file), gap);
+  let send = await readSend(tag, file => read(file), gap, ctx.now);
+  // A missing ref and a missing file both return 404. Only classify an older
+  // layout once at least one file on this tag has actually been observed.
+  if (target.historical && !braveFileRead && !pin && !old?.send) gap('Tag unavailable, retrying');
   let checkedAt = send || consensus || pin ? ctx.now : null;
   if (!send && old?.checkedAt) checkedAt = old.checkedAt;
-  // Never replace a successful component with a failed retry, or date the
-  // earlier evidence to this retry. Only combine the same immutable tag.
-  if (old?.send && gaps.length) {
-    checkedAt = old.checkedAt;
-    if (!send || send.versions.join() !== old.send.versions.join()) send = old.send;
-    else {
-      send.taskUrls = { ...old.send.taskUrls, ...send.taskUrls };
+  if (old?.send && old.checkedAt && gaps.length) {
+    if (!send) {
+      send = old.send;
+    } else if (send.versions.join() === old.send.versions.join() && !send.fixedBranch && !old.send.fixedBranch) {
+      for (const v of old.send.runtimeBranch) {
+        if (send.taskUrls[v]) continue;
+        send.taskUrls[v] = old.send.taskUrls[v];
+        (send.taskReadAt ??= {})[v] = old.send.taskReadAt?.[v] ?? old.checkedAt;
+      }
       send.runtimeBranch = send.versions.filter(v => !!send?.taskUrls[v]);
-      send.pqFields ??= old.send.pqFields;
-      send.protoUrl ??= old.send.protoUrl;
-      send.pqRecipient ??= old.send.pqRecipient;
+      if (!send.protoUrl && old.send.protoUrl) {
+        send.pqFields = old.send.pqFields;
+        send.protoUrl = old.send.protoUrl;
+        send.protoReadAt = old.send.protoReadAt ?? old.checkedAt;
+      }
+      if (!send.pqRecipient && old.send.pqRecipient) {
+        send.pqRecipient = old.send.pqRecipient;
+        send.recipientReadAt = old.send.recipientReadAt ?? old.checkedAt;
+      }
     }
   }
   return {
     tag, version: WALLET_NU_VERSION, checkedAt,
-    forkPin: pin ? { repo: pin.repo, sha: pin.sha } : null, depsUrl, consensus, send,
+    forkPin: pin ? { repo: pin.repo, sha: pin.sha } : null, depsUrl, depsCheckedAt, consensus, send,
     gaps: gaps.sort(), partial: limitations.length > start,
   };
 }

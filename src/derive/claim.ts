@@ -7,7 +7,7 @@ import type { FlagsData } from '../ingest/sources/flags.ts';
 import type { GithubItemsData } from '../ingest/sources/github-items.ts';
 import type { DocsData } from '../ingest/sources/docs.ts';
 import type { ServicesData } from '../ingest/sources/services.ts';
-import { expandBuildTargets } from '../lib/desktop-targets.ts';
+import { expandBuildTargets, isRetainedBuild } from '../lib/desktop-targets.ts';
 import type { ChannelVersion, WorkItem } from '../lib/types.ts';
 import type { CapabilityRow, Cell, Evidence } from './capabilities.ts';
 
@@ -24,7 +24,7 @@ export interface CellClaim {
 
 export interface FactTimes {
   sourceAt: string | null;
-  sourceTimeKind: 'changelog commit' | 'updated' | 'closed' | 'merged' | 'QA label' | null;
+  sourceTimeKind: 'changelog commit' | 'updated' | 'published' | 'HTTP Last-Modified' | 'closed' | 'merged' | 'QA label' | null;
   verifiedAt: string | null;
 }
 
@@ -66,9 +66,11 @@ function versionEvidence(cell: Cell, data: Sources, builds: ChannelVersion[]) {
   // An App Store marketing pointer is not itself the build number.
   if (targets.includes('release-ios-app-store') && cv?.detail?.['ios-release-notes-issue']) {
     const note = data.versions?.iosNotes?.find((v) => v.url === cv.detail?.['ios-release-notes-issue'] && v.build === cell.version && v.marketing === cv.detail?.['release-ios-app-store']);
-    times.push(note ? time(data.versions?.iosNotesReadAt) : null);
+    const mapping = cv.iosMapping;
+    times.push(note && (!mapping || mapping.issue === note.number)
+      ? time(mapping ? mapping.checkedAt : note.readAt ?? data.versions?.iosNotesReadAt) : null);
   }
-  return { targets, versionCheckedAt: oldest(times), tag };
+  return { targets, versionCheckedAt: isRetainedBuild(cv, cell.version ?? cv.version) ? null : oldest(times), tag };
 }
 
 function itemChecked(item: WorkItem, data: Sources): string | null {
@@ -101,8 +103,8 @@ export function attachClaims(rows: CapabilityRow[], data: Sources): void {
       result.verifiedAt = time(e.verifiedAt);
     } else if (e.kind === 'doc') {
       const page = data.docs?.pages?.find((d) => d.url === e.url && (!e.quote || d.zcashStatements.includes(e.quote)));
-      dated('updated', page?.updatedAt);
-      result.verifiedAt = time(page?.retrievedAt);
+      if (page?.dateKind || page?.source === 'support') dated(page.dateKind ?? 'updated', page.updatedAt);
+      result.verifiedAt = time(page?.verifiedAt ?? page?.retrievedAt);
     } else if (e.kind === 'release-note' || (e.kind === 'note' && e.version)) {
       const line = data.changelogs?.entries?.find((x) => x.platform === cell.platform && x.version === e.version && x.permalink === e.url && e.text.includes('“' + x.text + '”'));
       if (!line) return result;

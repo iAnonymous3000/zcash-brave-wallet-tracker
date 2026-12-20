@@ -13,6 +13,9 @@ export interface ChainState {
   basis?: 'settlement-index' | 'foundation-report' | 'protocol-record' | 'deployment' | 'planning';
   reportedAt?: string;
   activatedOn?: string;
+  /** A conflicting report cannot erase earlier activation evidence on feed rotation. */
+  lastConfirmed?: Omit<ChainState, 'lastConfirmed' | 'conflict'>;
+  conflict?: boolean;
 }
 export interface ActivationReport {
   name: string;
@@ -45,6 +48,7 @@ export interface Deployment {
   document: string;
   mainnet: number | null;
   testnet: number | null;
+  postponed?: Network[];
 }
 export interface Settlement {
   name: string;
@@ -132,21 +136,23 @@ export function upgradeFromDeployment(
   const chain = (network: Network): ChainState => {
     const height = deployment[network];
     const result = (state: State): ChainState => ({ state, basis: 'deployment', height, evidence: document, checkedAt });
-    const prior = previous?.[network];
+    const prior = previous?.name === name && previous.zip === zip &&
+      Date.parse(previous[network].checkedAt) <= Date.parse(checkedAt) ? previous[network] : undefined;
     const reviewed = observations[name]?.[network];
     const live = reports.filter(r => r.name === name && r.network === network && Date.parse(r.reportedAt) <= Date.parse(checkedAt));
-    const confirmed = prior && (prior.state === 'activated' || prior.state === 'settled') &&
-      Date.parse(prior.checkedAt) <= Date.parse(checkedAt) ? prior : undefined;
+    const confirmed = prior && (prior.state === 'activated' || prior.state === 'settled') ? prior : prior?.lastConfirmed;
     const observed = confirmed ?? (reviewed && Date.parse(reviewed.checkedAt) <= Date.parse(checkedAt) ? reviewed : undefined);
     const settled = network === 'mainnet' && settlement.name === name;
     const withdrawn = /^(withdrawn|rejected|obsolete)$/i.test(status);
-    const postponed = /^(deferred|postponed)$/i.test(status);
-    if (live.some(report => report.height !== height)) return result('unverified');
+    const postponed = /^(deferred|postponed)$/i.test(status) || deployment.postponed?.includes(network);
+    const conflict = (): ChainState => ({ ...result('unverified'), conflict: true, ...(observed ? { lastConfirmed: observed } : {}) });
+    if (live.some(report => report.height !== height)) return conflict();
+    if (prior?.conflict && !settled && !live.length) return conflict();
     if (settled || observed || live.length) {
-      if (withdrawn || postponed || (observed && observed.height !== height)) return result('unverified');
+      if (withdrawn || postponed || (observed && observed.height !== height)) return conflict();
       if (settled) return settlement.height === height
         ? { ...result('settled'), basis: 'settlement-index', evidence: settlement.evidence, activatedOn: observed?.activatedOn }
-        : result('unverified');
+        : conflict();
       if (observed && (observed.state === 'settled' || !live.length)) return { ...observed };
       return { ...result('activated'), basis: 'foundation-report', evidence: live[0].evidence,
         reportedAt: live[0].reportedAt, activatedOn: observed?.activatedOn };
@@ -162,6 +168,7 @@ export function upgradeFromDeployment(
 }
 
 function baseline(asOf?: string): NetworkUpgrade[] {
+  if (asOf && Date.parse(asOf) < Date.parse(REVIEW_DATE)) return [];
   const settled = { name: 'NU7', height: 3543405, evidence: index };
   const earlier = asOf && Date.parse(asOf) < Date.parse(NETWORK_REVIEW_DATE);
   const tree = earlier ? reviewedTree : historicalTree;
@@ -190,7 +197,8 @@ export function networkUpgrades(up: { upgrades?: NetworkUpgrade[] }, asOf?: stri
       if (!rows.some(r => r.name === record.name)) rows.push(structuredClone(record));
     }
   }
-  return [...rows, ...planning.filter(p => !rows.some(r => r.name === p.name)).map(p => structuredClone(p))]
+  return [...rows, ...planning.filter(p => (!asOf || Date.parse(p.checkedAt) <= Date.parse(asOf)) &&
+    !rows.some(r => r.name === p.name)).map(p => structuredClone(p))]
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
 }
 

@@ -81,6 +81,7 @@ ${raw(GLYPH_SPRITE)}
       <a class="search-btn" href="${u('work/')}" data-search-open aria-label="Search features, work, releases, upstream and reports">${raw(SEARCH_ICON)}<span class="search-btn-text">Search</span><kbd>/</kbd></a>
       <a class="fresh${failing.length ? ' has-failing' : ''}${stale.length ? ' has-stale' : ''}" href="${u('sources/')}" data-generated="${fresh.generatedAt}" data-stale-after="${FRESHNESS.staleAfterMinutes}" data-failing="${failing.length}" data-stale="${stale.length}" title="${freshCountsTitle(failing.length, stale.length)}">
         <span class="fresh-dot" aria-hidden="true"></span>
+        <span class="fresh-expired" hidden>Stale</span>
         <span class="fresh-text"><span class="fresh-when">Updated ${time(fresh.generatedAt, { rel: true, withTime: true })}</span><span class="fresh-short" aria-hidden="true">${freshShortText(failing.length, stale.length)}</span>${failing.length ? html`<span class="fresh-fail vh">${failingCountText(failing.length)}</span>` : ''}<span class="fresh-stale vh">${staleCountText(stale.length)}</span></span>
       </a>
       <details class="menu">
@@ -110,6 +111,8 @@ ${watched.length ? html`<div class="wrap source-stale-banner" role="status" ${st
   <p class="sd-hint" id="sd-hint">Type to search. Use ↑ ↓ and Enter to open a result.</p>
 </dialog>
 <main id="main" class="wrap">
+${meta.active === 'compatibility' ? html`<p id="build-unavailable" class="banner banner-warn" role="alert" hidden></p>
+<noscript><p class="fine">If your linked build is missing, check <a href="${u('compatibility/')}">current builds</a> and <a href="${u('compatibility/#history')}">version history</a>. Links to moved versions need JavaScript to follow them automatically.</p></noscript>` : ''}
 ${body}
 </main>
 <footer class="site-footer">

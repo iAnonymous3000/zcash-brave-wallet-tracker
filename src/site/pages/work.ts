@@ -1,5 +1,6 @@
 import { desktopTargets } from '../../lib/desktop-targets.ts';
 import type { SiteData, SiteGroup } from '../../derive/index.ts';
+import { titlesOverlap } from '../../derive/relations.ts';
 import type { ChangeEvent, CommunityTopic, Platform, TimelineEntry, WorkItem } from '../../lib/types.ts';
 import { CHANNEL_NAME, PLATFORM_NAME, chip, ext, ghLink, glyph, html, itemHref, raw, shortRef, stageBadge, time, u } from '../components.ts';
 import type { SafeHtml } from '../html.ts';
@@ -45,10 +46,10 @@ export function workPage(d: SiteData): SafeHtml {
 <div class="page-head">
   <h1>Tracked work</h1>
   <p class="lede">Features, bugs, proposals, issues and pull requests about Zcash in Brave Wallet, grouped so that each issue appears with its implementing pull requests, uplifts to release branches and duplicates. Each member keeps its own state and history on the detail page.</p>
-  <p class="muted">Issues linked only through shared engineering work are hidden by default. Select all engineering context or enter an exact issue number to include them. Stage and topic totals cover all groups.</p>
+  <p class="muted">Issues linked only through shared engineering work are hidden by default. Select all engineering context or enter an exact issue or PR reference to include them. Stage and topic totals cover all groups.</p>
 </div>
 <form class="filters" id="work-filters" role="search" aria-label="Filter tracked work">
-  <div class="f-field f-grow"><label for="wq">Search</label><input id="wq" name="q" type="search" placeholder="Title, number, label or owner" autocomplete="off"><span class="hint">Press <kbd>/</kbd> to search</span></div>
+  <div class="f-field f-grow"><label for="wq">Search</label><input id="wq" name="q" type="search" placeholder="Title, number, label or owner" autocomplete="off"><span class="hint">Press <kbd>/</kbd> to search. GitHub links work too.</span></div>
   <div class="f-field"><label for="wstage">Stage</label><select id="wstage" name="stage"><option value="">All stages</option>${stages.map((s) => html`<option value="${s.id}">${s.label} (${s.count})</option>`)}</select></div>
   <div class="f-field"><label for="wtopic">Topic</label><select id="wtopic" name="topic"><option value="">All topics</option>${topics.map((t) => html`<option value="${t.id}">${t.name} (${t.count})</option>`)}</select></div>
   <div class="f-field"><label for="wkind">Type</label><select id="wkind" name="kind"><option value="">All types</option>${Object.entries(KIND_LABEL).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></div>
@@ -70,11 +71,12 @@ function workRow(g: SiteGroup, d: SiteData): SafeHtml {
   const lead = d.items[g.lead];
   const st = g.status;
   const members = [...g.members.issues, ...g.members.masterPrs, ...g.members.uplifts, ...g.members.duplicates].map((id) => d.items[id]).filter(Boolean);
+  const refs = [...new Set([g.lead, ...members.map(m => m.id)])].map(shortRef).join(' ').toLowerCase();
   const text = [g.title, shortRef(g.lead), `#${lead.number}`, lead.number, ...members.map((m) => `${m.title} #${m.number}`), ...lead.labels, ...st.owners, ...st.authors].join(' ').toLowerCase();
   const notes = notesSummary(g);
   const masters = g.members.masterPrs.map((id) => d.items[id]).filter(Boolean);
   const open = lead.state === 'open' || masters.some((m) => m.state === 'open');
-  return html`<li class="wrow" data-relevance="${g.relevance}" data-stage="${st.stage}" data-topic="${g.topic.id}" data-kind="${st.kind}" data-platforms="${st.platforms.join(' ') || 'none'}" data-state="${open ? 'open' : 'closed'}" data-updated="${st.lastUpdated}" data-created="${lead.createdAt}" data-number="${lead.number}" data-text="${text}" ${g.relevance === 'context' ? 'hidden' : ''}>
+  return html`<li class="wrow" data-relevance="${g.relevance}" data-stage="${st.stage}" data-topic="${g.topic.id}" data-kind="${st.kind}" data-platforms="${st.platforms.join(' ') || 'none'}" data-state="${open ? 'open' : 'closed'}" data-updated="${st.lastUpdated}" data-created="${lead.createdAt}" data-number="${lead.number}" data-refs="${refs}" data-text="${text}" ${g.relevance === 'context' ? 'hidden' : ''}>
   <div class="wrow-main">
     ${groupStageBadge(g, 'Stage')}
     <h2 class="wrow-title"><a href="${itemHref(g.id)}">${g.title}</a></h2>
@@ -133,7 +135,8 @@ export function detailPage(g: SiteGroup, d: SiteData, full: Record<string, WorkI
   const related = events.filter((e) => e.itemIds.some((id) => id === g.lead || g.members.masterPrs.includes(id) || g.members.uplifts.includes(id) || g.members.duplicates.includes(id))).slice(0, 40);
   const reports = sanitizeCommunityTopics(community.filter((t) => t.githubRefs.some((r) => r === g.lead || g.members.duplicates.includes(r) || g.members.masterPrs.includes(r))));
   const memberIds = [...g.members.issues, ...g.members.masterPrs, ...g.members.uplifts, ...g.members.duplicates];
-  const inferred = g.members.mentions.map((id) => d.items[id]).filter((p) => p?.branchRefs?.includes(g.lead) && p.relevance === 'mention');
+  const inferred = g.members.mentions.map((id) => d.items[id]).filter((p) => p?.branchRefs?.includes(g.lead) && titlesOverlap(p.title, lead.title));
+  const mentions = g.members.mentions.filter(id => !inferred.some(p => p.id === id));
   const incomplete = memberIds.filter((id) => d.githubVerification?.unresolved[id]);
   const platforms: Platform[] = ['desktop', 'android', 'ios'];
   const channels = ['release', 'beta', 'nightly'] as const;
@@ -203,7 +206,7 @@ ${serviceOnly(g, d) ? html`<section class="block" aria-labelledby="f-builds"><h2
     ${platforms.map((p) => html`<tr><th scope="row">${PLATFORM_NAME[p]}</th>${channels.map((c) => {
       const matching = st.builds.filter((x) => x.platform === p && x.channel === c);
       const b = matching[0];
-      if (!b) return html`<td class="b-unknown" data-label="${CHANNEL_NAME[c]}"><span class="b-state">${glyph('not-verified')}No build</span><span class="b-basis">No tagged build (iOS App Store versions have no published build number).</span></td>`;
+      if (!b) return html`<td class="b-unknown" data-label="${CHANNEL_NAME[c]}"><span class="b-state">${glyph('not-verified')}Unknown</span><span class="b-basis">No current tagged build verified for this platform and channel.</span></td>`;
       const mixed = matching.length > 1;
       const desktop = mixed ? d.channels.find((x) => x.platform === 'desktop' && x.channel === c) : null;
       const targets = desktop ? desktopTargets(desktop) : [];
@@ -225,7 +228,7 @@ ${children.length ? html`<section class="block" aria-labelledby="f-children"><h2
 <section class="block" aria-labelledby="f-members">
   <h2 id="f-members">Members and their history</h2>
   ${memberIds.map((id) => memberBlock(full[id] ?? (d.items[id] as unknown as WorkItem), d))}
-  ${g.members.mentions.length ? html`<p class="muted">Also mentioned by (not linked as fixes): ${g.members.mentions.map((id, i) => html`${i ? ', ' : ''}${d.items[id] ? ghLink(id, d.items[id].url) : shortRef(id)}`)}</p>` : ''}
+  ${mentions.length ? html`<p class="muted">Other references without confirmed fixes · ${mentions.map((id, i) => html`${i ? ', ' : ''}${d.items[id] ? ghLink(id, d.items[id].url) : shortRef(id)}`)}</p>` : ''}
 </section>
 
 ${reports.length ? html`<section class="block" aria-labelledby="f-reports"><h2 id="f-reports">Community reports linking here</h2><p class="muted">Reported behavior from Brave Community; not independently verified.</p><ul class="plain">${reports.map((t) => html`<li>${ext(t.url, t.title)} <span class="muted">${time(t.createdAt)} · ${t.postsCount} posts</span></li>`)}</ul></section>` : ''}
@@ -250,11 +253,10 @@ function factStrip(g: SiteGroup, d: SiteData): SafeHtml {
   </ul>`;
 }
 
-function linkBasis(p: { closingRefs: string[]; resolvesRefs: string[]; branchRefs?: string[]; headRef: string | null }, issue: string): string {
+function linkBasis(p: { closingRefs: string[]; resolvesRefs: string[] }, issue: string): string {
   const out: string[] = [];
   if (p.closingRefs.includes(issue)) out.push('GitHub closing reference');
   if (p.resolvesRefs.includes(issue)) out.push('“Resolves/Fixes” line in the PR description');
-  if ((p.branchRefs ?? []).includes(issue)) out.push(`branch name ${p.headRef} (inferred from matching titles)`);
   return out.length ? out.join(', ') : 'issue timeline (closing cross-reference or closed by this PR)';
 }
 

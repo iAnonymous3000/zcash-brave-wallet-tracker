@@ -818,6 +818,9 @@ test('R3-SITE-STALE-HEADER (repair 2): staleness is judged at the latest refresh
     };
     site.rulesVersion = currentRules;
     site.generatedAt = keptAt;
+    // The retained activity must belong to the same backdated generation.
+    const events = readJ(dir, 'history', 'events.json') as ChangeEvent[];
+    writeJ(dir, events.filter(e => Date.parse(e.detectedAt) <= Date.parse(keptAt)), 'history', 'events.json');
     writeJ(dir, site, 'derived', 'site.json');
     const status = readJ(dir, 'status.json');
     status.lastRun = { ...(status.lastRun ?? {}), finishedAt: GEN, outcome: 'partial', derive: { outcome: 'failed', error: 'test: derive failed' } };

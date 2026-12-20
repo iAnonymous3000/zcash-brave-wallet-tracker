@@ -24,10 +24,30 @@ export function desktopTargets(c: ChannelVersion): DesktopTarget[] {
   });
 }
 
+/** A desktop summary with per-OS detail must have an eligible source for its
+ * floor. Older snapshots without per-target observations remain readable. */
+export function hasBuildPointer(c: ChannelVersion): boolean {
+  if (c.platform === 'all' || c.basis?.includes('fallback:')) return false;
+  // A three-part App Store number can be a marketing version. Its numeric
+  // shape alone cannot take the ID of the archived build with that number.
+  if (!c.tag) return c.platform === 'ios' && c.channel === 'release' && /^\d+\.\d+$/.test(c.version);
+  if (c.tag !== 'v' + c.version || !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(c.version)) return false;
+  if (c.platform !== 'desktop' || !c.detail) return true;
+  return desktopTargets(c).some(t => t.version === c.version);
+}
+
+/** Scope a carry to the affected target. Other desktop versions remain fresh. */
+export function isRetainedBuild(c: ChannelVersion, version = c.version): boolean {
+  if (c.iosMapping?.retained) return true;
+  if (c.platform !== 'desktop' || !c.detail) return !!Object.keys(c.carriedPointers ?? {}).length;
+  const targets = desktopTargets(c).filter(t => t.version === version);
+  return !targets.length || targets.some(t => t.carried);
+}
+
 /** Keep the regular channel cell first for backward compatibility. Enrich the set of checked
  * builds with every other distinct desktop version without making one request per CPU. */
 export function expandBuildTargets(current: ChannelVersion[]): ChannelVersion[] {
-  return current.flatMap((c) => {
+  return current.filter(hasBuildPointer).flatMap((c) => {
     const targets = desktopTargets(c);
     const others = [...new Set(targets.map((t) => t.version))].filter((v) => v !== c.version).sort(compareVersions);
     return [c, ...others.map((version) => {

@@ -392,6 +392,8 @@ function supportPage(a: any, now: string): { page: DocPage; mentionsZcash: boole
       url: a.html_url,
       // edited_at tracks real content edits; updated_at changes for unrelated reasons.
       updatedAt: a.edited_at ?? a.updated_at ?? null,
+      dateKind: 'updated',
+      verifiedAt: now,
       contentHash: sha256(text).slice(0, 16),
       zcashStatements: zcashSentences(text, 8, { zcashTitled: ZCASH.test(a.title ?? '') }),
       retrievedAt: now,
@@ -573,6 +575,8 @@ export const docs: Collector<DocsData> = {
           title,
           url: p.url,
           updatedAt: published ?? res.headers.get('last-modified'),
+          dateKind: published ? 'published' : 'HTTP Last-Modified',
+          verifiedAt: ctx.now,
           contentHash: sha256(text).slice(0, 16),
           zcashStatements: zcashSentences(text),
           retrievedAt: ctx.now,
@@ -592,7 +596,7 @@ export const docs: Collector<DocsData> = {
     // statements are taken from this read, so a change in how statements are extracted reaches unchanged pages too.
     for (let i = 0; i < pages.length; i++) {
       const old = prevPages.find((x) => x.id === pages[i].id);
-      if (old && old.contentHash === pages[i].contentHash && old.updatedAt === pages[i].updatedAt) pages[i] = { ...old, zcashStatements: pages[i].zcashStatements };
+      if (old && old.contentHash === pages[i].contentHash && old.updatedAt === pages[i].updatedAt) pages[i] = { ...pages[i], retrievedAt: old.retrievedAt };
     }
     // History: keep superseded statement sets so a changed page stays auditable.
     for (const old of prevPages) {

@@ -373,9 +373,9 @@ test('ING-06: unreadable pointers keep their last good values with provenance; n
 });
 
 test('ING-06: an iOS release-notes lookup failure keeps the earlier notes', async () => {
-  const notes = [{ number: 59758, url: 'https://github.com/brave/brave-browser/issues/59758', title: 'Release Notes for iOS Release 1.96', marketing: '1.96', build: '1.96.62', updatedAt: EARLIER, body: '## [1.96.62](x)\n - Zcash fix' }];
+  const notes = [{ number: 59758, url: 'https://github.com/brave/brave-browser/issues/59758', title: 'Release Notes for iOS Release 1.96', marketing: '1.96', build: '1.96.62', updatedAt: EARLIER, body: '## [1.96.62](https://github.com/brave/brave-browser/releases/tag/v1.96.62)\n - Zcash fix' }];
   const prev: BraveVersionsData = { current: [], missing: [], iosNotes: notes };
-  const releases = env('brave-releases', { releases: [{ tag: 'v1.96.62', version: '1.96.62', channel: 'release', name: 'Release v1.96.62', chromium: '154.0.1.1', publishedAt: null, url: 'u', assetPlatforms: ['ios'], prereleaseFlag: false }], latest: [], unrecognized: [] });
+  const releases = env('brave-releases', { releases: [{ tag: 'v1.96.62', version: '1.96.62', channel: 'release', name: 'Release v1.96.62', chromium: '154.0.1.1', publishedAt: null, url: 'u', assetPlatforms: ['ios'], walletPlatforms: ['ios'], checkedAt: NOW, prereleaseFlag: false }], latest: [], unrecognized: [] });
   const ctx = makeCtx((url) => text(url.includes('ios-app-store') ? '1.96' : '1.97.56'), { searchIssues: async () => { throw new Error('search unavailable'); } }, { 'brave-releases': releases });
   const r = await braveVersions.collect(ctx, prev);
   assert.equal(r.partial, true);
@@ -521,7 +521,8 @@ test('ING-17: a title/category/first-post edit without a new post is re-read', a
   assert.equal(t.title, 'Zcash wallet edited title');
   assert.equal(t.categoryId, 155);
   assert.deepEqual(t.githubRefs, ['brave/brave-browser#50000']);
-  assert.match(t.excerpt, /send fails/);
+  assert.equal(t.excerpt, 'zcash');
+  assert.ok(!JSON.stringify(t).includes('send fails'));
 });
 
 test('M4: both fresh and carried public topics mask transfer details, including in titles, tags and slugs', async () => {
@@ -541,7 +542,8 @@ test('M4: both fresh and carried public topics mask transfer details, including 
   const result = await community.collect(makeCtx(communityRoute([hit, coinList, reply], details, { n: 0 }), {}, {}, '2026-10-08T00:00:00Z'), { topics: [retained], categories: {}, searched: [] });
   assert.deepEqual(result.data.topics.map((t) => t.id).sort(), [121, 122, 124]);
   assert.equal(result.data.topics.find((t) => t.id === 122)?.url, 'https://community.brave.app/t/122');
-  assert.match(result.data.topics.find((t) => t.id === 124)!.excerpt, /I sent ZEC/);
+  assert.equal(result.data.topics.find((t) => t.id === 124)!.excerpt, 'zec');
+  assert.ok(!JSON.stringify(result).includes('I sent'));
   assert.ok(!JSON.stringify(result).includes(address) && !JSON.stringify(result).includes(token));
 });
 
@@ -556,9 +558,9 @@ test('ING-17: unchanged topics are cached, then revalidated periodically within 
   const r = await community.collect(makeCtx(communityRoute(hits, details, counter), {}, {}, '2026-10-08T00:00:00Z'), { topics: all, categories: {}, searched: [] });
   assert.ok(counter.n > 0 && counter.n < stale.length, `bounded revalidation (${counter.n} of ${stale.length})`);
   const byId = new Map(r.data.topics.map((t) => [t.id, t]));
-  assert.equal(byId.get(1)!.excerpt, 'old excerpt', 'recently read topic stays cached');
-  assert.match(byId.get(100)!.excerpt, /edited body/, 'oldest stale topic re-read first');
-  assert.equal(byId.get(111)!.excerpt, 'old excerpt', 'newest stale topic waits for a later run');
+  assert.equal(byId.get(1)!.retrievedAt, fresh.retrievedAt, 'recently read topic stays cached');
+  assert.equal(byId.get(100)!.retrievedAt, '2026-10-08T00:00:00Z', 'oldest stale topic re-read first');
+  assert.equal(byId.get(111)!.retrievedAt, stale[11].retrievedAt, 'newest stale topic waits for a later run');
   assert.equal(r.data.topics.length, all.length);
   assert.equal(r.partial, false, 'deferring periodic revalidation is not a data gap');
 });
@@ -569,7 +571,8 @@ test('ING-17: a failed detail read keeps the earlier topic and marks partial', a
   const counter = { n: 0 };
   const r = await community.collect(makeCtx(communityRoute([hit], { 5: new Error('ECONNRESET') }, counter), {}, {}, '2026-10-08T00:00:00Z'), { topics: [old], categories: {}, searched: [] } as CommunityData);
   assert.equal(r.partial, true);
-  assert.equal(r.data.topics.find((t) => t.id === 5)?.excerpt, 'old excerpt');
+  assert.equal(r.data.topics.find((t) => t.id === 5)?.retrievedAt, old.retrievedAt);
+  assert.ok(!JSON.stringify(r.data.topics).includes('old excerpt'));
 });
 
 test('legacy envelopes (pre-audit shapes) still load as previous data', async () => {

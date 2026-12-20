@@ -63,3 +63,13 @@ Concise working checklist. `[x]` done · `[~]` in progress · `[ ]` open · `[!]
 - [x] Compare exact platform and channel builds, including separate desktop targets, across upgrades. Link results from Overview, Releases, Upstream and search.
 - [x] Collect tagged wallet source and platform release notes, rotate through the archive and retry incomplete checks. Label queued builds and unmatched tags.
 - [x] Check per-build decisions, links and evidence against the published HTML and JSON on every refresh.
+
+## 8. Reliability and wallet evidence
+
+- [x] Match exact builds across search, bookmarks, Overview and history. Preserve target selection and expose stale readings on mobile.
+- [x] Apply platform defaults to testnet claims, separate inferred links from confirmed fixes, and identify draft iOS mappings.
+- [x] Reject mixed or incomplete generations. Exercise interrupted writes, failed reads, contradictory notes and missing build pointers.
+- [x] Separate reviewed action results from release announcements and code evidence. Export coverage by exact target and upgrade.
+- [x] Prioritize current tags, retry incomplete archive reads fairly and expose the backlog. Minimize stored community text.
+- [ ] Reconcile new public mainnet QA with the exact target and upgrade as it becomes available.
+- [ ] Review the independent observer after a full 14-day window, including unsampled time and any delayed notifications.

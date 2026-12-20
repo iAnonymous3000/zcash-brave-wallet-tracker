@@ -1033,9 +1033,12 @@ function headingShaped(line: string, prev: string | null): boolean {
 /** The number of lines in a block token's content (each line keeps its "\n", the last one may lack it). */
 const contentLines = (content: string) => (content === '' ? 0 : content.split('\n').length - (content.endsWith('\n') ? 1 : 0));
 
+const SCOPED_NOTE = /\b(?:testnet|only|except|upcoming|planned|future|pending|experimental|known issues?|nightly|beta|linux|windows|macos)\b/i;
+
 /** A text's structure: what each line does to release blocks, and its link reference definitions. */
 interface Structure {
   marks: (LineMark | null)[];
+  items: Map<number, { end: number; nested: boolean; qualifier?: string }>;
   refs: Map<string, LinkDef>;
   /** Lines rendered as code or raw HTML, whose bullet-shaped text is not a release-note list entry. */
   literalLines: boolean[];
@@ -1073,6 +1076,7 @@ const markKey = (m: LineMark | null): string => (!m ? '' : m.t === 'heading' ? (
  */
 function readStructure(lines: string[], budget: WorkBudget, rereads = 0, github = false): Structure {
   const marks: (LineMark | null)[] = new Array(lines.length).fill(null);
+  const items: Structure['items'] = new Map();
   const literalLines: boolean[] = new Array(lines.length).fill(false);
   const src = lines.join('\n');
   const parse: ParseInfo = {
@@ -1129,6 +1133,7 @@ function readStructure(lines: string[], budget: WorkBudget, rereads = 0, github 
   };
 
   let nesting = 0;
+  let qualifier: string | undefined;
   for (let k = 0; k < tokens.length; k++) {
     const t = tokens[k];
     const map = t.map;
@@ -1136,7 +1141,21 @@ function readStructure(lines: string[], budget: WorkBudget, rereads = 0, github 
       for (let j = map[0]; j < map[1]; j++) literalLines[j] = true;
     }
     switch (t.type) {
+      case 'paragraph_open':
+        if (!nesting) {
+          // A prose lead-in such as "**Testnet only:**" can scope the entire list.
+          const lead = plainExcerpt(tokens[k + 1]?.content, 240);
+          qualifier = SCOPED_NOTE.test(lead) ? lead : undefined;
+        }
+        break;
       case 'list_item_open':
+        if (map) {
+          let end = map[1];
+          while (end > map[0] + 1 && !lines[end - 1].trim()) end--;
+          items.set(map[0], { end, nested: nesting > 0, qualifier });
+        }
+        nesting++;
+        break;
       case 'blockquote_open':
         nesting++;
         break;
@@ -1145,6 +1164,7 @@ function readStructure(lines: string[], budget: WorkBudget, rereads = 0, github 
         nesting--;
         break;
       case 'heading_open': {
+        if (!nesting) qualifier = undefined;
         if (!map) break;
         const text = (tokens[k + 1]?.content ?? '').split('\n').map((l) => l.trim()).join(' ').trim();
         marks[map[0]] = { t: 'heading', level: Number(t.tag.slice(1)), text, nested: nesting > 0 };
@@ -1197,11 +1217,14 @@ function readStructure(lines: string[], budget: WorkBudget, rereads = 0, github 
       const otherStructure = readStructure(other, budget, rereads, true);
       for (let j = 0; j < lines.length; j++) {
         if (markKey(marks[j]) !== markKey(otherStructure.marks[j])) marks[j] = { t: 'doubt' };
+        if (items.get(j)?.end !== otherStructure.items.get(j)?.end ||
+            items.get(j)?.qualifier !== otherStructure.items.get(j)?.qualifier ||
+            items.get(j)?.nested !== otherStructure.items.get(j)?.nested) items.delete(j);
         literalLines[j] ||= otherStructure.literalLines[j];
       }
     }
   }
-  return { marks, refs, literalLines };
+  return { marks, refs, literalLines, items };
 }
 
 /**
@@ -1274,10 +1297,12 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
   const now = epochMs(opts.now);
   let version: string | null = null;
   let section: string | null = null;
-  const { marks, owner, refs, literalLines } = structureOf(text);
+  const { marks, owner, refs, literalLines, items } = structureOf(text);
+  const headings: string[] = [];
   // The CommonMark line being read: the marks of every one on "\n" line i apply, in order, before the line's bullet.
   let j = 0;
   for (let i = 0; i < lines.length; i++) {
+    const begin = j;
     let marked = false;
     let literal = false;
     for (; j < marks.length && (owner ? owner[j] : j) === i; j++) {
@@ -1288,11 +1313,15 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
       if (mark.t === 'heading') {
         if (mark.level <= 2) {
           version = mark.level === 2 && !mark.nested ? releaseHeadingVersion(mark.text, refs, now) : null;
+          headings.length = 0;
           section = null;
-        } else if (mark.level === 3 && !mark.nested) {
-          section = mark.text || null;
+        } else if (!mark.nested) {
+          headings.length = mark.level - 3;
+          headings.push(plainExcerpt(mark.text, 160));
+          if (mark.level === 3) section = mark.text || null;
         }
       } else if (mark.t === 'doubt') {
+        headings.length = 0;
         version = null;
         section = null;
       }
@@ -1302,17 +1331,20 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
     if (!md) continue;
     const issueRefs = extractRefs(md).filter((r) => r.startsWith(`${repo}#`));
     const excerpt = plainExcerpt(md, 600);
-    // A plain-text excerpt loses formatting and stops at the first physical line.
-    // An example, nested bullet or qualification on the next line is not a stand-alone claim.
-    let uncertainNu = false;
-    if (/\b(?:nu[ -]?\d|network upgrade \d|ironwood|bonsai)/i.test(excerpt)) {
-      const next = lines[i + 1] ?? '';
-      const indent = lines[i].search(/\S/);
-      const peer = /^ {0,3}[-*]\s/.test(next) && next.search(/\S/) === indent;
-      uncertainNu = /[`<>~]/.test(md) || !/^ {0,3}[-*]\s/.test(lines[i])
-        || (next.trim() !== '' && !peer && !/^ {0,3}#{1,6}\s/.test(next))
-        || (indent > 0 && (lines[i - 1] ?? '').trim() !== '' && (lines[i - 1] ?? '').search(/\S/) < indent);
-    }
+    // A list item may include later paragraphs or children even after a blank line.
+    // The block parser, not indentation of the adjacent line, defines the boundary.
+    const item = items.get(begin);
+    const endLine = item ? (owner ? owner[item.end - 1] + 1 : item.end) : i + 1;
+    const uncertainScope = !item || item.nested || item.end !== begin + 1 || j !== begin + 1 ||
+      headings.length > 1 || /[`<~]|(?<!-)>/.test(md) || !/^ {0,3}[-*]\s/.test(lines[i]) ||
+      !!item.qualifier || SCOPED_NOTE.test(section ?? '');
+    const uncertainNu = uncertainScope && /\b(?:nu[ -]?\d|network upgrade \d|ironwood|bonsai)/i.test(excerpt);
+    const zcashRelated = ZCASH_TEXT.test(excerpt);
+    const block = zcashRelated || issueRefs.length ? {
+      headings: headings.filter(Boolean), endLine, nested: item?.nested ?? false,
+      ...(item?.qualifier ? { qualifier: item.qualifier } : {}),
+      text: endLine === i + 1 ? excerpt : plainExcerpt([md, ...lines.slice(i + 1, Math.min(endLine, i + 8))].join('\n'), 1200),
+    } : undefined;
     out.push({
       platform: opts.platform,
       version,
@@ -1323,7 +1355,9 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
       file: opts.file,
       commitSha: opts.commitSha,
       permalink: `https://github.com/${repo}/blob/${opts.commitSha}/${opts.file}#L${i + 1}`,
-      zcashRelated: ZCASH_TEXT.test(excerpt),
+      zcashRelated,
+      ...(block ? { block } : {}),
+      ...(uncertainScope ? { uncertainScope: true } : {}),
       ...(uncertainNu ? { uncertainNu: true } : {}),
     });
   }

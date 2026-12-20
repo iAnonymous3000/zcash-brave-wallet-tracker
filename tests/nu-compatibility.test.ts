@@ -38,6 +38,7 @@ test('a deployed upgrade, compatible transaction format or runtime branch lookup
   assert.equal(d('NU7').status, 'unknown');
   assert.equal(d('NU8').status, 'unknown');
   assert.match(d('NU8').detail!, /branch ID at runtime/);
+  assert.match(d('NU8').reason, /excludes .tu/);
   assert.match(d('NU8').detail!, /excludes the new .tu/);
   assert.equal(d('NU9').status, 'unknown');
   read.send!.versions.push(7);

@@ -178,8 +178,8 @@ export function reportsPage(d: SiteData): SafeHtml {
   return html`
 <div class="page-head">
   <h1>Community reports</h1>
-  <p class="lede">Zcash-related threads from the public Brave Community forum. These are <strong>reported behavior</strong>: what a user says happened. They are not confirmed defects unless a linked GitHub issue says so.</p>
-  <p class="muted">Search terms include “zcash”, “zec” and “ironwood”. Excerpts can come from replies and may omit links and identifiers. Open a thread for its full context. A closed thread can still describe an unresolved issue.</p>
+  <p class="lede">Zcash-related threads from the public Brave Community forum. These include questions and <strong>reported behavior</strong>. A discussion alone cannot confirm a defect.</p>
+  <p class="muted">Search terms include “zcash”, “zec” and “ironwood”. Matches can come from replies. Post text stays on the forum. Open a thread for context. A closed thread can still describe an unresolved issue.</p>
 </div>
 <form class="filters" id="report-filters" role="search" aria-label="Filter community reports">
   <div class="f-field f-grow"><label for="rq">Search reports</label><input id="rq" type="search" placeholder="Filter by text" autocomplete="off"></div>
@@ -190,7 +190,7 @@ export function reportsPage(d: SiteData): SafeHtml {
 ${topics.map((t) => html`<li class="report" data-linked="${t.linkedTracked.length ? 'linked' : 'unlinked'}" data-text="${`${t.title} ${t.excerpt} ${t.tags.join(' ')}`.toLowerCase()}">
   <h2>${ext(t.url, t.title)}</h2>
   <p class="muted">${t.categoryName ?? `category ${t.categoryId}`} · opened ${time(t.createdAt)} · last post ${time(t.lastPostedAt)} · ${t.postsCount} posts${t.closed ? ' · closed' : ''}${t.hasAcceptedAnswer ? ' · has accepted answer' : ''}${t.tags.length ? ` · tags: ${t.tags.join(', ')}` : ''}</p>
-  ${t.excerpt ? html`<blockquote class="excerpt"><p>${t.excerpt}</p></blockquote>` : ''}
+  ${t.excerpt ? html`<p class="fine">Matched term · ${t.excerpt}</p>` : ''}
   ${t.linkedTracked.length ? html`<p>Linked GitHub work: ${t.linkedTracked.map((id, i) => html`${i ? ', ' : ''}<a href="${itemHref(groupFor(d, id))}">${shortRef(id)}</a>`)}</p>` : t.githubRefs.length ? html`<p class="muted">Links GitHub items that are not Zcash-tracked: ${t.githubRefs.map(shortRef).join(', ')}</p>` : ''}
 </li>`)}
 </ol>
@@ -287,8 +287,8 @@ ${unresolved.length ? html`<section class="block" aria-labelledby="pending-h">
   <ul class="stats">
     <li><span class="mono">${c.trackedItems}</span> GitHub items tracked (<span class="mono">${c.issues}</span> issues, <span class="mono">${c.prs}</span> pull requests, of which <span class="mono">${c.upliftPrs}</span> uplifts)</li>
     <li><span class="mono">${c.groups}</span> work groups after consolidating fixes, uplifts and duplicates</li>
-    <li><span class="mono">${c.direct}</span> items name Zcash in their title or labels or touch Zcash code; <span class="mono">${c.mention ?? 0}</span> mention Zcash only in their description (wallet context required); <span class="mono">${c.linked}</span> are included through relationships</li>
-    <li><span class="mono">${c.byLabel}</span> found by label, <span class="mono">${c.bySearch}</span> by keyword search, <span class="mono">${c.byPath}</span> by Zcash code-path history, <span class="mono">${c.byLinkOnly}</span> only through relationships</li>
+    <li><span class="mono">${c.direct}</span> items identify Zcash in a title, label or specific source path, or touch Zcash code. <span class="mono">${c.mention ?? 0}</span> mention Zcash only in their description (wallet context required); <span class="mono">${c.linked}</span> are included through relationships</li>
+    <li><span class="mono">${c.byLabel}</span> found by label, <span class="mono">${c.bySearch}</span> by keyword search, <span class="mono">${c.byPath}</span> by Zcash code paths, <span class="mono">${c.byLinkOnly}</span> only through relationships</li>
     <li><span class="mono">${c.notLabeled}</span> directly relevant brave-browser issues do not carry the <code>feature/web3/wallet/zcash</code> label</li>
     <li><span class="mono">${c.excluded}</span> excluded hits including release metadata, incidental mentions and insufficient evidence of relevance</li>
     <li><span class="mono">${c.changelogEntries}</span> changelog lines captured as release evidence (<span class="mono">${d.evidenceCount}</span> archived records, <span class="mono">${d.evidenceGone}</span> no longer present upstream)</li>
@@ -299,7 +299,7 @@ ${unresolved.length ? html`<section class="block" aria-labelledby="pending-h">
     <li>Labels: ${Object.entries(d.coverage.discovery.labels).map(([repo, ls]) => html`<code>${repo}</code>: ${ls.map((l) => html`<code>${l}</code> `)}`)}</li>
     <li>Searches: ${d.coverage.discovery.searches.map((s, i) => html`${i ? ', ' : ''}<code>${s.repo.replace('brave/', '')}: ${s.q}</code>`)}</li>
     <li>Code paths (brave-core commit history): ${d.coverage.discovery.codePaths.map((p) => html`<code>${p}</code> `)}</li>
-    <li>Relationships: closing references, “Resolves” lines, sub-issues, duplicates, root-issue lists and uplift PRs of the items above.</li>
+    <li>Relationships: closing references, “Resolves” lines, sub-issues, duplicates, root-issue lists and uplift PRs of the items above. A branch name alone identifies a possible relationship.</li>
   </ul>
   <h3>Known gaps</h3>
   <ul class="gaps">${d.coverage.gaps.map((g) => html`<li>${g}</li>`)}</ul>

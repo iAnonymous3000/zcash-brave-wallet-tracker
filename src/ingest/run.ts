@@ -27,6 +27,7 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { completeReceipt, withRefreshJournal } from '../lib/generation-receipt.ts';
 import { GitHub } from '../lib/github.ts';
 import { Http } from '../lib/http.ts';
 import { dataDir, dataPath, readJson, writeJson } from '../lib/store.ts';
@@ -35,7 +36,7 @@ import type { RunRecord, SourceEnvelope, SourceOutcome, SourceStatus } from '../
 import { errorMessage, shortHash } from '../lib/util.ts';
 import type { Collector, Ctx } from './framework.ts';
 import { COLLECTORS } from './collectors.ts';
-import { deriveAll } from '../derive/index.ts';
+import { deriveAll, SOURCE_SCHEMAS } from '../derive/index.ts';
 import { FRESHNESS } from '../../config/tracker.ts';
 
 export interface RunOptions {
@@ -61,6 +62,10 @@ export interface DeriveStatus {
 }
 
 export async function runRefresh(opts: RunOptions = {}): Promise<RunRecord> {
+  return withRefreshJournal(dataDir(), () => collectRefresh(opts));
+}
+
+async function collectRefresh(opts: RunOptions): Promise<RunRecord> {
   const log = opts.log ?? ((m: string) => console.log(m));
   const now = opts.now ?? new Date().toISOString();
   const trigger = opts.trigger ?? process.env.TRACKER_TRIGGER ?? (process.env.GITHUB_EVENT_NAME || 'local');
@@ -229,36 +234,54 @@ export async function runRefresh(opts: RunOptions = {}): Promise<RunRecord> {
   // generatedAt on data that was not rebuilt, so the previous files are restored on failure.
   let events = 0;
   const deriveStatus: DeriveStatus = statusFile.derive ?? { lastAttemptAt: null, lastSuccessAt: null, lastError: null, consecutiveFailures: 0 };
-  deriveStatus.lastAttemptAt = now;
-  let deriveResult: NonNullable<RunRecord['derive']> = { outcome: 'ok', error: null };
-  const derivedBackup = captureFiles(derivedFiles());
-  try {
-    const derived = (opts.derive ?? deriveAll)({ now, get: (id) => ctx.get(id), status: statusFile.sources, trigger });
-    events = derived.newEvents;
-    notes.push(...derived.notes);
-    deriveStatus.lastSuccessAt = now;
-    deriveStatus.lastError = null;
-    deriveStatus.consecutiveFailures = 0;
-  } catch (err) {
-    const msg = errorMessage(err);
-    let restoreNote = 'previously derived data kept';
+  const attempts = Object.values(outcomes).filter(o => o !== 'skipped');
+  let deriveResult: RunRecord['derive'];
+  if (attempts.length && attempts.every(o => o === 'failed')) {
+    // This is a collection outage, not an attempt to derive from old inputs.
+    const note = 'No selected source refreshed. No new snapshot was generated.';
+    notes.push(note);
+    log('✗ ' + note);
+  } else {
+    deriveStatus.lastAttemptAt = now;
+    deriveResult = { outcome: 'ok', error: null };
+    const derivedBackup = captureFiles(derivedFiles());
     try {
-      restoreFiles(derivedBackup);
-    } catch (restoreErr) {
-      restoreNote = `restoring previously derived data also failed: ${errorMessage(restoreErr)}`;
+      const derived = (opts.derive ?? deriveAll)({
+        now, status: statusFile.sources, trigger,
+        get<T>(id: string) {
+          const env = ctx.get<T>(id);
+          const expected = SOURCE_SCHEMAS.get(id);
+          if (env ? expected !== undefined && env.schema !== expected : incompatible.has(id)) {
+            throw new Error('Incompatible cached schema for ' + id + '. Recollect this source before deriving.');
+          }
+          if (!env && outcomes[id] && statusFile.sources[id]?.lastSuccessAt) throw new Error('Missing previously collected evidence for ' + id);
+          return env;
+        },
+      });
+      events = derived.newEvents;
+      notes.push(...derived.notes);
+      deriveStatus.lastSuccessAt = now;
+      deriveStatus.lastError = null;
+      deriveStatus.consecutiveFailures = 0;
+    } catch (err) {
+      const msg = errorMessage(err);
+      let restoreNote = 'previously derived data kept';
+      try {
+        restoreFiles(derivedBackup);
+      } catch (restoreErr) {
+        restoreNote = `restoring previously derived data also failed: ${errorMessage(restoreErr)}`;
+      }
+      notes.push(`derive failed: ${msg} (${restoreNote})`);
+      log(`✗ derive: ${msg} (${restoreNote})`);
+      outcomes['derive'] = 'failed';
+      deriveResult = { outcome: 'failed', error: msg };
+      deriveStatus.lastError = msg;
+      deriveStatus.consecutiveFailures += 1;
     }
-    notes.push(`derive failed: ${msg} (${restoreNote})`);
-    log(`✗ derive: ${msg} (${restoreNote})`);
-    outcomes['derive'] = 'failed';
-    deriveResult = { outcome: 'failed', error: msg };
-    deriveStatus.lastError = msg;
-    deriveStatus.consecutiveFailures += 1;
   }
 
-  const values = Object.entries(outcomes).filter(([, o]) => o !== 'skipped').map(([, o]) => o);
-  let outcome: RunRecord['outcome'] = values.every((o) => o === 'ok') ? 'success' : values.some((o) => o === 'ok' || o === 'partial') ? 'partial' : 'failed';
-  // Nothing new can be published without derived data, so the run failed even if sources were read.
-  if (deriveResult.outcome === 'failed') outcome = 'failed';
+  const outcome: RunRecord['outcome'] = deriveResult?.outcome !== 'ok' ? 'failed'
+    : attempts.every(o => o === 'ok') ? 'success' : 'partial';
   const record: RunRecord = {
     id: shortHash(`${now}|${trigger}`, 12),
     startedAt: now,
@@ -269,13 +292,14 @@ export async function runRefresh(opts: RunOptions = {}): Promise<RunRecord> {
     requests: http.meter.requests,
     events,
     notes,
-    derive: deriveResult,
+    ...(deriveResult ? { derive: deriveResult } : {}),
     ...(staleIds.length ? { stale } : {}),
   };
   // Error messages and notes can quote upstream text; these files are published too.
-  writeJson(statusPath, scrubDeep({ updatedAt: record.finishedAt, lastRun: record, rateLimit: http.meter.rateLimit, sources: statusFile.sources, derive: deriveStatus }));
+  writeJson(statusPath, scrubDeep({ receipt: 1, updatedAt: record.finishedAt, lastRun: record, rateLimit: http.meter.rateLimit, sources: statusFile.sources, derive: deriveStatus }));
   runs.unshift(record);
   writeJson(runsPath, scrubDeep(runs.slice(0, 300)));
+  completeReceipt(dataDir(), record, refreshExitCode(record));
   log(`run ${record.id}: ${record.outcome}, ${record.requests} requests, ${events} new events (data dir ${dataDir()})`);
   return record;
 }

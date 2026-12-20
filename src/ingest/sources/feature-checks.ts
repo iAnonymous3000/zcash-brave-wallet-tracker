@@ -40,6 +40,54 @@ export async function readCapabilityCode(tag: string, sc: SourceCheckDef, read: 
     url: path === file && text === null ? `https://github.com/brave/brave-core/tree/${tag}` : url(path, line),
   });
   const source = text === null ? null : sharedSource(text);
+  if (sc.reader === 'near-intents-v1') {
+    // kZCashMainnet elsewhere (or in a comment) says nothing about routing.
+    const list = source && body(source.syntax, 'IsNetworkSupportedByNearIntents');
+    const use = source && body(source.syntax, 'SwapService::IsChainIdSupportedBySwap');
+    const expression = list?.text.match(/^\s*return\s*\(([^;()]+)\)\s*;\s*$/)?.[1];
+    if (!source || !list || !expression || !expression.split('||').every((term) => /^\s*chain_id\s*==\s*mojom::k\w+\s*$/.test(term))
+        || !use || !/^\s*return\s+(?:IsNetworkSupportedBy\w+\(chain_id\)\s*\|\|\s*)*IsNetworkSupportedByNearIntents\(chain_id\)(?:\s*\|\|\s*IsNetworkSupportedBy\w+\(chain_id\))*\s*;\s*$/.test(use.text)) {
+      return result(null, 'NEAR Intents network list or its use changed');
+    }
+    const hit = sc.pattern.exec(list.text);
+    return {
+      ...result(!!hit, hit ? 'Zcash mainnet is listed' : 'The explicit network list excludes Zcash mainnet',
+        lineOf(source.syntax, list.start + (hit?.index ?? 0))),
+      supporting: { text: 'The swap service consults the NEAR Intents list', url: url(file, lineOf(source.syntax, use.start + use.text.indexOf('IsNetworkSupportedByNearIntents'))) },
+    };
+  }
+  if (sc.reader === 'testnet-v1') {
+    const defaults = source && body(source.syntax, 'GetDefaultHiddenNetworks');
+    const prefs = source && body(source.syntax, 'RegisterProfilePrefs');
+    const list = defaults?.text.match(/\bbase::ListValue\s+zec_hidden\s*;([^{}]*?)hidden_networks\.Set\(\s*kZCashPrefKey\s*,\s*std::move\(zec_hidden\)\s*\)\s*;/);
+    const ui = await read(parserFile);
+    const syntax = ui && !ui.includes('`') ? cppLexicalViews(ui).syntax : '';
+    const option = syntax.match(/\bif\s*\(\s*isNetworkVisible\(\s*BraveWallet\.CoinType\.ZEC,\s*BraveWallet\.Z_CASH_TESTNET\s*\)\s*\)\s*\{\s*testnetAccounts\.push\(\{[^{}]*fixedNetwork:\s*BraveWallet\.Z_CASH_TESTNET\b/);
+    if (!source || !defaults || !prefs || !list || !option
+        || !/RegisterDictionaryPref\(\s*kBraveWalletHiddenNetworks\s*,\s*GetDefaultHiddenNetworks\(\)\s*\)/.test(prefs.text)
+        || !/return\s+hidden_networks\s*;\s*$/.test(defaults.text)
+        || !/options\.visibleNetworks\.find\(/.test(syntax) || !/return\s+accounts\.concat\(testnetAccounts\)/.test(syntax)
+        || !/^(?:\s*zec_hidden\.Append\(\s*mojom::k\w+\s*\);)*\s*$/.test(list[1])) {
+      return result(null, 'Could not verify both network preferences and the testnet account option');
+    }
+    const hidden = sc.pattern.test(list[1]);
+    return {
+      ...result(true, hidden ? 'Network hidden by default' : 'Network outside the default hidden list', lineOf(source.syntax, defaults.start + list.index!)),
+      hiddenByDefault: hidden,
+      supporting: { text: 'Account creation requires the test network to be visible', url: url(parserFile, lineOf(syntax, option.index!)) },
+    };
+  }
+  if (sc.reader === 'ios-testnet-v1') {
+    const setting = source && sc.pattern.exec(source.syntax);
+    // Exclude SwiftUI preview/debug code. Conditional production markup requires review.
+    const view = sharedSource(((await read(parserFile)) ?? '').split(/^\s*#if\s+DEBUG\b/m)[0]);
+    const gate = view?.syntax.match(/\bif\s+\$0\.chainId\s*==\s*BraveWallet\.ZCashTestnet\s*\{\s*return\s+Preferences\.Wallet\.isZcashTestnetEnabled\.value\s*\}/);
+    if (!source || !setting || !view || !gate) return result(null, 'iOS preference or network settings filter could not be verified');
+    return {
+      ...result(true, 'iOS testnet preference defaults to false', lineOf(source.syntax, setting.index)),
+      supporting: { text: 'iOS filters the testnet from network settings until enabled', url: url(parserFile, lineOf(view.syntax, gate.index!)) },
+    };
+  }
   if (sc.reader === 'meld-v2') {
     // Current implementation. The map is consulted by the parser, not the old service URL.
     const parser = sharedSource((await read(parserFile)) ?? '');

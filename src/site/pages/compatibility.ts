@@ -1,4 +1,6 @@
+import { isIndexedVersion } from '../../ingest/sources/changelogs.ts';
 import type { SiteData } from '../../derive/index.ts';
+import { walletActionSummary } from '../wallet-actions.ts';
 import { latestMainnet } from '../../lib/network-upgrades.ts';
 import type { Channel, Platform } from '../../lib/types.ts';
 import { compareVersions } from '../../lib/util.ts';
@@ -30,7 +32,7 @@ function context(d: SiteData) {
   // Keep the Ironwood introduction alongside current deployments because the wallet exposes it as a separate feature.
   const earlier = new Set(upgrades.filter(n => n.historical && n.name !== 'NU6.3' && !proposed.has(n.name)).map(n => n.name));
   const names = d.compatibility?.upgrades ?? [];
-  return { latest, plans, proposed, earlier, names };
+  return { latest, plans, proposed, earlier, names, site: d };
 }
 
 type Context = ReturnType<typeof context>;
@@ -55,20 +57,25 @@ function announcementSummary(d: SiteData, nu: string): SafeHtml {
   // A stale pointer or a marketing version cannot establish a current, exact match.
   const notes = d.sources?.find(s => s.id === 'brave-changelogs');
   const releases = d.compatibility!.current.filter(b => b.channel === 'release');
-  const exact = releases.filter(b => !b.retained && b.version && b.tag === 'v' + b.version);
+  const index = d.renderInputs?.changelogs.versionIndex ?? [];
+  const eligible = releases.filter(b => !b.retained && b.version && b.tag === 'v' + b.version);
+  const matched = (b: WalletBuild) => index.some(h => h.platform === b.platform && h.version === b.version && isIndexedVersion(h));
+  const exact = eligible.filter(matched);
+  const missing = eligible.filter(b => !matched(b)).map(b => PLATFORM_LABEL[b.platform] + ' ' + b.version);
   const states = exact.map(b => b.decisions.find(q => q.nu === nu)?.status ?? 'unknown');
   const count = (s: NuVerdict) => states.filter(status => status === s).length;
   const announced = count('announced'), conflicts = count('conflict'), negative = count('unsupported');
-  const excluded = releases.length - exact.length;
+  const excluded = releases.length - eligible.length;
   const summary = notes?.lastOutcome !== 'ok' || notes.staleSince || notes.retainedSince || !notes.lastSuccessAt
     ? `Current ${nu} announcements are unverified. The platform release-note check is incomplete.`
-    : !exact.length ? `Current ${nu} announcements are unverified. No Release build has a fresh, exact tag match.`
+    : !exact.length ? `Current ${nu} announcements are unverified. No fresh Release build has matching final notes.`
     : announced ? `Brave announced ${nu} support for ${announced} of ${plural(exact.length, 'current Release build')}.`
-    : `We found no ${conflicts ? 'unambiguous' : 'explicit'} ${nu} support announcement in the current platform release notes.`;
+    : `We found no ${conflicts ? 'unambiguous' : 'explicit'} ${nu} support announcement in ${exact.length} matched final ${exact.length === 1 ? 'changelog' : 'changelogs'}.`;
   return html`<p><strong>${summary}</strong>
     ${conflicts ? html`<span class="warn-text">Sources conflict for ${plural(conflicts, 'build')}.</span>` : ''}
     ${negative ? html`<span class="warn-text">Brave reports ${plural(negative, 'build')} unsupported.</span>` : ''}
-    ${excluded && exact.length ? `Excluded ${plural(excluded, 'Release build')} with retained evidence or no exact tag.` : ''}
+    ${missing.length ? html`<span>Final notes pending for ${missing.join(', ')}.</span>` : ''}
+    ${excluded ? `Excluded ${plural(excluded, 'Release build')} with retained evidence or no exact tag.` : ''}
     Beta and Nightly show code evidence only.
   </p>`;
 }
@@ -80,13 +87,14 @@ export function walletOverview(d: SiteData, platform: Platform, channel: Channel
   const ctx = context(d);
   const { primary } = decisions(b, ctx);
   const findings = primary.filter(q => q.nu === ctx.latest?.name || q.status !== 'unknown');
-  return html`<div class="nu-home">
+  return html`<div class="nu-home" data-overview-build="${b.id}">
     <div class="nu-heading"><h3>Network upgrades</h3>
       <a href="${u(walletPath(b))}">Build evidence<span aria-hidden="true"> →</span></a></div>
-    ${b.retained ? html`<p class="warn-text">Last known reading · ${time(b.checkedAt)}</p>` : ''}
+    ${b.retained ? html`<p class="warn-text">Last known reading${b.retainedSince ? html` · Retained since ${time(b.retainedSince)}` : ''}</p>` : ''}
     <div class="nu-cells">${primary.map(q => label(q, ctx.latest, false))}</div>
     ${findings.length ? html`<p class="nu-findings">${findings.map(q => html`<span><strong>${q.nu}</strong> · ${q.reason}</span>`)}</p>` : ''}
-    <p>These checks cover public evidence. Live wallet behavior remains unverified. <a href="${u('compatibility/')}">Compare all builds</a></p>
+    ${walletActionSummary(d, b)}
+    <p><a href="${u('compatibility/')}">Compare all builds</a></p>
   </div>`;
 }
 
@@ -128,12 +136,15 @@ function buildRow(b: WalletBuild, ctx: Context, history: boolean, mixed = false)
   const targets = b.targets.join(', ');
   return html`<details class="nu-row" id="${b.id}" data-nu-build="${b.id}">
     <summary>
-      <span class="nu-tag">${history ? '' : CHANNEL_LABEL[b.channel]} <strong>${b.version ?? 'Version unknown'}</strong>${b.retained ? html` <span class="warn-text">Last known</span>` : ''}${mixed && targets ? html`<small>${targets}</small>` : ''}${b.pending ? html`<small>Tag check pending</small>` : ''}</span>
+      <span class="nu-tag">${history ? '' : CHANNEL_LABEL[b.channel]} <strong>${b.version ?? 'Version unknown'}</strong>${b.retained ? html` <span class="warn-text">Last known</span>` : ''}${mixed && targets ? html`<small>${targets}</small>` : ''}${b.pending ? html`<small>Tag check pending</small>` : ''}${b.prerelease ? html`<small>GitHub prerelease</small>` : ''}</span>
       <span class="nu-cells">${primary.map(q => label(q, ctx.latest, history))}</span>
       <span class="nu-toggle">Evidence</span>
     </summary>
     <div class="nu-evidence">
       <p>${PLATFORM_LABEL[b.platform]} ${CHANNEL_LABEL[b.channel]} · ${b.source ? ext(b.source, b.tag ?? 'Version source') : b.tag ?? 'Tag unknown'} · ${b.basis}${b.checkedAt ? html` · Tag checked ${time(b.checkedAt)}` : ' · No dated tag check'} · <a href="#${b.id}">Permalink</a></p>
+      ${history ? '' : walletActionSummary(ctx.site, b, true)}
+      ${b.retainedSince ? html`<p class="warn-text">Oldest retained input · ${time(b.retainedSince)}</p>` : ''}
+      ${b.gaps?.length ? html`<p class="warn-text">Check limitations · ${b.gaps.join(' · ')}</p>` : ''}
       ${!mixed && targets ? html`<p>${targets}</p>` : ''}
       ${explanations(primary.toSorted((a, b) => Number(b.nu === ctx.latest?.name) - Number(a.nu === ctx.latest?.name)))}
       ${secondary('Earlier upgrades', earlier)}
@@ -147,8 +158,20 @@ function historyLinks(history: WalletBuild[]) {
   return html`<section class="block" id="history" aria-labelledby="nu-history">
     <h2 id="nu-history">Version history</h2>
     <p class="muted">Choose a platform and channel to look up another build. Historical code checks run in batches. A pending check can still have release notes.</p>
+    <p class="fine">${history.filter(b => b.checkedAt).length.toLocaleString('en-US')} of ${history.length.toLocaleString('en-US')} historical rows have a dated code check. A tag can appear on several platforms. A check does not verify a payment.</p>
     <div class="nu-archives">${PLATFORMS.map(p => html`<div id="history-${p}"><h3>${PLATFORM_LABEL[p]}</h3>
-      ${CHANNELS.map(c => html`<a href="${archivePath(p, c)}"><span class="vh">${PLATFORM_LABEL[p]} </span>${CHANNEL_LABEL[c]} <span>${history.filter(b => b.platform === p && b.channel === c).length}</span></a>`)}
+      ${CHANNELS.map(c => {
+        const rows = history.filter(b => b.platform === p && b.channel === c);
+        const limited = rows.filter(b => !b.pending && (b.gaps?.length || b.retained)).length;
+        const retry = rows.filter(b => b.pending && b.retrying).length;
+        const pending = rows.filter(b => b.pending).length - retry;
+        const checked = rows.filter(b => !b.pending && b.checkedAt && !b.gaps?.length && !b.retained).length;
+        const unchecked = rows.length - checked - retry - pending - limited;
+        const counts = [`${checked} checked`, pending && `${pending} pending`, retry && `${retry} retrying`,
+          limited && `${limited} limited`, unchecked && `${unchecked} undated`].filter(Boolean).join(' · ');
+        return html`<a href="${archivePath(p, c)}"><span class="vh">${PLATFORM_LABEL[p]} </span>${CHANNEL_LABEL[c]} <span>${rows.length}</span></a>
+          ${rows.length ? html`<p class="fine">${counts}</p>` : ''}`;
+      })}
     </div>`)}</div>
   </section>`;
 }
@@ -175,7 +198,7 @@ export function compatibilityPage(d: SiteData, filter?: Archive): SafeHtml {
   const builds = filter ? model.history.filter(b => b.platform === filter.platform && b.channel === filter.channel) : model.current;
   return html`<div class="nu-page">
   <div class="page-head">
-    ${filter ? html`<p class="crumbs"><a href="${u('compatibility/')}">Wallet compatibility</a> / <a href="${u('compatibility/#history')}">Version history</a></p>` : ''}
+    ${filter ? html`<p data-current-builds="${model.current.filter(b => b.platform === filter.platform && b.channel === filter.channel).map(b => b.id).join(' ')}" class="crumbs"><a href="${u('compatibility/')}">Wallet compatibility</a> / <a href="${u('compatibility/#history')}">Version history</a></p>` : ''}
     <h1>${filter ? `${PLATFORM_LABEL[filter.platform]} ${CHANNEL_LABEL[filter.channel]} history` : 'Wallet compatibility'}</h1>
     <p class="lede">${filter ? 'Other recorded Brave builds' : 'Compare Brave Wallet builds'} across Zcash network upgrades (NUs). Select a build to see what the sources confirm.</p>
   </div>
@@ -208,6 +231,7 @@ export function compatibilityPage(d: SiteData, filter?: Archive): SafeHtml {
   </section>` : ''}
   <section class="block" id="method"><h2>How to read the evidence</h2>
     <dl class="nu-guide">${(Object.keys(meanings) as NuVerdict[]).map(s => html`<div><dt>${glyph(icons[s])} ${NU_LABELS[s]}</dt><dd>${meanings[s]}</dd></div>`)}</dl>
+    <p class="fine">Mainnet QA requires a dated public test for the same build, target, action and network upgrade. Sending, confirmation, receiving and recovery are separate checks. <a href="${u('data/wallet-actions.json')}">Wallet action data</a></p>
     <p class="fine">The tracker checks public sources for each build separately. Results do not carry over to the next release. Last known readings are retained from an earlier check.</p>
     ${model.pendingTags ? html`<p class="fine">${plural(model.pendingTags, 'tag')} pending across the archive. Current builds are checked first.</p>` : ''}
     ${model.unmappedTags.length ? html`<details><summary>${plural(model.unmappedTags.length, 'tag')} without a platform or channel match</summary><p>${model.unmappedTags.join(', ')}</p></details>` : ''}

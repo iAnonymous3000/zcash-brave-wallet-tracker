@@ -73,11 +73,19 @@ test('current announcements exclude pre-release builds, history, stale results a
   first.retained = true;
   d.compatibility!.current.push(first, second);
   first.decisions[2].status = older.decisions[2].status = beta.decisions[2].status = 'announced';
+  d.renderInputs = { timelines: {}, changelogs: { files: [], evidence: [], versionIndex: [
+    { platform: 'android', version: '2.3.4', permalink: 'https://github.com/brave/brave-browser/blob/' + 'a'.repeat(40) + '/CHANGELOG_ANDROID.md#L8' },
+  ] } };
   const omitted = compatibilityPage(d).value;
-  assert.match(omitted, /no explicit NU8 support announcement in the current platform release notes/);
+  assert.match(omitted, /no explicit NU8 support announcement in 1 matched final changelog/);
   assert.match(omitted, /Beta and Nightly show code evidence only/);
   assert.match(omitted, /Excluded 1 Release build/);
   first.retained = false;
+  const draft = compatibilityPage(d).value;
+  assert.match(draft, /Final notes pending for iOS 2.3.4/);
+  assert.doesNotMatch(draft, /Brave announced NU8/);
+  d.renderInputs.changelogs.versionIndex!.push({ platform: 'ios', version: '2.3.4',
+    permalink: 'https://github.com/brave/brave-browser/blob/' + 'b'.repeat(40) + '/CHANGELOG_iOS.md#L8' });
   second.decisions[2].status = 'conflict';
   const out = compatibilityPage(d).value;
   assert.match(out, /NU8 support for 1 of 2 current Release builds/);

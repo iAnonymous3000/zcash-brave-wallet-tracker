@@ -50,12 +50,15 @@ export const SEARCHES: { repo: string; q: string }[] = [
   { repo: REPOS.browser, q: 'orchard wallet' },
   { repo: REPOS.browser, q: 'lightwalletd' },
   { repo: REPOS.browser, q: 'shielded wallet' },
+  { repo: REPOS.browser, q: '"unified address" wallet in:title,body' },
+  { repo: REPOS.browser, q: 'librustzcash in:title,body' },
   { repo: REPOS.core, q: 'zcash is:pr' },
   { repo: REPOS.core, q: 'zec is:pr' },
   { repo: REPOS.core, q: 'ironwood is:pr' },
   { repo: REPOS.core, q: 'orchard is:pr' },
   { repo: REPOS.core, q: 'lightwalletd is:pr' },
   { repo: REPOS.core, q: 'shielded is:pr' },
+  { repo: REPOS.core, q: 'librustzcash is:pr in:title,body' },
   // Server-side: swap routing backend and field-trial configs.
   { repo: 'brave/gate3', q: 'zcash' },
   { repo: 'brave/brave-variations', q: 'zcash' },
@@ -68,7 +71,7 @@ export const CODE_PATHS: string[] = [
 
 /** Vocabulary used to decide whether an item is about Zcash. */
 export const VOCAB = {
-  /** A match on any of these in title, labels or description makes an item directly relevant. */
+  /** A title match is direct. A description match needs corroboration. */
   strong: /\b(z\s?cash\w*|s?zec|ironwood|lightwalletd|zaino|librustzcash)\b/i,
   /** These only count with Brave Wallet context (wallet label or the word "wallet"). */
   contextual: /\b(orchard|shielded|unshield(ed|ing)?|deshield(ing)?|unified address(es)?|sapling|zip[- ]?3\d\d)\b/i,
@@ -80,6 +83,17 @@ export const META_ISSUE_TITLE = /\brelease notes?\b|\bpending verification|\[cha
 
 /** Wallet-context labels. */
 export const WALLET_LABEL = /^feature\/web3\/wallet/i;
+
+/** A named Wallet test or a Wallet bug pointing at an exact Zcash source file.
+ * Also used on older item excerpts, before the full issue has been read again. */
+export function zcashFileReference(title: string, labels: string[], body: string): boolean {
+  const bug = labels.includes('bug') && labels.some(l => WALLET_LABEL.test(l));
+  const source = /\bcomponents\/brave_wallet\/browser\/(?:zcash\/(?:[\w-]+\/)*|internal\/(?:orchard_[\w-]+\/)?)((?:v\d+_)?(?:orchard|zcash|ironwood)_[\w-]+\.(?:cc|h|rs|ts))\b((?::|#L)\d+\b)?/gi;
+  for (const [, file, line] of body.matchAll(source)) {
+    if (title.includes(file) || (bug && line)) return true;
+  }
+  return false;
+}
 
 /** Linked items pulled in through relationships are capped to keep runs bounded. */
 export const MAX_LINKED_ITEMS = 600;

@@ -952,3 +952,32 @@ test('ING-12: a search page without an items list is an error, not zero hits fro
   const ctx = ctxFor(routed((u) => (u.pathname === '/search/issues' ? json({ message: 'unexpected object' }) : undefined)));
   await assert.rejects(ctx.gh.searchIssues('repo:brave/brave-browser zcash'), /unexpected search response shape/);
 });
+
+test('a changed activation parser rechecks an unchanged deployment, preserves unread values and recovers', async () => {
+  const env = allZips();
+  const path = 'zips/zip-0280.md';
+  const valid = env.docs[path];
+  const run = (day: number, previous: UpstreamData | null) =>
+    upstream.collect({ ...ctxFor(upstreamFetch(env)), now: '2026-12-' + day + 'T00:00:00Z' }, previous);
+  const first = await run(15, null);
+  const old = first.data.upgrades?.find(u => u.name === 'NU8')!;
+  assert.equal(old.mainnet.state, 'scheduled');
+  delete first.data.zips['0280'].deployment!.version;
+  env.rawRequests = [];
+  env.docs[path] = valid.replace(': Mainnet: 3685000', ': Mainnet:');
+  const bad = await run(16, first.data);
+  assert.equal(bad.partial, true);
+  assert.ok(bad.limitations?.some(s => /ZIP 0280: Incomplete activation/.test(s)));
+  assert.equal(bad.data.zips['0280'].missing, true);
+  assert.deepEqual(bad.data.upgrades?.find(u => u.name === 'NU8'), { ...old, retained: true });
+  assert.ok(env.rawRequests.includes(path));
+  assert.ok(!env.rawRequests.includes('zips/zip-0259.md'), 'already migrated ZIP stays cached');
+  env.docs[path] = valid.replace(': Mainnet:', '\n: Mainnet:');
+  const recovered = await run(17, bad.data);
+  assert.equal(recovered.partial, false);
+  assert.equal(recovered.data.upgrades?.find(u => u.name === 'NU8')?.mainnet.state, 'scheduled');
+  assert.ok(recovered.data.zips['0280'].deployment?.version);
+  env.rawRequests = [];
+  await run(18, recovered.data);
+  assert.ok(!env.rawRequests.includes(path));
+});

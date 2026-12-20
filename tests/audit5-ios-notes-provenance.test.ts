@@ -35,7 +35,7 @@ const env = <T>(sourceId: string, data: T, retrievedAt = EARLIER): SourceEnvelop
 /** Every pointer readable; the App Store pointer answers marketing version 1.96. */
 const pointers: Route = (url) => new Response(url.includes('ios-app-store') ? '1.96' : url.includes('/release-') ? '1.97.56' : '1.98.52');
 
-const rel = (version: string) => ({ tag: `v${version}`, version, channel: 'release' as const, name: `Release v${version}`, chromium: '154.0.1.1', publishedAt: null, url: `https://github.com/brave/brave-browser/releases/tag/v${version}`, assetPlatforms: ['ios' as const], prereleaseFlag: false });
+const rel = (version: string) => ({ tag: `v${version}`, version, channel: 'release' as const, name: `Release v${version}`, chromium: '154.0.1.1', publishedAt: null, url: `https://github.com/brave/brave-browser/releases/tag/v${version}`, assetPlatforms: ['ios' as const], walletPlatforms: ['ios'], checkedAt: NOW, prereleaseFlag: false });
 /** Both claimed builds exist as GitHub releases with iOS assets, so the release cross-check alone cannot tell them apart. */
 const RELEASES = env<ReleasesData>('brave-releases', { releases: [rel('1.96.62'), rel('1.96.70')], latest: [], unrecognized: [] });
 
@@ -59,7 +59,7 @@ const note = (number: number, build: string, authorAssociation?: string, extra: 
   marketing: '1.96',
   build,
   updatedAt: EARLIER,
-  body: `## [${build}](x)\n - Fixed a crash.`,
+  body: `## [${build}](https://github.com/brave/brave-browser/releases/tag/v${build})\n - Fixed a crash.`,
   ...(authorAssociation === undefined ? {} : { authorAssociation }),
   ...extra,
 });
