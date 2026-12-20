@@ -6,6 +6,7 @@ import { changelogs } from './sources/changelogs.ts';
 import { buildInclusion } from './sources/build-inclusion.ts';
 import { flags } from './sources/flags.ts';
 import { braveDeps } from './sources/deps.ts';
+import { walletBuilds } from './sources/wallet-builds.ts';
 import { upstream, advisories } from './sources/upstream.ts';
 import { community } from './sources/community.ts';
 import { docs } from './sources/docs.ts';
@@ -21,6 +22,7 @@ export const COLLECTORS: Collector<any>[] = [
   buildInclusion,
   flags,
   braveDeps,
+  walletBuilds,
   upstream,
   advisories,
   watch,

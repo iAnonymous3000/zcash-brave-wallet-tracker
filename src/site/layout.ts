@@ -8,7 +8,7 @@ export interface PageMeta {
   title: string;
   description: string;
   path: string; // e.g. "work/"
-  active: 'home' | 'features' | 'releases' | 'work' | 'changes' | 'upstream' | 'reports' | 'sources' | null;
+  active: 'home' | 'compatibility' | 'features' | 'releases' | 'work' | 'changes' | 'upstream' | 'reports' | 'sources' | null;
 }
 
 export interface Freshness {
@@ -22,6 +22,7 @@ export interface Freshness {
 const NAV: { id: PageMeta['active']; label: string; path: string }[] = [
   { id: 'home', label: 'Overview', path: '' },
   { id: 'features', label: 'Features', path: 'features/' },
+  { id: 'compatibility', label: 'NU support', path: 'compatibility/' },
   { id: 'releases', label: 'Releases', path: 'releases/' },
   { id: 'work', label: 'Work', path: 'work/' },
   { id: 'changes', label: 'Activity', path: 'changes/' },

@@ -674,6 +674,7 @@ interface ZipEnv {
 
 function upstreamFetch(env: ZipEnv) {
   return routed((u) => {
+    if (u.host === 'zfnd.org') return json([]);
     if (u.host === 'crates.io') {
       const id = u.pathname.split('/').at(-1);
       return json({ crate: { id, max_stable_version: '1.0.0', newest_version: '1.0.0', updated_at: '2026-09-01T00:00:00Z' },

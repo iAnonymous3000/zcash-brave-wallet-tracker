@@ -13,6 +13,7 @@ and what changed. The tracker does not connect to a wallet or perform transactio
 | --- | --- |
 | What works on my platform, what is ahead in Beta/Nightly, what are the known issues? | Overview (platform, channel and desktop target, feature cards, known issues, readiness) |
 | What evidence supports each action on a particular build? | Features → feature page (status per build, release notes, help articles, open issues, all evidence) |
+| Which Zcash network upgrades does my build support? | [NU support](https://ianonymous3000.github.io/zcash-brave-wallet-tracker/compatibility/) compares builds and links to the evidence behind each decision. Search for an upgrade or a version. |
 | What did each Brave release change for Zcash? | Releases (release-note lines by platform and version; current version of every channel) |
 | What features, bugs, fixes and proposals are in progress? | Work (context is available through filters and exact references) |
 | Which issues and pull requests belong together? | Work item page (key facts, issue → PRs → uplifts → builds → release notes) |
@@ -54,12 +55,24 @@ GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
 | `build-inclusion` | brave-core tags | is a merged PR's commit an ancestor of each current build's tag (compare API; monotonic bounds, cached) |
 | `brave-flags` | `components/brave_wallet/common/features.cc` + source checks at each build's tag | platform defaults, Meld ZEC recognition and ZIP 317 constant and formula checks |
 | `brave-deps` | `third_party/rust/chromium_crates_io/Cargo.lock`, root `DEPS`, Zcash `Cargo.toml` | resolved crate versions and the librustzcash fork pin at each tag |
-| `upstream` | crates.io, zcash/lightwalletd, zcash/lightwallet-protocol, zingolabs/zaino, zcash/zips, zcash/librustzcash, Zebra | releases, fork lag, ZIPs and additional indexed deployments, explicit settlement evidence and light-client protocol fields |
+| `wallet-builds` | Exact Brave Core tags and their pinned librustzcash source | transaction formats, branch ID assignment, recipient prefixes, light-client fields and library declarations |
+| `upstream` | Zcash Foundation activation reports, crates.io, zcash/lightwalletd, zcash/lightwallet-protocol, zingolabs/zaino, zcash/zips, zcash/librustzcash, Zebra | releases, fork lag, ZIPs and additional indexed deployments, explicit settlement evidence and light-client protocol fields |
 | `advisories` | GitHub Advisory Database, repository advisories, RustSec | compared with Brave's resolved versions |
 | `watch` | zakura-core/zakura, zakura-core/wallet-libraries | watch topics; Brave adoption checked in its own lockfile/DEPS |
 | `brave-services` | brave/gate3, brave/brave-variations | server-side switches: Zcash swap/bridge routing (`SWAP_DISABLED_CHAINS`) and field-trial studies that set Zcash features, with whether each applies to current builds |
 | `community` | community.brave.app (Discourse JSON) | limited, masked excerpts labeled as reports. Cross-links to public GitHub issues |
 | `docs` | support.brave.app (Zendesk JSON API), brave.com pages | Zcash statements with content hashes |
+
+### How to read network upgrade support
+
+The tracker compares Desktop, Android and iOS across Release, Beta and Nightly. Current builds follow Brave’s version pointers. Desktop targets with different tags get separate rows. An App Store marketing version needs a trusted build mapping and a matching iOS package before the tracker checks a tag.
+
+* **Support announced** and **Reported unsupported** require an explicit final Brave release note for the exact platform, version and upgrade. Contradictory statements get **Conflicting evidence**. A draft note can help identify an iOS build but cannot confirm support.
+* **Limited evidence** covers specific features or transaction code. Beta and Nightly rely on code checks. Branch IDs, library declarations and activation heights alone cannot show whether a send succeeds. **Unverified** leaves that question open.
+* **Version history** includes standard Brave packages from the retained GitHub releases (up to 400 days) and indexed stable changelog versions from the Zcash era. A package can precede the store rollout. Unmapped tags are listed separately. Neither proximity to another version nor a higher version carries a verdict forward.
+* Each refresh checks current tags first and processes up to eight more tags from the archive. Completed checks are reused for the same tag, parser version and matching known pin. Incomplete reads retry. **Tag check pending** keeps the queue visible. Older source layouts can limit available evidence.
+* The Foundation feed and dated sources can confirm activation while the ZIP index still reports an earlier settlement. Deployment proposals are separate. The tracker never connects to a wallet or submits transactions.
+* `data/compatibility.json` contains the generation time, rules version, upgrades, current builds, history and coverage gaps. Each build includes per-upgrade decisions, reasons and evidence links. The publication check compares these with the rendered rows on all ten pages before deployment.
 
 ## Decisions that affect reliability and maintenance
 

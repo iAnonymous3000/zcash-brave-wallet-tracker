@@ -47,7 +47,7 @@ export function upstreamPage(d: SiteData): SafeHtml {
   <p class="lede">Network changes, software releases and the public evidence for what Brave builds. An upstream release alone cannot establish wallet support.</p>
 </div>
 
-${networkSection(up)}
+${networkSection(up, d.generatedAt)}
 ${readinessSection(d)}
 
 <section class="block" aria-labelledby="deps-h">

@@ -25,16 +25,18 @@ test('offline review distinguishes a new deployment and a revised schedule from 
 });
 
 test('review dates are reminders for mutable notes, never activation or a new observation', () => {
-  const input = { ...site, upstream: { upgrades: networkUpgrades({}) } };
+  const input = { ...site, generatedAt: '2026-12-20T05:00:00Z', upstream: { upgrades: networkUpgrades({}) } };
   const before = structuredClone(input);
   const threshold = Date.parse(REVIEW_DATE) + 30 * 86_400_000;
   const early = reviewEvidence(input, [], threshold - 1);
   const due = reviewEvidence(input, [], threshold);
-  assert.ok(early.manual.some(m => m.question.includes('NU8')));
+  assert.ok(!early.manual.some(m => m.question.includes('NU8')));
   assert.ok(early.manual.some(m => m.question.includes('NU9')));
   assert.ok(early.manual.some(m => m.question.includes('light-client')));
   assert.ok(early.manual.every(m => !m.due && !m.question.includes('NU7')));
   assert.ok(due.manual.every(m => m.due && m.sources.length));
+  assert.equal(due.network.baselineReviewedAt, '2026-12-20');
+  assert.equal(reviewEvidence(site, [], now).network.baselineReviewedAt, REVIEW_DATE);
   assert.deepEqual(due.network.changesFromBaseline, []);
   assert.deepEqual(input, before);
 });

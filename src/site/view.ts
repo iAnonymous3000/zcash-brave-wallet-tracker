@@ -2,6 +2,7 @@
 // No markup here; every function is deterministic and unit-tested (tests/site-view.test.ts).
 
 import { searchKey, type SearchEntry as ClientSearchEntry } from './client/logic.ts';
+import { NU_LABELS, walletPath } from '../lib/wallet-compatibility.ts';
 import { networkUpgrades } from '../lib/network-upgrades.ts';
 import { CAPABILITIES, dependencies } from '../../config/capabilities.ts';
 import { serviceChecks, type SiteData, type SiteGroup } from '../derive/index.ts';
@@ -709,7 +710,7 @@ export function knownIssues(d: SiteData): SiteGroup[] {
 }
 
 export interface SearchEntry extends ClientSearchEntry {
-  k: 'Feature' | 'Work' | 'Release note' | 'Community' | 'Page' | 'Upgrade' | 'ZIP' | 'Dependency' | 'Server' | 'Advisory' | 'Pull request' | 'Issue';
+  k: 'Build' | 'Feature' | 'Work' | 'Release note' | 'Community' | 'Page' | 'Upgrade' | 'ZIP' | 'Dependency' | 'Server' | 'Advisory' | 'Pull request' | 'Issue';
 }
 
 export function upstreamAnchor(kind: 'crate' | 'advisory' | 'zip' | 'server', id: string): string {
@@ -748,6 +749,24 @@ export function searchIndex(d: SiteData, notes: ReleaseVersion[], href: { featur
     ['Community reports', 'reports/'],
     ['Sources, freshness and methods', 'sources/'],
   ]) add({ k: 'Page', t: p[0], s: '', u: href.page(p[1]) });
+  const compatibility = d.compatibility;
+  if (compatibility) {
+    const names = compatibility.upgrades;
+    add({ k: 'Page', t: 'Brave Wallet · Network upgrade support', s: 'Compare platform, channel, version and evidence',
+      u: href.page('compatibility/'), keys: ['NU', 'NU support', 'network upgrades', 'compatibility', ...names, ...names.map(n => n + ' support')] },
+    'release versions wallet compatibility latest mainnet');
+    for (const builds of [compatibility.current, compatibility.history]) {
+      const historical = builds === compatibility.history;
+      for (const b of builds) {
+        if (!b.version) continue;
+        const focus = b.decisions.find(r => r.nu === compatibility.focus);
+        const title = PLATFORM_LABEL[b.platform] + ' ' + CHANNEL_LABEL[b.channel] + ' ' + b.version;
+        add({ k: 'Build', t: title, s: 'NU support' + (focus ? ' · ' + focus.nu + ' ' + NU_LABELS[focus.status] : ''),
+          u: href.page(walletPath(b, historical)), keys: [b.version, 'v' + b.version, title],
+          ...(historical ? { exactOnly: true } : {}) }, historical ? '' : 'wallet compatibility ' + names.join(' ') + ' ' + b.targets.join(' '));
+      }
+    }
+  }
   for (const row of d.capabilities) add({ k: 'Feature', t: row.name, s: row.description, u: href.feature(row.id) }, `${row.id} ${FEATURE_ALIASES[row.id] ?? ''}`);
   if (d.capabilities.some((row) => row.id === 'addresses')) {
     const keys = d.upstream?.zips['0320'] ? ['tex'] : ['tex', 'ZIP 320'];
@@ -775,7 +794,7 @@ export function searchIndex(d: SiteData, notes: ReleaseVersion[], href: { featur
       const status = z.missing && z.status ? `Last known status · ${z.status}` : z.status ?? 'Status unknown';
       add({ k: 'ZIP', t: `${label} · ${z.title ?? 'Protocol specification'}`, s: status, u: target(upstreamAnchor('zip', z.num)), keys: [label] });
     }
-    for (const n of networkUpgrades(up)) {
+    for (const n of networkUpgrades(up, d.generatedAt)) {
       const zip = n.zip ? `ZIP ${Number(n.zip)}` : '';
       const freshness = n.retained ? `Last known ${n.checkedAt.slice(0, 10)}` : n.reviewed ? `Reviewed ${n.checkedAt.slice(0, 10)}` : '';
       add({ k: 'Upgrade', t: `${n.name} · ${n.title}`, s: [freshness, zip, `Mainnet ${n.mainnet.state}`, `Testnet ${n.testnet.state}`].filter(Boolean).join(' · '), u: target(n.id), keys: [n.name, ...(zip ? [zip] : [])] });

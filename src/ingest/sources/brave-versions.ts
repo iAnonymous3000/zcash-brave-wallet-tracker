@@ -282,7 +282,9 @@ export const braveVersions: Collector<BraveVersionsData> = {
         const version = used.map((n) => detail[n]).sort(compareVersions)[0];
         // The pointer the version comes from (one read this run when several agree): the source link opens it.
         const source = used.find((n) => detail[n] === version && readNow.includes(n)) ?? used.find((n) => detail[n] === version) ?? known[0];
-        const isBuild = /^\d+\.\d+\.\d+$/.test(version);
+        // Even a three-part App Store version is a marketing identifier. Only the
+        // trusted release-note mapping below may turn it into a source tag.
+        const isBuild = !(platform === 'ios' && channel === 'release') && /^\d+\.\d+\.\d+$/.test(version);
         const carriedNames = Object.keys(carried);
         let basis: string;
         if (platform === 'desktop') {
@@ -391,7 +393,7 @@ export const braveVersions: Collector<BraveVersionsData> = {
       const rel = ctx.get<ReleasesData>('brave-releases')?.data;
       // Only trusted notes reach this point; the check is repeated so an untrusted note can never map the build.
       const n = iosNotes.filter((x) => x.marketing === iosRel.version && x.build && keepableNote(x)).sort((a, b) => b.number - a.number)[0];
-      const hasIosRelease = Boolean(n?.build && rel?.releases?.some((r) => r.version === n.build && r.assetPlatforms.includes('ios')));
+      const hasIosRelease = Boolean(n?.build && rel?.releases?.some((r) => r.version === n.build && r.tag === 'v' + n.build && r.channel === 'release' && (r.walletPlatforms ?? r.assetPlatforms).includes('ios')));
       if (n?.build && !hasIosRelease) limitations.push(`iOS release-notes issue #${n.number} names build ${n.build}, but no GitHub release with iOS assets exists for it; not used`);
       if (n?.build && hasIosRelease) {
         const pointerNote = iosRel.carriedPointers ? ` (App Store pointer not readable this run; value last read ${readTimes(Object.values(iosRel.carriedPointers))})` : '';

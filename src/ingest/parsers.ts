@@ -46,7 +46,8 @@ export function assetPlatforms(assetNames: string[]): string[] {
 // Platform changelogs (CHANGELOG_DESKTOP.md, CHANGELOG_ANDROID.md, CHANGELOG_iOS.md, archive)
 // ---------------------------------------------------------------------------
 
-export const ZCASH_TEXT = /\b(z\s?cash|zec|ironwood|orchard|lightwalletd|zaino|unified address(es)?|sapling|shielded|unshield\w*|deshield\w*)\b/i;
+// Retain NU-only release notes for review. Discovery does not classify support.
+export const ZCASH_TEXT = /\b(z\s?cash|zec|ironwood|orchard|lightwalletd|zaino|unified address(es)?|sapling|shielded|unshield\w*|deshield\w*|(?:nu[ -]?|network upgrade )[1-9]\d{0,2}(?:\.\d{1,3})?|bonsai)\b/i;
 
 // Which heading a bullet sits under is decided by the block structure CommonMark (with GFM tables, as GitHub renders
 // these files) gives the text. markdown-it, a mature CommonMark implementation, builds that structure, with the
@@ -1301,6 +1302,17 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
     if (!md) continue;
     const issueRefs = extractRefs(md).filter((r) => r.startsWith(`${repo}#`));
     const excerpt = plainExcerpt(md, 600);
+    // A plain-text excerpt loses formatting and stops at the first physical line.
+    // An example, nested bullet or qualification on the next line is not a stand-alone claim.
+    let uncertainNu = false;
+    if (/\b(?:nu[ -]?\d|network upgrade \d|ironwood|bonsai)/i.test(excerpt)) {
+      const next = lines[i + 1] ?? '';
+      const indent = lines[i].search(/\S/);
+      const peer = /^ {0,3}[-*]\s/.test(next) && next.search(/\S/) === indent;
+      uncertainNu = /[`<>~]/.test(md) || !/^ {0,3}[-*]\s/.test(lines[i])
+        || (next.trim() !== '' && !peer && !/^ {0,3}#{1,6}\s/.test(next))
+        || (indent > 0 && (lines[i - 1] ?? '').trim() !== '' && (lines[i - 1] ?? '').search(/\S/) < indent);
+    }
     out.push({
       platform: opts.platform,
       version,
@@ -1312,6 +1324,7 @@ export function parseChangelog(text: string, opts: { platform: Platform; file: s
       commitSha: opts.commitSha,
       permalink: `https://github.com/${repo}/blob/${opts.commitSha}/${opts.file}#L${i + 1}`,
       zcashRelated: ZCASH_TEXT.test(excerpt),
+      ...(uncertainNu ? { uncertainNu: true } : {}),
     });
   }
   return out;
@@ -1330,11 +1343,11 @@ const VERSION_IN_TEXT = /(?<!\d)\d+\.\d+\.\d+/;
  * first line, which holds the mark) comes before it, the latest release is not known and the list is empty. Throws
  * ChangelogStructureError when the text's structure cannot be read to its end.
  */
-export function changelogVersions(text: string, opts: { now?: string | number | Date } = {}): string[] {
+export function changelogHeadings(text: string, opts: { now?: string | number | Date } = {}): { version: string; line: number }[] {
   const now = epochMs(opts.now);
   // Every CommonMark line in order (a "\n" line split by lone CRs holds several, each perhaps a release heading).
-  const { marks, lines, refs } = structureOf(text);
-  const out: string[] = [];
+  const { marks, lines, refs, owner } = structureOf(text);
+  const out: { version: string; line: number }[] = [];
   // Whether the run of non-blank lines up to the current one holds a version number.
   let versionAbove = false;
   // Per line, whether the run of non-blank lines from it on holds one (worked out when a doubtful line needs it).
@@ -1353,9 +1366,13 @@ export function changelogVersions(text: string, opts: { now?: string | number | 
       if (mark?.t === 'doubt' && (versionAbove || versionFrom(i))) return [];
     }
     const v = mark?.t === 'heading' && mark.level === 2 && !mark.nested ? releaseHeadingVersion(mark.text, refs, now) : null;
-    if (v) out.push(v);
+    if (v) out.push({ version: v, line: (owner?.[i] ?? i) + 1 });
   }
   return out;
+}
+
+export function changelogVersions(text: string, opts: { now?: string | number | Date } = {}): string[] {
+  return changelogHeadings(text, opts).map((h) => h.version);
 }
 
 // ---------------------------------------------------------------------------

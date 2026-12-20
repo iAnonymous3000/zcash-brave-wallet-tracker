@@ -1,4 +1,5 @@
 import { desktopTargets } from '../../lib/desktop-targets.ts';
+import { walletOverview } from './compatibility.ts';
 import { networkSummary } from './network.ts';
 import type { SiteData } from '../../derive/index.ts';
 import type { ChangeEvent, Channel, Platform } from '../../lib/types.ts';
@@ -87,6 +88,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
       <ul class="bh-counts" aria-label="Feature counts">
         ${SUMMARY_ORDER.filter((s) => sum.byStatus[s]).map((s) => html`<li>${statusBadge(s, `${sum.byStatus[s]} ${statusLabel(s, b.c).toLowerCase()}`)}</li>`)}
       </ul>
+      ${walletOverview(d, b.p, b.c, b.v?.version ?? null)}
     </div>`;
   })}
 
@@ -170,7 +172,7 @@ export function homePage(data: SiteData, events: ChangeEvent[], notes: ReleaseVe
     <div class="panel-head"><h2 id="ready-h">Network &amp; service readiness</h2><a class="head-link" href="${u('upstream/')}">Upstream</a></div>
     <ul class="facts">
       ${g3 && gate3 ? html`<li>${glyph(g3.glyph)}<div><strong>${g3.headline}</strong><p>In Brave’s public swap backend repository (${ext(gate3.url, `gate3 @ ${gate3.commitSha.slice(0, 8)}`)}), ${gate3Clause(g3.state)}. The deployed service could differ, and deployment timing is not public. A server-side switch applies to every platform and version. Checked ${time(gate3.checkedAt, { rel: true })}.</p></div></li>` : ''}
-      ${networkSummary(d.upstream)}
+      ${networkSummary(d.upstream, d.generatedAt)}
     </ul>
   </section>
 </div>
