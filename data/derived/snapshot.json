@@ -1,6 +1,6 @@
 {
- "at": "2026-12-20T01:00:03.639Z",
- "rulesVersion": 18,
+ "at": "2026-12-20T03:06:14.226Z",
+ "rulesVersion": 19,
  "builds": {
   "brave/brave-browser#62849": {
    "desktop/release": null,
@@ -11235,21 +11235,154 @@
  },
  "upgrades": [
   {
+   "name": "NU5",
+   "id": "upgrade-nu5",
+   "title": "Network upgrade",
+   "historical": true,
+   "reviewed": true,
+   "checkedAt": "2026-12-20",
+   "status": "Final",
+   "zip": "0252",
+   "document": "https://zips.z.cash/zip-0252",
+   "mainnet": {
+    "state": "activated",
+    "basis": "protocol-record",
+    "height": 1687104,
+    "activatedOn": "2022-05-31",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L13659-L13660",
+    "checkedAt": "2026-12-20"
+   },
+   "testnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 1842420,
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L17070-L17071",
+    "checkedAt": "2026-12-20"
+   }
+  },
+  {
+   "name": "NU6",
+   "id": "upgrade-nu6",
+   "title": "Network upgrade",
+   "historical": true,
+   "reviewed": true,
+   "checkedAt": "2026-12-20",
+   "status": "Final",
+   "zip": "0253",
+   "document": "https://zips.z.cash/zip-0253",
+   "mainnet": {
+    "state": "activated",
+    "basis": "protocol-record",
+    "height": 2726400,
+    "activatedOn": "2024-11-23",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L13666-L13667",
+    "checkedAt": "2026-12-20"
+   },
+   "testnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 2976000,
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L16915-L16916",
+    "checkedAt": "2026-12-20"
+   }
+  },
+  {
+   "name": "NU6.1",
+   "id": "upgrade-nu6-1",
+   "title": "Network upgrade",
+   "historical": true,
+   "reviewed": true,
+   "checkedAt": "2026-12-20",
+   "status": "Final",
+   "zip": "0255",
+   "document": "https://zips.z.cash/zip-0255",
+   "mainnet": {
+    "state": "activated",
+    "basis": "protocol-record",
+    "height": 3146400,
+    "activatedOn": "2025-11-24",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L13672-L13673",
+    "checkedAt": "2026-12-20"
+   },
+   "testnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 3536500,
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L16852-L16853",
+    "checkedAt": "2026-12-20"
+   }
+  },
+  {
+   "name": "NU6.2",
+   "id": "upgrade-nu6-2",
+   "title": "Network upgrade",
+   "historical": true,
+   "reviewed": true,
+   "checkedAt": "2026-12-20",
+   "status": "Final",
+   "zip": "0257",
+   "document": "https://zips.z.cash/zip-0257",
+   "mainnet": {
+    "state": "activated",
+    "basis": "protocol-record",
+    "height": 3364600,
+    "activatedOn": "2026-06-03",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L13677-L13678",
+    "checkedAt": "2026-12-20"
+   },
+   "testnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 4052000,
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L16794-L16795",
+    "checkedAt": "2026-12-20"
+   }
+  },
+  {
+   "name": "NU6.3",
+   "id": "upgrade-nu6-3",
+   "title": "Ironwood shielded pool and v6 transactions",
+   "zip": "0258",
+   "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0258.md#L65-L70",
+   "checkedAt": "2026-12-20",
+   "reviewed": true,
+   "historical": true,
+   "status": "Final",
+   "mainnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 3428143,
+    "activatedOn": "2026-07-28",
+    "checkedAt": "2026-12-20",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L13683-L13688"
+   },
+   "testnet": {
+    "state": "settled",
+    "basis": "protocol-record",
+    "height": 4134000,
+    "checkedAt": "2026-12-20",
+    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/protocol/protocol.tex#L4112-L4118"
+   }
+  },
+  {
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-20T01:00:03.639Z",
+   "checkedAt": "2026-12-20T03:06:14.226Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0259.md",
    "mainnet": {
     "state": "settled",
+    "basis": "settlement-index",
     "height": 3543405,
+    "activatedOn": "2026-11-06",
     "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/README.rst",
-    "checkedAt": "2026-12-20T01:00:03.639Z"
+    "checkedAt": "2026-12-20T03:06:14.226Z"
    },
    "testnet": {
     "state": "activated",
+    "basis": "foundation-report",
     "height": 4465026,
     "evidence": "https://forum.zcashcommunity.com/t/zf-engineering-update-21-september-5-october-2026/58059",
     "checkedAt": "2026-12-14"
@@ -11259,18 +11392,22 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-20T01:00:03.639Z",
+   "checkedAt": "2026-12-20T03:06:14.226Z",
    "zip": "0280",
    "status": "Draft",
    "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0280.md",
    "mainnet": {
-    "state": "scheduled",
+    "state": "activated",
+    "basis": "foundation-report",
     "height": 3685000,
-    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0280.md",
-    "checkedAt": "2026-12-20T01:00:03.639Z"
+    "activatedOn": "2026-12-17",
+    "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
+    "reportedAt": "2026-12-17T08:00:00Z",
+    "checkedAt": "2026-12-20T03:06:14.226Z"
    },
    "testnet": {
     "state": "activated",
+    "basis": "foundation-report",
     "height": 4726000,
     "evidence": "https://forum.zcashcommunity.com/t/zf-engineering-update-december-1-14-2026/60153",
     "checkedAt": "2026-12-14"
@@ -11287,12 +11424,14 @@
    "reviewed": true,
    "mainnet": {
     "state": "proposed",
+    "basis": "planning",
     "height": null,
     "evidence": "https://github.com/zcash/zips/issues/1504",
     "checkedAt": "2026-12-14"
    },
    "testnet": {
     "state": "proposed",
+    "basis": "planning",
     "height": null,
     "evidence": "https://github.com/zcash/zips/issues/1504",
     "checkedAt": "2026-12-14"
@@ -11310,12 +11449,14 @@
    "reviewed": true,
    "mainnet": {
     "state": "proposed",
+    "basis": "planning",
     "height": null,
     "evidence": "https://github.com/zcash/zips/issues/1514",
     "checkedAt": "2026-12-14"
    },
    "testnet": {
     "state": "proposed",
+    "basis": "planning",
     "height": null,
     "evidence": "https://github.com/zcash/zips/issues/1514",
     "checkedAt": "2026-12-14"
@@ -11324,7 +11465,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-20T01:00:03.639Z",
+  "checkedAt": "2026-12-20T03:06:14.226Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11338,6 +11479,11 @@
   }
  },
  "droppedEvents": {
+  "02416e4e9c6fd392": {
+   "detectedAt": "2026-12-15T03:12:25.157Z",
+   "basis": "backfill",
+   "sourceAt": "2026-09-23T21:50:41Z"
+  },
   "02fe68560502d125": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
    "basis": "backfill",
@@ -11473,6 +11619,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T14:38:45Z"
   },
+  "219256a6c0ca15f7": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-07-24T04:34:21.681501Z"
+  },
   "21a22624dbee6ba8": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
    "basis": "backfill",
@@ -11502,6 +11653,11 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:37:58Z"
+  },
+  "2ba392f5b6f9dcb1": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-07-24T12:39:02.463222Z"
   },
   "2c67b42283726139": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
@@ -11833,6 +11989,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-03T23:48:52Z"
   },
+  "72d2ff1dfd1e2a98": {
+   "detectedAt": "2026-12-15T03:12:25.157Z",
+   "basis": "backfill",
+   "sourceAt": "2026-09-23T17:14:47Z"
+  },
   "74171da911e23b92": {
    "detectedAt": "2026-10-08T14:35:45.102Z",
    "basis": "backfill",
@@ -12148,6 +12309,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T15:56:30Z"
   },
+  "ae259d347c30bee2": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-07-09T22:22:51.666361Z"
+  },
   "af94d5c7f813f5f8": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
@@ -12372,6 +12538,11 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T14:40:35Z"
+  },
+  "db2332919da5353a": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-07-12T16:58:47.385549Z"
   },
   "db68d7e6ccf15861": {
    "detectedAt": "2026-11-13T09:32:10.030Z",

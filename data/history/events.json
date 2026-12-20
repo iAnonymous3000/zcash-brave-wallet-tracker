@@ -3098,7 +3098,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-12-08T13:57:50Z",
   "title": "Closed (completed): [ZCash] Move background web contents to separate component",
-  "impact": "Closed as completed, but no merged PR or release note is linked. Closure alone does not show that a change shipped.",
+  "impact": "Closed as completed; linked PR merged 2026-12-08. Not yet confirmed in a Release build.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#62455"
@@ -17736,7 +17736,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-12-02T19:19:38Z",
   "title": "Closed (completed): [ZCash] Enable ironwood by default.",
-  "impact": "Closed as completed; linked PR merged 2026-09-23. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-23. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58832"
@@ -22937,7 +22937,7 @@
   "kind": "advisory",
   "sourceAt": "2026-11-18T23:35:48Z",
   "title": "Security advisory GHSA-4q7w-cx94-55pc: sighash computation has quadratic complexity",
-  "impact": "Affects rust:zcash_primitives, rust:zebra. At least one checked Brave build resolves a version inside the vulnerable range (master, v1.101.57, v1.102.61, v1.101.63, v1.101.65, v1.103.31, v1.102.68, v1.102.66, v1.103.35, v1.103.36, v1.103.39, v1.103.40) — see details. Not everything could be checked: iOS Release 1.101 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
+  "impact": "Affects rust:zcash_primitives, rust:zebra. At least one checked Brave build resolves a version inside the vulnerable range (master, v1.101.65, v1.102.71, v1.103.49, v1.103.50, v1.103.51, v1.101.67, v1.104.4, v1.101.66, v1.102.72, v1.104.8) — see details. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
   "highlight": "security",
   "itemIds": [],
   "topic": "security",
@@ -22953,9 +22953,9 @@
    "zcash_primitives <=0.30.1",
    "zebra <7.0.0",
    "master: zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
-   "v1.101.57 (desktop/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
-   "v1.102.61 (android/beta, ios/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
-   "v1.101.63 (desktop/release, android/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1"
+   "v1.101.65 (ios/release): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
+   "v1.102.71 (desktop/beta, android/beta, ios/beta): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1",
+   "v1.103.49 (desktop/nightly): zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is in the vulnerable range <=0.30.1"
   ],
   "id": "b47592547921b096",
   "detectedAt": "2026-11-19T00:24:33.476Z",
@@ -46982,7 +46982,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-10T19:23:51Z",
   "title": "Closed (completed): Test best-practice violations in orchard_block_scanner_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-10. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-10. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#61165"
@@ -50246,7 +50246,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:26Z",
   "title": "Closed (completed): Weak unit tests in eth_allowance_manager_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60736"
@@ -50280,7 +50280,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:24Z",
   "title": "Closed (completed): Weak unit tests in brave_wallet_service_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60735"
@@ -50310,7 +50310,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:24Z",
   "title": "Closed (completed): Weak unit tests in brave_wallet_hid_chooser_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60734"
@@ -50342,7 +50342,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:24Z",
   "title": "Closed (completed): Weak unit tests in brave_wallet_response_helpers_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60702"
@@ -50372,7 +50372,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:24Z",
   "title": "Closed (completed): Weak unit tests in eth_request_helper_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60701"
@@ -50402,7 +50402,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:23Z",
   "title": "Closed (completed): Weak unit tests in bitcoin_transaction_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60829"
@@ -50432,7 +50432,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:22Z",
   "title": "Closed (completed): Weak unit tests in brave_wallet_utils_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60831"
@@ -50462,7 +50462,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:22Z",
   "title": "Closed (completed): Weak unit tests in blockchain_registry_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60830"
@@ -50492,7 +50492,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:22Z",
   "title": "Closed (completed): Weak unit tests in cardano_provider_impl_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60832"
@@ -50526,7 +50526,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:21Z",
   "title": "Closed (completed): Weak unit tests in cardano_rpc_schema_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60833"
@@ -50556,7 +50556,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:21Z",
   "title": "Closed (completed): Weak unit tests in eth_gas_utils_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60834"
@@ -50586,7 +50586,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:20Z",
   "title": "Closed (completed): Weak unit tests in json_keystore_parser_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60837"
@@ -50620,7 +50620,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:20Z",
   "title": "Closed (completed): Weak unit tests in fil_nonce_tracker_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60835"
@@ -50650,7 +50650,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:20Z",
   "title": "Closed (completed): Weak unit tests in fil_transaction_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60836"
@@ -50680,7 +50680,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:19Z",
   "title": "Closed (completed): Weak unit tests in json_rpc_response_parser_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60838"
@@ -50710,7 +50710,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:19Z",
   "title": "Closed (completed): Weak unit tests in permission_utils_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60839"
@@ -50740,7 +50740,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:19Z",
   "title": "Closed (completed): Weak unit tests in polkadot_substrate_rpc_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60841"
@@ -50774,7 +50774,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:18Z",
   "title": "Closed (completed): Weak unit tests in polkadot_provider_impl_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60840"
@@ -50804,7 +50804,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:17Z",
   "title": "Closed (completed): Weak unit tests in polkadot_transaction_status_task_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60842"
@@ -50834,7 +50834,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:17Z",
   "title": "Closed (completed): Weak unit tests in polkadot_transaction_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60843"
@@ -50864,7 +50864,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:17Z",
   "title": "Closed (completed): Weak unit tests in solana_response_parser_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60848"
@@ -50898,7 +50898,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:16Z",
   "title": "Closed (completed): Weak unit tests in simulation_response_parser_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60844"
@@ -50928,7 +50928,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:16Z",
   "title": "Closed (completed): Weak unit tests in simulation_service_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60845"
@@ -50958,7 +50958,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:15Z",
   "title": "Closed (completed): Weak unit tests in wallet_page_snap_host_bridge_controller_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60847"
@@ -50988,7 +50988,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:15Z",
   "title": "Closed (completed): Weak unit tests in solana_transaction_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60849"
@@ -51018,7 +51018,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:15Z",
   "title": "Closed (completed): Weak unit tests in zcash_create_orchard_to_transparent_transaction_task_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60850"
@@ -51052,7 +51052,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:14Z",
   "title": "Closed (completed): Weak unit tests in btc_like_serializer_stream_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60851"
@@ -51082,7 +51082,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:13Z",
   "title": "Closed (completed): Weak unit tests in eth_address_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60852"
@@ -51112,7 +51112,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:13Z",
   "title": "Closed (completed): Weak unit tests in value_conversion_utils_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60854"
@@ -51142,7 +51142,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-11-05T13:26:13Z",
   "title": "Closed (completed): Weak unit tests in fil_address_unittest.cc",
-  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-11-05. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#60853"
@@ -54400,8 +54400,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L111",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L111"
+    "label": "CHANGELOG_DESKTOP.md L121",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L121"
    },
    {
     "label": "brave-browser#58757",
@@ -54410,7 +54410,7 @@
   ],
   "evidence": [
    "\"Updated wallet to reject incorrect Zcash account birthday height. (#58757)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "18303baba9352a73",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -54459,8 +54459,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L110",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L110"
+    "label": "CHANGELOG_DESKTOP.md L120",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
    },
    {
     "label": "brave-browser#56872",
@@ -54469,7 +54469,7 @@
   ],
   "evidence": [
    "\"Enabled Zcash Ironwood support by default. (#56872)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "4d47f43a81cd1aba",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -54545,8 +54545,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L112",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L112"
+    "label": "CHANGELOG_DESKTOP.md L122",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L122"
    },
    {
     "label": "brave-browser#58755",
@@ -54555,7 +54555,7 @@
   ],
   "evidence": [
    "\"Updated wallet to reject negative Zcash \"Send\" amounts before review. (#58755)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "8ae97e254b18e23f",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -55186,7 +55186,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-09-24T07:05:15Z",
   "title": "Closed (completed): [ZCash] Reset migration flag when turn off ironwood feature",
-  "impact": "Closed as completed; linked PR merged 2026-09-15. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-15. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58970"
@@ -55208,54 +55208,6 @@
   ],
   "id": "3ed3095bdc4c299d",
   "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2026-09-23T21:50:41Z",
-  "title": "Upstream: Zebra v6.4.1",
-  "impact": "Zebra v6.4.1 is an upstream node release. The software behind Brave’s proxy is unknown.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "Release",
-    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v6.4.1"
-   }
-  ],
-  "evidence": [
-   "published 2026-09-23T21:50:41Z",
-   "not in Brave lockfile"
-  ],
-  "id": "02416e4e9c6fd392",
-  "detectedAt": "2026-12-15T03:12:25.157Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2026-09-23T17:14:47Z",
-  "title": "Upstream: Zebra v6.4.0",
-  "impact": "Zebra v6.4.0 is an upstream node release. The software behind Brave’s proxy is unknown.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "Release",
-    "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v6.4.0"
-   }
-  ],
-  "evidence": [
-   "published 2026-09-23T17:14:47Z",
-   "not in Brave lockfile"
-  ],
-  "id": "72d2ff1dfd1e2a98",
-  "detectedAt": "2026-12-15T03:12:25.157Z",
   "basis": "backfill"
  },
  {
@@ -55561,7 +55513,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-09-18T20:25:29Z",
   "title": "Closed (completed): [Crash] Browser crash when kept idle while Zcash sync is in progress",
-  "impact": "Closed as completed; linked PR merged 2026-09-18. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-18. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#59049"
@@ -55645,7 +55597,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-09-18T15:31:44Z",
   "title": "Closed (completed): [Wallet] Hide Deposit/Bridge buttons for Zcash (Shielded Legacy) account",
-  "impact": "Closed as completed; linked PR merged 2026-09-18. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-18. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#59103"
@@ -56136,8 +56088,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_ANDROID.md L164",
-    "url": "https://github.com/brave/brave-browser/blob/98f556fe3e051c98af88460a6621573d64fad7b9/CHANGELOG_ANDROID.md#L164"
+    "label": "CHANGELOG_ANDROID.md L189",
+    "url": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L189"
    },
    {
     "label": "brave-browser#58493",
@@ -56146,7 +56098,7 @@
   ],
   "evidence": [
    "\"Added Zcash Ironwood migration banner. (#58493)\"",
-   "captured at commit 98f556fe"
+   "captured at commit cee87fe9"
   ],
   "id": "ace467d3de4b1b5f",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -56168,8 +56120,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L182",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L182"
+    "label": "CHANGELOG_DESKTOP.md L192",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L192"
    },
    {
     "label": "brave-browser#58493",
@@ -56178,7 +56130,7 @@
   ],
   "evidence": [
    "\"Added Zcash Ironwood migration banner. (#58493)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "e90492698a7ed767",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -56682,7 +56634,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-09-03T08:46:43Z",
   "title": "Closed (completed): [ZCash] Add ironwood option to zcash feature in chrome://flags",
-  "impact": "Closed as completed; linked PR merged 2026-09-03. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-03. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58602"
@@ -56770,7 +56722,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-09-02T13:13:57Z",
   "title": "Closed (completed): [ZCash] Improve messaging for ironwood",
-  "impact": "Closed as completed; linked PR merged 2026-09-02. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-09-02. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58593"
@@ -56933,7 +56885,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-28T10:42:58Z",
   "title": "Closed (completed): Cancel pending wallet signing requests when a site's permission is revoked",
-  "impact": "Closed as completed; linked PR merged 2026-08-28. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-28. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "security",
   "itemIds": [
    "brave/brave-browser#57645"
@@ -57023,7 +56975,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-28T09:06:57Z",
   "title": "Closed (completed): [ZCash] Add and wire i -> t and o -> i tasks",
-  "impact": "Closed as completed; linked PR merged 2026-08-28. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-28. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58408"
@@ -57226,7 +57178,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-27T12:55:29Z",
   "title": "Closed (completed): [ZCash] Add and wire ironwood tasks - t->i and i->i",
-  "impact": "Closed as completed; linked PR merged 2026-08-27. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-27. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58384"
@@ -57287,7 +57239,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-26T15:05:28Z",
   "title": "Closed (completed): [Ironwood] Add api to reset sync state to the ironwood activation height",
-  "impact": "Closed as completed; linked PR merged 2026-08-26. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-26. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58262"
@@ -57360,8 +57312,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L228",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L228"
+    "label": "CHANGELOG_DESKTOP.md L238",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L238"
    },
    {
     "label": "brave-browser#55611",
@@ -57370,7 +57322,7 @@
   ],
   "evidence": [
    "\"Added the ability to \"Reset account birthday\" for Zcash Shielded account. (#55611)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "8c1fc95493c15c2f",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -57462,7 +57414,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-24T18:52:37Z",
   "title": "Closed (completed): [ZCash] Add ironwood transaction creation tasks",
-  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57578"
@@ -57490,7 +57442,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-24T18:52:14Z",
   "title": "Closed (completed): [ZCash] Resolve Ironwood balance",
-  "impact": "Closed as completed; linked PR merged 2026-07-29. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-29. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57391"
@@ -57569,7 +57521,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-21T08:54:00Z",
   "title": "Closed (completed): [ZCash] Fix ironwood orchard to transparent unshielding",
-  "impact": "Closed as completed; linked PR merged 2026-08-21. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-21. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58264"
@@ -58167,7 +58119,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-19T12:27:54Z",
   "title": "Closed (completed): [ZCash] Add V6 transaction serializer",
-  "impact": "Closed as completed; linked PR merged 2026-08-18. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-18. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58175"
@@ -58436,7 +58388,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-10T15:52:35Z",
   "title": "Closed (completed): [ZCash] Add ironwood transaction types",
-  "impact": "Closed as completed; linked PR merged 2026-08-10. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-10. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57861"
@@ -58551,7 +58503,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-07T12:59:50Z",
   "title": "Closed (completed): [ZCash] Basic ironwood transactions support",
-  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57791"
@@ -58612,7 +58564,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-07T10:22:11Z",
   "title": "Closed (completed): Memory leak in leak:brave_wallet::OrchardSyncState::CreateSyncState",
-  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#57844"
@@ -58859,7 +58811,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-04T06:22:18Z",
   "title": "Closed (completed): [ZCash] Integrate ironwood balance scanning",
-  "impact": "Closed as completed; linked PR merged 2026-08-04. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-08-04. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57713"
@@ -59160,7 +59112,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-30T14:51:27Z",
   "title": "Closed (completed): [ZCash] Add ironwood blocks part scanning to scan tasks",
-  "impact": "Closed as completed; linked PR merged 2026-07-30. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-30. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57686"
@@ -59314,7 +59266,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-29T07:49:55Z",
   "title": "Closed (completed): [ZCash] Add ironwood fields tree parsing to zcash_decoder",
-  "impact": "Closed as completed; linked PR merged 2026-07-29. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-29. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57634"
@@ -59648,7 +59600,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-27T10:32:07Z",
   "title": "Closed (completed): [ZCash] Extract v5\\v6 parts in ZCashTransaction",
-  "impact": "Closed as completed; linked PR merged 2026-07-27. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-27. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57431"
@@ -59823,54 +59775,6 @@
  },
  {
   "kind": "upstream-release",
-  "sourceAt": "2026-07-24T12:39:02.463222Z",
-  "title": "Upstream: zcash_primitives 0.30.0",
-  "impact": "zcash_primitives 0.30.0 was published upstream. Brave master still resolves 0.29.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "crates.io",
-    "url": "https://crates.io/crates/zcash_primitives/0.30.0"
-   }
-  ],
-  "evidence": [
-   "published 2026-07-24T12:39:02.463222Z",
-   "Brave master: 0.29.0"
-  ],
-  "id": "2ba392f5b6f9dcb1",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2026-07-24T04:34:21.681501Z",
-  "title": "Upstream: zcash_protocol 0.10.1",
-  "impact": "zcash_protocol 0.10.1 was published upstream. Brave master still resolves 0.10.0 (from Brave’s librustzcash fork), so it has not adopted this release.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "crates.io",
-    "url": "https://crates.io/crates/zcash_protocol/0.10.1"
-   }
-  ],
-  "evidence": [
-   "published 2026-07-24T04:34:21.681501Z",
-   "Brave master: 0.10.0"
-  ],
-  "id": "219256a6c0ca15f7",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
   "sourceAt": "2026-07-23T16:32:53.171765Z",
   "title": "Upstream: orchard 0.15.4",
   "impact": "orchard 0.15.4 was published upstream. Brave master still resolves 0.15.0, so it has not adopted this release.",
@@ -59970,7 +59874,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-21T15:04:03Z",
   "title": "Closed (completed): [ZCash] Update Orchard to v15 and librustzcash to the latest version",
-  "impact": "Closed as completed; linked PR merged 2026-07-21. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-21. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57124"
@@ -60027,7 +59931,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-21T13:46:00Z",
   "title": "Closed (completed): [ZCash] Add zcash token type to the BlockChainToken struct",
-  "impact": "Closed as completed; linked PR merged 2026-07-21. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-21. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57324"
@@ -60139,7 +60043,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-20T10:02:03Z",
   "title": "Closed (completed): [ZCash] Add ironwood feature",
-  "impact": "Closed as completed; linked PR merged 2026-07-20. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-20. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#56873"
@@ -60275,7 +60179,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-07-17T10:25:24Z",
   "title": "Closed (completed): [ZCash] Add Ironwood pool argument to orchard storage to keep ironwood related data.",
-  "impact": "Closed as completed; linked PR merged 2026-07-17. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-07-17. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57122"
@@ -60490,30 +60394,6 @@
  },
  {
   "kind": "upstream-release",
-  "sourceAt": "2026-07-12T16:58:47.385549Z",
-  "title": "Upstream: zcash_client_backend 0.24.0-rc.1",
-  "impact": "zcash_client_backend 0.24.0-rc.1 was published upstream. Brave master already resolves 0.24.0-rc.1, which is at or above it.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "crates.io",
-    "url": "https://crates.io/crates/zcash_client_backend/0.24.0-rc.1"
-   }
-  ],
-  "evidence": [
-   "published 2026-07-12T16:58:47.385549Z",
-   "Brave master: 0.24.0-rc.1"
-  ],
-  "id": "db2332919da5353a",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
   "sourceAt": "2026-07-11T11:18:54.016647Z",
   "title": "Upstream: zcash_note_encryption 0.4.2",
   "impact": "zcash_note_encryption 0.4.2 was published upstream. Brave master still resolves 0.4.1, so it has not adopted this release.",
@@ -60533,30 +60413,6 @@
    "Brave master: 0.4.1"
   ],
   "id": "fe208e18abdb4d57",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "upstream-release",
-  "sourceAt": "2026-07-09T22:22:51.666361Z",
-  "title": "Upstream: zcash_primitives 0.29.0",
-  "impact": "zcash_primitives 0.29.0 was published upstream. Brave master already resolves 0.29.0, which is at or above it.",
-  "highlight": null,
-  "itemIds": [],
-  "topic": "deps",
-  "platforms": [],
-  "channel": null,
-  "links": [
-   {
-    "label": "crates.io",
-    "url": "https://crates.io/crates/zcash_primitives/0.29.0"
-   }
-  ],
-  "evidence": [
-   "published 2026-07-09T22:22:51.666361Z",
-   "Brave master: 0.29.0"
-  ],
-  "id": "ae259d347c30bee2",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -60648,8 +60504,8 @@
   "channel": "release",
   "links": [
    {
-    "label": "CHANGELOG_DESKTOP.md L353",
-    "url": "https://github.com/brave/brave-browser/blob/e3a2b373cbc1892ccb44193195681b4324d36535/CHANGELOG_DESKTOP.md#L353"
+    "label": "CHANGELOG_DESKTOP.md L363",
+    "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L363"
    },
    {
     "label": "brave-browser#56490",
@@ -60658,7 +60514,7 @@
   ],
   "evidence": [
    "\"Fixed issue where transactions could be stuck in pending state in certain cases. (#56490)\"",
-   "captured at commit e3a2b373"
+   "captured at commit e6c1685a"
   ],
   "id": "c363d92b0c952ee1",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -60695,7 +60551,7 @@
   "kind": "advisory",
   "sourceAt": "2026-07-06T21:23:41Z",
   "title": "Security advisory GHSA-ww9q-8r59-xv46 (CVE-2026-54496): Zebra: Missing copy constraint in halo2_gadgets variable-base scalar multiplication allows under-constrained base, breaking Orchard Action circuit soundness",
-  "impact": "Affects rust:zebrad, rust:halo2_gadgets, rust:orchard, rust:zcash_primitives. Brave's pins of halo2_gadgets, orchard, zcash_primitives are outside the vulnerable ranges at every checked build (master and 11 channel builds (v1.101.57, v1.102.61, v1.101.63, v1.101.65, v1.103.31, v1.102.68, v1.102.66, v1.103.35, v1.103.36, v1.103.39, v1.103.40)); zebrad is not present in Brave's Cargo.lock at any checked build (master and 11 channel builds (v1.101.57, v1.102.61, v1.101.63, v1.101.65, v1.103.31, v1.102.68, v1.102.66, v1.103.35, v1.103.36, v1.103.39, v1.103.40)), but the assessment is incomplete: iOS Release 1.101 is not pinned to a brave-core tag (marketing version only), so its Cargo.lock cannot be read. Whether Brave is exposed is unknown. zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
+  "impact": "Affects rust:zebrad, rust:halo2_gadgets, rust:orchard, rust:zcash_primitives. Brave's pins of halo2_gadgets, orchard, zcash_primitives are outside the vulnerable ranges at every checked build (master and 10 channel builds (v1.101.65, v1.102.71, v1.103.49, v1.103.50, v1.103.51, v1.101.67, v1.104.4, v1.101.66, v1.102.72, v1.104.8)); zebrad is not present in Brave's Cargo.lock at any checked build (master and 10 channel builds (v1.101.65, v1.102.71, v1.103.49, v1.103.50, v1.103.51, v1.101.67, v1.104.4, v1.101.66, v1.102.72, v1.104.8)). zcash_primitives 0.29.0 is a version label in Brave's librustzcash fork, so comparing it with the vulnerable ranges is nominal: the code need not match the upstream release with that number.",
   "highlight": "security",
   "itemIds": [],
   "topic": "security",
@@ -60715,7 +60571,7 @@
    "master: halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0",
    "master: orchard 0.15.0 is outside the vulnerable range < 0.14.0",
    "master: zcash_primitives 0.29.0 (version label in Brave's librustzcash fork) is outside the vulnerable range < 0.28.0",
-   "v1.101.57 (desktop/beta): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0"
+   "v1.101.65 (ios/release): halo2_gadgets 0.5.0 is outside the vulnerable range < 0.5.0"
   ],
   "id": "0095495ed31de756",
   "detectedAt": "2026-10-08T14:35:45.102Z",
@@ -61163,7 +61019,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-06-24T12:47:57Z",
   "title": "Closed (completed): [ZCash] Present a new method to ZCashWalletService to reset sync state + set a new birthday.",
-  "impact": "Closed as completed; linked PR merged 2026-06-24. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-06-24. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "feature",
   "itemIds": [
    "brave/brave-browser#56427"
@@ -61810,7 +61666,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-05-26T14:54:17Z",
   "title": "Closed (completed): [Wallet] Remove wallet p3a mojo",
-  "impact": "Closed as completed; linked PR merged 2026-05-26. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-05-26. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#55756"
@@ -62341,7 +62197,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-04-28T05:00:40Z",
   "title": "Closed (completed): Wallet transactions db should not be shared with incognito profile",
-  "impact": "Closed as completed; linked PR merged 2026-04-28. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-04-28. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#54435"
@@ -62538,7 +62394,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-04-15T00:59:36Z",
   "title": "Closed (completed): [Wallet] Account details are not shown on ZEC transaction confirmation panel",
-  "impact": "Closed as completed; linked PR merged 2026-04-15. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-04-15. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#54476"
@@ -62682,7 +62538,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-04-14T08:20:43Z",
   "title": "Closed (completed): [Wallet] Zcash transaction continues to show loading spinner even after transaction is completed",
-  "impact": "Closed as completed; linked PR merged 2026-04-14. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-04-14. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#53750"
@@ -62743,7 +62599,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-04-13T16:35:31Z",
   "title": "Closed (completed): [Wallet] Continue using wallet in a new tab doesn't load wallet in a new tab",
-  "impact": "Closed as completed; linked PR merged 2026-04-13. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-04-13. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#54120"
@@ -63297,7 +63153,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-20T17:04:23Z",
   "title": "Closed (completed): [iOS][Wallet] Fetch and use correct zec balance for checking gas token balance in zec tx",
-  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#53740"
@@ -63358,7 +63214,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-20T10:18:24Z",
   "title": "Closed (completed): [ZCash] Zcash testnet is enabled by default during onboarding",
-  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#44776"
@@ -63390,7 +63246,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-20T10:18:23Z",
   "title": "Closed (completed): [ZCash] Zcash Mainnet position is wrong during onboarding",
-  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-20. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#44775"
@@ -63451,7 +63307,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-18T20:42:18Z",
   "title": "Closed (completed): [iOS][Wallet] Determine Zcash Tx Type in Tx Confirmation Screen",
-  "impact": "Closed as completed; linked PR merged 2026-03-18. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-18. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#53733"
@@ -63791,7 +63647,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-10T18:04:58Z",
   "title": "Closed (completed): Check against OFAC sanctioned addresses list when adding a new Brave Wallet account",
-  "impact": "Closed as completed; linked PR merged 2026-03-10. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-10. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#52043"
@@ -64025,7 +63881,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-03-04T05:54:59Z",
   "title": "Closed (completed): Refactor ZCash tests",
-  "impact": "Closed as completed; linked PR merged 2026-03-04. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-03-04. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#53026"
@@ -64348,7 +64204,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-20T08:02:09Z",
   "title": "Closed (completed): [Wallet] Able to generate quote for SZEC-BTC Bridge using NEAR Intents even though it shows token pair not supported",
-  "impact": "Closed as completed; linked PR merged 2026-02-19. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-19. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#52892"
@@ -64376,7 +64232,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-19T16:57:15Z",
   "title": "Closed (completed): [Wallet] Disable Li.Fi and Squid for BTC/ZEC/ADA bridge",
-  "impact": "Closed as completed; linked PR merged 2026-02-19. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-19. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#52986"
@@ -64596,7 +64452,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-13T05:53:07Z",
   "title": "Closed (completed): [Wallet] [Swap] Support shielded ZEC swaps with Near Intents",
-  "impact": "Closed as completed; linked PR merged 2026-02-13. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-13. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#52802"
@@ -64711,7 +64567,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-12T05:12:04Z",
   "title": "Closed (completed): [iOS][Wallet] Default disable Zcash shielded tx for iOS Wallet WebUI",
-  "impact": "Closed as completed; linked PR merged 2026-02-12. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-12. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#52460"
@@ -64772,7 +64628,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-11T23:26:29Z",
   "title": "Closed (completed): [ZCash] Implement loading state when loading ZCash transaction activity screen",
-  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#43879"
@@ -64833,7 +64689,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-11T19:49:25Z",
   "title": "Closed (completed): [iOS][Wallet] Disable Zcash shielded tx feature for native wallet",
-  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#52457"
@@ -64950,7 +64806,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-11T02:48:21Z",
   "title": "Closed (completed): [ASAN] LSAN memory leak in brave_wallet/zcash",
-  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-11. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": "fix",
   "itemIds": [
    "brave/brave-browser#52520"
@@ -65011,7 +64867,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-06T20:37:39Z",
   "title": "Closed (completed): [iOS][Wallet] Compile Zcash library for iOS build",
-  "impact": "Closed as completed; linked PR merged 2026-02-06. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-06. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#52456"
@@ -65301,7 +65157,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-02-03T17:38:29Z",
   "title": "Closed (completed): [iOS][Wallet] Expand ZCash feature flags from boolean to 4 options",
-  "impact": "Closed as completed; linked PR merged 2026-02-03. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-02-03. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#52454"
@@ -65548,7 +65404,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-01-19T07:38:25Z",
   "title": "Closed (completed): [SafeSign] Replace SwapInfoDeprecated with SwapInfo across transaction metadata",
-  "impact": "Closed as completed; linked PR merged 2026-01-19. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-01-19. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#51978"
@@ -65688,7 +65544,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-01-14T15:48:32Z",
   "title": "Closed (completed): Add swap_info parameter to transaction creation flow",
-  "impact": "Closed as completed; linked PR merged 2026-01-14. Code is in current Release builds for Desktop, Android.",
+  "impact": "Closed as completed; linked PR merged 2026-01-14. Code is in current Release builds for Desktop, Android, iOS.",
   "highlight": null,
   "itemIds": [
    "brave/brave-browser#51949"
