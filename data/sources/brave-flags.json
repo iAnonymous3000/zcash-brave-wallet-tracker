@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-flags",
  "schema": 1,
- "retrievedAt": "2026-12-20T20:06:40.742Z",
+ "retrievedAt": "2026-12-20T20:36:06.200Z",
  "data": {
   "snapshots": {
    "master": {
@@ -45,7 +45,7 @@
       }
      }
     ],
-    "retrievedAt": "2026-12-20T20:06:40.742Z",
+    "retrievedAt": "2026-12-20T20:36:06.200Z",
     "commitSha": "f7b303c79cbae7281a85da2c5f62a475c865b5e5"
    },
    "v1.101.65": {
@@ -1020,69 +1020,6 @@
   "checks": {
    "v1.101.65": [
     {
-     "id": "ironwood-option-desktop-android",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "browser/about_flags.cc",
-     "line": 189,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/browser/about_flags.cc#L189",
-     "sig": "2acd1965583c"
-    },
-    {
-     "id": "ironwood-option-ios",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "ios/browser/flags/about_flags.mm",
-     "line": 52,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52",
-     "sig": "f41618fb5cab"
-    },
-    {
-     "id": "orchard-to-ironwood-task",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc",
-     "line": 6,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6",
-     "sig": "883216b986c5"
-    },
-    {
-     "id": "bridge-hidden-ios",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx",
-     "line": 522,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522",
-     "sig": "355aeb5b0bb0"
-    },
-    {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 113,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L113",
-     "sig": "21ca4cdb93e2"
-    },
-    {
-     "id": "shield-all-requires-ironwood",
-     "tag": "v1.101.65",
-     "present": true,
-     "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
-     "line": 870,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
-     "sig": "e4f72d9220fa"
-    },
-    {
      "id": "zip317-constants",
      "sig": "389a5165a6d2",
      "tag": "v1.101.65",
@@ -1118,6 +1055,102 @@
       "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
      },
      "checkedAt": "2026-12-15T03:12:25.157Z"
+    },
+    {
+     "id": "ironwood-option-desktop-android",
+     "tag": "v1.101.65",
+     "present": true,
+     "file": "browser/about_flags.cc",
+     "line": 189,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/browser/about_flags.cc#L189",
+     "sig": "2acd1965583c",
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "ironwood-option-ios",
+     "tag": "v1.101.65",
+     "present": true,
+     "file": "ios/browser/flags/about_flags.mm",
+     "line": 52,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/browser/flags/about_flags.mm#L52",
+     "sig": "f41618fb5cab",
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "orchard-to-ironwood-task",
+     "tag": "v1.101.65",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc",
+     "line": 6,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6",
+     "sig": "883216b986c5",
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "bridge-hidden-ios",
+     "tag": "v1.101.65",
+     "present": true,
+     "file": "components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx",
+     "line": 522,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522",
+     "sig": "355aeb5b0bb0",
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.101.65",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.101.65",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.101.65",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 113,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L113",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L326"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "shield-all-requires-ironwood",
+     "tag": "v1.101.65",
+     "present": true,
+     "file": "components/brave_wallet/browser/zcash/zcash_wallet_service.cc",
+     "line": 870,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
+     "sig": "e4f72d9220fa",
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.103.39": [
@@ -1853,26 +1886,6 @@
      "checkedAt": "2026-12-17T05:54:12.514Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.102.71",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.102.71/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-17T05:54:12.514Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.102.71",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-17T05:54:12.514Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.102.71",
      "present": true,
@@ -1881,6 +1894,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-17T05:54:12.514Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.102.71",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.102.71",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.71/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.102.71",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.103.48": [
@@ -2071,26 +2130,6 @@
      "checkedAt": "2026-12-17T19:01:43.744Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.103.49",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.49/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-17T19:01:43.744Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.103.49",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-17T19:01:43.744Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.103.49",
      "present": true,
@@ -2099,6 +2138,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-17T19:01:43.744Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.103.49",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.1": [
@@ -2289,26 +2374,6 @@
      "checkedAt": "2026-12-17T23:39:33.532Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.103.50",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.50/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-17T23:39:33.532Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.103.50",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-17T23:39:33.532Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.103.50",
      "present": true,
@@ -2317,6 +2382,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-17T23:39:33.532Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.103.50",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.103.50",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.50/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.103.50",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.2": [
@@ -2507,26 +2618,6 @@
      "checkedAt": "2026-12-18T05:25:42.894Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.103.51",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.51/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-18T05:25:42.894Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.103.51",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-18T05:25:42.894Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.103.51",
      "present": true,
@@ -2535,6 +2626,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-18T05:25:42.894Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.103.51",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.103.51",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.51/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.51/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.103.51",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.51/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.3": [
@@ -2725,26 +2862,6 @@
      "checkedAt": "2026-12-18T12:47:39.584Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.101.67",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.67/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-18T12:47:39.584Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.101.67",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 113,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L113",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-18T12:47:39.584Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.101.67",
      "present": true,
@@ -2753,6 +2870,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-18T12:47:39.584Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.101.67",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.101.67",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.67/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.101.67",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 113,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L113",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L326"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.4": [
@@ -2834,26 +2997,6 @@
      "checkedAt": "2026-12-18T18:56:46.840Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.104.4",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.104.4/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-18T18:56:46.840Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.104.4",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-18T18:56:46.840Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.104.4",
      "present": true,
@@ -2862,6 +3005,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-18T18:56:46.840Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.104.4",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.104.4",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.4/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.104.4",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.6": [
@@ -3052,26 +3241,6 @@
      "checkedAt": "2026-12-18T23:43:57.465Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.101.66",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.66/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-18T23:43:57.465Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.101.66",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 113,
-     "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/swap_service.cc#L113",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-18T23:43:57.465Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.101.66",
      "present": true,
@@ -3080,6 +3249,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-18T23:43:57.465Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.101.66",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.101.66",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.66/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.101.66",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 113,
+     "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/swap_service.cc#L113",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/swap_service.cc#L326"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.102.72": [
@@ -3161,26 +3376,6 @@
      "checkedAt": "2026-12-18T23:43:57.465Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.102.72",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.102.72/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-18T23:43:57.465Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.102.72",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-18T23:43:57.465Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.102.72",
      "present": true,
@@ -3189,6 +3384,52 @@
      "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L870",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-18T23:43:57.465Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.102.72",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.102.72",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.72/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.72/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.102.72",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.72/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ],
    "v1.104.7": [
@@ -3379,26 +3620,6 @@
      "checkedAt": "2026-12-20T01:00:03.639Z"
     },
     {
-     "id": "testnet-ios-debug-only",
-     "tag": "v1.104.8",
-     "present": true,
-     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
-     "line": 84,
-     "url": "https://github.com/brave/brave-core/blob/v1.104.8/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
-     "sig": "43ecb71e1e28",
-     "checkedAt": "2026-12-20T01:00:03.639Z"
-    },
-    {
-     "id": "near-intents-zec",
-     "tag": "v1.104.8",
-     "present": true,
-     "file": "components/brave_wallet/browser/swap_service.cc",
-     "line": 109,
-     "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet/browser/swap_service.cc#L109",
-     "sig": "21ca4cdb93e2",
-     "checkedAt": "2026-12-20T01:00:03.639Z"
-    },
-    {
      "id": "shield-all-requires-ironwood",
      "tag": "v1.104.8",
      "present": true,
@@ -3407,9 +3628,55 @@
      "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet/browser/zcash/zcash_wallet_service.cc#L895",
      "sig": "e4f72d9220fa",
      "checkedAt": "2026-12-20T01:00:03.639Z"
+    },
+    {
+     "id": "testnet-account",
+     "sig": "f6bedfc3c20d",
+     "tag": "v1.104.8",
+     "present": true,
+     "detail": "Network hidden by default",
+     "file": "components/brave_wallet/browser/pref_names.cc",
+     "line": 114,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet/browser/pref_names.cc#L114",
+     "hiddenByDefault": true,
+     "supporting": {
+      "text": "Account creation requires the test network to be visible",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "testnet-ios-debug-only",
+     "sig": "a5e299262122",
+     "tag": "v1.104.8",
+     "present": true,
+     "detail": "iOS testnet preference defaults to false",
+     "file": "ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift",
+     "line": 84,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.8/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84",
+     "supporting": {
+      "text": "iOS filters the testnet from network settings until enabled",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.8/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
+    },
+    {
+     "id": "near-intents-zec",
+     "sig": "528efb0b73cf",
+     "tag": "v1.104.8",
+     "present": true,
+     "detail": "Zcash mainnet is listed",
+     "file": "components/brave_wallet/browser/swap_service.cc",
+     "line": 109,
+     "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet/browser/swap_service.cc#L109",
+     "supporting": {
+      "text": "The swap service consults the NEAR Intents list",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.8/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     "checkedAt": "2026-12-20T20:36:06.200Z"
     }
    ]
   }
  },
- "completeAt": "2026-12-20T20:06:40.742Z"
+ "completeAt": "2026-12-20T20:36:06.200Z"
 }

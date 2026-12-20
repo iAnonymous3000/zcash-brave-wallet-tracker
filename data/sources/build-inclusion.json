@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-20T20:06:40.742Z",
+ "retrievedAt": "2026-12-20T20:36:06.200Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3839,6 +3839,33 @@
      "checkedAt": "2026-12-16T05:58:44.490Z",
      "basis": "merged 2026-12-15T21:10Z, after v1.103.41 was published"
     }
+   },
+   "brave/brave-core#41953": {
+    "sha": "c16b33dc9888f908a92606b01cb686085d1bc09d",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.102.71",
+     "tag": "v1.102.71",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "basis": "GitHub compare v1.102.71...c16b33dc: behind"
+    },
+    "maxExcluded": {
+     "version": "1.101.67",
+     "tag": "v1.101.67",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "basis": "GitHub compare v1.101.67...c16b33dc: diverged"
+    }
+   },
+   "brave/brave-core#33475": {
+    "sha": "55d9a407f707206f4178972d21ba0633604f8f0e",
+    "domain": "master",
+    "minIncluded": {
+     "version": "1.101.65",
+     "tag": "v1.101.65",
+     "checkedAt": "2026-12-20T20:36:06.200Z",
+     "basis": "GitHub compare v1.101.65...55d9a407: behind"
+    },
+    "maxExcluded": null
    }
   },
   "targets": [
@@ -3927,8 +3954,8 @@
    }
   ],
   "pending": 0,
-  "calls": 0,
+  "calls": 5,
   "unresolved": []
  },
- "completeAt": "2026-12-20T20:06:40.742Z"
+ "completeAt": "2026-12-20T20:36:06.200Z"
 }

@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-changelogs",
  "schema": 1,
- "retrievedAt": "2026-12-20T20:06:40.742Z",
+ "retrievedAt": "2026-12-20T20:36:06.200Z",
  "data": {
   "files": [
    {
@@ -63,7 +63,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 120,
+     "nested": false,
+     "text": "Enabled Zcash Ironwood support by default. (#56872)"
+    }
    },
    {
     "platform": "desktop",
@@ -77,7 +85,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L121",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 121,
+     "nested": false,
+     "text": "Updated wallet to reject incorrect Zcash account birthday height. (#58757)"
+    }
    },
    {
     "platform": "desktop",
@@ -91,7 +107,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L122",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 122,
+     "nested": false,
+     "text": "Updated wallet to reject negative Zcash \"Send\" amounts before review. (#58755)"
+    }
    },
    {
     "platform": "desktop",
@@ -105,7 +129,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L192",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 192,
+     "nested": false,
+     "text": "Added Zcash Ironwood migration banner. (#58493)"
+    }
    },
    {
     "platform": "desktop",
@@ -119,7 +151,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L238",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 238,
+     "nested": false,
+     "text": "Added the ability to \"Reset account birthday\" for Zcash Shielded account. (#55611)"
+    }
    },
    {
     "platform": "desktop",
@@ -133,7 +173,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L363",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [],
+     "endLine": 363,
+     "nested": false,
+     "text": "Fixed issue where transactions could be stuck in pending state in certain cases. (#56490)"
+    }
    },
    {
     "platform": "desktop",
@@ -147,7 +193,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L415",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [],
+     "endLine": 415,
+     "nested": false,
+     "text": "Updated Zcash library to 0.14. (#56404)"
+    }
    },
    {
     "platform": "desktop",
@@ -162,7 +214,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L470",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [],
+     "endLine": 470,
+     "nested": false,
+     "text": "Updated Zcash to work in multiple profiles. (#44991 & #55374)"
+    }
    },
    {
     "platform": "desktop",
@@ -176,7 +234,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L543",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 543,
+     "nested": false,
+     "text": "Added an \"Unshield funds\" button on the token menu. (#53718)"
+    }
    },
    {
     "platform": "desktop",
@@ -190,7 +256,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L605",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 605,
+     "nested": false,
+     "text": "Added support for \"NEAR Intents\" swap provider via \"Gate3\". (#51720)"
+    }
    },
    {
     "platform": "desktop",
@@ -204,7 +278,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L607",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 607,
+     "nested": false,
+     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)"
+    }
    },
    {
     "platform": "desktop",
@@ -218,7 +300,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L608",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 608,
+     "nested": false,
+     "text": "Added \"SafeSign\" for \"Gate3\" swaps. (#51936)"
+    }
    },
    {
     "platform": "desktop",
@@ -232,7 +322,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L611",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 611,
+     "nested": false,
+     "text": "Implemented status checks for \"Gate3\" swaps. (#52229)"
+    }
    },
    {
     "platform": "desktop",
@@ -246,7 +344,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L614",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 614,
+     "nested": false,
+     "text": "Fixed clicking on the Zcash address loading the transaction page instead of address page on the block explorer. (#51964)"
+    }
    },
    {
     "platform": "desktop",
@@ -260,7 +366,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L669",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 669,
+     "nested": false,
+     "text": "Added support for Zcash deshielding (Shielded -> Transparent) transactions. (#45875)"
+    }
    },
    {
     "platform": "desktop",
@@ -274,7 +388,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L682",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 682,
+     "nested": false,
+     "text": "Fixed unnecessary \"Shield\" and \"Unshield\" warnings. (#51762)"
+    }
    },
    {
     "platform": "desktop",
@@ -288,7 +410,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L720",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [],
+     "endLine": 720,
+     "nested": false,
+     "text": "Fixed missing \"Memo\" field on the \"Confirm Send\" screen for Zcash. (#52303)"
+    }
    },
    {
     "platform": "desktop",
@@ -302,7 +430,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L747",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 747,
+     "nested": false,
+     "text": "Added support for Zcash Testnet. (#50116)"
+    }
    },
    {
     "platform": "desktop",
@@ -316,7 +452,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L785",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [],
+     "endLine": 785,
+     "nested": false,
+     "text": "Fixed token visibility changes between the \"Portfolio\" page and panel views. (#51540)"
+    }
    },
    {
     "platform": "desktop",
@@ -330,7 +472,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L809",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 809,
+     "nested": false,
+     "text": "Fixed issue where disabling the Zcash flag disabled Cardano account creation in the \"Create Account\" modal. (#50001)"
+    }
    },
    {
     "platform": "desktop",
@@ -344,7 +494,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L860",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 860,
+     "nested": false,
+     "text": "Updated UI for \"Confirm Send\" panel. (#49235)"
+    }
    },
    {
     "platform": "desktop",
@@ -358,7 +516,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L864",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 864,
+     "nested": false,
+     "text": "Updated \"Confirm Shield\" panel UI for ZEC Shield transactions. (#49621)"
+    }
    },
    {
     "platform": "desktop",
@@ -372,7 +538,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L911",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 911,
+     "nested": false,
+     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)"
+    }
    },
    {
     "platform": "desktop",
@@ -386,7 +560,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1085",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1085,
+     "nested": false,
+     "text": "Added a \"Shield Funds\" button to the token list item dropdown for ZEC tokens. (#46596)"
+    }
    },
    {
     "platform": "desktop",
@@ -400,7 +582,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1086",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1086,
+     "nested": false,
+     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)"
+    }
    },
    {
     "platform": "desktop",
@@ -414,7 +604,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1087",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1087,
+     "nested": false,
+     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)"
+    }
    },
    {
     "platform": "desktop",
@@ -428,7 +626,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1153",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1153,
+     "nested": false,
+     "text": "Removed the \"Edit\" gas button for Zcash transactions. (#45748)"
+    }
    },
    {
     "platform": "desktop",
@@ -442,7 +648,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1215",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1215,
+     "nested": false,
+     "text": "Added \"Reset ZCash sync state\" setting under brave://settings/web3. (#44782)"
+    }
    },
    {
     "platform": "desktop",
@@ -456,7 +670,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1216",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1216,
+     "nested": false,
+     "text": "Added Zcash shielded support on the \"Deposit\" screen. (#45185)"
+    }
    },
    {
     "platform": "desktop",
@@ -470,7 +692,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1219",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1219,
+     "nested": false,
+     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)"
+    }
    },
    {
     "platform": "desktop",
@@ -484,7 +714,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1258",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1258,
+     "nested": false,
+     "text": "Fixed missing header for BTC and Zcash on the \"Deposit\" screen. (#41315)"
+    }
    },
    {
     "platform": "desktop",
@@ -498,7 +736,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1311",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1311,
+     "nested": false,
+     "text": "Added Zcash shielded support. (#44432)"
+    }
    },
    {
     "platform": "desktop",
@@ -512,7 +758,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1372",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1372,
+     "nested": false,
+     "text": "Added \"Out of sync\" alert and \"Sync Account Status\" warning to allow users to sync their shielded Zcash account. (#42851)"
+    }
    },
    {
     "platform": "desktop",
@@ -526,7 +780,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1374",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1374,
+     "nested": false,
+     "text": "Fixed casing for Zcash on the \"Accounts\" page. (#43278)"
+    }
    },
    {
     "platform": "desktop",
@@ -540,7 +802,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1420",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1420,
+     "nested": false,
+     "text": "Added Zcash \"Deposit\" modal. (#42221)"
+    }
    },
    {
     "platform": "desktop",
@@ -554,7 +824,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1421",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1421,
+     "nested": false,
+     "text": "Added \"Shielded\" label to all shielded ZEC tokens in Brave Wallet. (#42285)"
+    }
    },
    {
     "platform": "desktop",
@@ -568,7 +846,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1424",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1424,
+     "nested": false,
+     "text": "Added a \"Memo\" field to the Zcash transaction's \"Confirm Transaction\" screen. (#42078)"
+    }
    },
    {
     "platform": "desktop",
@@ -582,7 +868,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1425",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1425,
+     "nested": false,
+     "text": "Added a \"Memo\" field to the Zcash transaction's \"Send\" screen. (#41986)"
+    }
    },
    {
     "platform": "desktop",
@@ -596,7 +890,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1492",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1492,
+     "nested": false,
+     "text": "Added support for BTC Ledger hardware accounts. (#38447)"
+    }
    },
    {
     "platform": "desktop",
@@ -610,7 +912,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1497",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1497,
+     "nested": false,
+     "text": "Implemented ZCash Shielded account modal. (#41780)"
+    }
    },
    {
     "platform": "desktop",
@@ -624,7 +934,13 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1519",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [],
+     "endLine": 1519,
+     "nested": false,
+     "text": "Fixed \"Send\" transactions not working for transparent address in certain scenarios. (#42951)"
+    }
    },
    {
     "platform": "desktop",
@@ -638,7 +954,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1719",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1719,
+     "nested": false,
+     "text": "Fixed ZCash balance resolution issue. (#40635)"
+    }
    },
    {
     "platform": "desktop",
@@ -652,7 +976,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1737",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1737,
+     "nested": false,
+     "text": "Added \"View on block explorer\" option to the \"Account Details\" menu. (#39655)"
+    }
    },
    {
     "platform": "desktop",
@@ -666,7 +998,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1739",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1739,
+     "nested": false,
+     "text": "Added a loading spinner to the \"Select account\" prompt when address is being generated for BTC or ZCash. (#38931)"
+    }
    },
    {
     "platform": "desktop",
@@ -680,7 +1020,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1751",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1751,
+     "nested": false,
+     "text": "Improved display of ZEC addresses and additional details when using dark theme. (#35827)"
+    }
    },
    {
     "platform": "desktop",
@@ -694,7 +1042,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1759",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1759,
+     "nested": false,
+     "text": "Fixed panel crash which occurred when attempting to lookup EIP1159 estimates for non EVM or FIL transactions. (#38970)"
+    }
    },
    {
     "platform": "desktop",
@@ -708,7 +1064,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1830",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1830,
+     "nested": false,
+     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)"
+    }
    },
    {
     "platform": "desktop",
@@ -722,7 +1086,15 @@
     "file": "CHANGELOG_DESKTOP.md",
     "commitSha": "e6c1685a22a030ebf0704714984dae8bbb166666",
     "permalink": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1895",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1895,
+     "nested": false,
+     "text": "Updated ZCash endpoint URL. (#38782)"
+    }
    },
    {
     "platform": "desktop",
@@ -736,7 +1108,15 @@
     "file": "CHANGELOG_DESKTOP_ARCHIVE.md",
     "commitSha": "4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L169",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 169,
+     "nested": false,
+     "text": "Enabled Zcash support by default. (#36613)"
+    }
    },
    {
     "platform": "desktop",
@@ -750,7 +1130,15 @@
     "file": "CHANGELOG_DESKTOP_ARCHIVE.md",
     "commitSha": "4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L248",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 248,
+     "nested": false,
+     "text": "Removed \"Export\" option for both Zcash and BTC accounts. (#35849)"
+    }
    },
    {
     "platform": "desktop",
@@ -764,7 +1152,15 @@
     "file": "CHANGELOG_DESKTOP_ARCHIVE.md",
     "commitSha": "4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L367",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 367,
+     "nested": false,
+     "text": "Removed \"NFT\" tab for Filecoin account view. (#33992)"
+    }
    },
    {
     "platform": "android",
@@ -778,7 +1174,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L189",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 189,
+     "nested": false,
+     "text": "Added Zcash Ironwood migration banner. (#58493)"
+    }
    },
    {
     "platform": "android",
@@ -792,7 +1196,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L531",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 531,
+     "nested": false,
+     "text": "Added \"Unshield funds\" button on the token menu. (#53718)"
+    }
    },
    {
     "platform": "android",
@@ -806,7 +1218,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L583",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 583,
+     "nested": false,
+     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)"
+    }
    },
    {
     "platform": "android",
@@ -820,7 +1240,13 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L792",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [],
+     "endLine": 792,
+     "nested": false,
+     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)"
+    }
    },
    {
     "platform": "android",
@@ -834,7 +1260,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L893",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 893,
+     "nested": false,
+     "text": "Enabled Zcash by default. (#48171)"
+    }
    },
    {
     "platform": "android",
@@ -848,7 +1282,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L913",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 913,
+     "nested": false,
+     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)"
+    }
    },
    {
     "platform": "android",
@@ -862,7 +1304,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L915",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 915,
+     "nested": false,
+     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)"
+    }
    },
    {
     "platform": "android",
@@ -876,7 +1326,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L1008",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1008,
+     "nested": false,
+     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)"
+    }
    },
    {
     "platform": "android",
@@ -890,7 +1348,15 @@
     "file": "CHANGELOG_ANDROID.md",
     "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
     "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L1404",
-    "zcashRelated": false
+    "zcashRelated": false,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 1404,
+     "nested": false,
+     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)"
+    }
    },
    {
     "platform": "ios",
@@ -904,7 +1370,15 @@
     "file": "CHANGELOG_iOS.md",
     "commitSha": "d8863632e25fa7fcc43624e8d35eab5628bfad23",
     "permalink": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L71",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 71,
+     "nested": false,
+     "text": "Added Zcash Ironwood migration banner. (#58493)"
+    }
    },
    {
     "platform": "ios",
@@ -918,7 +1392,15 @@
     "file": "CHANGELOG_iOS.md",
     "commitSha": "d8863632e25fa7fcc43624e8d35eab5628bfad23",
     "permalink": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 226,
+     "nested": false,
+     "text": "Added \"Unshield funds\" button on the token menu. (#53718)"
+    }
    },
    {
     "platform": "ios",
@@ -932,7 +1414,15 @@
     "file": "CHANGELOG_iOS.md",
     "commitSha": "d8863632e25fa7fcc43624e8d35eab5628bfad23",
     "permalink": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L391",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 391,
+     "nested": false,
+     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)"
+    }
    },
    {
     "platform": "ios",
@@ -946,7 +1436,15 @@
     "file": "CHANGELOG_iOS.md",
     "commitSha": "d8863632e25fa7fcc43624e8d35eab5628bfad23",
     "permalink": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L392",
-    "zcashRelated": true
+    "zcashRelated": true,
+    "block": {
+     "headings": [
+      "Web3"
+     ],
+     "endLine": 392,
+     "nested": false,
+     "text": "Enabled ZCash feature flag by default. (#48171)"
+    }
    }
   ],
   "versionIndex": [
@@ -2410,7 +2908,7 @@
     "text": "Updated UI for \"Confirm Send\" panel. (#49235)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L747",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2422,7 +2920,7 @@
     "text": "Enabled Zcash by default. (#48171)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L770",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2434,7 +2932,7 @@
     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L494",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2446,7 +2944,7 @@
     "text": "Fixed token visibility changes between the \"Portfolio\" page and panel views. (#51540)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L672",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2458,7 +2956,7 @@
     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L885",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2470,7 +2968,7 @@
     "text": "Added \"Out of sync\" alert and \"Sync Account Status\" warning to allow users to sync their shielded Zcash account. (#42851)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1259",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2482,7 +2980,7 @@
     "text": "Added Zcash shielded support on the \"Deposit\" screen. (#45185)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1103",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2494,7 +2992,7 @@
     "text": "Fixed issue where disabling the Zcash flag disabled Cardano account creation in the \"Create Account\" modal. (#50001)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L696",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2506,7 +3004,7 @@
     "text": "Updated ZCash endpoint URL. (#38782)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1782",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2518,7 +3016,7 @@
     "text": "Updated \"Confirm Shield\" panel UI for ZEC Shield transactions. (#49621)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L751",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2530,7 +3028,7 @@
     "text": "Added support for Zcash Testnet. (#50116)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L634",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2542,7 +3040,7 @@
     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1717",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2554,7 +3052,7 @@
     "text": "Updated wallet to reject negative Zcash \"Send\" amounts before review. (#58755)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L9",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2566,7 +3064,7 @@
     "text": "Added an \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L430",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2578,7 +3076,7 @@
     "text": "Added a \"Memo\" field to the Zcash transaction's \"Send\" screen. (#41986)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1312",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2590,7 +3088,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L304",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2602,7 +3100,7 @@
     "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L408",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2614,7 +3112,7 @@
     "text": "Added support for BTC Ledger hardware accounts. (#38447)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1379",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2626,7 +3124,7 @@
     "text": "Improved display of ZEC addresses and additional details when using dark theme. (#35827)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1638",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2638,7 +3136,7 @@
     "text": "Enabled ZCash feature flag by default. (#48171)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L305",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2650,7 +3148,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L790",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2662,7 +3160,7 @@
     "text": "Added a \"Shield Funds\" button to the token list item dropdown for ZEC tokens. (#46596)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L972",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2674,7 +3172,7 @@
     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L669",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2686,7 +3184,7 @@
     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L460",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2698,7 +3196,7 @@
     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L973",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2710,7 +3208,7 @@
     "text": "Fixed casing for Zcash on the \"Accounts\" page. (#43278)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1261",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2722,7 +3220,7 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L66",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2734,7 +3232,7 @@
     "text": "Implemented status checks for \"Gate3\" swaps. (#52229)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L498",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2746,7 +3244,7 @@
     "text": "Implemented ZCash Shielded account modal. (#41780)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1384",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2758,7 +3256,7 @@
     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L798",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2770,7 +3268,7 @@
     "text": "Updated Zcash library to 0.14. (#56404)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L302",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2782,7 +3280,7 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L79",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2794,7 +3292,7 @@
     "text": "Added a \"Memo\" field to the Zcash transaction's \"Confirm Transaction\" screen. (#42078)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1311",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2806,7 +3304,7 @@
     "text": "Updated wallet to reject incorrect Zcash account birthday height. (#58757)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L8",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2818,7 +3316,7 @@
     "text": "Added Zcash shielded support. (#44432)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1198",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2830,7 +3328,7 @@
     "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L139",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2842,7 +3340,7 @@
     "text": "Added \"Shielded\" label to all shielded ZEC tokens in Brave Wallet. (#42285)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1308",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2854,7 +3352,7 @@
     "text": "Removed the \"Edit\" gas button for Zcash transactions. (#45748)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1040",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2866,7 +3364,7 @@
     "text": "Removed \"NFT\" tab for Filecoin account view. (#33992)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L367",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2878,7 +3376,7 @@
     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L792",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2890,7 +3388,7 @@
     "text": "Fixed issue where transactions could be stuck in pending state in certain cases. (#56490)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L250",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2902,7 +3400,7 @@
     "text": "Fixed ZCash balance resolution issue. (#40635)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1606",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2914,7 +3412,7 @@
     "text": "Added \"SafeSign\" for \"Gate3\" swaps. (#51936)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L495",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2926,7 +3424,7 @@
     "text": "Enabled Zcash support by default. (#36613)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L169",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2938,7 +3436,7 @@
     "text": "Fixed unnecessary \"Shield\" and \"Unshield\" warnings. (#51762)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L569",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2950,7 +3448,7 @@
     "text": "Added support for \"NEAR Intents\" swap provider via \"Gate3\". (#51720)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L492",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2962,7 +3460,7 @@
     "text": "Enabled Zcash Ironwood support by default. (#56872)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L7",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2986,7 +3484,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L974",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -2998,7 +3496,7 @@
     "text": "Removed \"Export\" option for both Zcash and BTC accounts. (#35849)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L248",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3010,7 +3508,7 @@
     "text": "Added \"Reset ZCash sync state\" setting under brave://settings/web3. (#44782)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1102",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3022,7 +3520,7 @@
     "text": "Fixed panel crash which occurred when attempting to lookup EIP1159 estimates for non EVM or FIL transactions. (#38970)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1646",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3034,7 +3532,7 @@
     "text": "Added Zcash \"Deposit\" modal. (#42221)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1307",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3046,7 +3544,7 @@
     "text": "Added the ability to \"Reset account birthday\" for Zcash Shielded account. (#55611)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L125",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3058,7 +3556,7 @@
     "text": "Added \"View on block explorer\" option to the \"Account Details\" menu. (#39655)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1624",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3070,7 +3568,7 @@
     "text": "Fixed \"Send\" transactions not working for transparent address in certain scenarios. (#42951)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1406",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3082,7 +3580,7 @@
     "text": "Updated Zcash to work in multiple profiles. (#44991 & #55374)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L357",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3094,7 +3592,7 @@
     "text": "Fixed clicking on the Zcash address loading the transaction page instead of address page on the block explorer. (#51964)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L501",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3106,7 +3604,7 @@
     "text": "Fixed missing header for BTC and Zcash on the \"Deposit\" screen. (#41315)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1145",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3118,7 +3616,7 @@
     "text": "Added a loading spinner to the \"Select account\" prompt when address is being generated for BTC or ZCash. (#38931)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1626",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3130,7 +3628,7 @@
     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1106",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3142,7 +3640,7 @@
     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L1281",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3154,7 +3652,7 @@
     "text": "Fixed missing \"Memo\" field on the \"Confirm Send\" screen for Zcash. (#52303)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L607",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3166,7 +3664,7 @@
     "text": "Added support for Zcash deshielding (Shielded -> Transparent) transactions. (#45875)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L556",
     "firstSeenAt": "2026-10-08T14:46:50.765Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    },
    {
@@ -3190,10 +3688,10 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/464668bb1f02ac7d0414e639ec98e61df2bf3892/CHANGELOG_iOS.md#L26",
     "firstSeenAt": "2026-10-14T23:16:08.055Z",
-    "lastSeenAt": "2026-12-20T20:06:40.742Z",
+    "lastSeenAt": "2026-12-20T20:36:06.200Z",
     "goneSince": null
    }
   ]
  },
- "completeAt": "2026-12-20T20:06:40.742Z"
+ "completeAt": "2026-12-20T20:36:06.200Z"
 }

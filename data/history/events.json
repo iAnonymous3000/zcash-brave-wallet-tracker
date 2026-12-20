@@ -17706,37 +17706,10 @@
   "basis": "observed"
  },
  {
-  "kind": "item-tracked",
-  "sourceAt": "2026-12-02T20:35:59Z",
-  "title": "New issue: Brave Wallet submits a rejected transaction after site permission revocation",
-  "impact": "Opened in brave-browser#62418. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#62418"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#62418",
-    "url": "https://github.com/brave/brave-browser/issues/62418"
-   }
-  ],
-  "evidence": [
-   "created 2026-12-02T20:35:59Z"
-  ],
-  "id": "0956bc4f0d593586",
-  "detectedAt": "2026-12-04T19:05:05.267Z",
-  "basis": "backfill"
- },
- {
   "kind": "issue-closed",
   "sourceAt": "2026-12-02T19:19:38Z",
   "title": "Closed (completed): [ZCash] Enable ironwood by default.",
-  "impact": "Closed as completed; linked PR merged 2026-09-23. Code is in current Release builds for Desktop, Android, iOS.",
+  "impact": "Closed as completed, but no merged PR or release note is linked. Closure alone does not show that a change shipped.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#58832"
@@ -17758,7 +17731,11 @@
   ],
   "id": "bf42804b13b964e9",
   "detectedAt": "2026-12-03T18:11:20.502Z",
-  "basis": "observed"
+  "basis": "observed",
+  "correction": {
+   "at": "2026-12-20T20:36:06.200Z",
+   "reason": "The earlier build claim relied on a matching branch name and title alone."
+  }
  },
  {
   "kind": "in-build",
@@ -47013,6 +46990,66 @@
   "basis": "backfill"
  },
  {
+  "kind": "issue-closed",
+  "sourceAt": "2026-11-10T19:23:51Z",
+  "title": "Closed (completed): Test best-practice violations in orchard_storage_unittest.cc",
+  "impact": "Closed as completed; linked PR merged 2026-11-10. Code is in current Release builds for Desktop, Android, iOS.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61167"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61167",
+    "url": "https://github.com/brave/brave-browser/issues/61167"
+   }
+  ],
+  "evidence": [
+   "closed by bbondy at 2026-11-10T19:23:51Z",
+   "state reason: completed"
+  ],
+  "id": "324e1eff5ff04559",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "issue-closed",
+  "sourceAt": "2026-11-10T19:23:51Z",
+  "title": "Closed (completed): Test best-practice violations in orchard_bundle_manager_unittest.cc",
+  "impact": "Closed as completed; linked PR merged 2026-11-10. Code is in current Release builds for Desktop, Android, iOS.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61166"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61166",
+    "url": "https://github.com/brave/brave-browser/issues/61166"
+   }
+  ],
+  "evidence": [
+   "closed by bbondy at 2026-11-10T19:23:51Z",
+   "state reason: completed"
+  ],
+  "id": "91764436599b1c6e",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
+ },
+ {
   "kind": "pr-merged",
   "sourceAt": "2026-11-10T19:23:38Z",
   "title": "Merged: Fix test best-practice violations in Brave Wallet unit tests",
@@ -49611,6 +49648,35 @@
  },
  {
   "kind": "item-tracked",
+  "sourceAt": "2026-11-05T17:13:18Z",
+  "title": "New issue: Test best-practice violations in v6_zcash_serializer_unittest.cc",
+  "impact": "Opened in brave-browser#61395. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61395"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61395",
+    "url": "https://github.com/brave/brave-browser/issues/61395"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-05T17:13:18Z"
+  ],
+  "id": "81f2fbe82fcac5e5",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
   "sourceAt": "2026-11-05T15:48:03Z",
   "title": "New issue: Test best-practice violations in zcash_decoder_unittest.cc",
   "impact": "Opened in brave-browser#61244. This is a report or request, not a confirmed change to Brave Wallet.",
@@ -50186,6 +50252,35 @@
  },
  {
   "kind": "item-tracked",
+  "sourceAt": "2026-11-05T15:27:37Z",
+  "title": "New issue: Test best-practice violations in v5_zcash_serializer_unittest.cc",
+  "impact": "Opened in brave-browser#61202. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61202"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61202",
+    "url": "https://github.com/brave/brave-browser/issues/61202"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-05T15:27:37Z"
+  ],
+  "id": "1b8e55c689b18509",
+  "detectedAt": "2026-11-14T20:44:31.799Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
   "sourceAt": "2026-11-05T15:12:30Z",
   "title": "New issue: Test best-practice violations in orchard_sync_state_unittest.cc",
   "impact": "Opened in brave-browser#61168. This is a report or request, not a confirmed change to Brave Wallet.",
@@ -50211,6 +50306,64 @@
   ],
   "id": "d91ee9b0f7663502",
   "detectedAt": "2026-11-13T09:32:10.030Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-11-05T15:11:59Z",
+  "title": "New issue: Test best-practice violations in orchard_storage_unittest.cc",
+  "impact": "Opened in brave-browser#61167. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61167"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61167",
+    "url": "https://github.com/brave/brave-browser/issues/61167"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-05T15:11:59Z"
+  ],
+  "id": "5e75fa11d942460d",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-11-05T15:11:27Z",
+  "title": "New issue: Test best-practice violations in orchard_bundle_manager_unittest.cc",
+  "impact": "Opened in brave-browser#61166. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#61166"
+  ],
+  "topic": "testing",
+  "platforms": [
+   "android",
+   "desktop",
+   "ios"
+  ],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#61166",
+    "url": "https://github.com/brave/brave-browser/issues/61166"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-05T15:11:27Z"
+  ],
+  "id": "946d80c1eb41b060",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
   "basis": "backfill"
  },
  {
@@ -51313,6 +51466,31 @@
  },
  {
   "kind": "item-tracked",
+  "sourceAt": "2026-11-04T01:31:32Z",
+  "title": "New bug report: gRPC stream parser never emits a trailing zero-length message",
+  "impact": "Opened in brave-browser#60900. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#60900"
+  ],
+  "topic": "sync",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#60900",
+    "url": "https://github.com/brave/brave-browser/issues/60900"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-04T01:31:32Z"
+  ],
+  "id": "6a022b55837380ac",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
   "sourceAt": "2026-11-04T01:30:56Z",
   "title": "New bug report: Scanned Orchard/Ironwood notes are stored with note_version 0 instead of 2/3",
   "impact": "Opened in brave-browser#60898. This is a report or request, not a confirmed change to Brave Wallet.",
@@ -51335,6 +51513,31 @@
   "id": "88fa7caff4473221",
   "detectedAt": "2026-11-04T02:21:54.326Z",
   "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-11-04T01:29:57Z",
+  "title": "New bug report: UpdateSubtreeRoots stores the block hash as root_hash, and its upsert fallback is dead",
+  "impact": "Opened in brave-browser#60897. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#60897"
+  ],
+  "topic": "sync",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#60897",
+    "url": "https://github.com/brave/brave-browser/issues/60897"
+   }
+  ],
+  "evidence": [
+   "created 2026-11-04T01:29:57Z"
+  ],
+  "id": "594a18cb4ce111e8",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
+  "basis": "backfill"
  },
  {
   "kind": "item-tracked",
@@ -54478,33 +54681,6 @@
  {
   "kind": "in-build",
   "sourceAt": "2026-10-07T03:18:14Z",
-  "title": "In Android Release 1.97.56: fix: Zcash Ironwood transactions miscalculate fees and action counts",
-  "impact": "The merged code (brave-core#39877) is now part of the Android Release build 1.97.56. This shows the code is in the build, not that every platform exposes the feature.",
-  "highlight": "migration",
-  "itemIds": [
-   "brave/brave-browser#58957"
-  ],
-  "topic": "ironwood",
-  "platforms": [
-   "android"
-  ],
-  "channel": "release",
-  "links": [
-   {
-    "label": "brave-browser#58957",
-    "url": "https://github.com/brave/brave-browser/issues/58957"
-   }
-  ],
-  "evidence": [
-   "GitHub compare v1.97.56...482afb5b: behind"
-  ],
-  "id": "62dcd46c4717abc2",
-  "detectedAt": "2026-10-10T23:35:20.505Z",
-  "basis": "backfill"
- },
- {
-  "kind": "in-build",
-  "sourceAt": "2026-10-07T03:18:14Z",
   "title": "In Android Release 1.97.56: fix: reject negative Zcash send amounts before review",
   "impact": "The merged code (brave-core#39703) is now part of the Android Release build 1.97.56. This shows the code is in the build, not that every platform exposes the feature.",
   "highlight": "release",
@@ -54585,33 +54761,6 @@
    "GitHub compare v1.97.56...f93e4a6b: behind"
   ],
   "id": "902b6acf2d069ea1",
-  "detectedAt": "2026-10-10T23:35:20.505Z",
-  "basis": "backfill"
- },
- {
-  "kind": "in-build",
-  "sourceAt": "2026-10-07T03:18:14Z",
-  "title": "In Android Release 1.97.56: [ZCash] Enable ironwood by default.",
-  "impact": "The merged code (brave-core#40152) is now part of the Android Release build 1.97.56. This shows the code is in the build, not that every platform exposes the feature.",
-  "highlight": "migration",
-  "itemIds": [
-   "brave/brave-browser#58832"
-  ],
-  "topic": "ironwood",
-  "platforms": [
-   "android"
-  ],
-  "channel": "release",
-  "links": [
-   {
-    "label": "brave-browser#58832",
-    "url": "https://github.com/brave/brave-browser/issues/58832"
-   }
-  ],
-  "evidence": [
-   "GitHub compare v1.97.56...f93e4a6b: behind"
-  ],
-  "id": "c7c1e1ce49428b88",
   "detectedAt": "2026-10-10T23:35:20.505Z",
   "basis": "backfill"
  },
@@ -55474,7 +55623,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/funds-are-not-received-on-zcash-mainnet-shielded/658535"
+    "url": "https://community.brave.app/t/658535"
    }
   ],
   "evidence": [
@@ -55498,7 +55647,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/sent-funds-to-zcash-network-but-it-isnt-showing-where-to-contact/658467"
+    "url": "https://community.brave.app/t/658467"
    }
   ],
   "evidence": [
@@ -55744,62 +55893,6 @@
    "created 2026-09-17T12:54:29Z"
   ],
   "id": "a9dbb15dfbaf90b9",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "qa-passed",
-  "sourceAt": "2026-09-17T05:56:59Z",
-  "title": "QA Pass - Android ARM: Cancel pending wallet signing requests when a site's permission is revoked",
-  "impact": "Brave QA marked this as passed on Android ARM. Other platforms are not covered by this label.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#57645"
-  ],
-  "topic": "security",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#57645",
-    "url": "https://github.com/brave/brave-browser/issues/57645"
-   }
-  ],
-  "evidence": [
-   "label \"QA Pass - Android ARM\" added at 2026-09-17T05:56:59Z"
-  ],
-  "id": "47bf72d5a747fe5e",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "qa-passed",
-  "sourceAt": "2026-09-17T04:53:53Z",
-  "title": "QA Pass-Win64: Cancel pending wallet signing requests when a site's permission is revoked",
-  "impact": "Brave QA marked this as passed on Win64. Other platforms are not covered by this label.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#57645"
-  ],
-  "topic": "security",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#57645",
-    "url": "https://github.com/brave/brave-browser/issues/57645"
-   }
-  ],
-  "evidence": [
-   "label \"QA Pass-Win64\" added at 2026-09-17T04:53:53Z"
-  ],
-  "id": "4e2fa5817ffabaa9",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -56619,7 +56712,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/transferred-eth-from-the-ethereum-mainnet-to-the-zcash-mainnet-via-cross-chain-but-after-deducting-the-eth-i-havent-received-any-zec/657729"
+    "url": "https://community.brave.app/t/657729"
    }
   ],
   "evidence": [
@@ -56846,7 +56939,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/bridge-problem-eth-to-zcash/657600"
+    "url": "https://community.brave.app/t/657600"
    }
   ],
   "evidence": [
@@ -56878,69 +56971,6 @@
    "not in Brave lockfile"
   ],
   "id": "7f6dcb7ff31146ae",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "issue-closed",
-  "sourceAt": "2026-08-28T10:42:58Z",
-  "title": "Closed (completed): Cancel pending wallet signing requests when a site's permission is revoked",
-  "impact": "Closed as completed; linked PR merged 2026-08-28. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": "security",
-  "itemIds": [
-   "brave/brave-browser#57645"
-  ],
-  "topic": "security",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#57645",
-    "url": "https://github.com/brave/brave-browser/issues/57645"
-   },
-   {
-    "label": "brave-core#38854",
-    "url": "https://github.com/brave/brave-core/pull/38854"
-   }
-  ],
-  "evidence": [
-   "closed by kdenhartog at 2026-08-28T10:42:58Z",
-   "state reason: completed"
-  ],
-  "id": "3ba1c0185c965ac5",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-08-28T10:42:57Z",
-  "title": "Merged: [wallet] Proactively reject pending requests when site permission is revoked",
-  "impact": "Merged into brave-core master on 2026-08-28. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": "security",
-  "itemIds": [
-   "brave/brave-core#38854"
-  ],
-  "topic": "security",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#38854",
-    "url": "https://github.com/brave/brave-core/pull/38854"
-   }
-  ],
-  "evidence": [
-   "merged 2026-08-28T10:42:57Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "c7cae061bf380fb0",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -57414,7 +57444,7 @@
   "kind": "issue-closed",
   "sourceAt": "2026-08-24T18:52:37Z",
   "title": "Closed (completed): [ZCash] Add ironwood transaction creation tasks",
-  "impact": "Closed as completed; linked PR merged 2026-08-07. Code is in current Release builds for Desktop, Android, iOS.",
+  "impact": "Closed as completed, but no merged PR or release note is linked. Closure alone does not show that a change shipped.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57578"
@@ -57436,13 +57466,17 @@
   ],
   "id": "0c285169b964795b",
   "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
+  "basis": "backfill",
+  "correction": {
+   "at": "2026-12-20T20:36:06.200Z",
+   "reason": "The earlier build claim relied on a matching branch name and title alone."
+  }
  },
  {
   "kind": "issue-closed",
   "sourceAt": "2026-08-24T18:52:14Z",
   "title": "Closed (completed): [ZCash] Resolve Ironwood balance",
-  "impact": "Closed as completed; linked PR merged 2026-07-29. Code is in current Release builds for Desktop, Android, iOS.",
+  "impact": "Closed as completed, but no merged PR or release note is linked. Closure alone does not show that a change shipped.",
   "highlight": "migration",
   "itemIds": [
    "brave/brave-browser#57391"
@@ -57464,7 +57498,11 @@
   ],
   "id": "6a453094b0f9e7be",
   "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
+  "basis": "backfill",
+  "correction": {
+   "at": "2026-12-20T20:36:06.200Z",
+   "reason": "The earlier build claim relied on a matching branch name and title alone."
+  }
  },
  {
   "kind": "qa-passed",
@@ -57506,7 +57544,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/usdc-on-sol-swap-to-zec-shielded-account-not-showing-up/657305"
+    "url": "https://community.brave.app/t/657305"
    }
   ],
   "evidence": [
@@ -58636,7 +58674,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/newly-sent-shielded-zcash-not-showing/656660"
+    "url": "https://community.brave.app/t/656660"
    },
    {
     "label": "brave-browser#57861",
@@ -58666,7 +58704,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/unable-to-send-shielded-zec-error-32603-an-internal-error-has-occurred/656647"
+    "url": "https://community.brave.app/t/656647"
    },
    {
     "label": "brave-browser#57861",
@@ -59231,34 +59269,6 @@
    "Brave master: 0.10.0"
   ],
   "id": "ad11eb9c8ff74cf6",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-07-29T13:16:34Z",
-  "title": "New bug report: Cancel pending wallet signing requests when a site's permission is revoked",
-  "impact": "Opened in brave-browser#57645. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#57645"
-  ],
-  "topic": "security",
-  "platforms": [
-   "android",
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#57645",
-    "url": "https://github.com/brave/brave-browser/issues/57645"
-   }
-  ],
-  "evidence": [
-   "created 2026-07-29T13:16:34Z"
-  ],
-  "id": "221548afa2bc6365",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -61252,7 +61262,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/zcash-shielded-unable-to-send/654399"
+    "url": "https://community.brave.app/t/654399"
    }
   ],
   "evidence": [
@@ -61468,7 +61478,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/zcash-wallet-key-export-friction/654129"
+    "url": "https://community.brave.app/t/654129"
    }
   ],
   "evidence": [
@@ -61597,7 +61607,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/brave-wallet-zcash-wallet-not-working/653867"
+    "url": "https://community.brave.app/t/653867"
    }
   ],
   "evidence": [
@@ -61663,94 +61673,6 @@
   "basis": "backfill"
  },
  {
-  "kind": "issue-closed",
-  "sourceAt": "2026-05-26T14:54:17Z",
-  "title": "Closed (completed): [Wallet] Remove wallet p3a mojo",
-  "impact": "Closed as completed; linked PR merged 2026-05-26. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#55756"
-  ],
-  "topic": "general",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#55756",
-    "url": "https://github.com/brave/brave-browser/issues/55756"
-   },
-   {
-    "label": "brave-core#36658",
-    "url": "https://github.com/brave/brave-core/pull/36658"
-   }
-  ],
-  "evidence": [
-   "closed by supermassive at 2026-05-26T14:54:17Z",
-   "state reason: completed"
-  ],
-  "id": "a9dc589f411b9673",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-05-26T14:54:14Z",
-  "title": "Merged: [Wallet] Remove wallet p3a mojo",
-  "impact": "Merged into brave-core master on 2026-05-26. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#36658"
-  ],
-  "topic": "general",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#36658",
-    "url": "https://github.com/brave/brave-core/pull/36658"
-   }
-  ],
-  "evidence": [
-   "merged 2026-05-26T14:54:14Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "f92d99b91cfb3922",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-05-22T15:38:37Z",
-  "title": "New issue: [Wallet] Remove wallet p3a mojo",
-  "impact": "Opened in brave-browser#55756. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#55756"
-  ],
-  "topic": "general",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#55756",
-    "url": "https://github.com/brave/brave-browser/issues/55756"
-   }
-  ],
-  "evidence": [
-   "created 2026-05-22T15:38:37Z"
-  ],
-  "id": "745480fc2de4d7a8",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
   "kind": "community-report",
   "sourceAt": "2026-05-19T09:06:38.807Z",
   "title": "Community report: Unable to generate Zcash Testnet Address",
@@ -61763,7 +61685,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/unable-to-generate-zcash-testnet-address/653222"
+    "url": "https://community.brave.app/t/653222"
    }
   ],
   "evidence": [
@@ -62155,7 +62077,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/near-intents-eth-to-zec-swap-stuck-on-pending-deposit/652421"
+    "url": "https://community.brave.app/t/652421"
    }
   ],
   "evidence": [
@@ -62190,94 +62112,6 @@
    "label \"QA Pass - Android ARM\" added at 2026-04-30T10:02:04Z"
   ],
   "id": "d7f5046325486e8c",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "issue-closed",
-  "sourceAt": "2026-04-28T05:00:40Z",
-  "title": "Closed (completed): Wallet transactions db should not be shared with incognito profile",
-  "impact": "Closed as completed; linked PR merged 2026-04-28. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#54435"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#54435",
-    "url": "https://github.com/brave/brave-browser/issues/54435"
-   },
-   {
-    "label": "brave-core#35426",
-    "url": "https://github.com/brave/brave-core/pull/35426"
-   }
-  ],
-  "evidence": [
-   "closed by supermassive at 2026-04-28T05:00:40Z",
-   "state reason: completed"
-  ],
-  "id": "298865070b35e139",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-04-28T05:00:38Z",
-  "title": "Merged: [Wallet] Refactor TxStorageDelegateImpl",
-  "impact": "Merged into brave-core master on 2026-04-28. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#35426"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#35426",
-    "url": "https://github.com/brave/brave-core/pull/35426"
-   }
-  ],
-  "evidence": [
-   "merged 2026-04-28T05:00:38Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "2a1fa0fbc95f9f3c",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "qa-passed",
-  "sourceAt": "2026-04-22T12:07:17Z",
-  "title": "QA Pass-Win64: Check against OFAC sanctioned addresses list when adding a new Brave Wallet account",
-  "impact": "Brave QA marked this as passed on Win64. Other platforms are not covered by this label.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#52043"
-  ],
-  "topic": "addresses",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#52043",
-    "url": "https://github.com/brave/brave-browser/issues/52043"
-   }
-  ],
-  "evidence": [
-   "label \"QA Pass-Win64\" added at 2026-04-22T12:07:17Z"
-  ],
-  "id": "097a12f621131ea6",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -62321,7 +62155,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/shielded-wallet-and-assets-gone/652023"
+    "url": "https://community.brave.app/t/652023"
    }
   ],
   "evidence": [
@@ -62708,33 +62542,6 @@
    "label \"QA Pass - iPhone\" added at 2026-04-13T12:23:49Z"
   ],
   "id": "3f142d87da652725",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-04-13T01:15:24Z",
-  "title": "New issue: Wallet transactions db should not be shared with incognito profile",
-  "impact": "Opened in brave-browser#54435. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#54435"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#54435",
-    "url": "https://github.com/brave/brave-browser/issues/54435"
-   }
-  ],
-  "evidence": [
-   "created 2026-04-13T01:15:24Z"
-  ],
-  "id": "e1f430644f567f43",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -63644,67 +63451,6 @@
   "basis": "backfill"
  },
  {
-  "kind": "issue-closed",
-  "sourceAt": "2026-03-10T18:04:58Z",
-  "title": "Closed (completed): Check against OFAC sanctioned addresses list when adding a new Brave Wallet account",
-  "impact": "Closed as completed; linked PR merged 2026-03-10. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#52043"
-  ],
-  "topic": "addresses",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#52043",
-    "url": "https://github.com/brave/brave-browser/issues/52043"
-   },
-   {
-    "label": "brave-core#33537",
-    "url": "https://github.com/brave/brave-core/pull/33537"
-   }
-  ],
-  "evidence": [
-   "closed by cmazakas at 2026-03-10T18:04:58Z",
-   "state reason: completed"
-  ],
-  "id": "4be68a4593849604",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-03-10T18:04:56Z",
-  "title": "Merged: [Wallet] add ofac checking for account-based coins",
-  "impact": "Merged into brave-core master on 2026-03-10. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#33537"
-  ],
-  "topic": "addresses",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#33537",
-    "url": "https://github.com/brave/brave-core/pull/33537"
-   }
-  ],
-  "evidence": [
-   "merged 2026-03-10T18:04:56Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "8b3224dc5ef68754",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
   "kind": "qa-passed",
   "sourceAt": "2026-03-05T12:55:57Z",
   "title": "QA Pass-Win64: Clicking on the Zcash address loads transaction page on explorer instead of address",
@@ -63936,6 +63682,31 @@
   ],
   "id": "f353284ede903200",
   "detectedAt": "2026-10-08T14:35:45.102Z",
+  "basis": "backfill"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-02-27T20:33:44Z",
+  "title": "New issue: Negative outpoint index accepted in Outpoint::FromValue wraps to large uint32_t",
+  "impact": "Opened in brave-browser#53249. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#53249"
+  ],
+  "topic": "general",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#53249",
+    "url": "https://github.com/brave/brave-browser/issues/53249"
+   }
+  ],
+  "evidence": [
+   "created 2026-02-27T20:33:44Z"
+  ],
+  "id": "66794b68dc81d5c6",
+  "detectedAt": "2026-12-20T20:36:06.200Z",
   "basis": "backfill"
  },
  {
@@ -64437,7 +64208,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/zcash-shielded-goes-back-to-zero/649319"
+    "url": "https://community.brave.app/t/649319"
    }
   ],
   "evidence": [
@@ -65401,94 +65172,6 @@
   "basis": "backfill"
  },
  {
-  "kind": "issue-closed",
-  "sourceAt": "2026-01-19T07:38:25Z",
-  "title": "Closed (completed): [SafeSign] Replace SwapInfoDeprecated with SwapInfo across transaction metadata",
-  "impact": "Closed as completed; linked PR merged 2026-01-19. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51978"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51978",
-    "url": "https://github.com/brave/brave-browser/issues/51978"
-   },
-   {
-    "label": "brave-core#33213",
-    "url": "https://github.com/brave/brave-core/pull/33213"
-   }
-  ],
-  "evidence": [
-   "closed by onyb at 2026-01-19T07:38:25Z",
-   "state reason: completed"
-  ],
-  "id": "5ec87b0463868232",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-01-19T07:38:24Z",
-  "title": "Merged: [SafeSign] Replace SwapInfoDeprecated with SwapInfo across transaction metadata",
-  "impact": "Merged into brave-core master on 2026-01-19. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#33213"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#33213",
-    "url": "https://github.com/brave/brave-core/pull/33213"
-   }
-  ],
-  "evidence": [
-   "merged 2026-01-19T07:38:24Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "034ada79fed30cb9",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-01-16T15:21:30Z",
-  "title": "New issue: Check against OFAC sanctioned addresses list when adding a new Brave Wallet account",
-  "impact": "Opened in brave-browser#52043. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#52043"
-  ],
-  "topic": "addresses",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#52043",
-    "url": "https://github.com/brave/brave-browser/issues/52043"
-   }
-  ],
-  "evidence": [
-   "created 2026-01-16T15:21:30Z"
-  ],
-  "id": "d0763bc11dc090e1",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
   "kind": "item-tracked",
   "sourceAt": "2026-01-16T03:05:25Z",
   "title": "New bug report: [ZCash] Missing tx_hash length validation before RPC call",
@@ -65510,94 +65193,6 @@
    "created 2026-01-16T03:05:25Z"
   ],
   "id": "2afdccf3d74c7fba",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-01-14T16:47:07Z",
-  "title": "New issue: [SafeSign] Replace SwapInfoDeprecated with SwapInfo across transaction metadata",
-  "impact": "Opened in brave-browser#51978. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51978"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51978",
-    "url": "https://github.com/brave/brave-browser/issues/51978"
-   }
-  ],
-  "evidence": [
-   "created 2026-01-14T16:47:07Z"
-  ],
-  "id": "25d160354124a4f0",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "issue-closed",
-  "sourceAt": "2026-01-14T15:48:32Z",
-  "title": "Closed (completed): Add swap_info parameter to transaction creation flow",
-  "impact": "Closed as completed; linked PR merged 2026-01-14. Code is in current Release builds for Desktop, Android, iOS.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51949"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51949",
-    "url": "https://github.com/brave/brave-browser/issues/51949"
-   },
-   {
-    "label": "brave-core#33187",
-    "url": "https://github.com/brave/brave-core/pull/33187"
-   }
-  ],
-  "evidence": [
-   "closed by onyb at 2026-01-14T15:48:32Z",
-   "state reason: completed"
-  ],
-  "id": "2c1b2d7a4d1d5aa8",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "pr-merged",
-  "sourceAt": "2026-01-14T15:48:30Z",
-  "title": "Merged: [SafeSign] Add swap_info to transaction creation flow to preserve swap context",
-  "impact": "Merged into brave-core master on 2026-01-14. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-core#33187"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-core#33187",
-    "url": "https://github.com/brave/brave-core/pull/33187"
-   }
-  ],
-  "evidence": [
-   "merged 2026-01-14T15:48:30Z",
-   "repository brave/brave-core",
-   "base branch master"
-  ],
-  "id": "c53d3ec01801dba0",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -65706,33 +65301,6 @@
    "label \"QA Pass-Win64\" added at 2026-01-14T10:19:25Z"
   ],
   "id": "109e9a9cabf85929",
-  "detectedAt": "2026-10-08T14:35:45.102Z",
-  "basis": "backfill"
- },
- {
-  "kind": "item-tracked",
-  "sourceAt": "2026-01-13T19:01:47Z",
-  "title": "New issue: Add swap_info parameter to transaction creation flow",
-  "impact": "Opened in brave-browser#51949. This is a report or request, not a confirmed change to Brave Wallet.",
-  "highlight": null,
-  "itemIds": [
-   "brave/brave-browser#51949"
-  ],
-  "topic": "transactions",
-  "platforms": [
-   "desktop"
-  ],
-  "channel": null,
-  "links": [
-   {
-    "label": "brave-browser#51949",
-    "url": "https://github.com/brave/brave-browser/issues/51949"
-   }
-  ],
-  "evidence": [
-   "created 2026-01-13T19:01:47Z"
-  ],
-  "id": "1d776fbd8669f4a3",
   "detectedAt": "2026-10-08T14:35:45.102Z",
   "basis": "backfill"
  },
@@ -66057,7 +65625,7 @@
   "links": [
    {
     "label": "Community thread",
-    "url": "https://community.brave.app/t/suggestion-to-a-new-feature/647263"
+    "url": "https://community.brave.app/t/647263"
    }
   ],
   "evidence": [

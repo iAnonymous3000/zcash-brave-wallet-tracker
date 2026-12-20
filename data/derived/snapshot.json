@@ -1,8 +1,8 @@
 {
- "at": "2026-12-20T20:06:40.742Z",
- "rulesVersion": 19,
+ "at": "2026-12-20T20:36:06.200Z",
+ "rulesVersion": 20,
  "builds": {
-  "brave/brave-browser#62849": {
+  "brave/brave-core#42733": {
    "desktop/release": null,
    "android/release": null,
    "ios/release": null,
@@ -36,6 +36,17 @@
    "ios/nightly": null
   },
   "brave/brave-browser#62850": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-browser#62849": {
    "desktop/release": null,
    "android/release": null,
    "ios/release": null,
@@ -223,15 +234,15 @@
    "ios/nightly": true
   },
   "brave/brave-browser#61179": {
-   "desktop/release": null,
-   "android/release": null,
-   "ios/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
+   "desktop/release": false,
+   "android/release": false,
+   "ios/release": false,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
   },
   "brave/brave-browser#61070": {
    "desktop/release": false,
@@ -399,15 +410,15 @@
    "ios/nightly": null
   },
   "brave/brave-browser#58832": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#62307": {
    "desktop/release": false,
@@ -1293,6 +1304,28 @@
    "desktop/release": false,
    "android/release": false,
    "ios/release": false,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#61167": {
+   "desktop/release": true,
+   "android/release": true,
+   "ios/release": true,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-browser#61166": {
+   "desktop/release": true,
+   "android/release": true,
+   "ios/release": true,
    "desktop/beta": true,
    "android/beta": true,
    "ios/beta": true,
@@ -3313,6 +3346,17 @@
    "android/nightly": true,
    "ios/nightly": true
   },
+  "brave/brave-browser#53249": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
   "brave/brave-browser#53219": {
    "desktop/release": null,
    "android/release": null,
@@ -3544,7 +3588,7 @@
    "android/nightly": true,
    "ios/nightly": true
   },
-  "brave/brave-browser#58957": {
+  "brave/brave-core#39877": {
    "desktop/release": true,
    "android/release": true,
    "ios/release": true,
@@ -3567,6 +3611,17 @@
    "ios/nightly": true
   },
   "brave/brave-browser#58958": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-browser#58957": {
    "desktop/release": null,
    "android/release": null,
    "ios/release": null,
@@ -3600,26 +3655,26 @@
    "ios/nightly": true
   },
   "brave/brave-browser#57391": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#57578": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#58593": {
    "desktop/release": true,
@@ -3753,16 +3808,38 @@
    "android/nightly": null,
    "ios/nightly": null
   },
-  "brave/brave-browser#58167": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+  "brave/brave-core#39114": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-core#39113": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-core#39107": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-core#38757": {
    "desktop/release": null,
@@ -3951,6 +4028,17 @@
    "android/nightly": true,
    "ios/nightly": true
   },
+  "brave/brave-browser#58167": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
   "brave/brave-browser#57861": {
    "desktop/release": true,
    "android/release": true,
@@ -3996,17 +4084,28 @@
    "ios/nightly": true
   },
   "brave/brave-browser#57635": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-core#38809": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-core#38555": {
    "desktop/release": null,
    "android/release": null,
    "ios/release": null,
@@ -4038,6 +4137,17 @@
    "desktop/nightly": true,
    "android/nightly": true,
    "ios/nightly": true
+  },
+  "brave/brave-core#37368": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#56427": {
    "desktop/release": true,
@@ -4842,6 +4952,17 @@
    "android/nightly": true,
    "ios/nightly": true
   },
+  "brave/brave-browser#52347": {
+   "desktop/release": true,
+   "android/release": true,
+   "ios/release": true,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
   "brave/brave-browser#52454": {
    "desktop/release": true,
    "android/release": true,
@@ -5129,6 +5250,17 @@
    "ios/nightly": true
   },
   "brave/brave-browser#38604": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
+  "brave/brave-core#23846": {
    "desktop/release": null,
    "android/release": null,
    "ios/release": null,
@@ -6878,15 +7010,15 @@
    "ios/nightly": null
   },
   "brave/brave-browser#43312": {
-   "desktop/release": true,
-   "android/release": true,
-   "ios/release": true,
-   "desktop/beta": true,
-   "android/beta": true,
-   "ios/beta": true,
-   "desktop/nightly": true,
-   "android/nightly": true,
-   "ios/nightly": true
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
   },
   "brave/brave-browser#43623": {
    "desktop/release": true,
@@ -7065,6 +7197,17 @@
    "ios/nightly": true
   },
   "brave/brave-browser#42898": {
+   "desktop/release": true,
+   "android/release": true,
+   "ios/release": true,
+   "desktop/beta": true,
+   "android/beta": true,
+   "ios/beta": true,
+   "desktop/nightly": true,
+   "android/nightly": true,
+   "ios/nightly": true
+  },
+  "brave/brave-core#27255": {
    "desktop/release": true,
    "android/release": true,
    "ios/release": true,
@@ -8954,7 +9097,7 @@
     "status": "available",
     "version": "1.101.66",
     "tag": "v1.101.66",
-    "reason": "Since Android 1.89.135 (release notes). Flag on at current build.",
+    "reason": "The Android 1.89.135 notes announce the Unshield button. The announcement does not establish the first default-on build.",
     "links": [
      {
       "label": "release-note",
@@ -9014,7 +9157,7 @@
     "status": "available",
     "version": "1.101.65",
     "tag": "v1.101.65",
-    "reason": "Since iOS 1.89.144 (release notes). Flag on at current build.",
+    "reason": "The iOS 1.89.144 notes announce the Unshield button. The announcement does not establish the first default-on build.",
     "links": [
      {
       "label": "build evidence",
@@ -10247,6 +10390,10 @@
       "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L113"
      },
      {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L326"
+     },
+     {
       "label": "build",
       "url": "https://github.com/brave/brave-browser/issues/52555"
      },
@@ -10277,6 +10424,10 @@
      {
       "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L109"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L322"
      },
      {
       "label": "build",
@@ -10311,6 +10462,10 @@
       "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L109"
      },
      {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     {
       "label": "build",
       "url": "https://github.com/brave/brave-browser/issues/52555"
      },
@@ -10341,6 +10496,10 @@
      {
       "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/swap_service.cc#L113"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/swap_service.cc#L326"
      },
      {
       "label": "build",
@@ -10375,6 +10534,10 @@
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L109"
      },
      {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     {
       "label": "build",
       "url": "https://github.com/brave/brave-browser/issues/52555"
      },
@@ -10405,6 +10568,10 @@
      {
       "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/swap_service.cc#L109"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/swap_service.cc#L322"
      },
      {
       "label": "build",
@@ -10440,6 +10607,10 @@
      },
      {
       "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/swap_service.cc#L326"
+     },
+     {
+      "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
      },
      {
@@ -10472,6 +10643,10 @@
      },
      {
       "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/swap_service.cc#L322"
+     },
+     {
+      "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
      },
      {
@@ -10501,6 +10676,10 @@
      {
       "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/swap_service.cc#L109"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/swap_service.cc#L322"
      },
      {
       "label": "source",
@@ -10733,10 +10912,10 @@
   },
   "testnet": {
    "desktop/release": {
-    "status": "available",
+    "status": "off",
     "version": "1.101.67",
     "tag": "v1.101.67",
-    "reason": "Since Desktop 1.86.139 (release notes). Flag on at current build.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "release-note",
@@ -10745,14 +10924,22 @@
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
    "desktop/beta": {
-    "status": "in-build",
+    "status": "off",
     "version": "1.102.71",
     "tag": "v1.102.71",
-    "reason": "Stable shipped it; flag on at v1.102.71.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "release-note",
@@ -10761,14 +10948,22 @@
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
    "desktop/nightly": {
-    "status": "in-build",
+    "status": "off",
     "version": "1.103.49",
     "tag": "v1.103.49",
-    "reason": "Stable shipped it; flag on at v1.103.49.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "release-note",
@@ -10777,42 +10972,74 @@
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.49/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
    "android/release": {
-    "status": "in-build",
+    "status": "off",
     "version": "1.101.66",
     "tag": "v1.101.66",
-    "reason": "Flag on and code present at v1.101.66; no Android release note.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.66/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
    "android/beta": {
-    "status": "in-build",
+    "status": "off",
     "version": "1.102.71",
     "tag": "v1.102.71",
-    "reason": "Flag on and code present at v1.102.71; no Android release note.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
    "android/nightly": {
-    "status": "in-build",
+    "status": "off",
     "version": "1.103.50",
     "tag": "v1.103.50",
-    "reason": "Flag on and code present at v1.103.50; no Android release note.",
+    "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "flag",
       "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/common/features.cc"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.103.50/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
@@ -10832,7 +11059,19 @@
      },
      {
       "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     {
+      "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
      }
     ]
    },
@@ -10848,7 +11087,19 @@
      },
      {
       "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     {
+      "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.102.71/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.102.71/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
      }
     ]
    },
@@ -10864,7 +11115,19 @@
      },
      {
       "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet/browser/pref_names.cc#L114"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/components/brave_wallet_ui/options/create-account-options.ts#L104"
+     },
+     {
+      "label": "source",
       "url": "https://github.com/brave/brave-core/blob/v1.104.4/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+     },
+     {
+      "label": "source",
+      "url": "https://github.com/brave/brave-core/blob/v1.104.4/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
      }
     ]
    }
@@ -11190,12 +11453,12 @@
    "ios/nightly": "in-build"
   },
   "testnet": {
-   "desktop/release": "available",
-   "desktop/beta": "in-build",
-   "desktop/nightly": "in-build",
-   "android/release": "in-build",
-   "android/beta": "in-build",
-   "android/nightly": "in-build",
+   "desktop/release": "off",
+   "desktop/beta": "off",
+   "desktop/nightly": "off",
+   "android/release": "off",
+   "android/beta": "off",
+   "android/nightly": "off",
    "ios/release": "hidden",
    "ios/beta": "hidden",
    "ios/nightly": "hidden"
@@ -11368,7 +11631,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-20T20:06:40.742Z",
+   "checkedAt": "2026-12-20T20:36:06.200Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0259.md",
@@ -11378,7 +11641,7 @@
     "height": 3543405,
     "activatedOn": "2026-11-06",
     "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/README.rst",
-    "checkedAt": "2026-12-20T20:06:40.742Z"
+    "checkedAt": "2026-12-20T20:36:06.200Z"
    },
    "testnet": {
     "state": "activated",
@@ -11392,7 +11655,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-20T20:06:40.742Z",
+   "checkedAt": "2026-12-20T20:36:06.200Z",
    "zip": "0280",
    "status": "Draft",
    "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0280.md",
@@ -11403,7 +11666,7 @@
     "activatedOn": "2026-12-17",
     "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
     "reportedAt": "2026-12-17T08:00:00Z",
-    "checkedAt": "2026-12-20T20:06:40.742Z"
+    "checkedAt": "2026-12-20T20:36:06.200Z"
    },
    "testnet": {
     "state": "activated",
@@ -11465,7 +11728,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-20T20:06:40.742Z",
+  "checkedAt": "2026-12-20T20:36:06.200Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11489,6 +11752,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T16:54:08Z"
   },
+  "034ada79fed30cb9": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-19T07:38:24Z"
+  },
   "0363bad962307db9": {
    "detectedAt": "2026-12-01T02:06:23.089Z",
    "basis": "backfill",
@@ -11503,6 +11771,16 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:31:12Z"
+  },
+  "0956bc4f0d593586": {
+   "detectedAt": "2026-12-04T19:05:05.267Z",
+   "basis": "backfill",
+   "sourceAt": "2026-12-02T20:35:59Z"
+  },
+  "097a12f621131ea6": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-04-22T12:07:17Z"
   },
   "0c643f17e3442dc2": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
@@ -11574,11 +11852,6 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T14:49:21Z"
   },
-  "1b8e55c689b18509": {
-   "detectedAt": "2026-11-14T20:44:31.799Z",
-   "basis": "backfill",
-   "sourceAt": "2026-11-05T15:27:37Z"
-  },
   "1bbd029127488b04": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
    "basis": "backfill",
@@ -11603,6 +11876,11 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:35:46Z"
+  },
+  "1d776fbd8669f4a3": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-13T19:01:47Z"
   },
   "1e01fdf0f1f5af81": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
@@ -11629,6 +11907,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T17:23:34Z"
   },
+  "221548afa2bc6365": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-07-29T13:16:34Z"
+  },
   "229eac6dfe01249b": {
    "detectedAt": "2026-11-26T21:34:05.789Z",
    "basis": "backfill",
@@ -11644,20 +11927,40 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T15:38:49Z"
   },
+  "25d160354124a4f0": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-14T16:47:07Z"
+  },
   "27429661081ba9a5": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T15:17:16Z"
+  },
+  "298865070b35e139": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-04-28T05:00:40Z"
   },
   "29c0cd538d7736e0": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:37:58Z"
   },
+  "2a1fa0fbc95f9f3c": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-04-28T05:00:38Z"
+  },
   "2ba392f5b6f9dcb1": {
    "detectedAt": "2026-10-08T14:35:45.102Z",
    "basis": "backfill",
    "sourceAt": "2026-07-24T12:39:02.463222Z"
+  },
+  "2c1b2d7a4d1d5aa8": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-14T15:48:32Z"
   },
   "2c67b42283726139": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
@@ -11759,6 +12062,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T14:25:31Z"
   },
+  "3ba1c0185c965ac5": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-08-28T10:42:58Z"
+  },
   "3c2aa3d8fb0acfe0": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
    "basis": "backfill",
@@ -11789,6 +12097,11 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:40:11Z"
   },
+  "47bf72d5a747fe5e": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-09-17T05:56:59Z"
+  },
   "492e518d671d50f7": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
@@ -11808,6 +12121,16 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T16:21:19Z"
+  },
+  "4be68a4593849604": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-03-10T18:04:58Z"
+  },
+  "4e2fa5817ffabaa9": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-09-17T04:53:53Z"
   },
   "4e5c2f49fda3c0c3": {
    "detectedAt": "2026-11-05T18:03:15.345Z",
@@ -11888,6 +12211,11 @@
    "detectedAt": "2026-11-05T18:03:15.345Z",
    "basis": "backfill",
    "sourceAt": "2026-11-03T22:57:25Z"
+  },
+  "5ec87b0463868232": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-19T07:38:25Z"
   },
   "5efa5cb270bfdff7": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
@@ -11999,6 +12327,11 @@
    "basis": "backfill",
    "sourceAt": "2026-07-01T17:11:39.102568Z"
   },
+  "745480fc2de4d7a8": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-05-22T15:38:37Z"
+  },
   "75a6ca217678d91a": {
    "detectedAt": "2026-11-14T20:44:31.799Z",
    "basis": "backfill",
@@ -12098,6 +12431,11 @@
    "detectedAt": "2026-11-12T18:21:26.613Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T21:31:36Z"
+  },
+  "8b3224dc5ef68754": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-03-10T18:04:56Z"
   },
   "8b7d0d4fe50ceb92": {
    "detectedAt": "2026-11-12T18:21:26.613Z",
@@ -12274,6 +12612,11 @@
    "basis": "backfill",
    "sourceAt": "2026-06-03T04:57:15.201605Z"
   },
+  "a9dc589f411b9673": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-05-26T14:54:17Z"
+  },
   "aa5463dfdc47e98a": {
    "detectedAt": "2026-11-26T21:34:05.789Z",
    "basis": "backfill",
@@ -12424,10 +12767,20 @@
    "basis": "backfill",
    "sourceAt": "2026-11-05T17:16:43Z"
   },
+  "c53d3ec01801dba0": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-14T15:48:30Z"
+  },
   "c685ad905c7aba0b": {
    "detectedAt": "2026-11-23T20:15:02.998Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T15:18:50Z"
+  },
+  "c7cae061bf380fb0": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-08-28T10:42:57Z"
   },
   "c829f6e541b5a5de": {
    "detectedAt": "2026-11-23T20:15:02.998Z",
@@ -12498,6 +12851,11 @@
    "detectedAt": "2026-11-13T09:32:10.030Z",
    "basis": "backfill",
    "sourceAt": "2026-11-05T14:34:27Z"
+  },
+  "d0763bc11dc090e1": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-01-16T15:21:30Z"
   },
   "d25ab619abd3fda6": {
    "detectedAt": "2026-11-14T20:44:31.799Z",
@@ -12578,6 +12936,11 @@
    "detectedAt": "2026-10-08T14:35:45.102Z",
    "basis": "backfill",
    "sourceAt": "2026-07-09T22:22:03.751308Z"
+  },
+  "e1f430644f567f43": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-04-13T01:15:24Z"
   },
   "e28e7421423f0226": {
    "detectedAt": "2026-11-13T09:32:10.030Z",
@@ -12688,6 +13051,11 @@
    "detectedAt": "2026-11-05T18:03:15.345Z",
    "basis": "backfill",
    "sourceAt": "2026-11-03T23:48:11Z"
+  },
+  "f92d99b91cfb3922": {
+   "detectedAt": "2026-10-08T14:35:45.102Z",
+   "basis": "backfill",
+   "sourceAt": "2026-05-26T14:54:14Z"
   },
   "f9367d88e9c9fdc8": {
    "detectedAt": "2026-11-14T20:44:31.799Z",
