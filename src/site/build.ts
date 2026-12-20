@@ -17,7 +17,8 @@ import { page, type Freshness } from './layout.ts';
 import { homePage } from './pages/home.ts';
 import { featurePage, featuresPage } from './pages/features.ts';
 import { releasesPage } from './pages/releases.ts';
-import { groupReleaseNotes, searchIndex, stageView } from './view.ts';
+import { compatibilityPage } from './pages/compatibility.ts';
+import { CHANNELS, CHANNEL_LABEL, PLATFORMS, PLATFORM_LABEL, groupReleaseNotes, searchIndex, stageView } from './view.ts';
 import { activityPages } from './pages/changes.ts';
 import { detailPage, workPage } from './pages/work.ts';
 import { notFoundPage, reportsPage, sourcesPage, upstreamPage } from './pages/other.ts';
@@ -72,6 +73,16 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
   for (const row of site.capabilities) {
     write(`features/${row.id}/index.html`, page({ title: row.name, description: `${row.description} Status on every platform and channel, release notes, help articles, open issues and evidence.`, path: `features/${row.id}/`, active: 'features' }, fresh, featurePage(row, site)));
   }
+  const compatibility = (title: string, path: string, filter?: Parameters<typeof compatibilityPage>[1]) => {
+    write(path + 'index.html', page({
+      title, path, active: 'compatibility',
+      description: 'Compare Zcash network upgrade support by Brave Wallet version, platform and channel. Check release notes and tagged wallet code.',
+    }, fresh, compatibilityPage(site, filter)));
+  };
+  compatibility('Network upgrade support', 'compatibility/');
+  for (const platform of PLATFORMS) for (const channel of CHANNELS) {
+    compatibility(`${PLATFORM_LABEL[platform]} ${CHANNEL_LABEL[channel]} · Network upgrade history`, `compatibility/${platform}/${channel}/`, { platform, channel });
+  }
   write('releases/index.html', page({ title: 'Releases', description: 'Captured Zcash and related wallet lines in Brave release notes by platform and version, and the current version of each channel.', path: 'releases/', active: 'releases' }, fresh, releasesPage(site, notes, changelogs.files)));
   write('work/index.html', page({ title: 'Tracked work', description: 'Searchable list of Zcash issues and pull requests in Brave, grouped with their fixes, uplifts and duplicates.', path: 'work/', active: 'work' }, fresh, workPage(site)));
   const seen = new Set<string>();
@@ -115,6 +126,9 @@ export async function buildSite(opts: { outDir?: string; basePath?: string } = {
 
   // Public data (read-only JSON API).
   mkdirSync(join(outDir, 'data'), { recursive: true });
+  if (site.compatibility) writeFileSync(join(outDir, 'data', 'compatibility.json'), JSON.stringify({
+    generatedAt: site.generatedAt, rulesVersion: site.rulesVersion, ...site.compatibility,
+  }));
   writeFileSync(join(outDir, 'data', 'site.json'), JSON.stringify(site));
   writeFileSync(join(outDir, 'data', 'events.json'), JSON.stringify(events));
   writeFileSync(join(outDir, 'data', 'corrections.json'), JSON.stringify({ rulesVersion: site.rulesVersion ?? null, withdrawn: RETRACTED_EVENTS }));

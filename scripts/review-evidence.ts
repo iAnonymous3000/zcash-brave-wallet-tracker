@@ -15,7 +15,8 @@ type ReviewSite = Pick<SiteData, 'generatedAt' | 'rulesVersion' | 'capabilities'
 type ReviewEvent = Pick<ChangeEvent, 'kind' | 'title' | 'detectedAt' | 'links' | 'rulesOutdated'>;
 
 export function reviewEvidence(site: ReviewSite, events: ReviewEvent[], now = Date.now()) {
-  const rows = networkUpgrades(site.upstream);
+  const rows = networkUpgrades(site.upstream, site.generatedAt);
+  const baseline = networkUpgrades({}, site.generatedAt);
   const manualReviewDays = 30;
   function reminder(question: string, reviewedAt: string, sources: string[]) {
     const due = Date.parse(reviewedAt) + manualReviewDays * 86_400_000;
@@ -47,8 +48,8 @@ export function reviewEvidence(site: ReviewSite, events: ReviewEvent[], now = Da
     generatedAt: site.generatedAt, rulesVersion: site.rulesVersion, reportGeneratedAt: new Date(now).toISOString(),
     network: {
       question: 'Which network changes need new evidence for sending, scanning or restoring ZEC in Brave Wallet?',
-      baselineReviewedAt: REVIEW_DATE,
-      changesFromBaseline: networkChanges(networkUpgrades({}), rows),
+      baselineReviewedAt: baseline.map(r => r.checkedAt).sort().at(-1),
+      changesFromBaseline: networkChanges(baseline, rows),
       incomplete: rows.filter(r => r.retained || NETWORKS.some(n => r[n].state === 'unverified'))
         .map(r => ({ name: r.name, source: r.document, checkedAt: r.checkedAt, retained: !!r.retained,
           unverified: NETWORKS.filter(n => r[n].state === 'unverified') })),

@@ -3,12 +3,11 @@
 // keeps working even if the upstream file later changes.
 
 import type { ChangelogEntry, ChannelVersion, EvidenceRecord, Platform } from '../../lib/types.ts';
-import { sha256 } from '../../lib/util.ts';
+import { compareVersions, sha256 } from '../../lib/util.ts';
 import type { Collector } from '../framework.ts';
 import type { GithubItemsData } from './github-items.ts';
 import type { BraveVersionsData } from './brave-versions.ts';
-import { compareVersions } from '../../lib/util.ts';
-import { changelogVersions, parseChangelog } from '../parsers.ts';
+import { changelogHeadings, parseChangelog } from '../parsers.ts';
 
 export const CHANGELOG_FILES: { file: string; platform: Platform; archive: boolean }[] = [
   { file: 'CHANGELOG_DESKTOP.md', platform: 'desktop', archive: false },
@@ -17,10 +16,28 @@ export const CHANGELOG_FILES: { file: string; platform: Platform; archive: boole
   { file: 'CHANGELOG_iOS.md', platform: 'ios', archive: false },
 ];
 
+export interface ChangelogVersion {
+  platform: Platform;
+  version: string;
+  permalink: string;
+}
+
+/** Only a pinned official platform file can supply a historical release. */
+export function isIndexedVersion(v: unknown): v is ChangelogVersion {
+  if (!v || typeof v !== 'object') return false;
+  const row = v as Partial<ChangelogVersion>;
+  if (typeof row.version !== 'string' || !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(row.version) || typeof row.permalink !== 'string') return false;
+  const m = /^https:\/\/github\.com\/brave\/brave-browser\/blob\/[a-f0-9]{40}\/(CHANGELOG_\w+\.md)#L[1-9]\d{0,8}$/.exec(row.permalink);
+  return !!m && CHANGELOG_FILES.some(f => f.file === m[1] && f.platform === row.platform);
+}
+
 export interface ChangelogsData {
   files: { file: string; platform: Platform; commitSha: string; commitDate: string | null; latestVersion: string | null; versions: number; entries: number }[];
   /** Entries that mention Zcash vocabulary or reference a tracked item. */
   entries: ChangelogEntry[];
+  /** All final Stable headings since this platform's first explicit Zcash/ZEC
+   * mention, including builds with no relevant notes. Not a statement of support. */
+  versionIndex?: ChangelogVersion[];
   /** Latest Stable version per platform, from the top of each platform's changelog. */
   latestStable: ChannelVersion[];
   /** Append-only evidence archive (never pruned; marked gone when upstream removes the text). */
@@ -40,6 +57,8 @@ export const changelogs: Collector<ChangelogsData> = {
     const entries: ChangelogEntry[] = [];
     const presentUpstream = new Set<string>();
     const latestStable: ChannelVersion[] = [];
+    const firstMention = new Map<Platform, string>();
+    const headings = new Map<string, ChangelogVersion>();
     for (const f of CHANGELOG_FILES) {
       const { data: commits } = await ctx.gh.rest<any[]>(`/repos/brave/brave-browser/commits?path=${encodeURIComponent(f.file)}&per_page=1`);
       const commit = commits[0];
@@ -47,16 +66,22 @@ export const changelogs: Collector<ChangelogsData> = {
       const sha: string = commit.sha;
       const { text } = await ctx.http.text(`https://raw.githubusercontent.com/brave/brave-browser/${sha}/${f.file}`, { scope: 'raw.githubusercontent.com' });
       if (!/^#\s*Changelog/m.test(text) && !/^##\s+\[/m.test(text)) throw new Error(`${f.file} does not look like a changelog (format changed?)`);
-      const parsed = parseChangelog(text, { platform: f.platform, file: f.file, commitSha: sha });
-      const versions = changelogVersions(text);
+      const parsed = parseChangelog(text, { platform: f.platform, file: f.file, commitSha: sha, now: ctx.now });
+      const versions = changelogHeadings(text, { now: ctx.now });
       if (!versions.length) throw new Error(`${f.file}: no version headings parsed (format changed?)`);
-      files.push({ file: f.file, platform: f.platform, commitSha: sha, commitDate: commit.commit?.committer?.date ?? null, latestVersion: versions[0] ?? null, versions: versions.length, entries: parsed.length });
-      if (!f.archive && versions[0]) {
+      for (const { version, line } of versions) {
+        const key = f.platform + '/' + version;
+        const row = { version, platform: f.platform, permalink: `https://github.com/brave/brave-browser/blob/${sha}/${f.file}#L${line}` };
+        if (isIndexedVersion(row) && (!headings.has(key) || !f.archive)) headings.set(key, row);
+      }
+      const latestVersion = versions[0].version;
+      files.push({ file: f.file, platform: f.platform, commitSha: sha, commitDate: commit.commit?.committer?.date ?? null, latestVersion, versions: versions.length, entries: parsed.length });
+      if (!f.archive) {
         latestStable.push({
           channel: 'release',
           platform: f.platform,
-          version: versions[0],
-          tag: `v${versions[0]}`,
+          version: latestVersion,
+          tag: `v${latestVersion}`,
           publishedAt: null,
           basis: `top entry of ${f.file} at ${sha.slice(0, 8)}`,
           url: `https://github.com/brave/brave-browser/blob/${sha}/${f.file}`,
@@ -65,8 +90,18 @@ export const changelogs: Collector<ChangelogsData> = {
       for (const e of parsed) {
         presentUpstream.add(evidenceId(e));
         if (e.zcashRelated || e.issueRefs.some((r) => tracked.has(r))) entries.push(e);
+        if (/\b(?:z\s?cash|zec)\b/i.test(e.text)) {
+          const earliest = firstMention.get(e.platform);
+          if (!earliest || compareVersions(e.version, earliest) < 0) firstMention.set(e.platform, e.version);
+        }
       }
     }
+    // Compute the floor across active and archive files before looking at any
+    // draft issue. A heading without an NU bullet can identify a build only.
+    const versionIndex = [...headings.values()].filter(({ platform, version }) => {
+      const earliest = firstMention.get(platform);
+      return earliest && compareVersions(version, earliest) >= 0;
+    });
     // iOS release notes that are published in Brave's release-notes issue before reaching CHANGELOG_iOS.md.
     // Anyone can open an issue with that title, so each body is read on its own: one that cannot be read
     // is skipped and named, and what earlier runs read from it is kept as it was (neither refreshed nor
@@ -103,7 +138,7 @@ export const changelogs: Collector<ChangelogsData> = {
     const keptEvidence = prevEvidence.filter(isKept);
     const merged = mergeEvidence(prevEvidence.filter((r) => !isKept(r)), entries.filter((e) => !unread.has(e.file)), ctx.now, presentUpstream);
     const evidence = [...merged, ...keptEvidence.map((r) => ({ ...r }))].sort(byFirstSeen);
-    const data = { files, entries, latestStable, evidence };
+    const data = { files, entries, versionIndex, latestStable, evidence };
     if (!unread.size) return { data, itemCount: entries.length };
     // staleSince is left unset on purpose: kept pending-note lines can come from an outsider's issue (benign when
     // first read, then edited to be unreadable, with a build that stays above iosTop), and marking the source

@@ -56,3 +56,10 @@ Concise working checklist. `[x]` done · `[~]` in progress · `[ ]` open · `[!]
 - [x] Keep bulk context available via exact references and filters, group related Activity entries, support paginated history and cross-page filters, minimize community excerpts and expand upstream monitoring.
 - [ ] After release, compare the public generation and representative pages with the reviewed build. Check the first authenticated GitHub collection, alternate build tags, recovered issue relationships, an observed source change and a later scheduled recovery.
 - [ ] Evaluate the six-hour freshness target over 14 continuous days. Aim for at least 95% of the interval within target. Review overdue periods against independent observations and report unobserved intervals separately.
+
+## 7. Network upgrades by wallet build
+
+- [x] Separate mainnet activation, settlement and proposals. Preserve evidence dates on historical builds.
+- [x] Compare exact platform and channel builds, including separate desktop targets, across upgrades. Link results from Overview, Releases, Upstream and search.
+- [x] Collect tagged wallet source and platform release notes, rotate through the archive and retry incomplete checks. Label queued builds and unmatched tags.
+- [x] Check per-build decisions, links and evidence against the published HTML and JSON on every refresh.

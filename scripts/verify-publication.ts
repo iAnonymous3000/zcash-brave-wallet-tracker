@@ -8,6 +8,7 @@ import { CAPABILITIES } from '../config/capabilities.ts';
 import { SITE } from '../config/tracker.ts';
 import { RETRACTED_EVENTS } from '../config/retractions.ts';
 import type { SiteData } from '../src/derive/index.ts';
+import { verifyCompatibility } from './verify-compatibility.ts';
 import { ROOT } from '../src/lib/store.ts';
 import { CHANNELS, PLATFORMS } from '../src/site/view.ts';
 
@@ -67,6 +68,7 @@ export function verifyPublication(root: string, basePath: string) {
   const entries: { u: string }[] = JSON.parse(read('assets/search.json'));
   assert.ok(entries.length, 'empty search index');
   const origin = 'https://local.invalid';
+  const anchors = new Map<string, Set<string>>();
   for (const { u } of entries) {
     const url = new URL(u, origin);
     if (url.origin !== origin) {
@@ -76,9 +78,13 @@ export function verifyPublication(root: string, basePath: string) {
     assert.ok(url.pathname.startsWith(base), 'search target outside site ' + u);
     const path = url.pathname.slice(base.length) + (url.pathname.endsWith('/') ? 'index.html' : '');
     assert.ok(statSync(join(root, path)).isFile(), 'missing search target ' + u);
-    if (url.hash) assert.ok(read(path).includes(' id="' + decodeURIComponent(url.hash.slice(1)) + '"'), 'missing search anchor ' + u);
+    if (url.hash) {
+      if (!anchors.has(path)) anchors.set(path, new Set([...read(path).matchAll(/ id="([^"]+)"/g)].map(m => m[1])));
+      assert.ok(anchors.get(path)!.has(decodeURIComponent(url.hash.slice(1))), 'missing search anchor ' + u);
+    }
   }
-  return { generatedAt: site.generatedAt, cells, events: events.length, searchEntries: entries.length };
+  const upgradeDecisions = verifyCompatibility(root, site);
+  return { generatedAt: site.generatedAt, upgradeDecisions, cells, events: events.length, searchEntries: entries.length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

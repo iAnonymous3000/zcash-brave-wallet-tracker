@@ -1,4 +1,4 @@
-import { networkUpgrades, upgradeFromDeployment, type Deployment, type NetworkUpgrade, type Settlement } from '../../lib/network-upgrades.ts';
+import { networkUpgrades, upgradeFromDeployment, type ActivationReport, type Deployment, type NetworkUpgrade, type Settlement } from '../../lib/network-upgrades.ts';
 import type { Ctx } from '../framework.ts';
 import type { ZipInfo } from './upstream.ts';
 import { BRAVE_PROTO_FILE } from '../../../config/upstream.ts';
@@ -7,6 +7,8 @@ interface Index {
   sha: string;
   settled: Settlement;
   deployments: Map<string, string>;
+  reports?: ActivationReport[];
+  reportUnavailable?: boolean;
 }
 
 /** The ZIP editors explicitly identify the latest settled mainnet upgrade. The document table
@@ -33,9 +35,47 @@ async function revision(ctx: Ctx, repo: string) {
 async function raw(ctx: Ctx, repo: string, sha: string, path: string) {
   return (await ctx.http.text('https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + path, { scope: 'raw.githubusercontent.com' })).text;
 }
-export async function fetchUpgradeIndex(ctx: Ctx) {
+const FEED = 'https://zfnd.org/wp-json/wp/v2/posts?per_page=12&_fields=id,link,date_gmt,title,excerpt';
+
+/** A publisher announcement is independent of the ZIP editors' settlement decision. Read
+ * only positive past-tense statements with a network and height. Never persist article text. */
+export function activationReports(posts: unknown, now: string): ActivationReport[] {
+  const cutoff = Date.parse(now);
+  if (!Array.isArray(posts) || posts.length > 12 || !Number.isFinite(cutoff)) throw Error('Unexpected Foundation feed');
+  const reports: ActivationReport[] = [];
+  for (const post of posts) {
+    const { title, excerpt, date_gmt, link } = post ?? {};
+    if (typeof title?.rendered !== 'string' || typeof excerpt?.rendered !== 'string' ||
+        typeof date_gmt !== 'string' || typeof link !== 'string') throw Error('Incomplete Foundation excerpt');
+    if (excerpt.protected || (post.status && post.status !== 'publish') ||
+        !/^https:\/\/zfnd\.org\/[a-z0-9-]+\/?$/.test(link) ||
+        !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(date_gmt)) continue;
+    const reportedAt = date_gmt + 'Z';
+    const date = Date.parse(reportedAt);
+    if (!Number.isFinite(date) || date > cutoff || new Date(date).toISOString().slice(0, 19) !== date_gmt) continue;
+    const titleMatch = /^(NU\d+(?:\.\d+)?) (?:is live|activated)(?:$|[.:!]| on )/i.exec(title.rendered);
+    if (!titleMatch) continue;
+    const match = /^(?:<p>)?(NU\d+(?:\.\d+)?) (?:has )?activated on (?:Zcash )?(Mainnet|Testnet) at (?:block(?: height)?|height) (\d{1,3}(?:,\d{3}){1,3}|\d{6,10})(?=,\s|\.(?:\s|<|$)|<\/p>|$)/i.exec(excerpt.rendered.trim());
+    if (!match || titleMatch[1].toUpperCase() !== match[1].toUpperCase()) continue;
+    const network = match[2].toLowerCase() === 'mainnet' ? 'mainnet' : 'testnet';
+    if (title.rendered.toLowerCase().includes(network === 'mainnet' ? 'testnet' : 'mainnet')) continue;
+    reports.push({ name: match[1].toUpperCase(), network, height: Number(match[3].replaceAll(',', '')), evidence: link, reportedAt });
+  }
+  return reports;
+}
+
+export async function fetchUpgradeIndex(ctx: Ctx): Promise<Index> {
   const sha = await revision(ctx, 'zcash/zips');
-  return parseUpgradeIndex(await raw(ctx, 'zcash/zips', sha, 'README.rst'), sha);
+  const index = parseUpgradeIndex(await raw(ctx, 'zcash/zips', sha, 'README.rst'), sha);
+  try {
+    const { text } = await ctx.http.text(FEED);
+    if (text.length > 128 * 1024) throw Error('Unexpected Foundation response size');
+    index.reports = activationReports(JSON.parse(text), ctx.now);
+  } catch {
+    // A feed outage cannot discard a previous observation or prevent ZIP collection.
+    index.reportUnavailable = true;
+  }
+  return index;
 }
 
 /** Read only the named activation block. Protocol-version and funding heights share the same labels. */
@@ -59,9 +99,10 @@ export function deploymentFields(text: string, name: string): Pick<Deployment, '
 
 export function collectUpgrades(index: Index | null, zips: Record<string, ZipInfo>, prior: NetworkUpgrade[] | undefined,
   now: string, limitations: string[]): NetworkUpgrade[] {
-  const previous = networkUpgrades({ upgrades: prior });
+  const previous = networkUpgrades({ upgrades: prior }, now).filter(row => !row.historical);
   const retained = (u: NetworkUpgrade) => ({ ...u, retained: true });
-  if (!index) return previous.map(u => u.zip ? retained(u) : u);
+  if (!index) return networkUpgrades({ upgrades: previous.map(u => u.zip ? retained(u) : u) }, now);
+  if (index.reportUnavailable) limitations.push('Zcash Foundation activation reports unavailable. New activations may be missing.');
   const rows: NetworkUpgrade[] = [];
   for (const [num, name] of index.deployments) {
     const zip = zips[num];
@@ -72,7 +113,7 @@ export function collectUpgrades(index: Index | null, zips: Record<string, ZipInf
       continue;
     }
     const next = upgradeFromDeployment({ ...zip.deployment, status: zip.status, zip: num,
-      document: 'https://github.com/zcash/zips/blob/' + index.sha + '/' + zip.path }, index.settled, now, old);
+      document: 'https://github.com/zcash/zips/blob/' + index.sha + '/' + zip.path }, index.settled, now, old, index.reports);
     if (next.mainnet.state === 'unverified' || next.testnet.state === 'unverified') limitations.push(name + ' has conflicting or unverified network evidence');
     rows.push(next);
   }
@@ -82,7 +123,7 @@ export function collectUpgrades(index: Index | null, zips: Record<string, ZipInf
       rows.push(retained(old));
     }
   }
-  return networkUpgrades({ upgrades: rows });
+  return networkUpgrades({ upgrades: rows }, now);
 }
 
 export interface ProtocolCheck {

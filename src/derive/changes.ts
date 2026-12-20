@@ -57,9 +57,10 @@ export const HISTORY_DAYS = 365;
  * a feature whose code is present but hidden from users is "hidden", never "not present".
  * v18: reconcile superseded release evidence, scope capability claims to their actions,
  * preserve mixed build targets and split upstream protocol evidence from runtime behavior.
+ * v19: distinguish explicit network activation from settlement and qualify wallet evidence by release and tag.
  * Replay source events and suppress one round of inferred changes on migration.
  */
-export const DERIVE_RULES_VERSION = 18;
+export const DERIVE_RULES_VERSION = 19;
 export const MAX_EVENTS = 2500;
 
 export interface Snapshot {

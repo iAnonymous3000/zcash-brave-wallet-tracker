@@ -1,3 +1,6 @@
+import { deriveCompatibility } from './wallet-compatibility.ts';
+import type { WalletCompatibility } from '../lib/wallet-compatibility.ts';
+import { walletBuilds, type WalletBuildsData } from '../ingest/sources/wallet-builds.ts';
 import { networkUpgrades } from '../lib/network-upgrades.ts';
 // Build the site dataset from persisted source envelopes, then update change history.
 // Pure function of the envelopes + previous snapshot, so it can be re-run at any time.
@@ -53,6 +56,7 @@ export interface SiteData {
   mode: 'live' | 'fixture';
   site: typeof SITE;
   channels: ChannelVersion[];
+  compatibility?: WalletCompatibility;
   lineChannel: Record<string, string>;
   groups: SiteGroup[];
   githubVerification?: GithubItemsData['verification'];
@@ -113,7 +117,7 @@ export interface DeriveInput {
 
 const PLATFORMS: Platform[] = ['desktop', 'android', 'ios'];
 const CHANNELS: Channel[] = ['release', 'beta', 'nightly'];
-const SOURCE_SCHEMAS = new Map([githubItems, releasesCollector, braveVersions, changelogsCollector, buildInclusion, flagsCollector, braveDeps, upstreamCollector, advisoriesCollector, communityCollector, docsCollector, watchCollector, servicesCollector].map((c) => [c.id, c.schema]));
+const SOURCE_SCHEMAS = new Map([githubItems, releasesCollector, braveVersions, changelogsCollector, buildInclusion, flagsCollector, braveDeps, walletBuilds, upstreamCollector, advisoriesCollector, communityCollector, docsCollector, watchCollector, servicesCollector].map((c) => [c.id, c.schema]));
 
 export function classifyTopic(titles: string[], labels: string[]): { id: string; name: string } {
   const lead = titles[0] ?? '';
@@ -496,7 +500,7 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
       watch: (watch?.items ?? []).filter(w => w.id !== 'watch-zkdragon'),
       releaseRepos: RELEASE_REPOS,
       services,
-      upgrades: networkUpgrades(upstream ?? {}),
+      upgrades: networkUpgrades(upstream ?? {}, inp.now),
       protocol: upstream?.protocol,
     },
     community: communityViews,
@@ -513,6 +517,11 @@ export function deriveSnapshot(inp: DeriveInput, prevSnap: Snapshot | null, hist
     evidenceCount: (changelogs?.evidence ?? []).length,
     evidenceGone: goneEvidence.length,
   };
+  site.compatibility = deriveCompatibility({
+    site, versions, releases, changelogs,
+    builds: env<WalletBuildsData>('wallet-builds'),
+    notesReadAt: envelope('brave-changelogs')?.retrievedAt ?? null,
+  });
   void ZIPS;
   void shortRef;
   void compareVersions;

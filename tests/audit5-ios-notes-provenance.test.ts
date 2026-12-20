@@ -309,3 +309,14 @@ test('A5-IOS-11: live shape: the real issues stay trusted, so the build and capt
   assert.deepEqual(after.data.files.filter((f) => f.file.startsWith('pending')).map((f) => f.file), ['pending iOS release notes (draft issue #59793)', 'pending iOS release notes (draft issue #59758)']);
   assert.ok(after.data.entries.some((e) => e.text === 'Added Zcash Ironwood migration banner. (#58493)'));
 });
+
+test('three-part App Store marketing versions and Beta-only artifacts cannot establish a Release build', async () => {
+  const pointer: Route = (url) => url.includes('ios-app-store') ? new Response('1.96.62') : pointers(url);
+  const withoutNotes = await braveVersions.collect(makeCtx(pointer, search([]), { 'brave-releases': RELEASES }), null);
+  assert.equal(iosRelease(withoutNotes.data).tag, null);
+  const beta: ReleasesData = { latest: [], unrecognized: [], releases: [{ ...rel('1.96.62'), channel: 'beta' }] };
+  const result = await braveVersions.collect(makeCtx(pointers, search([hit(59758, '1.96.62', 'MEMBER')]), {
+    'brave-releases': env('brave-releases', beta),
+  }), null);
+  assert.equal(iosRelease(result.data).tag, null);
+});

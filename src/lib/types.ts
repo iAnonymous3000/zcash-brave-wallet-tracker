@@ -113,6 +113,8 @@ export interface BraveRelease {
   url: string;
   /** Platforms that have downloadable assets attached. Asset presence does NOT imply feature parity. */
   assetPlatforms: string[];
+  /** Standard browser installers only. Absent on older, unverified asset inventories. */
+  walletPlatforms?: string[];
   prereleaseFlag: boolean;
 }
 

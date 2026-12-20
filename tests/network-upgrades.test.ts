@@ -1,36 +1,74 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { networkUpgrades, upgradeFromDeployment, networkChanges, type Deployment } from '../src/lib/network-upgrades.ts';
-import { capabilityFields, collectUpgrades, deploymentFields, parseUpgradeIndex } from '../src/ingest/sources/network.ts';
+import { latestMainnet, networkUpgrades, upgradeFromDeployment, networkChanges, type Deployment } from '../src/lib/network-upgrades.ts';
+import { activationReports, capabilityFields, fetchUpgradeIndex, collectUpgrades, deploymentFields, parseUpgradeIndex } from '../src/ingest/sources/network.ts';
 import { parseCrate } from '../src/ingest/sources/upstream.ts';
 import { networkSection, networkSummary } from '../src/site/pages/network.ts';
+import { Http } from '../src/lib/http.ts';
+import { GitHub } from '../src/lib/github.ts';
 import type { SiteData } from '../src/derive/index.ts';
 
 const reviewed = networkUpgrades({});
 const NU8: Deployment = { name: 'NU8', zip: '0280', status: 'Draft', document: 'https://zips.z.cash/zip-0280', mainnet: 3685000, testnet: 4726000 };
 const settled = { name: 'NU7', height: 3543405, evidence: 'https://zips.z.cash/' };
+const before = '2026-12-15T01:00:00Z';
 const later = '2027-01-05T01:00:00Z';
 
-test('network lifecycle keeps scheduled mainnet distinct from observed testnet even after a forecast', () => {
-  const future = upgradeFromDeployment({ ...NU8, status: 'Final' }, settled, later);
-  assert.equal(future.testnet.state, 'activated');
+test('a documented height, even in a Final ZIP, cannot prove activation on either network', () => {
+  const schedule = upgradeFromDeployment({ ...NU8, status: 'Final' }, settled, before);
+  assert.equal(schedule.testnet.state, 'activated');
+  assert.equal(schedule.mainnet.state, 'scheduled');
+  assert.equal(schedule.testnet.checkedAt, '2026-12-14');
+  assert.equal(schedule.mainnet.checkedAt, before);
+  const future = upgradeFromDeployment({ ...NU8, name: 'NU9', zip: '0999', status: 'Final' }, settled, later);
   assert.equal(future.mainnet.state, 'scheduled');
-  assert.equal(future.testnet.checkedAt, '2026-12-14');
-  assert.equal(future.mainnet.checkedAt, later);
-  assert.equal(reviewed[0].mainnet.state, 'settled');
-  assert.equal(reviewed[1].mainnet.state, 'scheduled');
-  assert.deepEqual(reviewed.slice(2).map(row => row.mainnet.state), ['proposed', 'proposed']);
-  const changes = networkChanges(reviewed, [future]);
+  assert.equal(future.testnet.state, 'scheduled');
+  const changes = networkChanges(networkUpgrades({}, before), [schedule]);
   assert.equal(changes.length, 1);
   assert.match(changes[0].title, /document status changed/);
 });
 
+test('replaying a pre-activation snapshot keeps its scheduled upgrade in both HTML views', () => {
+  const up = { upgrades: networkUpgrades({}, before) } as SiteData['upstream'];
+  assert.equal(latestMainnet(up.upgrades!)?.name, 'NU7');
+  assert.match(networkSummary(up, before).value, /NU7 settled on mainnet/);
+  assert.match(networkSummary(up, before).value, /NU8 mainnet scheduled/);
+  assert.match(networkSection(up, before).value, /scheduled · 3,685,000/);
+  assert.doesNotMatch(networkSection(up, before).value, /activated · 3,685,000|2026-12-20/);
+});
+
+test('the December 17 activation is distinct from the ZIP status, earlier settlement and wallet adoption', () => {
+  assert.equal(reviewed.find(r => r.name === 'NU6.3')?.mainnet.activatedOn, '2026-07-28');
+  assert.equal(reviewed.find(r => r.name === 'NU7')?.mainnet.state, 'settled');
+  const active = latestMainnet(reviewed)!;
+  assert.equal(active.name, 'NU8');
+  assert.equal(active.status, 'Draft');
+  assert.equal(active.mainnet.state, 'activated');
+  assert.equal(active.mainnet.basis, 'foundation-report');
+  assert.equal(active.mainnet.height, 3685000);
+  assert.equal(active.mainnet.activatedOn, '2026-12-17');
+  assert.match(active.mainnet.evidence, /^https:\/\/zfnd\.org\/nu8-is-live-/);
+  assert.deepEqual(reviewed.filter(r => !r.zip).map(r => r.mainnet.state), ['proposed', 'proposed']);
+  const legacy = upgradeFromDeployment(NU8, settled, before);
+  const up = { upgrades: [legacy] } as SiteData['upstream'];
+  assert.match(networkSummary(up).value, /NU8 activated on mainnet/);
+  assert.match(networkSummary(up).value, /href="\/compatibility\/"/);
+  assert.match(networkSection(up).value, /href="\/compatibility\/"/);
+  assert.match(networkSection(up).value, /activated · 3,685,000/);
+  assert.doesNotMatch(networkSection(up).value, /scheduled · 3,685,000|NU8 settled/);
+  assert.equal(legacy.mainnet.state, 'scheduled', 'supplementing an old build never rewrites its source');
+  const confirmed = upgradeFromDeployment(NU8, { ...settled, name: 'NU8', height: 3685000 }, later, active);
+  assert.equal(confirmed.mainnet.basis, 'settlement-index');
+  assert.equal(confirmed.mainnet.activatedOn, active.mainnet.activatedOn);
+  assert.match(networkSummary({ ...up, upgrades: [confirmed] }).value, /NU8 settled on mainnet/);
+});
+
 test('changed schedule, postponement and confirmation emit separate sourced transitions', () => {
-  const initial = upgradeFromDeployment(NU8, settled, later);
-  const changed = upgradeFromDeployment({ ...NU8, mainnet: 3800000 }, settled, later, initial);
-  const delay = upgradeFromDeployment({ ...NU8, mainnet: null }, settled, later, changed);
+  const initial = upgradeFromDeployment(NU8, settled, before);
+  const changed = upgradeFromDeployment({ ...NU8, mainnet: 3800000 }, settled, before, initial);
+  const delay = upgradeFromDeployment({ ...NU8, mainnet: null }, settled, before, changed);
   assert.equal(delay.mainnet.state, 'postponed');
-  assert.equal(upgradeFromDeployment({ ...NU8, mainnet: null }, settled, later, delay).mainnet.state, 'postponed');
+  assert.equal(upgradeFromDeployment({ ...NU8, mainnet: null }, settled, before, delay).mainnet.state, 'postponed');
   const confirmed = upgradeFromDeployment(NU8, { ...settled, name: 'NU8', height: 3685000 }, later, delay);
   assert.equal(confirmed.mainnet.state, 'settled');
   assert.equal(confirmed.mainnet.evidence, settled.evidence);
@@ -49,8 +87,9 @@ test('changed schedule, postponement and confirmation emit separate sourced tran
 test('evidence conflicts and missing upgrade index cannot advance network state', () => {
   const previous = upgradeFromDeployment(NU8, settled, later);
   const failed = collectUpgrades(null, {}, [previous], '2027-01-06T00:00:00Z', []);
-  assert.equal(failed[0].retained, true);
-  assert.equal(failed[0].mainnet.checkedAt, later);
+  const retained = failed.find(r => r.name === 'NU8')!;
+  assert.equal(retained.retained, true);
+  assert.equal(retained.mainnet.checkedAt, previous.mainnet.checkedAt);
   assert.equal(networkChanges([previous], failed).length, 0);
   const wrongHeight = upgradeFromDeployment(NU8, { ...settled, name: 'NU8', height: 3900000 }, later);
   assert.equal(wrongHeight.mainnet.state, 'unverified');
@@ -93,4 +132,77 @@ test('crate reader rejects mismatched identities, malformed release lists and tr
     { crate, versions: releases.map(r => ({ ...r, crate: 'other' })) },
   ]) assert.throws(() => parseCrate('orchard', payload, later, valid));
   assert.equal(valid.checkedAt, later);
+});
+
+const post = {
+  title: { rendered: 'NU9 is live on Zcash Mainnet' },
+  excerpt: { rendered: '<p>NU9 activated on Zcash Mainnet at block 4,000,000, with new features.</p>' },
+  link: 'https://zfnd.org/nu9-is-live/',
+  date_gmt: '2027-01-04T01:00:00',
+};
+const synthetic = { ...NU8, name: 'NU9', zip: '0999', mainnet: 4000000, testnet: 5000000 };
+
+test('the Foundation feed parser requires a dated announcement with matching network and upgrade', () => {
+  const [report] = activationReports([post], later);
+  assert.deepEqual(report, { name: 'NU9', network: 'mainnet', height: 4000000, evidence: post.link, reportedAt: post.date_gmt + 'Z' });
+  const bad = [
+    { ...post, title: { rendered: 'NU8 is live' } },
+    { ...post, title: { rendered: 'NU9 is live on Testnet' } },
+    { ...post, excerpt: { rendered: 'NU9 will activate on Zcash Mainnet at block 4,000,000.' } },
+    { ...post, excerpt: { rendered: 'NU9 activated on Zcash Mainnet at block 4,000,00.' } },
+    { ...post, excerpt: { rendered: '<p>If NU9 activated on Zcash Mainnet at block 4,000,000.</p>' } },
+    { ...post, date_gmt: '2027-02-31T00:00:00' },
+    { ...post, date_gmt: '2027-01-10T00:00:00' },
+    { ...post, link: 'https://zfnd.org.example.com/article' },
+  ];
+  assert.deepEqual(activationReports(bad, later), []);
+  assert.throws(() => activationReports({ error: true }, later));
+  assert.throws(() => activationReports(Array(13).fill(post), later));
+});
+
+test('a feed observation must match the deployment identity and height, survives feed rotation, and is independently superseded by settlement', () => {
+  const reports = activationReports([post], later);
+  const schedule = upgradeFromDeployment(synthetic, settled, before);
+  const active = upgradeFromDeployment(synthetic, settled, later, schedule, reports);
+  assert.equal(active.mainnet.state, 'activated');
+  assert.equal(active.mainnet.reportedAt, post.date_gmt + 'Z');
+  assert.equal(active.mainnet.activatedOn, undefined, 'post time cannot be promoted to exact activation date');
+  assert.equal(active.testnet.state, 'scheduled');
+  assert.equal(networkChanges([schedule], [active])[0].url, post.link);
+  const preserved = upgradeFromDeployment(synthetic, settled, '2027-02-01', active, []);
+  assert.deepEqual(preserved.mainnet, active.mainnet);
+  assert.equal(upgradeFromDeployment(synthetic, { ...settled, name: 'NU9', height: 4000000 }, later, active, reports).mainnet.state, 'settled');
+  assert.equal(upgradeFromDeployment(synthetic, settled, before, undefined, reports).mainnet.state, 'scheduled');
+  assert.equal(upgradeFromDeployment({ ...synthetic, mainnet: 4010000 }, settled, later, undefined, reports).mainnet.state, 'unverified');
+  assert.equal(upgradeFromDeployment({ ...synthetic, status: 'Withdrawn' }, settled, later, active, reports).mainnet.state, 'unverified');
+  const competing = [...reports, { ...reports[0], height: 4010000 }];
+  assert.equal(upgradeFromDeployment(synthetic, settled, later, active, competing).mainnet.state, 'unverified');
+});
+
+test('one independent feed request augments a lagging index and a failed feed leaves settlement intact', async () => {
+  const sha = 'f'.repeat(40);
+  let feed = JSON.stringify([post]);
+  let calls = 0;
+  const http = new Http({ maxRetries: 0, fetch: async (url, init) => {
+    if (url === 'https://api.github.com/repos/zcash/zips/commits/main') return new Response(sha);
+    if (url.endsWith('/' + sha + '/README.rst')) return new Response(
+      'The most recent settled Network Upgrade on Mainnet is NU7, which activated at Mainnet block height 3543405.' +
+      '<a href="zips/zip-0259.md">Deployment of the NU7 Network Upgrade</a>' +
+      '<a href="zips/zip-0999.md">Deployment of the NU9 Network Upgrade</a>');
+    assert.equal(new URL(url).host, 'zfnd.org');
+    assert.equal(new Headers(init?.headers).has('Authorization'), false);
+    calls++;
+    return new Response(feed);
+  } });
+  const ctx = { http, gh: new GitHub(http), now: later, get: () => null, log: () => {}, trigger: 'test' };
+  const fresh = await fetchUpgradeIndex(ctx);
+  assert.equal(calls, 1);
+  assert.equal(fresh.reports?.length, 1);
+  assert.equal(fresh.settled.name, 'NU7');
+  feed = 'not JSON';
+  const outage = await fetchUpgradeIndex(ctx);
+  assert.equal(outage.reportUnavailable, true);
+  assert.equal(outage.settled.name, 'NU7');
+  feed = ' '.repeat(131073) + '[]';
+  assert.equal((await fetchUpgradeIndex(ctx)).reportUnavailable, true);
 });

@@ -133,7 +133,7 @@ export function searchKey(value: string): string {
     .replace(/^#(?=\d+$)/, '');
 }
 
-const KIND_ORDER: Record<string, number> = { Feature: 0, Upgrade: 1, ZIP: 2, Page: 3, Work: 4, 'Release note': 5, Server: 6, Dependency: 7, Advisory: 8, Community: 9 };
+const KIND_ORDER: Record<string, number> = { Feature: 0, Upgrade: 1, ZIP: 2, Page: 3, Build: 3.5, Work: 4, 'Release note': 5, Server: 6, Dependency: 7, Advisory: 8, Community: 9 };
 
 /** A direct identifier always wins. Give other kinds space before filling the list with more of the same kind. */
 export function rankSearch<T extends SearchEntry>(entries: T[], query: string, limit = 40): T[] {

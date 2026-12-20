@@ -692,8 +692,13 @@ test('UI-C4: reviewed network records replace legacy nextUpgrade on both pages a
   const d = structuredClone(site);
   const page = () => upstreamPage(d).value;
   const overview = () => homePage(d, [], []).value;
+  d.generatedAt = '2026-12-15T00:00:00Z';
   assert.match(overview(), /NU7 settled on mainnet/);
-  assert.match(overview(), /NU8 mainnet scheduled · 3,685,000/);
+  assert.match(overview(), /NU8 mainnet scheduled/);
+  assert.doesNotMatch(page(), /activated · 3,685,000/);
+  d.generatedAt = '2026-12-20T01:00:00Z';
+  assert.match(overview(), /NU7 settled on mainnet/);
+  assert.match(overview(), /NU8 activated on mainnet/);
   assert.match(page(), /Testnet<\/strong> · activated · 4,726,000/);
   assert.doesNotMatch(page() + overview(), /Next network upgrade: NU7|Brave’s Zcash library lacks/);
   d.upstream.upgrades = networkUpgrades(d.upstream);
