@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-21T15:25:20.438Z",
+ "retrievedAt": "2026-12-21T23:02:41.241Z",
  "data": {
   "gate3": {
    "commitSha": "59ad532f98d1d7ae6fb7f754501682ad11f7add7",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/59ad532f98d1d7ae6fb7f754501682ad11f7add7/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-21T15:25:20.438Z"
+   "checkedAt": "2026-12-21T23:02:41.241Z"
   },
   "studies": [
    {
@@ -88,20 +88,20 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.102.71 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.104.4 (160.1.104.4) / 1.104.10 (160.1.104.10)",
+      "build": "Desktop nightly 1.104.10 (160.1.104.10)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.104.4",
-      "reason": "160.1.104.10 (Windows, Linux) and 160.1.104.4 (macOS) are outside the version range 139.1.81.129 – 152.*"
+      "version": "1.104.10",
+      "reason": "160.1.104.10 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Android nightly 1.103.50 (160.1.103.50)",
+      "build": "Android nightly 1.104.11 (160.1.104.11)",
       "applies": false,
       "platform": "android",
       "channel": "nightly",
-      "version": "1.103.50",
-      "reason": "160.1.103.50 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.104.11",
+      "reason": "160.1.104.11 is outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "iOS nightly 1.104.10 (160.1.104.10)",
@@ -151,7 +151,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-21T15:25:20.438Z"
+    "verifiedAt": "2026-12-21T23:02:41.241Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -227,20 +227,20 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.102.71 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Desktop nightly 1.104.4 (160.1.104.4) / 1.104.10 (160.1.104.10)",
+      "build": "Desktop nightly 1.104.10 (160.1.104.10)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.104.4",
-      "reason": "160.1.104.10 (Windows, Linux) and 160.1.104.4 (macOS) are outside the version range any – 139.1.81.128"
+      "version": "1.104.10",
+      "reason": "160.1.104.10 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Android nightly 1.103.50 (160.1.103.50)",
+      "build": "Android nightly 1.104.11 (160.1.104.11)",
       "applies": false,
       "platform": "android",
       "channel": "nightly",
-      "version": "1.103.50",
-      "reason": "160.1.103.50 is outside the version range any – 139.1.81.128"
+      "version": "1.104.11",
+      "reason": "160.1.104.11 is outside the version range any – 139.1.81.128"
      },
      {
       "build": "iOS nightly 1.104.10 (160.1.104.10)",
@@ -287,7 +287,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-21T15:25:20.438Z"
+    "verifiedAt": "2026-12-21T23:02:41.241Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -361,20 +361,20 @@
       "reason": "160.1.102.71 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.104.4 (160.1.104.4) / 1.104.10 (160.1.104.10)",
+      "build": "Desktop nightly 1.104.10 (160.1.104.10)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.104.4",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.104.10 (Windows, Linux) and 160.1.104.4 (macOS) are outside the version range 146.1.89.116 – 152.*"
+      "version": "1.104.10",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.104.10 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Android nightly 1.103.50 (160.1.103.50)",
+      "build": "Android nightly 1.104.11 (160.1.104.11)",
       "applies": false,
       "platform": "android",
       "channel": "nightly",
-      "version": "1.103.50",
-      "reason": "platform filter (IOS) excludes Android; 160.1.103.50 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.104.11",
+      "reason": "platform filter (IOS) excludes Android; 160.1.104.11 is outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "iOS nightly 1.104.10 (160.1.104.10)",
@@ -420,7 +420,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-21T15:25:20.438Z"
+    "verifiedAt": "2026-12-21T23:02:41.241Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -493,20 +493,20 @@
       "reason": "channel filter (RELEASE) excludes beta; 160.1.102.71 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Desktop nightly 1.104.4 (160.1.104.4) / 1.104.10 (160.1.104.10)",
+      "build": "Desktop nightly 1.104.10 (160.1.104.10)",
       "applies": false,
       "platform": "desktop",
       "channel": "nightly",
-      "version": "1.104.4",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.104.10 (Windows, Linux) and 160.1.104.4 (macOS) are outside the version range 147.1.89.144 – 152.*"
+      "version": "1.104.10",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.104.10 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Android nightly 1.103.50 (160.1.103.50)",
+      "build": "Android nightly 1.104.11 (160.1.104.11)",
       "applies": false,
       "platform": "android",
       "channel": "nightly",
-      "version": "1.103.50",
-      "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes nightly; 160.1.103.50 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.104.11",
+      "reason": "platform filter (IOS) excludes Android; channel filter (RELEASE) excludes nightly; 160.1.104.11 is outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "iOS nightly 1.104.10 (160.1.104.10)",
@@ -551,12 +551,12 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-21T15:25:20.438Z"
+    "verifiedAt": "2026-12-21T23:02:41.241Z"
    }
   ],
   "studiesCommit": "16779d9227d3c52e8376d197435f4f949d132257",
-  "studiesReadAt": "2026-12-21T15:25:20.438Z",
+  "studiesReadAt": "2026-12-21T23:02:41.241Z",
   "studiesDigest": "ba2a6c53cab05080930e796c15f331e4b20ca624f315e34dcbee86e4379687b8"
  },
- "completeAt": "2026-12-21T15:25:20.438Z"
+ "completeAt": "2026-12-21T23:02:41.241Z"
 }
