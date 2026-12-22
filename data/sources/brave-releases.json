@@ -1,9 +1,47 @@
 {
  "sourceId": "brave-releases",
  "schema": 1,
- "retrievedAt": "2026-12-22T06:45:45.364Z",
+ "retrievedAt": "2026-12-22T15:54:51.815Z",
  "data": {
   "releases": [
+   {
+    "tag": "v1.104.15",
+    "version": "1.104.15",
+    "channel": "nightly",
+    "name": "Nightly v1.104.15 (Chromium 160.0.8195.60)",
+    "chromium": "160.0.8195.60",
+    "publishedAt": "2026-12-22T13:47:24Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.15",
+    "assetPlatforms": [
+     "android"
+    ],
+    "walletPlatforms": [
+     "android"
+    ],
+    "checkedAt": "2026-12-22T15:54:51.815Z",
+    "prereleaseFlag": true
+   },
+   {
+    "tag": "v1.104.14",
+    "version": "1.104.14",
+    "channel": "nightly",
+    "name": "Nightly v1.104.14 (Chromium 160.0.8195.60)",
+    "chromium": "160.0.8195.60",
+    "publishedAt": "2026-12-22T13:19:14Z",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.14",
+    "assetPlatforms": [
+     "ios",
+     "linux",
+     "windows"
+    ],
+    "walletPlatforms": [
+     "ios",
+     "linux",
+     "windows"
+    ],
+    "checkedAt": "2026-12-22T15:54:51.815Z",
+    "prereleaseFlag": false
+   },
    {
     "tag": "v1.104.13",
     "version": "1.104.13",
@@ -22,7 +60,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -45,7 +83,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -62,7 +100,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -85,7 +123,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -108,7 +146,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -131,7 +169,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -156,7 +194,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -179,7 +217,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -196,7 +234,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -219,7 +257,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -240,7 +278,7 @@
      "linux",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -257,7 +295,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -280,7 +318,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -295,15 +333,17 @@
      "android",
      "ios",
      "linux",
+     "macos",
      "windows"
     ],
     "walletPlatforms": [
      "android",
      "ios",
      "linux",
+     "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -326,7 +366,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -349,7 +389,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -366,7 +406,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -389,7 +429,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -412,7 +452,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -435,7 +475,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -452,7 +492,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -475,7 +515,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -498,7 +538,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -521,7 +561,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -538,7 +578,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -561,7 +601,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -584,7 +624,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -601,7 +641,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -624,7 +664,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -641,7 +681,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -664,7 +704,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -687,7 +727,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -704,7 +744,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -727,7 +767,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -744,7 +784,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -767,7 +807,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -782,7 +822,7 @@
      "linux"
     ],
     "walletPlatforms": [],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -799,7 +839,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -822,7 +862,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -843,7 +883,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -860,7 +900,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -883,7 +923,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -906,7 +946,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -929,7 +969,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -946,7 +986,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -969,7 +1009,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -992,7 +1032,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1015,7 +1055,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1032,7 +1072,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1055,7 +1095,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1072,7 +1112,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1095,7 +1135,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1115,7 +1155,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1132,7 +1172,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1155,7 +1195,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1178,7 +1218,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1195,7 +1235,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1218,7 +1258,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1235,7 +1275,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1258,7 +1298,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1281,7 +1321,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1298,7 +1338,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1321,7 +1361,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1338,7 +1378,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1361,7 +1401,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1384,7 +1424,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1409,7 +1449,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1434,7 +1474,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1455,7 +1495,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1480,7 +1520,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1503,7 +1543,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1526,7 +1566,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1551,7 +1591,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1574,7 +1614,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1599,7 +1639,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1622,7 +1662,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1645,7 +1685,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1670,7 +1710,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1693,7 +1733,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1710,7 +1750,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1733,7 +1773,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1750,7 +1790,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1769,7 +1809,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1792,7 +1832,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1815,7 +1855,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1832,7 +1872,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1855,7 +1895,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1878,7 +1918,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1901,7 +1941,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1918,7 +1958,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1941,7 +1981,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -1964,7 +2004,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -1987,7 +2027,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2004,7 +2044,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2027,7 +2067,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2050,7 +2090,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2073,7 +2113,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2090,7 +2130,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2113,7 +2153,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2136,7 +2176,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2159,7 +2199,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2176,7 +2216,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2199,7 +2239,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2222,7 +2262,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2245,7 +2285,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2262,7 +2302,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2285,7 +2325,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2308,7 +2348,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2331,7 +2371,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2348,7 +2388,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2371,7 +2411,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2394,7 +2434,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2417,7 +2457,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2434,7 +2474,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2457,7 +2497,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2480,7 +2520,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2497,7 +2537,7 @@
      "windows"
     ],
     "walletPlatforms": [],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2514,7 +2554,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2537,7 +2577,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2560,7 +2600,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2583,7 +2623,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2600,7 +2640,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2621,7 +2661,7 @@
      "linux",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2644,7 +2684,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2667,7 +2707,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2684,7 +2724,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2707,7 +2747,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2730,7 +2770,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2753,7 +2793,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2770,7 +2810,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2793,7 +2833,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2816,7 +2856,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2839,7 +2879,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2856,7 +2896,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2879,7 +2919,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2902,7 +2942,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2916,14 +2956,16 @@
     "assetPlatforms": [
      "android",
      "linux",
+     "macos",
      "windows"
     ],
     "walletPlatforms": [
      "android",
      "linux",
+     "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -2946,7 +2988,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2969,7 +3011,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -2986,7 +3028,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3003,7 +3045,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3028,7 +3070,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3053,7 +3095,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3070,7 +3112,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3089,7 +3131,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3112,7 +3154,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3135,7 +3177,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3160,7 +3202,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3183,7 +3225,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3208,7 +3250,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3231,7 +3273,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3254,7 +3296,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3279,7 +3321,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3302,7 +3344,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3327,7 +3369,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3350,7 +3392,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3373,7 +3415,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3398,7 +3440,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3421,7 +3463,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3438,7 +3480,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3461,7 +3503,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3484,7 +3526,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3501,7 +3543,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3518,7 +3560,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3541,7 +3583,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3564,7 +3606,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3587,7 +3629,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3604,7 +3646,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3627,7 +3669,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3648,7 +3690,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3671,7 +3713,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3688,7 +3730,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3711,7 +3753,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3734,7 +3776,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3757,7 +3799,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3774,7 +3816,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3797,7 +3839,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3820,7 +3862,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3843,7 +3885,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3860,7 +3902,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3883,7 +3925,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3906,7 +3948,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3923,7 +3965,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3946,7 +3988,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -3969,7 +4011,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -3986,7 +4028,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4009,7 +4051,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4032,7 +4074,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4049,7 +4091,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4072,7 +4114,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4095,7 +4137,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4118,7 +4160,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4135,7 +4177,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4158,7 +4200,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4181,7 +4223,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4198,7 +4240,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4221,7 +4263,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4238,7 +4280,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4261,7 +4303,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4284,7 +4326,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4301,7 +4343,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4324,7 +4366,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4341,7 +4383,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4358,7 +4400,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4383,7 +4425,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4408,7 +4450,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4433,7 +4475,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4458,7 +4500,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4479,7 +4521,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4496,7 +4538,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4521,7 +4563,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4544,7 +4586,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4567,7 +4609,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4592,7 +4634,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4615,7 +4657,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4640,7 +4682,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4663,7 +4705,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4686,7 +4728,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4711,7 +4753,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4734,7 +4776,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4751,7 +4793,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4774,7 +4816,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4797,7 +4839,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4820,7 +4862,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4837,7 +4879,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4860,7 +4902,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4883,7 +4925,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -4900,7 +4942,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4919,7 +4961,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4936,7 +4978,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4953,7 +4995,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4972,7 +5014,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -4989,7 +5031,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5006,7 +5048,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5025,7 +5067,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5042,7 +5084,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5065,7 +5107,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5082,7 +5124,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5105,7 +5147,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5128,7 +5170,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5151,7 +5193,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5168,7 +5210,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5191,7 +5233,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5214,7 +5256,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5237,7 +5279,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5254,7 +5296,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5277,7 +5319,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5300,7 +5342,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5317,7 +5359,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5334,7 +5376,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5357,7 +5399,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5374,7 +5416,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5395,7 +5437,7 @@
      "linux",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5418,7 +5460,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5441,7 +5483,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5464,7 +5506,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5481,7 +5523,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5504,7 +5546,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5527,7 +5569,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5544,7 +5586,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5569,7 +5611,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5594,7 +5636,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5619,7 +5661,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5644,7 +5686,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5667,7 +5709,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5686,7 +5728,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5703,7 +5745,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5720,7 +5762,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5737,7 +5779,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5760,7 +5802,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5785,7 +5827,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5808,7 +5850,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5831,7 +5873,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5856,7 +5898,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5879,7 +5921,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5896,7 +5938,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5919,7 +5961,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5942,7 +5984,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -5965,7 +6007,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -5982,7 +6024,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6005,7 +6047,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6028,7 +6070,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6051,7 +6093,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6074,7 +6116,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6097,7 +6139,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6120,7 +6162,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6137,7 +6179,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6160,7 +6202,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6177,7 +6219,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6200,7 +6242,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6217,7 +6259,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6240,7 +6282,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6263,7 +6305,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6286,7 +6328,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6303,7 +6345,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6326,7 +6368,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6349,7 +6391,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6366,7 +6408,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6383,7 +6425,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6406,7 +6448,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6423,7 +6465,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6444,7 +6486,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6461,7 +6503,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6484,7 +6526,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6501,7 +6543,7 @@
     "walletPlatforms": [
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6524,7 +6566,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6547,7 +6589,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6564,7 +6606,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6585,7 +6627,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6608,7 +6650,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6625,7 +6667,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6648,7 +6690,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6665,7 +6707,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6688,7 +6730,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6711,7 +6753,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6728,7 +6770,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6753,7 +6795,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6778,7 +6820,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6797,7 +6839,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6822,7 +6864,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6847,7 +6889,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6872,7 +6914,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6897,7 +6939,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6920,7 +6962,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -6945,7 +6987,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6968,7 +7010,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -6985,7 +7027,7 @@
     "walletPlatforms": [
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7010,7 +7052,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7033,7 +7075,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7052,7 +7094,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7075,7 +7117,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7098,7 +7140,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7123,7 +7165,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7146,7 +7188,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7163,7 +7205,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7186,7 +7228,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7207,7 +7249,7 @@
      "linux",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7230,7 +7272,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7247,7 +7289,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7270,7 +7312,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7293,7 +7335,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7316,7 +7358,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7333,7 +7375,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7356,7 +7398,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7373,7 +7415,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7394,7 +7436,7 @@
      "linux",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7415,7 +7457,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7434,7 +7476,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7457,7 +7499,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7474,7 +7516,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7495,7 +7537,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7518,7 +7560,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7535,7 +7577,7 @@
     "walletPlatforms": [
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7552,7 +7594,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7575,7 +7617,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7592,7 +7634,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7615,7 +7657,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7638,7 +7680,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7659,7 +7701,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7676,7 +7718,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7699,7 +7741,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7722,7 +7764,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7745,7 +7787,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7762,7 +7804,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7785,7 +7827,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7808,7 +7850,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7831,7 +7873,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7854,7 +7896,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7871,7 +7913,7 @@
     "walletPlatforms": [
      "android"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -7894,7 +7936,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -7917,7 +7959,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8058,7 +8100,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8083,7 +8125,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8100,7 +8142,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8125,7 +8167,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8150,7 +8192,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8169,7 +8211,7 @@
      "ios",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8194,7 +8236,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8219,7 +8261,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8242,7 +8284,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8267,7 +8309,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8284,7 +8326,7 @@
     "walletPlatforms": [
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8303,7 +8345,7 @@
      "linux",
      "macos"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8318,7 +8360,7 @@
      "windows"
     ],
     "walletPlatforms": [],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8343,7 +8385,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8366,7 +8408,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -8391,7 +8433,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8414,7 +8456,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -8437,7 +8479,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -9242,7 +9284,7 @@
     "walletPlatforms": [
      "ios"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -9267,7 +9309,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -9292,7 +9334,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -9317,7 +9359,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -9342,7 +9384,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -9367,7 +9409,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -9384,7 +9426,7 @@
     "walletPlatforms": [
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -9409,7 +9451,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": true
    },
    {
@@ -10524,7 +10566,7 @@
      "macos",
      "windows"
     ],
-    "checkedAt": "2026-12-22T06:45:45.364Z",
+    "checkedAt": "2026-12-22T15:54:51.815Z",
     "prereleaseFlag": false
    },
    {
@@ -14943,11 +14985,11 @@
    {
     "channel": "nightly",
     "platform": "all",
-    "version": "1.104.13",
-    "tag": "v1.104.13",
-    "publishedAt": "2026-12-22T01:34:13Z",
-    "basis": "GitHub release name \"Nightly v1.104.13 (Chromium 160.0.8195.60)\"",
-    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.13"
+    "version": "1.104.15",
+    "tag": "v1.104.15",
+    "publishedAt": "2026-12-22T13:47:24Z",
+    "basis": "GitHub release name \"Nightly v1.104.15 (Chromium 160.0.8195.60)\"",
+    "url": "https://github.com/brave/brave-browser/releases/tag/v1.104.15"
    }
   ],
   "unrecognized": [],
@@ -14956,5 +14998,5 @@
    "completed": true
   }
  },
- "completeAt": "2026-12-22T06:45:45.364Z"
+ "completeAt": "2026-12-22T15:54:51.815Z"
 }

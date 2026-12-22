@@ -37,6 +37,99 @@
    "version": "1.103.53"
   },
   "sourceAt": "2026-12-22T05:10:41Z",
+  "title": "In Android Beta 1.103.53: fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "The merged code (brave-core#42503) is now part of the Android Beta build 1.103.53. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "android"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   }
+  ],
+  "evidence": [
+   "in v1.103.44 (GitHub compare v1.103.44...499ff674: behind); later builds of the same history include it"
+  ],
+  "id": "44b48002ab4c7bd0",
+  "detectedAt": "2026-12-22T15:54:51.815Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42367",
+   "version": "1.103.53"
+  },
+  "sourceAt": "2026-12-22T05:10:41Z",
+  "title": "In Desktop Beta 1.103.53: [ZCash] Move background web contents to separate component",
+  "impact": "The merged code (brave-core#42367) is now part of the Desktop Beta build 1.103.53. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#62455"
+  ],
+  "topic": "general",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#62455",
+    "url": "https://github.com/brave/brave-browser/issues/62455"
+   }
+  ],
+  "evidence": [
+   "in v1.103.31 (GitHub compare v1.103.31...e509822d: behind); later builds of the same history include it"
+  ],
+  "id": "5d3478c7fb34766e",
+  "detectedAt": "2026-12-22T15:54:51.815Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42367",
+   "version": "1.103.53"
+  },
+  "sourceAt": "2026-12-22T05:10:41Z",
+  "title": "In Android Beta 1.103.53: [ZCash] Move background web contents to separate component",
+  "impact": "The merged code (brave-core#42367) is now part of the Android Beta build 1.103.53. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#62455"
+  ],
+  "topic": "general",
+  "platforms": [
+   "android"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#62455",
+    "url": "https://github.com/brave/brave-browser/issues/62455"
+   }
+  ],
+  "evidence": [
+   "in v1.103.31 (GitHub compare v1.103.31...e509822d: behind); later builds of the same history include it"
+  ],
+  "id": "6be67904d8fa54af",
+  "detectedAt": "2026-12-22T15:54:51.815Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42503",
+   "version": "1.103.53"
+  },
+  "sourceAt": "2026-12-22T05:10:41Z",
   "title": "In iOS Beta 1.103.53: fix: reject malformed Zcash unified addresses before choosing a receiver",
   "impact": "The merged code (brave-core#42503) is now part of the iOS Beta build 1.103.53. This shows the code is in the build, not that every platform exposes the feature.",
   "highlight": "release",
@@ -59,6 +152,37 @@
   ],
   "id": "894dcf33a1fea422",
   "detectedAt": "2026-12-22T06:45:45.364Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42503",
+   "version": "1.103.53"
+  },
+  "sourceAt": "2026-12-22T05:10:41Z",
+  "title": "In Desktop Beta 1.103.53: fix: reject malformed Zcash unified addresses before choosing a receiver",
+  "impact": "The merged code (brave-core#42503) is now part of the Desktop Beta build 1.103.53. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-browser#58752"
+  ],
+  "topic": "addresses",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "beta",
+  "links": [
+   {
+    "label": "brave-browser#58752",
+    "url": "https://github.com/brave/brave-browser/issues/58752"
+   }
+  ],
+  "evidence": [
+   "in v1.103.44 (GitHub compare v1.103.44...499ff674: behind); later builds of the same history include it"
+  ],
+  "id": "ad96920a8e4b0c36",
+  "detectedAt": "2026-12-22T15:54:51.815Z",
   "basis": "observed"
  },
  {
