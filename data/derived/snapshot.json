@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T15:54:51.815Z",
+ "at": "2026-12-22T21:29:48.898Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-core#42733": {
@@ -8277,7 +8277,7 @@
  },
  "flags": {
   "desktop/release": {
-   "tag": "v1.101.67",
+   "tag": "v1.101.68",
    "values": {
     "kBraveWalletZCashFeature": true,
     "kZCashIronwoodEnabled": true,
@@ -8372,8 +8372,8 @@
   "accounts": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.64.109 (release notes). Flag on at current build.",
     "links": [
      {
@@ -8382,7 +8382,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "doc",
@@ -8618,17 +8618,17 @@
   "shielded": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.77.95 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1311"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1317"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -8664,7 +8664,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1311"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1317"
      },
      {
       "label": "flag",
@@ -8704,7 +8704,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1311"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1317"
      },
      {
       "label": "flag",
@@ -8872,17 +8872,17 @@
   "shielding": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.81.131 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1085"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1091"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -8898,7 +8898,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1085"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1091"
      },
      {
       "label": "flag",
@@ -8918,7 +8918,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1085"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1091"
      },
      {
       "label": "flag",
@@ -9034,21 +9034,21 @@
   "unshielding": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.87.186 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L669"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L675"
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L543"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L549"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9064,11 +9064,11 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L669"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L675"
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L543"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L549"
      },
      {
       "label": "flag",
@@ -9088,11 +9088,11 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L669"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L675"
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L543"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L549"
      },
      {
       "label": "flag",
@@ -9232,21 +9232,21 @@
   "ironwood": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.97.56 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/browser/about_flags.cc#L189"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/browser/about_flags.cc#L189"
      },
      {
       "label": "build",
@@ -9262,7 +9262,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
@@ -9286,7 +9286,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
@@ -9430,25 +9430,25 @@
   "migration": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.97.56 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/browser/about_flags.cc#L189"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/browser/about_flags.cc#L189"
      },
      {
       "label": "build",
@@ -9464,7 +9464,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
@@ -9492,7 +9492,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L120"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L126"
      },
      {
       "label": "flag",
@@ -9664,17 +9664,17 @@
   "memos": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "The Desktop 1.75.175 notes mention the memo field. The current send flow depends on Ironwood.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1425"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1431"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9690,7 +9690,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1425"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1431"
      },
      {
       "label": "flag",
@@ -9710,7 +9710,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1425"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1431"
      },
      {
       "label": "flag",
@@ -9826,17 +9826,17 @@
   "sync": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.79.118 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1215"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1221"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9852,7 +9852,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1215"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1221"
      },
      {
       "label": "flag",
@@ -9872,7 +9872,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1215"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1221"
      },
      {
       "label": "flag",
@@ -9988,17 +9988,17 @@
   "addresses": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.79.118 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1216"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1222"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -10022,7 +10022,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1216"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1222"
      },
      {
       "label": "flag",
@@ -10050,7 +10050,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L1216"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L1222"
      },
      {
       "label": "flag",
@@ -10198,21 +10198,21 @@
   "fees": {
    "desktop/release": {
     "status": "in-build",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/zcash_utils.h#L34"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/zcash_utils.h#L34"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
      }
     ]
    },
@@ -10384,25 +10384,25 @@
   "bridge": {
    "desktop/release": {
     "status": "available",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Since Desktop 1.88.127 (release notes). Flag on at current build.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L607"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L613"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L113"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/swap_service.cc#L113"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/swap_service.cc#L326"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/swap_service.cc#L326"
      },
      {
       "label": "build",
@@ -10426,7 +10426,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L607"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L613"
      },
      {
       "label": "flag",
@@ -10462,7 +10462,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L607"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L613"
      },
      {
       "label": "flag",
@@ -10714,21 +10714,21 @@
   "buy": {
    "desktop/release": {
     "status": "in-build",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/brave_wallet_constants.h#L130"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/brave_wallet_constants.h#L130"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
      },
      {
       "label": "doc",
@@ -10924,25 +10924,25 @@
   "testnet": {
    "desktop/release": {
     "status": "off",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L747"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L753"
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet/browser/pref_names.cc#L114"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet/browser/pref_names.cc#L114"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.101.67/components/brave_wallet_ui/options/create-account-options.ts#L104"
+      "url": "https://github.com/brave/brave-core/blob/v1.101.68/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
@@ -10954,7 +10954,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L747"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L753"
      },
      {
       "label": "flag",
@@ -10978,7 +10978,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/e6c1685a22a030ebf0704714984dae8bbb166666/CHANGELOG_DESKTOP.md#L747"
+      "url": "https://github.com/brave/brave-browser/blob/a69e968e22508e8bcf3fa83f10d2f2eb3cdd2e74/CHANGELOG_DESKTOP.md#L753"
      },
      {
       "label": "flag",
@@ -11146,9 +11146,9 @@
   "default-currency": {
    "desktop/release": {
     "status": "not-planned",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
-    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.101.67.",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
+    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.101.68.",
     "links": [
      {
       "label": "not-planned",
@@ -11642,17 +11642,17 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-22T15:54:51.815Z",
+   "checkedAt": "2026-12-22T21:29:48.898Z",
    "zip": "0259",
    "status": "Final",
-   "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0259.md",
+   "document": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/zips/zip-0259.md",
    "mainnet": {
     "state": "settled",
     "basis": "settlement-index",
     "height": 3543405,
     "activatedOn": "2026-11-06",
-    "evidence": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/README.rst",
-    "checkedAt": "2026-12-22T15:54:51.815Z"
+    "evidence": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/README.rst",
+    "checkedAt": "2026-12-22T21:29:48.898Z"
    },
    "testnet": {
     "state": "activated",
@@ -11666,10 +11666,10 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-22T15:54:51.815Z",
+   "checkedAt": "2026-12-22T21:29:48.898Z",
    "zip": "0280",
    "status": "Draft",
-   "document": "https://github.com/zcash/zips/blob/a2273ec795575a5d2e509fedec37b771c610b598/zips/zip-0280.md",
+   "document": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/zips/zip-0280.md",
    "mainnet": {
     "state": "activated",
     "basis": "foundation-report",
@@ -11677,7 +11677,7 @@
     "activatedOn": "2026-12-17",
     "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
     "reportedAt": "2026-12-17T08:00:00Z",
-    "checkedAt": "2026-12-22T15:54:51.815Z"
+    "checkedAt": "2026-12-22T21:29:48.898Z"
    },
    "testnet": {
     "state": "activated",
@@ -11739,7 +11739,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-22T15:54:51.815Z",
+  "checkedAt": "2026-12-22T21:29:48.898Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11748,7 +11748,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/7acf09ce2576dd62b949b43ca0edcfe20d66f236/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/d24f0bab22883db6d59b981d5ab9fd3bbe500a43/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },

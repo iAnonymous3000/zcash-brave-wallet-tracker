@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-22T15:54:51.815Z",
+ "retrievedAt": "2026-12-22T21:29:48.898Z",
  "data": {
   "gate3": {
    "commitSha": "59ad532f98d1d7ae6fb7f754501682ad11f7add7",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/59ad532f98d1d7ae6fb7f754501682ad11f7add7/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-22T15:54:51.815Z"
+   "checkedAt": "2026-12-22T21:29:48.898Z"
   },
   "studies": [
    {
@@ -40,12 +40,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.101.67 (159.1.101.67)",
+      "build": "Desktop release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "159.1.101.67 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.101.68",
+      "reason": "159.1.101.68 is outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android release 1.101.67 (159.1.101.67)",
@@ -93,7 +93,7 @@
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.104.10",
-      "reason": "160.1.104.14 (Windows x64, Windows arm64, Linux) and 160.1.104.10 (Windows x86, macOS) are outside the version range 139.1.81.129 – 152.*"
+      "reason": "160.1.104.14 (Windows x64, Windows arm64, macOS, Linux) and 160.1.104.10 (Windows x86) are outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "Android nightly 1.104.11 (160.1.104.11)",
@@ -151,7 +151,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-22T15:54:51.815Z"
+    "verifiedAt": "2026-12-22T21:29:48.898Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -179,12 +179,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.101.67 (159.1.101.67)",
+      "build": "Desktop release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "159.1.101.67 is outside the version range any – 139.1.81.128"
+      "version": "1.101.68",
+      "reason": "159.1.101.68 is outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android release 1.101.67 (159.1.101.67)",
@@ -232,7 +232,7 @@
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.104.10",
-      "reason": "160.1.104.14 (Windows x64, Windows arm64, Linux) and 160.1.104.10 (Windows x86, macOS) are outside the version range any – 139.1.81.128"
+      "reason": "160.1.104.14 (Windows x64, Windows arm64, macOS, Linux) and 160.1.104.10 (Windows x86) are outside the version range any – 139.1.81.128"
      },
      {
       "build": "Android nightly 1.104.11 (160.1.104.11)",
@@ -287,7 +287,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-22T15:54:51.815Z"
+    "verifiedAt": "2026-12-22T21:29:48.898Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -313,12 +313,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.101.67 (159.1.101.67)",
+      "build": "Desktop release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (NIGHTLY, BETA) excludes release; 159.1.101.67 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.101.68",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (NIGHTLY, BETA) excludes release; 159.1.101.68 is outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android release 1.101.67 (159.1.101.67)",
@@ -366,7 +366,7 @@
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.104.10",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.104.14 (Windows x64, Windows arm64, Linux) and 160.1.104.10 (Windows x86, macOS) are outside the version range 146.1.89.116 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 160.1.104.14 (Windows x64, Windows arm64, macOS, Linux) and 160.1.104.10 (Windows x86) are outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "Android nightly 1.104.11 (160.1.104.11)",
@@ -420,7 +420,7 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-22T15:54:51.815Z"
+    "verifiedAt": "2026-12-22T21:29:48.898Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -445,12 +445,12 @@
     "probability": 100,
     "appliesTo": [
      {
-      "build": "Desktop release 1.101.67 (159.1.101.67)",
+      "build": "Desktop release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "desktop",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.101.67 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.101.68",
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.101.68 is outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android release 1.101.67 (159.1.101.67)",
@@ -498,7 +498,7 @@
       "platform": "desktop",
       "channel": "nightly",
       "version": "1.104.10",
-      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.104.14 (Windows x64, Windows arm64, Linux) and 160.1.104.10 (Windows x86, macOS) are outside the version range 147.1.89.144 – 152.*"
+      "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (RELEASE) excludes nightly; 160.1.104.14 (Windows x64, Windows arm64, macOS, Linux) and 160.1.104.10 (Windows x86) are outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "Android nightly 1.104.11 (160.1.104.11)",
@@ -551,12 +551,12 @@
      ]
     },
     "readAt": "2026-12-19T05:14:56.392Z",
-    "verifiedAt": "2026-12-22T15:54:51.815Z"
+    "verifiedAt": "2026-12-22T21:29:48.898Z"
    }
   ],
   "studiesCommit": "16779d9227d3c52e8376d197435f4f949d132257",
-  "studiesReadAt": "2026-12-22T15:54:51.815Z",
+  "studiesReadAt": "2026-12-22T21:29:48.898Z",
   "studiesDigest": "ba2a6c53cab05080930e796c15f331e4b20ca624f315e34dcbee86e4379687b8"
  },
- "completeAt": "2026-12-22T15:54:51.815Z"
+ "completeAt": "2026-12-22T21:29:48.898Z"
 }

@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-22T15:54:51.815Z",
+ "retrievedAt": "2026-12-22T21:29:48.898Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3850,10 +3850,10 @@
      "basis": "GitHub compare v1.102.71...c16b33dc: behind"
     },
     "maxExcluded": {
-     "version": "1.101.67",
-     "tag": "v1.101.67",
-     "checkedAt": "2026-12-20T20:36:06.200Z",
-     "basis": "GitHub compare v1.101.67...c16b33dc: diverged"
+     "version": "1.101.68",
+     "tag": "v1.101.68",
+     "checkedAt": "2026-12-22T21:29:48.898Z",
+     "basis": "GitHub compare v1.101.68...c16b33dc: diverged"
     }
    },
    "brave/brave-core#33475": {
@@ -3882,8 +3882,15 @@
     "version": "1.101.67",
     "publishedAt": "2026-12-18T07:25:15Z",
     "usedBy": [
-     "desktop/release",
      "android/release"
+    ]
+   },
+   {
+    "tag": "v1.101.68",
+    "version": "1.101.68",
+    "publishedAt": "2026-12-22T02:38:11Z",
+    "usedBy": [
+     "desktop/release"
     ]
    },
    {
@@ -3931,17 +3938,17 @@
     ]
    },
    {
-    "tag": "v1.104.15",
-    "version": "1.104.15",
-    "publishedAt": "2026-12-22T13:47:24Z",
+    "tag": "v1.104.16",
+    "version": "1.104.16",
+    "publishedAt": "2026-12-22T17:17:31Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 0,
+  "calls": 1,
   "unresolved": []
  },
- "completeAt": "2026-12-22T15:54:51.815Z"
+ "completeAt": "2026-12-22T21:29:48.898Z"
 }
