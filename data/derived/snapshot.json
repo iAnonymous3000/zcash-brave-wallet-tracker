@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T21:29:48.898Z",
+ "at": "2026-12-23T02:22:37.880Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-core#42733": {
@@ -11642,17 +11642,17 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-22T21:29:48.898Z",
+   "checkedAt": "2026-12-23T02:22:37.880Z",
    "zip": "0259",
    "status": "Final",
-   "document": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/zips/zip-0259.md",
+   "document": "https://github.com/zcash/zips/blob/f6b052c5ce755ad1d37e3b192c42c1e302b39a09/zips/zip-0259.md",
    "mainnet": {
     "state": "settled",
     "basis": "settlement-index",
     "height": 3543405,
     "activatedOn": "2026-11-06",
-    "evidence": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/README.rst",
-    "checkedAt": "2026-12-22T21:29:48.898Z"
+    "evidence": "https://github.com/zcash/zips/blob/f6b052c5ce755ad1d37e3b192c42c1e302b39a09/README.rst",
+    "checkedAt": "2026-12-23T02:22:37.880Z"
    },
    "testnet": {
     "state": "activated",
@@ -11666,10 +11666,10 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-22T21:29:48.898Z",
+   "checkedAt": "2026-12-23T02:22:37.880Z",
    "zip": "0280",
    "status": "Draft",
-   "document": "https://github.com/zcash/zips/blob/a978e911f07ff6c7b016fc77abc1b12387056bfb/zips/zip-0280.md",
+   "document": "https://github.com/zcash/zips/blob/f6b052c5ce755ad1d37e3b192c42c1e302b39a09/zips/zip-0280.md",
    "mainnet": {
     "state": "activated",
     "basis": "foundation-report",
@@ -11677,7 +11677,7 @@
     "activatedOn": "2026-12-17",
     "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
     "reportedAt": "2026-12-17T08:00:00Z",
-    "checkedAt": "2026-12-22T21:29:48.898Z"
+    "checkedAt": "2026-12-23T02:22:37.880Z"
    },
    "testnet": {
     "state": "activated",
@@ -11739,7 +11739,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-22T21:29:48.898Z",
+  "checkedAt": "2026-12-23T02:22:37.880Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11748,7 +11748,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/d24f0bab22883db6d59b981d5ab9fd3bbe500a43/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/21f65e0a39c13afbe54ac3ee1474553ee98d3c88/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },
