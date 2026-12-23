@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-23T11:30:32.427Z",
+ "retrievedAt": "2026-12-23T19:01:29.498Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -13794,6 +13794,22 @@
       "at": "2025-05-06T11:08:58Z",
       "actor": "cypt4",
       "detail": "feature/web3/wallet/zcash"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:07:50Z",
+      "actor": "hard-nett",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63131",
+      "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:07:52Z",
+      "actor": "hard-nett",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63133",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -13808,7 +13824,7 @@
      "title:zcash",
      "body:librustzcash"
     ],
-    "retrievedAt": "2026-12-20T20:36:06.200Z"
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
    },
    "brave/brave-browser#33679": {
     "id": "brave/brave-browser#33679",
@@ -27144,6 +27160,180 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#63133": {
+    "id": "brave/brave-browser#63133",
+    "repo": "brave/brave-browser",
+    "number": 63133,
+    "kind": "issue",
+    "title": "[ZCash] Migrate Brave Wallet's Orchard Rust stack to Zakura 7.0.1-rc.3 and make Orchard proving v6-only",
+    "url": "https://github.com/brave/brave-browser/issues/63133",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-23T18:07:51Z",
+    "updatedAt": "2026-12-23T18:07:51Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Description Brave Wallet currently builds its Zcash shielded stack on orchard 0.15, shardtree 0.7.0, zcash_note_encryption 0.4.1, pasta_curves 0.5.1 and rand 0.8. In addition, CxxOrchardUnauthorizedBundle::complete() rebuilds the Orchard ProvingKey on every transaction. This issue tracks migrating to Zakura 7.0.1-rc.3 (zakura-orchard, zakura-note-encryption, zakura-pasta-curves, portable backend-halo2) with zcashlabs-shardtree 0.7.2 and rand 0.10. The replacement crates…",
+    "bodyRefs": [
+     "brave/brave-browser#45876"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:08:17Z",
+      "actor": "hard-nett",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42981",
+      "willClose": true
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood",
+     "search:librustzcash in:title,body",
+     "search:orchard wallet",
+     "search:shielded wallet",
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "title:orchard",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
+   "brave/brave-browser#63132": {
+    "id": "brave/brave-browser#63132",
+    "repo": "brave/brave-browser",
+    "number": 63132,
+    "kind": "issue",
+    "title": "[ZCash] Support Keystone air-gapped hardware signer and imported viewing-key (UFVK) watch-only Zcash accounts",
+    "url": "https://github.com/brave/brave-browser/issues/63132",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-23T18:07:50Z",
+    "updatedAt": "2026-12-23T18:07:50Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Platforms - Linux - macOS - Windows Description Brave Wallet supports shielded Zcash (Orchard + Ironwood) sync and transactions for seed-derived accounts, and already has an index-based hardware account pattern for Bitcoin (kBitcoinHardware / kBitcoinHardwareTestnet + HardwareWalletAccount). Zcash users currently cannot: 1. Import a watch-only viewing key (UFVK, or the 96-byte Orchard Full Viewing Key) as a synced Zcash account without putting a spending seed into the…",
+    "bodyRefs": [
+     "brave/brave-browser#20358",
+     "brave/brave-browser#45887",
+     "brave/brave-browser#45888"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:08:15Z",
+      "actor": "hard-nett",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42980",
+      "willClose": true
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood",
+     "search:orchard wallet",
+     "search:shielded wallet",
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
+   "brave/brave-browser#63131": {
+    "id": "brave/brave-browser#63131",
+    "repo": "brave/brave-browser",
+    "number": 63131,
+    "kind": "issue",
+    "title": "[ZCash] Prepare Brave Wallet for Zcash NU8 (Bonsai post-quantum transparent): LightdInfo PQ capability fields and NU8 constants",
+    "url": "https://github.com/brave/brave-browser/issues/63131",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-23T18:07:49Z",
+    "updatedAt": "2026-12-23T18:07:49Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Platforms - Linux - macOS - Windows Description Zcash NU8 introduces Bonsai post-quantum transparent keys and addresses (tu1 / tutest1) and the v7 transaction format. Before Brave Wallet can parse, display, or send to NU8 addresses, it needs the NU8 consensus parameters and a way to tell whether a connected lightwalletd server supports the NU8 PQ RPCs. As of brave-core master @ 6a81a8aed (1.104.13), Brave Wallet has no NU8 support: -…",
+    "bodyRefs": [
+     "brave/brave-browser#45876"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:08:13Z",
+      "actor": "hard-nett",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#42979",
+      "willClose": true
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood",
+     "search:lightwalletd",
+     "search:zcash"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
    "brave/brave-browser#62454": {
     "id": "brave/brave-browser#62454",
     "repo": "brave/brave-browser",
@@ -39725,6 +39915,14 @@
       "at": "2025-05-06T15:24:34Z",
       "actor": "cypt4",
       "detail": "OS/Desktop"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:07:51Z",
+      "actor": "hard-nett",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63132",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -39735,7 +39933,7 @@
     "matchedTerms": [
      "title:zcash"
     ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
    },
    "brave/brave-browser#45887": {
     "id": "brave/brave-browser#45887",
@@ -39776,6 +39974,14 @@
       "at": "2025-05-06T15:22:32Z",
       "actor": "cypt4",
       "detail": "OS/Desktop"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-23T18:07:51Z",
+      "actor": "hard-nett",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63132",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -39786,7 +39992,7 @@
     "matchedTerms": [
      "title:zcash"
     ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
    },
    "brave/brave-browser#44697": {
     "id": "brave/brave-browser#44697",
@@ -46726,14 +46932,14 @@
     "kind": "pr",
     "title": "[ZCash] Present zcash wasm core client",
     "url": "https://github.com/brave/brave-core/pull/42733",
-    "state": "open",
+    "state": "merged",
     "stateReason": null,
     "isDraft": false,
     "createdAt": "2026-12-15T18:53:07Z",
-    "updatedAt": "2026-12-22T13:07:59Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
+    "updatedAt": "2026-12-23T18:31:35Z",
+    "closedAt": "2026-12-23T18:31:25Z",
+    "mergedAt": "2026-12-23T18:31:25Z",
+    "mergeCommitSha": "f9a244ca9f13b4b56c97b121a82ec443380a2b49",
     "baseRef": "master",
     "headRef": "brave_62849",
     "author": "cypt4",
@@ -46748,7 +46954,11 @@
      "pr/chromium-overrides",
      "pr/risk/security"
     ],
-    "milestone": null,
+    "milestone": {
+     "title": "1.104.x - Nightly",
+     "dueOn": "2027-02-02T00:00:00Z",
+     "state": "OPEN"
+    },
     "bodyExcerpt": "This PR adds web page to execute zcash wasm library in the future along with client to start it on using background web contents and establish communication protocol. For now communication protocol just allows to resolve mocked response without further wallet integration.",
     "bodyRefs": [],
     "resolvesRefs": [],
@@ -46815,10 +47025,30 @@
       "at": "2026-12-18T23:25:11Z",
       "actor": "github-actions",
       "detail": "puLL-Merge"
+     },
+     {
+      "type": "merged",
+      "at": "2026-12-23T18:31:25Z",
+      "actor": "cypt4",
+      "detail": "master"
+     },
+     {
+      "type": "closed",
+      "at": "2026-12-23T18:31:25Z",
+      "actor": "cypt4",
+      "detail": null,
+      "ref": null
+     },
+     {
+      "type": "milestoned",
+      "at": "2026-12-23T18:31:35Z",
+      "actor": "brave-builds",
+      "detail": "1.104.x - Nightly"
      }
     ],
     "timelineTruncated": false,
     "discovery": [
+     "path:components/brave_wallet/browser/zcash",
      "search:zcash is:pr"
     ],
     "relevance": "direct",
@@ -46826,7 +47056,169 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-22T15:54:51.815Z"
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
+   "brave/brave-core#42981": {
+    "id": "brave/brave-core#42981",
+    "repo": "brave/brave-core",
+    "number": 42981,
+    "kind": "pr",
+    "title": "[ZCash] Migrate Orchard Rust dependencies to Zakura 7.0.1-rc.3 and make Orchard proving v6-only",
+    "url": "https://github.com/brave/brave-core/pull/42981",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-23T18:08:16Z",
+    "updatedAt": "2026-12-23T18:08:16Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "feat/zakura-rust-pr1",
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves https://github.com/brave/brave-browser/issues/63133 Summary Replaces Brave Wallet's Zcash Rust crate stack (orchard 0.15, shardtree 0.7.0, zcash_note_encryption 0.4.1, pasta_curves 0.5.1, rand 0.8) with Zakura 7.0.1-rc.3 (portable backend-halo2), zcashlabs-shardtree 0.7.2 and rand 0.10, and retires the unused pre-NU6.3 v5 Orchard proving path. Depends on the companion brave/librustzcash PR: [GitHub link omitted] Once that PR is merged, DEPS line 71…",
+    "bodyRefs": [
+     "brave/brave-browser#63133",
+     "brave/brave-core#63131",
+     "brave/brave-core#63132"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#63133"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#63133"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:librustzcash is:pr in:title,body",
+     "search:orchard is:pr",
+     "search:shielded is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "title:orchard",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
+   "brave/brave-core#42980": {
+    "id": "brave/brave-core#42980",
+    "repo": "brave/brave-core",
+    "number": 42980,
+    "kind": "pr",
+    "title": "[ZCash] Add ZCashHardwareKeyring, kZCashHardware and HardwareVendor::kKeystone for viewing-key synced accounts (PR 1/4)",
+    "url": "https://github.com/brave/brave-core/pull/42980",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-23T18:08:14Z",
+    "updatedAt": "2026-12-23T18:08:14Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "feat/keystone-ufvk-pr1",
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves https://github.com/brave/brave-browser/issues/63132 Summary Adds watch-only / air-gapped Zcash hardware keyring support (KeyringId::kZCashHardware, KeyringId::kZCashHardwareTestnet, HardwareVendor::kKeystone) and a new ZCashHardwareKeyring, following Brave Wallet's existing BitcoinHardwareKeyring design. ZCashShieldSyncService only needs KeyringService::GetOrchardFullViewKey() and never uses GetOrchardSpendingKey(), so imported viewing-key / Keystone accounts can…",
+    "bodyRefs": [
+     "brave/brave-browser#63132"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#63132"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#63132"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:librustzcash is:pr in:title,body",
+     "search:orchard is:pr",
+     "search:shielded is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
+   },
+   "brave/brave-core#42979": {
+    "id": "brave/brave-core#42979",
+    "repo": "brave/brave-core",
+    "number": 42979,
+    "kind": "pr",
+    "title": "[ZCash] Add NU8 LightdInfo PQ capability fields and consensus constants (PR 1/5)",
+    "url": "https://github.com/brave/brave-core/pull/42979",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-23T18:08:12Z",
+    "updatedAt": "2026-12-23T18:08:12Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "feat/nu8-bonsai-pq-pr1",
+    "author": "hard-nett",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves https://github.com/brave/brave-browser/issues/63131 Summary First step of the stacked NU8 (Bonsai post-quantum transparent) support tracked in the linked issue. This PR is additive: it does not change behavior for existing mainnet or testnet flows. 1. lightwalletd PQ capability flags (zcash/lightwallet-protocol@d55cc638): - Add bool pqTransparentSupport = 19 and bool pqCompactSupport = 20 to message LightdInfo in…",
+    "bodyRefs": [
+     "brave/brave-browser#63131"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#63131"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#63131"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:librustzcash is:pr in:title,body",
+     "search:lightwalletd is:pr",
+     "search:orchard is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:lightwalletd"
+    ],
+    "retrievedAt": "2026-12-23T19:01:29.498Z"
    },
    "brave/brave-core#42934": {
     "id": "brave/brave-core#42934",
@@ -128518,7 +128910,7 @@
   },
   "pathHistory": {
    "components/brave_wallet/browser/zcash": {
-    "lastCommitAt": "2026-12-15T21:10:23Z",
+    "lastCommitAt": "2026-12-23T18:31:24Z",
     "prs": [
      19783,
      20351,
@@ -128690,7 +129082,8 @@
      42088,
      42171,
      42254,
-     42503
+     42503,
+     42733
     ],
     "commitsWithoutPr": 23,
     "shasWithoutPr": [
@@ -128874,19 +129267,19 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 929,
-   "searchHits": 1356,
-   "tracked": 1118,
-   "direct": 702,
+   "discovered": 935,
+   "searchHits": 1383,
+   "tracked": 1124,
+   "direct": 708,
    "mention": 76,
    "linked": 340,
    "excluded": 134,
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2026-12-23T11:30:32.427Z",
+   "checkedAt": "2026-12-23T19:01:29.498Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-23T11:30:32.427Z"
+ "completeAt": "2026-12-23T19:01:29.498Z"
 }

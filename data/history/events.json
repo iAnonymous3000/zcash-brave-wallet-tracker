@@ -1,5 +1,107 @@
 [
  {
+  "kind": "pr-merged",
+  "sourceAt": "2026-12-23T18:31:25Z",
+  "title": "Merged: [ZCash] Present zcash wasm core client",
+  "impact": "Merged into brave-core master on 2026-12-23. Only builds cut from master after this merge (Nightly first) can contain it; whether a published build does is checked per build (see build presence on the item). Beta and Release get it only after a branch cut or an uplift.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-core#42733"
+  ],
+  "topic": "security",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-core#42733",
+    "url": "https://github.com/brave/brave-core/pull/42733"
+   }
+  ],
+  "evidence": [
+   "merged 2026-12-23T18:31:25Z",
+   "repository brave/brave-core",
+   "base branch master"
+  ],
+  "id": "330b3d959e78cd09",
+  "detectedAt": "2026-12-23T19:01:29.498Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-23T18:07:51Z",
+  "title": "New issue: [ZCash] Migrate Brave Wallet's Orchard Rust stack to Zakura 7.0.1-rc.3 and make Orchard proving v6-only",
+  "impact": "Opened in brave-browser#63133. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#63133"
+  ],
+  "topic": "shielded",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#63133",
+    "url": "https://github.com/brave/brave-browser/issues/63133"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-23T18:07:51Z"
+  ],
+  "id": "973df31c0e240058",
+  "detectedAt": "2026-12-23T19:01:29.498Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-23T18:07:50Z",
+  "title": "New issue: [ZCash] Support Keystone air-gapped hardware signer and imported viewing-key (UFVK) watch-only Zcash accounts",
+  "impact": "Opened in brave-browser#63132. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#63132"
+  ],
+  "topic": "addresses",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#63132",
+    "url": "https://github.com/brave/brave-browser/issues/63132"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-23T18:07:50Z"
+  ],
+  "id": "99cb5d8caeded0e0",
+  "detectedAt": "2026-12-23T19:01:29.498Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "item-tracked",
+  "sourceAt": "2026-12-23T18:07:49Z",
+  "title": "New issue: [ZCash] Prepare Brave Wallet for Zcash NU8 (Bonsai post-quantum transparent): LightdInfo PQ capability fields and NU8 constants",
+  "impact": "Opened in brave-browser#63131. This is a report or request, not a confirmed change to Brave Wallet.",
+  "highlight": null,
+  "itemIds": [
+   "brave/brave-browser#63131"
+  ],
+  "topic": "general",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "brave-browser#63131",
+    "url": "https://github.com/brave/brave-browser/issues/63131"
+   }
+  ],
+  "evidence": [
+   "created 2026-12-23T18:07:49Z"
+  ],
+  "id": "0e4ae68dfa1e730e",
+  "detectedAt": "2026-12-23T19:01:29.498Z",
+  "basis": "observed"
+ },
+ {
   "kind": "in-build",
   "build": {
    "via": "brave/brave-core#42367",
