@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-24T08:53:55.026Z",
+ "retrievedAt": "2026-12-24T17:17:14.206Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -27160,6 +27160,53 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#61975": {
+    "id": "brave/brave-browser#61975",
+    "repo": "brave/brave-browser",
+    "number": 61975,
+    "kind": "issue",
+    "title": "Brave Wallet (Zcash): support sending to TEX addresses (ZIP 320)",
+    "url": "https://github.com/brave/brave-browser/issues/61975",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-11-18T09:45:34Z",
+    "updatedAt": "2026-12-24T17:17:20Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "Anirudh-712",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Brave Wallet can't send ZEC to a tex1… address. ValidateTransparentRecipientAddress in brave-core (components/brave_wallet/common/zcash_utils.cc, L127-152 and L351-375) accepts a unified address with a transparent receiver or a Base58Check address only, so a TEX address returns kInvalidTransparentAddress. TEX addresses (ZIP 320) are what Binance gives ZEC users as deposit addresses, and THORChain's current ZEC inbound address is one…",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:\"unified address\" wallet in:title,body",
+     "search:shielded wallet",
+     "search:zcash",
+     "search:zec"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "title:zip 320",
+     "body:zec"
+    ],
+    "retrievedAt": "2026-12-24T17:17:14.206Z"
+   },
    "brave/brave-browser#63133": {
     "id": "brave/brave-browser#63133",
     "repo": "brave/brave-browser",
@@ -30760,52 +30807,6 @@
      "body:zcash-wallet-source",
      "title:zcash_create_orchard_to_transparent_transaction_task_unittest",
      "body:zcash"
-    ],
-    "retrievedAt": "2026-12-20T20:36:06.200Z"
-   },
-   "brave/brave-browser#61975": {
-    "id": "brave/brave-browser#61975",
-    "repo": "brave/brave-browser",
-    "number": 61975,
-    "kind": "issue",
-    "title": "Brave Wallet (Zcash): support sending to TEX addresses (ZIP 320)",
-    "url": "https://github.com/brave/brave-browser/issues/61975",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": null,
-    "createdAt": "2026-11-18T09:45:34Z",
-    "updatedAt": "2026-11-18T22:04:14Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": null,
-    "headRef": null,
-    "author": "Anirudh-712",
-    "assignees": [],
-    "labels": [],
-    "milestone": null,
-    "bodyExcerpt": "Brave Wallet can't send ZEC to a tex1… address. ValidateTransparentRecipientAddress in brave-core (components/brave_wallet/common/zcash_utils.cc, L127-152 and L351-375) accepts a unified address with a transparent receiver or a Base58Check address only, so a TEX address returns kInvalidTransparentAddress. TEX addresses (ZIP 320) are what Binance gives ZEC users as deposit addresses, and THORChain's current ZEC inbound address is one…",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:\"unified address\" wallet in:title,body",
-     "search:zcash",
-     "search:zec"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash",
-     "title:zip 320",
-     "body:zec"
     ],
     "retrievedAt": "2026-12-20T20:36:06.200Z"
    },
@@ -46925,6 +46926,70 @@
     ],
     "retrievedAt": "2026-12-20T20:36:06.200Z"
    },
+   "brave/brave-core#42934": {
+    "id": "brave/brave-core#42934",
+    "repo": "brave/brave-core",
+    "number": 42934,
+    "kind": "pr",
+    "title": "Async zcash keyring creation",
+    "url": "https://github.com/brave/brave-core/pull/42934",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-21T22:49:43Z",
+    "updatedAt": "2026-12-24T16:44:20Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_62847",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62847"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-21T22:49:58Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-21T22:49:58Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:orchard is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-24T17:17:14.206Z"
+   },
    "brave/brave-core#42733": {
     "id": "brave/brave-core#42733",
     "repo": "brave/brave-core",
@@ -47055,70 +47120,6 @@
     "matchedTerms": [
      "title:zcash",
      "body:zcash"
-    ],
-    "retrievedAt": "2026-12-24T00:24:18.630Z"
-   },
-   "brave/brave-core#42934": {
-    "id": "brave/brave-core#42934",
-    "repo": "brave/brave-core",
-    "number": 42934,
-    "kind": "pr",
-    "title": "Async zcash keyring creation",
-    "url": "https://github.com/brave/brave-core/pull/42934",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": true,
-    "createdAt": "2026-12-21T22:49:43Z",
-    "updatedAt": "2026-12-23T21:04:37Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": "master",
-    "headRef": "brave_62847",
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "feature/web3/wallet",
-     "feature/web3/wallet/core"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "- Resolves",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [
-     "brave/brave-browser#62847"
-    ],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-21T22:49:58Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-21T22:49:58Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet/core"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:ironwood is:pr",
-     "search:orchard is:pr",
-     "search:zcash is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash"
     ],
     "retrievedAt": "2026-12-24T00:24:18.630Z"
    },
@@ -129270,7 +129271,7 @@
   ],
   "stats": {
    "discovered": 935,
-   "searchHits": 1385,
+   "searchHits": 1386,
    "tracked": 1124,
    "direct": 708,
    "mention": 76,
@@ -129279,9 +129280,9 @@
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2026-12-24T08:53:55.026Z",
+   "checkedAt": "2026-12-24T17:17:14.206Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-24T08:53:55.026Z"
+ "completeAt": "2026-12-24T17:17:14.206Z"
 }

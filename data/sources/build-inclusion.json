@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-24T08:53:55.026Z",
+ "retrievedAt": "2026-12-24T17:17:14.206Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3894,19 +3894,12 @@
     ]
    },
    {
-    "tag": "v1.101.67",
-    "version": "1.101.67",
-    "publishedAt": "2026-12-18T07:25:15Z",
-    "usedBy": [
-     "android/release"
-    ]
-   },
-   {
     "tag": "v1.101.68",
     "version": "1.101.68",
     "publishedAt": "2026-12-22T02:38:11Z",
     "usedBy": [
-     "desktop/release"
+     "desktop/release",
+     "android/release"
     ]
    },
    {
@@ -3961,17 +3954,17 @@
     ]
    },
    {
-    "tag": "v1.104.21",
-    "version": "1.104.21",
-    "publishedAt": "2026-12-24T01:16:43Z",
+    "tag": "v1.104.23",
+    "version": "1.104.23",
+    "publishedAt": "2026-12-24T13:46:59Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 1,
+  "calls": 0,
   "unresolved": []
  },
- "completeAt": "2026-12-24T08:53:55.026Z"
+ "completeAt": "2026-12-24T17:17:14.206Z"
 }

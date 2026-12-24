@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-24T08:53:55.026Z",
+ "retrievedAt": "2026-12-24T17:17:14.206Z",
  "data": {
   "gate3": {
    "commitSha": "59ad532f98d1d7ae6fb7f754501682ad11f7add7",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/59ad532f98d1d7ae6fb7f754501682ad11f7add7/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-24T08:53:55.026Z"
+   "checkedAt": "2026-12-24T17:17:14.206Z"
   },
   "studies": [
    {
@@ -48,12 +48,12 @@
       "reason": "159.1.101.68 is outside the version range 139.1.81.129 – 152.*"
      },
      {
-      "build": "Android release 1.101.67 (159.1.101.67)",
+      "build": "Android release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "android",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "159.1.101.67 is outside the version range 139.1.81.129 – 152.*"
+      "version": "1.101.68",
+      "reason": "159.1.101.68 is outside the version range 139.1.81.129 – 152.*"
      },
      {
       "build": "iOS release 1.101.65 (159.1.101.65)",
@@ -151,7 +151,7 @@
      ]
     },
     "readAt": "2026-12-24T08:53:55.026Z",
-    "verifiedAt": "2026-12-24T08:53:55.026Z"
+    "verifiedAt": "2026-12-24T17:17:14.206Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -187,12 +187,12 @@
       "reason": "159.1.101.68 is outside the version range any – 139.1.81.128"
      },
      {
-      "build": "Android release 1.101.67 (159.1.101.67)",
+      "build": "Android release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "android",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "159.1.101.67 is outside the version range any – 139.1.81.128"
+      "version": "1.101.68",
+      "reason": "159.1.101.68 is outside the version range any – 139.1.81.128"
      },
      {
       "build": "iOS release 1.101.65 (159.1.101.65)",
@@ -287,7 +287,7 @@
      ]
     },
     "readAt": "2026-12-24T08:53:55.026Z",
-    "verifiedAt": "2026-12-24T08:53:55.026Z"
+    "verifiedAt": "2026-12-24T17:17:14.206Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -321,12 +321,12 @@
       "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); channel filter (NIGHTLY, BETA) excludes release; 159.1.101.68 is outside the version range 146.1.89.116 – 152.*"
      },
      {
-      "build": "Android release 1.101.67 (159.1.101.67)",
+      "build": "Android release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "android",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "platform filter (IOS) excludes Android; channel filter (NIGHTLY, BETA) excludes release; 159.1.101.67 is outside the version range 146.1.89.116 – 152.*"
+      "version": "1.101.68",
+      "reason": "platform filter (IOS) excludes Android; channel filter (NIGHTLY, BETA) excludes release; 159.1.101.68 is outside the version range 146.1.89.116 – 152.*"
      },
      {
       "build": "iOS release 1.101.65 (159.1.101.65)",
@@ -420,7 +420,7 @@
      ]
     },
     "readAt": "2026-12-24T08:53:55.026Z",
-    "verifiedAt": "2026-12-24T08:53:55.026Z"
+    "verifiedAt": "2026-12-24T17:17:14.206Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -453,12 +453,12 @@
       "reason": "platform filter (IOS) excludes Desktop (all 7 OS builds); 159.1.101.68 is outside the version range 147.1.89.144 – 152.*"
      },
      {
-      "build": "Android release 1.101.67 (159.1.101.67)",
+      "build": "Android release 1.101.68 (159.1.101.68)",
       "applies": false,
       "platform": "android",
       "channel": "release",
-      "version": "1.101.67",
-      "reason": "platform filter (IOS) excludes Android; 159.1.101.67 is outside the version range 147.1.89.144 – 152.*"
+      "version": "1.101.68",
+      "reason": "platform filter (IOS) excludes Android; 159.1.101.68 is outside the version range 147.1.89.144 – 152.*"
      },
      {
       "build": "iOS release 1.101.65 (159.1.101.65)",
@@ -551,12 +551,12 @@
      ]
     },
     "readAt": "2026-12-24T08:53:55.026Z",
-    "verifiedAt": "2026-12-24T08:53:55.026Z"
+    "verifiedAt": "2026-12-24T17:17:14.206Z"
    }
   ],
   "studiesCommit": "4c1086150a0598314f1267551c1bbc695df71334",
-  "studiesReadAt": "2026-12-24T08:53:55.026Z",
+  "studiesReadAt": "2026-12-24T17:17:14.206Z",
   "studiesDigest": "43038488232de42eb3090cdb7b7ca729ce921094aa7a9639e29d74628b5d2f06"
  },
- "completeAt": "2026-12-24T08:53:55.026Z"
+ "completeAt": "2026-12-24T17:17:14.206Z"
 }
