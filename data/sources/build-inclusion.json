@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-24T00:24:18.630Z",
+ "retrievedAt": "2026-12-24T08:53:55.026Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3870,7 +3870,12 @@
    "brave/brave-core#42733": {
     "sha": "f9a244ca9f13b4b56c97b121a82ec443380a2b49",
     "domain": "master",
-    "minIncluded": null,
+    "minIncluded": {
+     "version": "1.104.21",
+     "tag": "v1.104.21",
+     "checkedAt": "2026-12-24T08:53:55.026Z",
+     "basis": "GitHub compare v1.104.21...f9a244ca: behind"
+    },
     "maxExcluded": {
      "version": "1.104.20",
      "tag": "v1.104.20",
@@ -3923,9 +3928,9 @@
     ]
    },
    {
-    "tag": "v1.103.54",
-    "version": "1.103.54",
-    "publishedAt": "2026-12-23T05:12:31Z",
+    "tag": "v1.103.55",
+    "version": "1.103.55",
+    "publishedAt": "2026-12-24T05:10:58Z",
     "usedBy": [
      "github/beta"
     ]
@@ -3956,17 +3961,17 @@
     ]
    },
    {
-    "tag": "v1.104.20",
-    "version": "1.104.20",
-    "publishedAt": "2026-12-23T17:18:31Z",
+    "tag": "v1.104.21",
+    "version": "1.104.21",
+    "publishedAt": "2026-12-24T01:16:43Z",
     "usedBy": [
      "github/nightly"
     ]
    }
   ],
   "pending": 0,
-  "calls": 0,
+  "calls": 1,
   "unresolved": []
  },
- "completeAt": "2026-12-24T00:24:18.630Z"
+ "completeAt": "2026-12-24T08:53:55.026Z"
 }
