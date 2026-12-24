@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-23T19:01:29.498Z",
+ "retrievedAt": "2026-12-24T00:24:18.630Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -46936,7 +46936,7 @@
     "stateReason": null,
     "isDraft": false,
     "createdAt": "2026-12-15T18:53:07Z",
-    "updatedAt": "2026-12-23T18:31:35Z",
+    "updatedAt": "2026-12-24T00:05:20Z",
     "closedAt": "2026-12-23T18:31:25Z",
     "mergedAt": "2026-12-23T18:31:25Z",
     "mergeCommitSha": "f9a244ca9f13b4b56c97b121a82ec443380a2b49",
@@ -47056,7 +47056,71 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-23T19:01:29.498Z"
+    "retrievedAt": "2026-12-24T00:24:18.630Z"
+   },
+   "brave/brave-core#42934": {
+    "id": "brave/brave-core#42934",
+    "repo": "brave/brave-core",
+    "number": 42934,
+    "kind": "pr",
+    "title": "Async zcash keyring creation",
+    "url": "https://github.com/brave/brave-core/pull/42934",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-21T22:49:43Z",
+    "updatedAt": "2026-12-23T21:04:37Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "brave_62847",
+    "author": "cypt4",
+    "assignees": [
+     "cypt4"
+    ],
+    "labels": [
+     "feature/web3/wallet",
+     "feature/web3/wallet/core"
+    ],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves",
+    "bodyRefs": [],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [
+     "brave/brave-browser#62847"
+    ],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "labeled",
+      "at": "2026-12-21T22:49:58Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-21T22:49:58Z",
+      "actor": "github-actions",
+      "detail": "feature/web3/wallet/core"
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:ironwood is:pr",
+     "search:orchard is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash"
+    ],
+    "retrievedAt": "2026-12-24T00:24:18.630Z"
    },
    "brave/brave-core#42981": {
     "id": "brave/brave-core#42981",
@@ -47219,68 +47283,6 @@
      "body:lightwalletd"
     ],
     "retrievedAt": "2026-12-23T19:01:29.498Z"
-   },
-   "brave/brave-core#42934": {
-    "id": "brave/brave-core#42934",
-    "repo": "brave/brave-core",
-    "number": 42934,
-    "kind": "pr",
-    "title": "Async zcash keyring creation",
-    "url": "https://github.com/brave/brave-core/pull/42934",
-    "state": "open",
-    "stateReason": null,
-    "isDraft": true,
-    "createdAt": "2026-12-21T22:49:43Z",
-    "updatedAt": "2026-12-21T22:53:29Z",
-    "closedAt": null,
-    "mergedAt": null,
-    "mergeCommitSha": null,
-    "baseRef": "master",
-    "headRef": "brave_62847",
-    "author": "cypt4",
-    "assignees": [
-     "cypt4"
-    ],
-    "labels": [
-     "feature/web3/wallet",
-     "feature/web3/wallet/core"
-    ],
-    "milestone": null,
-    "bodyExcerpt": "- Resolves",
-    "bodyRefs": [],
-    "resolvesRefs": [],
-    "upliftOfRefs": [],
-    "issueType": null,
-    "branchRefs": [
-     "brave/brave-browser#62847"
-    ],
-    "commentDuplicateOf": null,
-    "closingRefs": [],
-    "subIssues": [],
-    "parent": null,
-    "timeline": [
-     {
-      "type": "labeled",
-      "at": "2026-12-21T22:49:58Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet"
-     },
-     {
-      "type": "labeled",
-      "at": "2026-12-21T22:49:58Z",
-      "actor": "github-actions",
-      "detail": "feature/web3/wallet/core"
-     }
-    ],
-    "timelineTruncated": false,
-    "discovery": [
-     "search:zcash is:pr"
-    ],
-    "relevance": "direct",
-    "matchedTerms": [
-     "title:zcash"
-    ],
-    "retrievedAt": "2026-12-21T23:02:41.241Z"
    },
    "brave/brave-core#42503": {
     "id": "brave/brave-core#42503",
@@ -129268,7 +129270,7 @@
   ],
   "stats": {
    "discovered": 935,
-   "searchHits": 1383,
+   "searchHits": 1385,
    "tracked": 1124,
    "direct": 708,
    "mention": 76,
@@ -129277,9 +129279,9 @@
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2026-12-23T19:01:29.498Z",
+   "checkedAt": "2026-12-24T00:24:18.630Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-23T19:01:29.498Z"
+ "completeAt": "2026-12-24T00:24:18.630Z"
 }
