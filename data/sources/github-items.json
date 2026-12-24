@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-24T17:17:14.206Z",
+ "retrievedAt": "2026-12-24T22:57:19.207Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -46931,13 +46931,13 @@
     "repo": "brave/brave-core",
     "number": 42934,
     "kind": "pr",
-    "title": "Async zcash keyring creation",
+    "title": "[ZCash] Allow async ZCash wallet creation",
     "url": "https://github.com/brave/brave-core/pull/42934",
     "state": "open",
     "stateReason": null,
-    "isDraft": true,
+    "isDraft": false,
     "createdAt": "2026-12-21T22:49:43Z",
-    "updatedAt": "2026-12-24T16:44:20Z",
+    "updatedAt": "2026-12-24T22:07:49Z",
     "closedAt": null,
     "mergedAt": null,
     "mergeCommitSha": null,
@@ -46949,7 +46949,9 @@
     ],
     "labels": [
      "feature/web3/wallet",
-     "feature/web3/wallet/core"
+     "feature/web3/wallet/core",
+     "puLL-Merge",
+     "pr/risk/funds"
     ],
     "milestone": null,
     "bodyExcerpt": "- Resolves",
@@ -46976,6 +46978,24 @@
       "at": "2026-12-21T22:49:58Z",
       "actor": "github-actions",
       "detail": "feature/web3/wallet/core"
+     },
+     {
+      "type": "ready_for_review",
+      "at": "2026-12-24T21:33:22Z",
+      "actor": "cypt4",
+      "detail": null
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-24T21:37:25Z",
+      "actor": "github-actions",
+      "detail": "puLL-Merge"
+     },
+     {
+      "type": "labeled",
+      "at": "2026-12-24T21:40:08Z",
+      "actor": "netzenbot-reviewer",
+      "detail": "pr/risk/funds"
      }
     ],
     "timelineTruncated": false,
@@ -46988,7 +47008,7 @@
     "matchedTerms": [
      "title:zcash"
     ],
-    "retrievedAt": "2026-12-24T17:17:14.206Z"
+    "retrievedAt": "2026-12-24T22:57:19.207Z"
    },
    "brave/brave-core#42733": {
     "id": "brave/brave-core#42733",
@@ -129280,9 +129300,9 @@
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2026-12-24T17:17:14.206Z",
+   "checkedAt": "2026-12-24T22:57:19.207Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-24T17:17:14.206Z"
+ "completeAt": "2026-12-24T22:57:19.207Z"
 }
