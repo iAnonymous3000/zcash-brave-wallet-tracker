@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-changelogs",
  "schema": 1,
- "retrievedAt": "2026-12-25T06:02:28.164Z",
+ "retrievedAt": "2026-12-25T13:49:24.139Z",
  "data": {
   "files": [
    {
@@ -25,11 +25,11 @@
    {
     "file": "CHANGELOG_ANDROID.md",
     "platform": "android",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "commitDate": "2026-12-18T21:07:50Z",
-    "latestVersion": "1.101.67",
-    "versions": 339,
-    "entries": 1856
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "commitDate": "2026-12-25T06:33:33Z",
+    "latestVersion": "1.101.68",
+    "versions": 340,
+    "entries": 1857
    },
    {
     "file": "CHANGELOG_iOS.md",
@@ -1170,16 +1170,16 @@
     "issueRefs": [
      "brave/brave-browser#58493"
     ],
-    "line": 189,
+    "line": 193,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L189",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L193",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 189,
+     "endLine": 193,
      "nested": false,
      "text": "Added Zcash Ironwood migration banner. (#58493)"
     }
@@ -1192,16 +1192,16 @@
     "issueRefs": [
      "brave/brave-browser#53718"
     ],
-    "line": 531,
+    "line": 535,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L531",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L535",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 531,
+     "endLine": 535,
      "nested": false,
      "text": "Added \"Unshield funds\" button on the token menu. (#53718)"
     }
@@ -1214,16 +1214,16 @@
     "issueRefs": [
      "brave/brave-browser#52555"
     ],
-    "line": 583,
+    "line": 587,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L583",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L587",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 583,
+     "endLine": 587,
      "nested": false,
      "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)"
     }
@@ -1236,14 +1236,14 @@
     "issueRefs": [
      "brave/brave-browser#49978"
     ],
-    "line": 792,
+    "line": 796,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L792",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L796",
     "zcashRelated": true,
     "block": {
      "headings": [],
-     "endLine": 792,
+     "endLine": 796,
      "nested": false,
      "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)"
     }
@@ -1256,16 +1256,16 @@
     "issueRefs": [
      "brave/brave-browser#48171"
     ],
-    "line": 893,
+    "line": 897,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L893",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L897",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 893,
+     "endLine": 897,
      "nested": false,
      "text": "Enabled Zcash by default. (#48171)"
     }
@@ -1278,16 +1278,16 @@
     "issueRefs": [
      "brave/brave-browser#46266"
     ],
-    "line": 913,
+    "line": 917,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L913",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L917",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 913,
+     "endLine": 917,
      "nested": false,
      "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)"
     }
@@ -1300,16 +1300,16 @@
     "issueRefs": [
      "brave/brave-browser#46598"
     ],
-    "line": 915,
+    "line": 919,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L915",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L919",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 915,
+     "endLine": 919,
      "nested": false,
      "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)"
     }
@@ -1322,16 +1322,16 @@
     "issueRefs": [
      "brave/brave-browser#46306"
     ],
-    "line": 1008,
+    "line": 1012,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L1008",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L1012",
     "zcashRelated": true,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 1008,
+     "endLine": 1012,
      "nested": false,
      "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)"
     }
@@ -1344,16 +1344,16 @@
     "issueRefs": [
      "brave/brave-browser#38446"
     ],
-    "line": 1404,
+    "line": 1408,
     "file": "CHANGELOG_ANDROID.md",
-    "commitSha": "cee87fe9470520b8f858b3b9d8de15b65ba04144",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L1404",
+    "commitSha": "635b04a84df43677ec38a603f95975c4854863eb",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L1408",
     "zcashRelated": false,
     "block": {
      "headings": [
       "Web3"
      ],
-     "endLine": 1404,
+     "endLine": 1408,
      "nested": false,
      "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)"
     }
@@ -2284,474 +2284,479 @@
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L244"
    },
    {
+    "version": "1.101.68",
+    "platform": "android",
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L3"
+   },
+   {
     "version": "1.101.67",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L3"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L7"
    },
    {
     "version": "1.101.66",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L7"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L11"
    },
    {
     "version": "1.101.63",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L12"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L16"
    },
    {
     "version": "1.100.62",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L28"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L32"
    },
    {
     "version": "1.100.59",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L32"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L36"
    },
    {
     "version": "1.100.58",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L36"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L40"
    },
    {
     "version": "1.99.57",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L50"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L54"
    },
    {
     "version": "1.99.56",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L54"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L58"
    },
    {
     "version": "1.99.55",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L58"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L62"
    },
    {
     "version": "1.98.63",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L81"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L85"
    },
    {
     "version": "1.98.60",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L85"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L89"
    },
    {
     "version": "1.97.59",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L106"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L110"
    },
    {
     "version": "1.97.57",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L110"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L114"
    },
    {
     "version": "1.97.56",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L114"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L118"
    },
    {
     "version": "1.96.61",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L126"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L130"
    },
    {
     "version": "1.96.60",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L131"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L135"
    },
    {
     "version": "1.96.59",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L135"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L139"
    },
    {
     "version": "1.95.104",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L175"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L179"
    },
    {
     "version": "1.95.102",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L179"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L183"
    },
    {
     "version": "1.95.101",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L185"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L189"
    },
    {
     "version": "1.94.121",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L223"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L227"
    },
    {
     "version": "1.94.119",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L227"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L231"
    },
    {
     "version": "1.94.117",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L231"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L235"
    },
    {
     "version": "1.93.138",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L265"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L269"
    },
    {
     "version": "1.93.137",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L269"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L273"
    },
    {
     "version": "1.93.136",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L274"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L278"
    },
    {
     "version": "1.93.134",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L283"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L287"
    },
    {
     "version": "1.93.130",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L291"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L295"
    },
    {
     "version": "1.93.129",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L295"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L299"
    },
    {
     "version": "1.92.144",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L336"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L340"
    },
    {
     "version": "1.92.143",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L340"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L344"
    },
    {
     "version": "1.92.141",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L344"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L348"
    },
    {
     "version": "1.92.140",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L348"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L352"
    },
    {
     "version": "1.92.139",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L352"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L356"
    },
    {
     "version": "1.92.136",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L357"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L361"
    },
    {
     "version": "1.92.135",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L362"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L366"
    },
    {
     "version": "1.91.180",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L400"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L404"
    },
    {
     "version": "1.91.178",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L404"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L408"
    },
    {
     "version": "1.91.175",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L414"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L418"
    },
    {
     "version": "1.91.172",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L419"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L423"
    },
    {
     "version": "1.91.171",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L424"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L428"
    },
    {
     "version": "1.91.169",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L437"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L441"
    },
    {
     "version": "1.90.128",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L467"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L471"
    },
    {
     "version": "1.90.125",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L474"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L478"
    },
    {
     "version": "1.90.122",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L479"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L483"
    },
    {
     "version": "1.90.121",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L483"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L487"
    },
    {
     "version": "1.89.145",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L513"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L517"
    },
    {
     "version": "1.89.143",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L517"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L521"
    },
    {
     "version": "1.89.137",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L522"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L526"
    },
    {
     "version": "1.89.135",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L527"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L531"
    },
    {
     "version": "1.88.138",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L559"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L563"
    },
    {
     "version": "1.88.136",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L563"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L567"
    },
    {
     "version": "1.88.134",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L567"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L571"
    },
    {
     "version": "1.88.133",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L571"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L575"
    },
    {
     "version": "1.88.131",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L575"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L579"
    },
    {
     "version": "1.88.128",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L579"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L583"
    },
    {
     "version": "1.87.192",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L608"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L612"
    },
    {
     "version": "1.87.191",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L614"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L618"
    },
    {
     "version": "1.87.190",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L618"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L622"
    },
    {
     "version": "1.87.188",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L624"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L628"
    },
    {
     "version": "1.86.148",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L655"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L659"
    },
    {
     "version": "1.86.146",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L660"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L664"
    },
    {
     "version": "1.86.142",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L665"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L669"
    },
    {
     "version": "1.86.140",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L670"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L674"
    },
    {
     "version": "1.85.120",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L696"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L700"
    },
    {
     "version": "1.85.117",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L701"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L705"
    },
    {
     "version": "1.85.116",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L707"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L711"
    },
    {
     "version": "1.85.112",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L713"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L717"
    },
    {
     "version": "1.84.141",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L746"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L750"
    },
    {
     "version": "1.84.139",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L751"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L755"
    },
    {
     "version": "1.84.136",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L757"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L761"
    },
    {
     "version": "1.84.133",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L762"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L766"
    },
    {
     "version": "1.83.120",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L785"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L789"
    },
    {
     "version": "1.83.119",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L790"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L794"
    },
    {
     "version": "1.83.112",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L795"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L799"
    },
    {
     "version": "1.83.109",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L800"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L804"
    },
    {
     "version": "1.82.172",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L826"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L830"
    },
    {
     "version": "1.82.170",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L830"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L834"
    },
    {
     "version": "1.82.166",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L834"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L838"
    },
    {
     "version": "1.82.165",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L840"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L844"
    },
    {
     "version": "1.82.162",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L844"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L848"
    },
    {
     "version": "1.81.137",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L880"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L884"
    },
    {
     "version": "1.81.136",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L884"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L888"
    },
    {
     "version": "1.81.135",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L889"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L893"
    },
    {
     "version": "1.81.131",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L909"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L913"
    },
    {
     "version": "1.80.126",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L938"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L942"
    },
    {
     "version": "1.80.124",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L942"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L946"
    },
    {
     "version": "1.80.122",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L947"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L951"
    },
    {
     "version": "1.80.115",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L951"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L955"
    },
    {
     "version": "1.80.113",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L957"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L961"
    },
    {
     "version": "1.79.126",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L986"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L990"
    },
    {
     "version": "1.79.123",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L991"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L995"
    },
    {
     "version": "1.79.119",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L996"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L1000"
    },
    {
     "version": "1.79.118",
     "platform": "android",
-    "permalink": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md#L1003"
+    "permalink": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md#L1007"
    },
    {
     "version": "1.100.61",
@@ -2887,11 +2892,11 @@
    {
     "channel": "release",
     "platform": "android",
-    "version": "1.101.67",
-    "tag": "v1.101.67",
+    "version": "1.101.68",
+    "tag": "v1.101.68",
     "publishedAt": null,
-    "basis": "top entry of CHANGELOG_ANDROID.md at cee87fe9",
-    "url": "https://github.com/brave/brave-browser/blob/cee87fe9470520b8f858b3b9d8de15b65ba04144/CHANGELOG_ANDROID.md"
+    "basis": "top entry of CHANGELOG_ANDROID.md at 635b04a8",
+    "url": "https://github.com/brave/brave-browser/blob/635b04a84df43677ec38a603f95975c4854863eb/CHANGELOG_ANDROID.md"
    },
    {
     "channel": "release",
@@ -2913,7 +2918,7 @@
     "text": "Updated UI for \"Confirm Send\" panel. (#49235)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L747",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2925,7 +2930,7 @@
     "text": "Enabled Zcash by default. (#48171)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L770",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2937,7 +2942,7 @@
     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L494",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2949,7 +2954,7 @@
     "text": "Fixed token visibility changes between the \"Portfolio\" page and panel views. (#51540)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L672",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2961,7 +2966,7 @@
     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L885",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2973,7 +2978,7 @@
     "text": "Added \"Out of sync\" alert and \"Sync Account Status\" warning to allow users to sync their shielded Zcash account. (#42851)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1259",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2985,7 +2990,7 @@
     "text": "Added Zcash shielded support on the \"Deposit\" screen. (#45185)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1103",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -2997,7 +3002,7 @@
     "text": "Fixed issue where disabling the Zcash flag disabled Cardano account creation in the \"Create Account\" modal. (#50001)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L696",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3009,7 +3014,7 @@
     "text": "Updated ZCash endpoint URL. (#38782)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1782",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3021,7 +3026,7 @@
     "text": "Updated \"Confirm Shield\" panel UI for ZEC Shield transactions. (#49621)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L751",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3033,7 +3038,7 @@
     "text": "Added support for Zcash Testnet. (#50116)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L634",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3045,7 +3050,7 @@
     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1717",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3057,7 +3062,7 @@
     "text": "Updated wallet to reject negative Zcash \"Send\" amounts before review. (#58755)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L9",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3069,7 +3074,7 @@
     "text": "Added an \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L430",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3081,7 +3086,7 @@
     "text": "Added a \"Memo\" field to the Zcash transaction's \"Send\" screen. (#41986)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1312",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3093,7 +3098,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L304",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3105,7 +3110,7 @@
     "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L408",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3117,7 +3122,7 @@
     "text": "Added support for BTC Ledger hardware accounts. (#38447)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1379",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3129,7 +3134,7 @@
     "text": "Improved display of ZEC addresses and additional details when using dark theme. (#35827)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1638",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3141,7 +3146,7 @@
     "text": "Enabled ZCash feature flag by default. (#48171)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L305",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3153,7 +3158,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L790",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3165,7 +3170,7 @@
     "text": "Added a \"Shield Funds\" button to the token list item dropdown for ZEC tokens. (#46596)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L972",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3177,7 +3182,7 @@
     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L669",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3189,7 +3194,7 @@
     "text": "Added \"Bridge\" buttons for BTC, ZEC and ADA. (#52555)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L460",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3201,7 +3206,7 @@
     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L973",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3213,7 +3218,7 @@
     "text": "Fixed casing for Zcash on the \"Accounts\" page. (#43278)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1261",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3225,7 +3230,7 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L66",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3237,7 +3242,7 @@
     "text": "Implemented status checks for \"Gate3\" swaps. (#52229)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L498",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3249,7 +3254,7 @@
     "text": "Implemented ZCash Shielded account modal. (#41780)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1384",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3261,7 +3266,7 @@
     "text": "Fixed issue where Zcash Transparent address was the only address copied on the \"Deposit\" screen. (#49978)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L798",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3273,7 +3278,7 @@
     "text": "Updated Zcash library to 0.14. (#56404)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L302",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3285,7 +3290,7 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L79",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3297,7 +3302,7 @@
     "text": "Added a \"Memo\" field to the Zcash transaction's \"Confirm Transaction\" screen. (#42078)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1311",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3309,7 +3314,7 @@
     "text": "Updated wallet to reject incorrect Zcash account birthday height. (#58757)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L8",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3321,7 +3326,7 @@
     "text": "Added Zcash shielded support. (#44432)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1198",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3333,7 +3338,7 @@
     "text": "Added \"Unshield funds\" button on the token menu. (#53718)",
     "permalink": "https://github.com/brave/brave-browser/blob/e7c75b7be38cf68d67b41226396bcd840476dae2/CHANGELOG_iOS.md#L139",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3345,7 +3350,7 @@
     "text": "Added \"Shielded\" label to all shielded ZEC tokens in Brave Wallet. (#42285)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1308",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3357,7 +3362,7 @@
     "text": "Removed the \"Edit\" gas button for Zcash transactions. (#45748)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1040",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3369,7 +3374,7 @@
     "text": "Removed \"NFT\" tab for Filecoin account view. (#33992)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L367",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3381,7 +3386,7 @@
     "text": "Added a \"Shield Account\" alert on the \"Account Details\" panel for Zcash accounts. (#46598)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L792",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3393,7 +3398,7 @@
     "text": "Fixed issue where transactions could be stuck in pending state in certain cases. (#56490)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L250",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3405,7 +3410,7 @@
     "text": "Fixed ZCash balance resolution issue. (#40635)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1606",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3417,7 +3422,7 @@
     "text": "Added \"SafeSign\" for \"Gate3\" swaps. (#51936)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L495",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3429,7 +3434,7 @@
     "text": "Enabled Zcash support by default. (#36613)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L169",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3441,7 +3446,7 @@
     "text": "Fixed unnecessary \"Shield\" and \"Unshield\" warnings. (#51762)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L569",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3453,7 +3458,7 @@
     "text": "Added support for \"NEAR Intents\" swap provider via \"Gate3\". (#51720)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L492",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3465,7 +3470,7 @@
     "text": "Enabled Zcash Ironwood support by default. (#56872)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L7",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3489,7 +3494,7 @@
     "text": "Added a Brave proxy for Zcash mainnet endpoint. (#46266)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L974",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3501,7 +3506,7 @@
     "text": "Removed \"Export\" option for both Zcash and BTC accounts. (#35849)",
     "permalink": "https://github.com/brave/brave-browser/blob/4771aa10a14b5f8cfb6448e60b3d4648d9d7eaf5/CHANGELOG_DESKTOP_ARCHIVE.md#L248",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3513,7 +3518,7 @@
     "text": "Added \"Reset ZCash sync state\" setting under brave://settings/web3. (#44782)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1102",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3525,7 +3530,7 @@
     "text": "Fixed panel crash which occurred when attempting to lookup EIP1159 estimates for non EVM or FIL transactions. (#38970)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1646",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3537,7 +3542,7 @@
     "text": "Added Zcash \"Deposit\" modal. (#42221)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1307",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3549,7 +3554,7 @@
     "text": "Added the ability to \"Reset account birthday\" for Zcash Shielded account. (#55611)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L125",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3561,7 +3566,7 @@
     "text": "Added \"View on block explorer\" option to the \"Account Details\" menu. (#39655)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1624",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3573,7 +3578,7 @@
     "text": "Fixed \"Send\" transactions not working for transparent address in certain scenarios. (#42951)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1406",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3585,7 +3590,7 @@
     "text": "Updated Zcash to work in multiple profiles. (#44991 & #55374)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L357",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3597,7 +3602,7 @@
     "text": "Fixed clicking on the Zcash address loading the transaction page instead of address page on the block explorer. (#51964)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L501",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3609,7 +3614,7 @@
     "text": "Fixed missing header for BTC and Zcash on the \"Deposit\" screen. (#41315)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1145",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3621,7 +3626,7 @@
     "text": "Added a loading spinner to the \"Select account\" prompt when address is being generated for BTC or ZCash. (#38931)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1626",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3633,7 +3638,7 @@
     "text": "Fixed issue where Zcash native token may not be displayed on some wallets. (#46306)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L1106",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3645,7 +3650,7 @@
     "text": "Added the ability to import BTC accounts (BIP84) into Brave Wallet. (#38446)",
     "permalink": "https://github.com/brave/brave-browser/blob/3bad81d31bbc0ebf994d21083166f248e49fa183/CHANGELOG_ANDROID.md#L1281",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3657,7 +3662,7 @@
     "text": "Fixed missing \"Memo\" field on the \"Confirm Send\" screen for Zcash. (#52303)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L607",
     "firstSeenAt": "2026-10-08T14:35:45.102Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3669,7 +3674,7 @@
     "text": "Added support for Zcash deshielding (Shielded -> Transparent) transactions. (#45875)",
     "permalink": "https://github.com/brave/brave-browser/blob/23d9de6dbaa115d4d77d400dd56277da48895fca/CHANGELOG_DESKTOP.md#L556",
     "firstSeenAt": "2026-10-08T14:46:50.765Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    },
    {
@@ -3693,10 +3698,10 @@
     "text": "Added Zcash Ironwood migration banner. (#58493)",
     "permalink": "https://github.com/brave/brave-browser/blob/464668bb1f02ac7d0414e639ec98e61df2bf3892/CHANGELOG_iOS.md#L26",
     "firstSeenAt": "2026-10-14T23:16:08.055Z",
-    "lastSeenAt": "2026-12-25T06:02:28.164Z",
+    "lastSeenAt": "2026-12-25T13:49:24.139Z",
     "goneSince": null
    }
   ]
  },
- "completeAt": "2026-12-25T06:02:28.164Z"
+ "completeAt": "2026-12-25T13:49:24.139Z"
 }
