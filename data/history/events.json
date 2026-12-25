@@ -1,5 +1,36 @@
 [
  {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42733",
+   "version": "1.104.26"
+  },
+  "sourceAt": "2026-12-25T13:17:55Z",
+  "title": "In iOS Nightly 1.104.26: [ZCash] Present zcash wasm core client",
+  "impact": "The merged code (brave-core#42733) is now part of the iOS Nightly build 1.104.26. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-core#42733"
+  ],
+  "topic": "security",
+  "platforms": [
+   "ios"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-core#42733",
+    "url": "https://github.com/brave/brave-core/pull/42733"
+   }
+  ],
+  "evidence": [
+   "in v1.104.21 (GitHub compare v1.104.21...f9a244ca: behind); later builds of the same history include it"
+  ],
+  "id": "52be9e2999d319dc",
+  "detectedAt": "2026-12-25T19:52:15.935Z",
+  "basis": "observed"
+ },
+ {
   "kind": "pr-merged",
   "sourceAt": "2026-12-23T18:31:25Z",
   "title": "Merged: [ZCash] Present zcash wasm core client",

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T13:49:24.139Z",
+ "at": "2026-12-25T19:52:15.935Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-core#42934": {
@@ -33,7 +33,7 @@
    "ios/beta": false,
    "desktop/nightly": false,
    "android/nightly": false,
-   "ios/nightly": false
+   "ios/nightly": true
   },
   "brave/brave-browser#63133": {
    "desktop/release": null,
@@ -8358,7 +8358,7 @@
    }
   },
   "desktop/nightly": {
-   "tag": "v1.104.10",
+   "tag": "v1.104.14",
    "values": {
     "kBraveWalletZCashFeature": true,
     "kZCashIronwoodEnabled": true,
@@ -8374,7 +8374,7 @@
    }
   },
   "ios/nightly": {
-   "tag": "v1.104.14",
+   "tag": "v1.104.26",
    "values": {
     "kBraveWalletZCashFeature": true,
     "kZCashIronwoodEnabled": true,
@@ -8501,9 +8501,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -8511,7 +8511,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "doc",
@@ -8633,9 +8633,9 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Stable shipped it; flag on at v1.104.14.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Stable shipped it; flag on at v1.104.26.",
     "links": [
      {
       "label": "release-note",
@@ -8643,7 +8643,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      }
     ]
    }
@@ -8731,9 +8731,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -8741,7 +8741,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -8883,13 +8883,13 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -8945,9 +8945,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -8955,7 +8955,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9049,13 +9049,13 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9115,9 +9115,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -9129,7 +9129,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9243,9 +9243,9 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Stable shipped it; flag on at v1.104.14.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Stable shipped it; flag on at v1.104.26.",
     "links": [
      {
       "label": "release-note",
@@ -9253,7 +9253,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9313,9 +9313,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -9323,11 +9323,11 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/browser/about_flags.cc#L191"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/browser/about_flags.cc#L191"
      },
      {
       "label": "build",
@@ -9441,17 +9441,17 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/ios/browser/flags/about_flags.mm#L55"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/ios/browser/flags/about_flags.mm#L55"
      },
      {
       "label": "build",
@@ -9519,9 +9519,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -9529,15 +9529,15 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/browser/about_flags.cc#L191"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/browser/about_flags.cc#L191"
      },
      {
       "label": "build",
@@ -9671,21 +9671,21 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/zcash/zcash_create_orchard_to_ironwood_transaction_task.cc#L6"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/ios/browser/flags/about_flags.mm#L55"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/ios/browser/flags/about_flags.mm#L55"
      },
      {
       "label": "build",
@@ -9737,9 +9737,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -9747,7 +9747,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9841,13 +9841,13 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -9899,9 +9899,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -9909,7 +9909,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -10003,13 +10003,13 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -10077,9 +10077,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -10087,7 +10087,7 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -10209,13 +10209,13 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "build",
@@ -10271,21 +10271,21 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
     "reason": "The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/zcash_utils.h#L35"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/zcash_utils.h#L35"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
      }
     ]
    },
@@ -10395,21 +10395,21 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
     "reason": "The code uses 5,000 marginal zatoshis and two grace actions. Full ZIP 317 revision support is unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/zcash_utils.h#L35"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/zcash_utils.h#L35"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/zcash/zcash_transaction_utils.cc#L141"
      }
     ]
    }
@@ -10489,9 +10489,9 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "Stable shipped it; flag on at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "Stable shipped it; flag on at v1.104.14.",
     "links": [
      {
       "label": "release-note",
@@ -10499,15 +10499,15 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/swap_service.cc#L109"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/swap_service.cc#L109"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/swap_service.cc#L322"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/swap_service.cc#L322"
      },
      {
       "label": "build",
@@ -10709,25 +10709,25 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "Flag on and code present at v1.104.14; no iOS release note.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "Flag on and code present at v1.104.26; no iOS release note.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/swap_service.cc#L109"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/swap_service.cc#L109"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/swap_service.cc#L322"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/swap_service.cc#L322"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet_ui/page/screens/fungible_asset_details/fungible_asset_details.tsx#L522"
      },
      {
       "label": "build",
@@ -10803,21 +10803,21 @@
    },
    "desktop/nightly": {
     "status": "in-build",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
     "reason": "The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/brave_wallet_constants.h#L126"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/brave_wallet_constants.h#L126"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
      },
      {
       "label": "doc",
@@ -10935,21 +10935,21 @@
    },
    "ios/nightly": {
     "status": "in-build",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
     "reason": "The Meld integration recognizes ZEC. Buy entry point, regional availability and provider quotes are unverified.",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/brave_wallet_constants.h#L126"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/brave_wallet_constants.h#L126"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/meld_integration_response_parser.cc#L50"
      }
     ]
    }
@@ -11005,8 +11005,8 @@
    },
    "desktop/nightly": {
     "status": "off",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
     "reason": "Zcash testnet is hidden by default. Make the test network visible in Wallet network settings to see the account option.",
     "links": [
      {
@@ -11015,15 +11015,15 @@
      },
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet/browser/pref_names.cc#L114"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/pref_names.cc#L114"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.10/components/brave_wallet_ui/options/create-account-options.ts#L104"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet_ui/options/create-account-options.ts#L104"
      }
     ]
    },
@@ -11149,29 +11149,29 @@
    },
    "ios/nightly": {
     "status": "hidden",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "The code is in v1.104.14, but the iOS wallet hides it from ordinary users (testnet hidden behind iOS debug toggle).",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "The code is in v1.104.26, but the iOS wallet hides it from ordinary users (testnet hidden behind iOS debug toggle).",
     "links": [
      {
       "label": "flag",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/common/features.cc"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/common/features.cc"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet/browser/pref_names.cc#L114"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet/browser/pref_names.cc#L114"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/components/brave_wallet_ui/options/create-account-options.ts#L104"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/components/brave_wallet_ui/options/create-account-options.ts#L104"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/ios/brave-ios/Sources/BraveWallet/WalletPreferences.swift#L84"
      },
      {
       "label": "source",
-      "url": "https://github.com/brave/brave-core/blob/v1.104.14/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
+      "url": "https://github.com/brave/brave-core/blob/v1.104.26/ios/brave-ios/Sources/BraveWallet/Settings/NetworkListView.swift#L40"
      }
     ]
    }
@@ -11219,9 +11219,9 @@
    },
    "desktop/nightly": {
     "status": "not-planned",
-    "version": "1.104.10",
-    "tag": "v1.104.10",
-    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.104.10.",
+    "version": "1.104.14",
+    "tag": "v1.104.14",
+    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.104.14.",
     "links": [
      {
       "label": "not-planned",
@@ -11343,9 +11343,9 @@
    },
    "ios/nightly": {
     "status": "not-planned",
-    "version": "1.104.14",
-    "tag": "v1.104.14",
-    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.104.14.",
+    "version": "1.104.26",
+    "tag": "v1.104.26",
+    "reason": "The ZEC request was closed as not planned. PR #40863 removing the setting merged on 2026-11-03. Included by ancestry at v1.104.26.",
     "links": [
      {
       "label": "not-planned",
@@ -11675,7 +11675,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-25T13:49:24.139Z",
+   "checkedAt": "2026-12-25T19:52:15.935Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/zips/zip-0259.md",
@@ -11685,7 +11685,7 @@
     "height": 3543405,
     "activatedOn": "2026-11-06",
     "evidence": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/README.rst",
-    "checkedAt": "2026-12-25T13:49:24.139Z"
+    "checkedAt": "2026-12-25T19:52:15.935Z"
    },
    "testnet": {
     "state": "activated",
@@ -11699,7 +11699,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-25T13:49:24.139Z",
+   "checkedAt": "2026-12-25T19:52:15.935Z",
    "zip": "0280",
    "status": "Draft",
    "document": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/zips/zip-0280.md",
@@ -11710,7 +11710,7 @@
     "activatedOn": "2026-12-17",
     "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
     "reportedAt": "2026-12-17T08:00:00Z",
-    "checkedAt": "2026-12-25T13:49:24.139Z"
+    "checkedAt": "2026-12-25T19:52:15.935Z"
    },
    "testnet": {
     "state": "activated",
@@ -11772,7 +11772,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-25T13:49:24.139Z",
+  "checkedAt": "2026-12-25T19:52:15.935Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11781,7 +11781,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/3a48204551018acfb6ec40825d3e0e0b597e025c/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/ae3cd857c10bb0a07832a335217738b8df912dbd/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },
