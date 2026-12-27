@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T13:19:40.848Z",
+ "at": "2026-12-27T18:54:01.838Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-core#42934": {
@@ -11675,17 +11675,17 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-27T13:19:40.848Z",
+   "checkedAt": "2026-12-27T18:54:01.838Z",
    "zip": "0259",
    "status": "Final",
-   "document": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/zips/zip-0259.md",
+   "document": "https://github.com/zcash/zips/blob/c7dcf4501fd02430dad61797230191fb44bd5ad8/zips/zip-0259.md",
    "mainnet": {
     "state": "settled",
     "basis": "settlement-index",
     "height": 3543405,
     "activatedOn": "2026-11-06",
-    "evidence": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/README.rst",
-    "checkedAt": "2026-12-27T13:19:40.848Z"
+    "evidence": "https://github.com/zcash/zips/blob/c7dcf4501fd02430dad61797230191fb44bd5ad8/README.rst",
+    "checkedAt": "2026-12-27T18:54:01.838Z"
    },
    "testnet": {
     "state": "activated",
@@ -11699,10 +11699,10 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-27T13:19:40.848Z",
+   "checkedAt": "2026-12-27T18:54:01.838Z",
    "zip": "0280",
    "status": "Draft",
-   "document": "https://github.com/zcash/zips/blob/57c24cc83f12579d291c7c4ffcb58ace6a9affc9/zips/zip-0280.md",
+   "document": "https://github.com/zcash/zips/blob/c7dcf4501fd02430dad61797230191fb44bd5ad8/zips/zip-0280.md",
    "mainnet": {
     "state": "activated",
     "basis": "foundation-report",
@@ -11710,7 +11710,7 @@
     "activatedOn": "2026-12-17",
     "evidence": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/",
     "reportedAt": "2026-12-17T08:00:00Z",
-    "checkedAt": "2026-12-27T13:19:40.848Z"
+    "checkedAt": "2026-12-27T18:54:01.838Z"
    },
    "testnet": {
     "state": "activated",
@@ -11772,7 +11772,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-27T13:19:40.848Z",
+  "checkedAt": "2026-12-27T18:54:01.838Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
