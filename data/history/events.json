@@ -3,6 +3,37 @@
   "kind": "in-build",
   "build": {
    "via": "brave/brave-core#42733",
+   "version": "1.104.30"
+  },
+  "sourceAt": "2026-12-28T13:20:01Z",
+  "title": "In Desktop Nightly 1.104.30: [ZCash] Present zcash wasm core client",
+  "impact": "The merged code (brave-core#42733) is now part of the Desktop Nightly build 1.104.30. This shows the code is in the build, not that every platform exposes the feature.",
+  "highlight": "release",
+  "itemIds": [
+   "brave/brave-core#42733"
+  ],
+  "topic": "security",
+  "platforms": [
+   "desktop"
+  ],
+  "channel": "nightly",
+  "links": [
+   {
+    "label": "brave-core#42733",
+    "url": "https://github.com/brave/brave-core/pull/42733"
+   }
+  ],
+  "evidence": [
+   "in v1.104.21 (GitHub compare v1.104.21...f9a244ca: behind); later builds of the same history include it"
+  ],
+  "id": "7bf59825fff43b30",
+  "detectedAt": "2026-12-28T19:02:39.420Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "in-build",
+  "build": {
+   "via": "brave/brave-core#42733",
    "version": "1.104.26"
   },
   "sourceAt": "2026-12-25T13:17:55Z",
