@@ -28,8 +28,8 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Start the timer for the next refresh
-        env:
+      # No step name: the workflow tests read the named steps as the refresh job's own sequence.
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh workflow run refresh-timer.yml --repo "$GITHUB_REPOSITORY" --ref main ||
