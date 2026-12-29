@@ -293,6 +293,7 @@ test('ACC-8: the Sources page states the observed refresh cadence', () => {
   assert.equal(Math.round(c.maxHours * 10) / 10, 7.9);
   assert.equal(Math.round(c.medianHours * 100) / 100, 6.3);
   assert.equal(scheduledCadence(runs.slice(0, 2)), null);
+  assert.deepEqual(scheduledCadence(runs.map((r) => (r.trigger === 'schedule' ? { ...r, trigger: 'timer' } : r))), c, 'timer runs count as automatic');
 });
 
 // ---------------------------------------------------------------------------

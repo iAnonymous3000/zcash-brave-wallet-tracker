@@ -25,7 +25,8 @@ complete read. An old complete read alone cannot date a particular retained reco
 
 The second command also exits 1 for a fresh generation with a failed refresh, partial or failed
 source reads, overdue retained data or incomplete status. See `report.collection.issues` for details.
-Both GitHub workflows depend on the same scheduler. Use a separate machine to observe publication
+Both GitHub workflows depend on the same scheduler. A finished scheduled check also lets
+`refresh-timer.yml` start a missed refresh; the check itself stays read-only. Use a separate machine to observe publication
 without depending on either workflow starting.
 
 ## Optional macOS observer
