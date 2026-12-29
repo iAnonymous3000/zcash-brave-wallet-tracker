@@ -1,7 +1,7 @@
 {
  "sourceId": "build-inclusion",
  "schema": 2,
- "retrievedAt": "2026-12-29T02:59:23.449Z",
+ "retrievedAt": "2026-12-29T12:35:08.563Z",
  "data": {
   "byPr": {
    "brave/brave-core#40152": {
@@ -3807,10 +3807,10 @@
      "basis": "GitHub compare v1.103.31...e509822d: behind"
     },
     "maxExcluded": {
-     "version": "1.102.72",
-     "tag": "v1.102.72",
-     "checkedAt": "2026-12-18T23:43:57.465Z",
-     "basis": "GitHub compare v1.102.72...e509822d: diverged"
+     "version": "1.102.73",
+     "tag": "v1.102.73",
+     "checkedAt": "2026-12-29T12:35:08.563Z",
+     "basis": "GitHub compare v1.102.73...e509822d: diverged"
     }
    },
    "brave/brave-core#30218": {
@@ -3903,29 +3903,21 @@
     ]
    },
    {
-    "tag": "v1.102.72",
-    "version": "1.102.72",
-    "publishedAt": "2026-12-18T22:09:19Z",
+    "tag": "v1.102.73",
+    "version": "1.102.73",
+    "publishedAt": "2026-12-29T08:31:50Z",
     "usedBy": [
      "github/release"
     ]
    },
    {
-    "tag": "v1.103.53",
-    "version": "1.103.53",
-    "publishedAt": "2026-12-22T05:10:41Z",
+    "tag": "v1.103.58",
+    "version": "1.103.58",
+    "publishedAt": "2026-12-29T05:13:19Z",
     "usedBy": [
      "desktop/beta",
      "android/beta",
-     "ios/beta"
-    ]
-   },
-   {
-    "tag": "v1.103.57",
-    "version": "1.103.57",
-    "publishedAt": "2026-12-28T05:11:49Z",
-    "usedBy": [
-     "desktop/beta",
+     "ios/beta",
      "github/beta"
     ]
    },
@@ -3956,8 +3948,8 @@
    }
   ],
   "pending": 0,
-  "calls": 0,
+  "calls": 1,
   "unresolved": []
  },
- "completeAt": "2026-12-29T02:59:23.449Z"
+ "completeAt": "2026-12-29T12:35:08.563Z"
 }
