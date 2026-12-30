@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2026-12-30T02:43:27.055Z",
+ "retrievedAt": "2026-12-30T11:55:28.699Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -6552,6 +6552,14 @@
       "at": "2026-04-09T15:07:22Z",
       "actor": "cryptojennie",
       "detail": "feature/web3/wallet/zcash"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-30T03:15:43Z",
+      "actor": "ChinmayGopal931",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63253",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -6565,7 +6573,7 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
    },
    "brave/brave-browser#43879": {
     "id": "brave/brave-browser#43879",
@@ -27160,6 +27168,118 @@
     ],
     "retrievedAt": "2026-10-08T15:20:14.214Z"
    },
+   "brave/brave-browser#63279": {
+    "id": "brave/brave-browser#63279",
+    "repo": "brave/brave-browser",
+    "number": 63279,
+    "kind": "issue",
+    "title": "[ZCash] Sending fails with an internal error if the wallet syncs before you confirm",
+    "url": "https://github.com/brave/brave-browser/issues/63279",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-30T08:54:56Z",
+    "updatedAt": "2026-12-30T08:54:56Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "ChinmayGopal931",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Description If you send shielded ZEC while the wallet is still catching up, the payment can fail with \"An internal error has occurred\". This happens when you open the wallet after a while and send right away. Steps to reproduce 1. Use a Zcash account with shielded funds that last synced about a day ago. 2. Unlock the wallet and open the account. It starts to sync by itself. 3. While it syncs, click Send, fill in a payment and click Review send. 4. Wait a few seconds and…",
+    "bodyRefs": [
+     "brave/brave-core#27767"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-30T08:55:17Z",
+      "actor": "ChinmayGopal931",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#43041",
+      "willClose": true
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:shielded wallet",
+     "search:zcash",
+     "search:zec"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zec"
+    ],
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
+   },
+   "brave/brave-browser#63253": {
+    "id": "brave/brave-browser#63253",
+    "repo": "brave/brave-browser",
+    "number": 63253,
+    "kind": "issue",
+    "title": "[ZCash] Auto sync stops after about 2 days away instead of a week",
+    "url": "https://github.com/brave/brave-browser/issues/63253",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": null,
+    "createdAt": "2026-12-30T03:15:42Z",
+    "updatedAt": "2026-12-30T03:15:42Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": null,
+    "headRef": null,
+    "author": "ChinmayGopal931",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Description If you don't use Brave Wallet for more than about 2 days, shielded ZEC no longer syncs by itself. New shielded payments don't show up until you click Sync account. Auto sync only starts when the account is less than 8,064 blocks behind. That used to be a week. Since the NU7 upgrade on 6 November, Zcash makes a block every 25 seconds instead of 75, so it's now only 2.3 days. Steps to reproduce 1. In a new wallet, open the Zcash account and click Shield account.…",
+    "bodyRefs": [
+     "brave/brave-browser#54347"
+    ],
+    "resolvesRefs": [],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-30T03:16:32Z",
+      "actor": "ChinmayGopal931",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#43038",
+      "willClose": true
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:shielded wallet",
+     "search:zcash",
+     "search:zec"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zec"
+    ],
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
+   },
    "brave/brave-browser#61975": {
     "id": "brave/brave-browser#61975",
     "repo": "brave/brave-browser",
@@ -32822,6 +32942,14 @@
       "at": "2026-11-03T22:44:10Z",
       "actor": "netzenbot",
       "detail": "tests/missing-coverage"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-30T03:16:32Z",
+      "actor": "ChinmayGopal931",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#43038",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -32834,7 +32962,7 @@
      "title:zcash_auto_sync_manager_unittest",
      "body:zcash"
     ],
-    "retrievedAt": "2026-12-20T20:36:06.200Z"
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
    },
    "brave/brave-browser#60520": {
     "id": "brave/brave-browser#60520",
@@ -46925,6 +47053,115 @@
      "body:unified address"
     ],
     "retrievedAt": "2026-12-20T20:36:06.200Z"
+   },
+   "brave/brave-core#43041": {
+    "id": "brave/brave-core#43041",
+    "repo": "brave/brave-core",
+    "number": 43041,
+    "kind": "pr",
+    "title": "[ZCash] Pick the anchor again when a transaction is signed",
+    "url": "https://github.com/brave/brave-core/pull/43041",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": true,
+    "createdAt": "2026-12-30T08:55:16Z",
+    "updatedAt": "2026-12-30T08:56:43Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "zcash-anchor-at-signing",
+    "author": "ChinmayGopal931",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Resolves https://github.com/brave/brave-browser/issues/63279 A shielded transaction kept the anchor that was picked when it was created. Only the last 100 checkpoints are kept, so if the wallet synced before the user confirmed, the anchor could be gone and sending failed with \"An internal error has occurred\". The anchor is now picked again when the transaction is signed, in the same call that calculates the witnesses. Shielded transactions are always created as v6, so the…",
+    "bodyRefs": [
+     "brave/brave-browser#63279"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#63279"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#63279"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [
+     {
+      "type": "converted_to_draft",
+      "at": "2026-12-30T08:56:42Z",
+      "actor": "ChinmayGopal931",
+      "detail": null
+     }
+    ],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:shielded is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcashcompletetransactiontaskv6test"
+    ],
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
+   },
+   "brave/brave-core#43038": {
+    "id": "brave/brave-core#43038",
+    "repo": "brave/brave-core",
+    "number": 43038,
+    "kind": "pr",
+    "title": "[ZCash] Make the auto sync limit a week again",
+    "url": "https://github.com/brave/brave-core/pull/43038",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2026-12-30T03:16:31Z",
+    "updatedAt": "2026-12-30T03:16:31Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "zcash-auto-sync-week",
+    "author": "ChinmayGopal931",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "Resolves https://github.com/brave/brave-browser/issues/63253 Shielded ZEC stopped syncing by itself if you were away for more than 2.3 days. The limit of 8,064 blocks was a week when a Zcash block took 75 seconds, but since NU7 (6 November) it takes 25. A week is now 24,192 blocks. Test plan [code] SyncsOnlyWhenLessThanAWeekBehind fails without the fix and passes with it. It also covers the limit itself, which https://github.com/brave/brave-browser/issues/60689 reports as…",
+    "bodyRefs": [
+     "brave/brave-browser#63253",
+     "brave/brave-browser#60689"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#63253"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#63253"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:shielded is:pr",
+     "search:zcash is:pr",
+     "search:zec is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zec"
+    ],
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
    },
    "brave/brave-core#42934": {
     "id": "brave/brave-core#42934",
@@ -68719,6 +68956,14 @@
       "detail": "Issue",
       "ref": "brave/brave-browser#44147",
       "willClose": false
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2026-12-30T08:54:57Z",
+      "actor": "ChinmayGopal931",
+      "detail": "Issue",
+      "ref": "brave/brave-browser#63279",
+      "willClose": false
      }
     ],
     "timelineTruncated": false,
@@ -68731,7 +68976,7 @@
      "title:zcash",
      "body:zcash"
     ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
+    "retrievedAt": "2026-12-30T11:55:28.699Z"
    },
    "brave/brave-core#27736": {
     "id": "brave/brave-core#27736",
@@ -129292,19 +129537,19 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 937,
-   "searchHits": 1388,
-   "tracked": 1124,
-   "direct": 708,
+   "discovered": 941,
+   "searchHits": 1399,
+   "tracked": 1128,
+   "direct": 712,
    "mention": 76,
    "linked": 340,
    "excluded": 136,
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2026-12-30T02:43:27.055Z",
+   "checkedAt": "2026-12-30T11:55:28.699Z",
    "unresolved": {}
   }
  },
- "completeAt": "2026-12-30T02:43:27.055Z"
+ "completeAt": "2026-12-30T11:55:28.699Z"
 }
