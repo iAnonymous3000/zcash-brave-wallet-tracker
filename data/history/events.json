@@ -1,5 +1,51 @@
 [
  {
+  "kind": "upstream-release",
+  "sourceAt": null,
+  "title": "NU8 document status changed",
+  "impact": "The network evidence changed. Brave Wallet compatibility requires separate verification.",
+  "highlight": "migration",
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Network evidence",
+    "url": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0280.md"
+   }
+  ],
+  "evidence": [
+   "Draft → Final"
+  ],
+  "id": "08c762035906e197",
+  "detectedAt": "2026-12-30T02:43:27.055Z",
+  "basis": "observed"
+ },
+ {
+  "kind": "upstream-release",
+  "sourceAt": null,
+  "title": "NU8 mainnet · settled · 3,685,000",
+  "impact": "The network evidence changed. Brave Wallet compatibility requires separate verification.",
+  "highlight": "migration",
+  "itemIds": [],
+  "topic": "deps",
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Network evidence",
+    "url": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/README.rst"
+   }
+  ],
+  "evidence": [
+   "activated · 3,685,000 → settled · 3,685,000"
+  ],
+  "id": "ceef264919ea6724",
+  "detectedAt": "2026-12-30T02:43:27.055Z",
+  "basis": "observed"
+ },
+ {
   "kind": "in-build",
   "build": {
    "via": "brave/brave-core#42733",
@@ -60,6 +106,30 @@
   "id": "7bf59825fff43b30",
   "detectedAt": "2026-12-28T19:02:39.420Z",
   "basis": "observed"
+ },
+ {
+  "kind": "community-report",
+  "sourceAt": "2026-12-26T20:47:36.358Z",
+  "title": "Community report: Brave Browser Settings difficult to find specific settings",
+  "impact": "A user reported this on the Brave Community forum. It is reported behavior, not a confirmed defect.",
+  "highlight": null,
+  "itemIds": [],
+  "topic": null,
+  "platforms": [],
+  "channel": null,
+  "links": [
+   {
+    "label": "Community thread",
+    "url": "https://community.brave.app/t/663776"
+   }
+  ],
+  "evidence": [
+   "posted 2026-12-26T20:47:36.358Z",
+   "11 post(s)"
+  ],
+  "id": "b2ed86fe2f82dec0",
+  "detectedAt": "2026-12-30T02:43:27.055Z",
+  "basis": "backfill"
  },
  {
   "kind": "in-build",
