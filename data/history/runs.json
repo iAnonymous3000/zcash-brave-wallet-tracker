@@ -1,5 +1,37 @@
 [
  {
+  "id": "0202fdba5a11",
+  "startedAt": "2026-12-31T17:55:46.862Z",
+  "finishedAt": "2026-12-31T17:59:52.297Z",
+  "trigger": "schedule",
+  "outcome": "success",
+  "sources": {
+   "brave-releases": "ok",
+   "brave-versions": "ok",
+   "github-items": "ok",
+   "brave-changelogs": "ok",
+   "build-inclusion": "ok",
+   "brave-flags": "ok",
+   "brave-deps": "ok",
+   "wallet-builds": "ok",
+   "upstream": "ok",
+   "advisories": "ok",
+   "watch": "ok",
+   "brave-services": "ok",
+   "community": "ok",
+   "docs": "ok"
+  },
+  "requests": 321,
+  "events": 3,
+  "notes": [
+   "757 work groups, 1128 items, 3 new events"
+  ],
+  "derive": {
+   "outcome": "ok",
+   "error": null
+  }
+ },
+ {
   "id": "4a5a39345e3f",
   "startedAt": "2026-12-31T09:28:34.133Z",
   "finishedAt": "2026-12-31T09:32:40.173Z",
