@@ -1,7 +1,7 @@
 {
  "sourceId": "brave-services",
  "schema": 1,
- "retrievedAt": "2026-12-30T19:34:32.824Z",
+ "retrievedAt": "2026-12-31T01:04:21.350Z",
  "data": {
   "gate3": {
    "commitSha": "59ad532f98d1d7ae6fb7f754501682ad11f7add7",
@@ -9,7 +9,7 @@
    "zcashDisabled": false,
    "line": 11,
    "url": "https://github.com/brave/gate3/blob/59ad532f98d1d7ae6fb7f754501682ad11f7add7/app/api/swap/constants.py#L11",
-   "checkedAt": "2026-12-30T19:34:32.824Z"
+   "checkedAt": "2026-12-31T01:04:21.350Z"
   },
   "studies": [
    {
@@ -112,7 +112,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.104.30 is outside the version range 139.1.81.129 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/0e2d053ff45b25776e8711e76d37da4b54555565/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/6bb3f99da7a5701d97f166ead40a58b884194a01/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -150,8 +150,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-30T02:43:27.055Z",
-    "verifiedAt": "2026-12-30T19:34:32.824Z"
+    "readAt": "2026-12-31T01:04:21.350Z",
+    "verifiedAt": "2026-12-31T01:04:21.350Z"
    },
    {
     "file": "ZCashStudy.json5",
@@ -251,7 +251,7 @@
       "reason": "platform filter (WINDOWS, MAC, LINUX, ANDROID) excludes iOS; 160.1.104.30 is outside the version range any – 139.1.81.128"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/0e2d053ff45b25776e8711e76d37da4b54555565/studies/ZCashStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/6bb3f99da7a5701d97f166ead40a58b884194a01/studies/ZCashStudy.json5",
     "experiments": [
      {
       "name": "Disabled",
@@ -286,8 +286,8 @@
       "ANDROID"
      ]
     },
-    "readAt": "2026-12-30T02:43:27.055Z",
-    "verifiedAt": "2026-12-30T19:34:32.824Z"
+    "readAt": "2026-12-31T01:04:21.350Z",
+    "verifiedAt": "2026-12-31T01:04:21.350Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -385,7 +385,7 @@
       "reason": "160.1.104.30 is outside the version range 146.1.89.116 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/0e2d053ff45b25776e8711e76d37da4b54555565/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/6bb3f99da7a5701d97f166ead40a58b884194a01/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -419,8 +419,8 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-30T02:43:27.055Z",
-    "verifiedAt": "2026-12-30T19:34:32.824Z"
+    "readAt": "2026-12-31T01:04:21.350Z",
+    "verifiedAt": "2026-12-31T01:04:21.350Z"
    },
    {
     "file": "iOSWalletWebUIStudy.json5",
@@ -517,7 +517,7 @@
       "reason": "channel filter (RELEASE) excludes nightly; 160.1.104.30 is outside the version range 147.1.89.144 – 152.*"
      }
     ],
-    "url": "https://github.com/brave/brave-variations/blob/0e2d053ff45b25776e8711e76d37da4b54555565/studies/iOSWalletWebUIStudy.json5",
+    "url": "https://github.com/brave/brave-variations/blob/6bb3f99da7a5701d97f166ead40a58b884194a01/studies/iOSWalletWebUIStudy.json5",
     "experiments": [
      {
       "name": "EnabledWithShielding",
@@ -550,13 +550,13 @@
       "IOS"
      ]
     },
-    "readAt": "2026-12-30T02:43:27.055Z",
-    "verifiedAt": "2026-12-30T19:34:32.824Z"
+    "readAt": "2026-12-31T01:04:21.350Z",
+    "verifiedAt": "2026-12-31T01:04:21.350Z"
    }
   ],
-  "studiesCommit": "0e2d053ff45b25776e8711e76d37da4b54555565",
-  "studiesReadAt": "2026-12-30T19:34:32.824Z",
-  "studiesDigest": "bf9e8dc69f473cb7ab41d4ad2892929046c0fef730c3bb54648b6cf348d30716"
+  "studiesCommit": "6bb3f99da7a5701d97f166ead40a58b884194a01",
+  "studiesReadAt": "2026-12-31T01:04:21.350Z",
+  "studiesDigest": "6825007da92f73fe2228856f19030d0126f23751cb2181db809b5d575f101f8a"
  },
- "completeAt": "2026-12-30T19:34:32.824Z"
+ "completeAt": "2026-12-31T01:04:21.350Z"
 }

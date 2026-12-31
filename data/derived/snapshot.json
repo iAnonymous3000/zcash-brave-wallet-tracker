@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T19:34:32.824Z",
+ "at": "2026-12-31T01:04:21.350Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-browser#63279": {
@@ -8629,7 +8629,7 @@
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L392"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L413"
      },
      {
       "label": "flag",
@@ -8645,7 +8645,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L392"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L413"
      },
      {
       "label": "flag",
@@ -8661,7 +8661,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L392"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L413"
      },
      {
       "label": "flag",
@@ -8867,7 +8867,7 @@
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L247"
      },
      {
       "label": "flag",
@@ -9231,7 +9231,7 @@
      },
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L247"
      },
      {
       "label": "flag",
@@ -9251,7 +9251,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L247"
      },
      {
       "label": "flag",
@@ -9271,7 +9271,7 @@
     "links": [
      {
       "label": "release-note",
-      "url": "https://github.com/brave/brave-browser/blob/d8863632e25fa7fcc43624e8d35eab5628bfad23/CHANGELOG_iOS.md#L226"
+      "url": "https://github.com/brave/brave-browser/blob/dfbfec0207f38f26df4ce5cbcc256afd78c3ec98/CHANGELOG_iOS.md#L247"
      },
      {
       "label": "flag",
@@ -11697,7 +11697,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-30T19:34:32.824Z",
+   "checkedAt": "2026-12-31T01:04:21.350Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0259.md",
@@ -11721,7 +11721,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-30T19:34:32.824Z",
+   "checkedAt": "2026-12-31T01:04:21.350Z",
    "zip": "0280",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0280.md",
@@ -11730,7 +11730,7 @@
     "basis": "settlement-index",
     "height": 3685000,
     "evidence": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/README.rst",
-    "checkedAt": "2026-12-30T19:34:32.824Z",
+    "checkedAt": "2026-12-31T01:04:21.350Z",
     "activatedOn": "2026-12-17"
    },
    "testnet": {
@@ -11793,7 +11793,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-30T19:34:32.824Z",
+  "checkedAt": "2026-12-31T01:04:21.350Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11802,7 +11802,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/2caee8ae4d99ff708ec05e20de0f2e8016641e61/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/ac209e5eb20289c07a253558e94a27434cbe8602/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },
