@@ -1,7 +1,18 @@
 {
- "at": "2027-01-01T16:43:33.625Z",
+ "at": "2027-01-01T23:40:26.018Z",
  "rulesVersion": 20,
  "builds": {
+  "brave/brave-browser#58756": {
+   "desktop/release": null,
+   "android/release": null,
+   "ios/release": null,
+   "desktop/beta": null,
+   "android/beta": null,
+   "ios/beta": null,
+   "desktop/nightly": null,
+   "android/nightly": null,
+   "ios/nightly": null
+  },
   "brave/brave-browser#63279": {
    "desktop/release": null,
    "android/release": null,
@@ -3774,17 +3785,6 @@
    "desktop/nightly": true,
    "android/nightly": true,
    "ios/nightly": true
-  },
-  "brave/brave-browser#58756": {
-   "desktop/release": null,
-   "android/release": null,
-   "ios/release": null,
-   "desktop/beta": null,
-   "android/beta": null,
-   "ios/beta": null,
-   "desktop/nightly": null,
-   "android/nightly": null,
-   "ios/nightly": null
   },
   "brave/brave-browser#58754": {
    "desktop/release": null,
@@ -11697,7 +11697,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2027-01-01T16:43:33.625Z",
+   "checkedAt": "2027-01-01T23:40:26.018Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0259.md",
@@ -11721,7 +11721,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2027-01-01T16:43:33.625Z",
+   "checkedAt": "2027-01-01T23:40:26.018Z",
    "zip": "0280",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0280.md",
@@ -11730,7 +11730,7 @@
     "basis": "settlement-index",
     "height": 3685000,
     "evidence": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/README.rst",
-    "checkedAt": "2027-01-01T16:43:33.625Z",
+    "checkedAt": "2027-01-01T23:40:26.018Z",
     "activatedOn": "2026-12-17"
    },
    "testnet": {
@@ -11793,7 +11793,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2027-01-01T16:43:33.625Z",
+  "checkedAt": "2027-01-01T23:40:26.018Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11802,7 +11802,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/48a12415fa60aa1ee9214e4a69522dc8c7df78e9/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/ebbf67e8a78fb101db6f0174c45d688644c4d702/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },

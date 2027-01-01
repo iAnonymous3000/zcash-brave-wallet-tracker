@@ -1,7 +1,7 @@
 {
  "sourceId": "github-items",
  "schema": 1,
- "retrievedAt": "2027-01-01T16:43:33.625Z",
+ "retrievedAt": "2027-01-01T23:40:26.018Z",
  "data": {
   "items": {
    "brave/brave-browser#58752": {
@@ -2444,6 +2444,14 @@
       "at": "2026-09-05T03:11:12Z",
       "actor": "iAnonymous3000",
       "detail": "feature/web3/wallet/zcash"
+     },
+     {
+      "type": "cross_referenced",
+      "at": "2027-01-01T17:42:52Z",
+      "actor": "jagadeshjai",
+      "detail": "PullRequest",
+      "ref": "brave/brave-core#43070",
+      "willClose": true
      }
     ],
     "timelineTruncated": false,
@@ -2458,7 +2466,7 @@
      "title:zcash",
      "body:ironwood"
     ],
-    "retrievedAt": "2026-10-08T15:20:14.214Z"
+    "retrievedAt": "2027-01-01T23:40:26.018Z"
    },
    "brave/brave-browser#58754": {
     "id": "brave/brave-browser#58754",
@@ -47053,6 +47061,56 @@
      "body:unified address"
     ],
     "retrievedAt": "2026-12-20T20:36:06.200Z"
+   },
+   "brave/brave-core#43070": {
+    "id": "brave/brave-core#43070",
+    "repo": "brave/brave-core",
+    "number": 43070,
+    "kind": "pr",
+    "title": "[wallet] Count Zcash memo length in UTF-8 bytes",
+    "url": "https://github.com/brave/brave-core/pull/43070",
+    "state": "open",
+    "stateReason": null,
+    "isDraft": false,
+    "createdAt": "2027-01-01T17:42:51Z",
+    "updatedAt": "2027-01-01T17:42:51Z",
+    "closedAt": null,
+    "mergedAt": null,
+    "mergeCommitSha": null,
+    "baseRef": "master",
+    "headRef": "jagadesh/zcash-memo-byte-length",
+    "author": "jagadeshjai",
+    "assignees": [],
+    "labels": [],
+    "milestone": null,
+    "bodyExcerpt": "- Resolves https://github.com/brave/brave-browser/issues/58756 The Zcash memo limit is 512 bytes, but the send screen compared it against memoText.length. A memo of 171 界 showed 171/512 with no error despite being 513 bytes, and was only rejected by the backend. The counter, the length error and the Review button now all use the UTF-8 byte length. ASCII memos behave as before. Test plan 1. Start a Zcash send to a shielded (unified) address and add a memo. 2. Paste 171 界:…",
+    "bodyRefs": [
+     "brave/brave-browser#58756"
+    ],
+    "resolvesRefs": [
+     "brave/brave-browser#58756"
+    ],
+    "upliftOfRefs": [],
+    "issueType": null,
+    "branchRefs": [],
+    "commentDuplicateOf": null,
+    "closingRefs": [
+     "brave/brave-browser#58756"
+    ],
+    "subIssues": [],
+    "parent": null,
+    "timeline": [],
+    "timelineTruncated": false,
+    "discovery": [
+     "search:shielded is:pr",
+     "search:zcash is:pr"
+    ],
+    "relevance": "direct",
+    "matchedTerms": [
+     "title:zcash",
+     "body:zcash"
+    ],
+    "retrievedAt": "2027-01-01T23:40:26.018Z"
    },
    "brave/brave-core#43041": {
     "id": "brave/brave-core#43041",
@@ -129539,19 +129597,19 @@
    "zcash/zips#1102"
   ],
   "stats": {
-   "discovered": 943,
-   "searchHits": 1401,
-   "tracked": 1128,
-   "direct": 712,
+   "discovered": 944,
+   "searchHits": 1403,
+   "tracked": 1129,
+   "direct": 713,
    "mention": 76,
    "linked": 340,
    "excluded": 138,
    "mentionsDropped": 46
   },
   "verification": {
-   "checkedAt": "2027-01-01T16:43:33.625Z",
+   "checkedAt": "2027-01-01T23:40:26.018Z",
    "unresolved": {}
   }
  },
- "completeAt": "2027-01-01T16:43:33.625Z"
+ "completeAt": "2027-01-01T23:40:26.018Z"
 }
