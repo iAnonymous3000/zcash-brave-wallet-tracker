@@ -1,167 +1,167 @@
 {
  "format": 1,
  "attempt": {
-  "id": "93ed8c9576e3",
-  "startedAt": "2027-01-01T06:57:18.750Z",
-  "workflow": "53103565779-1",
+  "id": "ca411fbe5cb1",
+  "startedAt": "2027-01-01T16:43:33.625Z",
+  "workflow": "53167682106-1",
   "exitCode": 0
  },
  "generation": {
-  "runId": "93ed8c9576e3",
-  "generatedAt": "2027-01-01T06:57:18.750Z",
+  "runId": "ca411fbe5cb1",
+  "generatedAt": "2027-01-01T16:43:33.625Z",
   "rulesVersion": 20,
   "inputs": {
    "advisories": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "5b6a7b3eac798fcd24ebeaee3f73b0e683354281cbb8b6bb8fb17350a1f3b1c6"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "ff73d6bb93cb40d2a4c43ad5bd6a191193752d4ae5235f67e3936651b5275491"
    },
    "brave-changelogs": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "93d1582c99b7fedabc2e32a7bfc3caccb60142b1f67ba719ec800da39a58f4a5"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "8522bddfe9ba33f20b1fe791281b0d7a7b71e2521b32e8c2fc1914e71cfb36c4"
    },
    "brave-deps": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "5e70d804f8195295dd21a2afb26ee1594cba0e629236b21bcaa0947315f8975d"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "e0427d564ec6bbe3b9ededbbc3358027eb2a04ab05e34329a935ed7f99633cc1"
    },
    "brave-flags": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "5d0239b2474e128e5a3d28582d35586b4a6d573c56fd1d3403a12778f7051631"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "4c9af26ad7cb9e23b4eff6445dcc21ad6625afe37b37435cddc1ef5706d5fc61"
    },
    "brave-releases": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "d80c7d0f1108eed33ae6be33b6dbeb11d1d6f05f1a6945db09f7b09291915755"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "8197a7705b61b79a408971f92d233c26699990f8b6fbb4c116169dfae483c694"
    },
    "brave-services": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "b3a351e8abbaca472e8c350e4d0ea2438619b14b73c0003f636890407a1a15b6"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "8fd235e1e4b41ce5c9dd6e30ca49417988eef424f9be93d738b5eb6f0dae641a"
    },
    "brave-versions": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "d0a9491eb8c62422e81b4fe99516982ad120123014df8e56903044ce197e85a0"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "94abd7eb0aa49c99bfc55734284aebac88298b14e8138d6c9258879630a4c767"
    },
    "build-inclusion": {
     "schema": 2,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "69ea305af91e60cf91e45eef73bee37ad90fd8719ffd024ff6ecf4587776e97a"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "25c45304fd5a564eb67e6dce0d844e737c3083507b3bb3847944f41dd2fa05e1"
    },
    "community": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "a84d191b49e3cf063a2a546648dc51a6961561789e07101846db99303203623d"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "3ca93a6e60e774108b5247ba6e48f03538d7df4d16968c7daf0ef2a3603db58a"
    },
    "docs": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "b576681d514f928ea2a7b1d8853071f0fe66bcb114c204dbb05928d8cd16e3dc"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "1b8ab26b57ba626d6f2b77047d526d99c18e1c6830b3ddbc7bd58acf77ddfdaa"
    },
    "github-items": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "7e475c4b68c46f88d2ffa820f748ca5feed60b22dcb5dbfa3fafb20df0e13303"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "692811ccdaacdf21b6e8254e20d709aafe09cdc3fb1299b351cff3ad430ebeaf"
    },
    "upstream": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "fe067901afc7240941c86fa2f110193594dbfbb60605166d8e5266cc50444e53"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "529e50d7efdfdb6a02abe0ce6975d60400875b7fcc3ce02e5fd2b32afa6b091f"
    },
    "wallet-builds": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "d6ded11a3443618d0103622f2987c747fe634bf78122a60cc3410157755b9009"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "2d64fb86ab67eb4f805010fb137a74ac877b4577b1bb4f0667c390e32799025e"
    },
    "watch": {
     "schema": 1,
-    "retrievedAt": "2027-01-01T06:57:18.750Z",
-    "sha256": "2560471960be2a50e549bd108b44334feaf4d43920618e4460408773406a42f0"
+    "retrievedAt": "2027-01-01T16:43:33.625Z",
+    "sha256": "585f2b899d64512ddc83aeec6bfd02b7972b86e37d99462c80ae36b4f5303028"
    }
   },
   "files": {
-   "derived/site.json": "8bf0cc2700a20dd17cd7da79c7529b0529871c0084b12ad6f4d6a331d953ee38",
-   "derived/snapshot.json": "e6a9a373b94c9642be8f716f9bfc3b3683d792c2f542681f0486e6da05356ed4",
+   "derived/site.json": "1aa7d0bbd02c4179df8e7a42c56d3f1012d5a82ab3bf59faa75b74fe397eb59b",
+   "derived/snapshot.json": "5f3ece2ba57199ac23372c54f6f8947b405a19aa29bd6da32e0a25777314e14c",
    "history/events.json": "8538be9f1f5437c51254bcfaa57c54314377769814e6ae0ac5831bdb8e690713"
   }
  },
  "files": {
-  "status.json": "d0bccb3db949e9dd10764f5a44a139b1260810d01a0912b645aafd130422d227",
-  "history/runs.json": "a43521a38718106d06d2955e63bee54202ef6b8eff00e9719d9d558ba33c7b09"
+  "status.json": "c54857a08fcbc853669aa46a17f3156168398aa984d9519eaa2cf3212fd67bd3",
+  "history/runs.json": "40136c70f823b224acbcc8c5335dc4164cd923c1fd0134e75250e25cc0fbac14"
  },
  "sources": {
   "advisories": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "5b6a7b3eac798fcd24ebeaee3f73b0e683354281cbb8b6bb8fb17350a1f3b1c6"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "ff73d6bb93cb40d2a4c43ad5bd6a191193752d4ae5235f67e3936651b5275491"
   },
   "brave-changelogs": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "93d1582c99b7fedabc2e32a7bfc3caccb60142b1f67ba719ec800da39a58f4a5"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "8522bddfe9ba33f20b1fe791281b0d7a7b71e2521b32e8c2fc1914e71cfb36c4"
   },
   "brave-deps": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "5e70d804f8195295dd21a2afb26ee1594cba0e629236b21bcaa0947315f8975d"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "e0427d564ec6bbe3b9ededbbc3358027eb2a04ab05e34329a935ed7f99633cc1"
   },
   "brave-flags": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "5d0239b2474e128e5a3d28582d35586b4a6d573c56fd1d3403a12778f7051631"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "4c9af26ad7cb9e23b4eff6445dcc21ad6625afe37b37435cddc1ef5706d5fc61"
   },
   "brave-releases": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "d80c7d0f1108eed33ae6be33b6dbeb11d1d6f05f1a6945db09f7b09291915755"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "8197a7705b61b79a408971f92d233c26699990f8b6fbb4c116169dfae483c694"
   },
   "brave-services": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "b3a351e8abbaca472e8c350e4d0ea2438619b14b73c0003f636890407a1a15b6"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "8fd235e1e4b41ce5c9dd6e30ca49417988eef424f9be93d738b5eb6f0dae641a"
   },
   "brave-versions": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "d0a9491eb8c62422e81b4fe99516982ad120123014df8e56903044ce197e85a0"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "94abd7eb0aa49c99bfc55734284aebac88298b14e8138d6c9258879630a4c767"
   },
   "build-inclusion": {
    "schema": 2,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "69ea305af91e60cf91e45eef73bee37ad90fd8719ffd024ff6ecf4587776e97a"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "25c45304fd5a564eb67e6dce0d844e737c3083507b3bb3847944f41dd2fa05e1"
   },
   "community": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "a84d191b49e3cf063a2a546648dc51a6961561789e07101846db99303203623d"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "3ca93a6e60e774108b5247ba6e48f03538d7df4d16968c7daf0ef2a3603db58a"
   },
   "docs": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "b576681d514f928ea2a7b1d8853071f0fe66bcb114c204dbb05928d8cd16e3dc"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "1b8ab26b57ba626d6f2b77047d526d99c18e1c6830b3ddbc7bd58acf77ddfdaa"
   },
   "github-items": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "7e475c4b68c46f88d2ffa820f748ca5feed60b22dcb5dbfa3fafb20df0e13303"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "692811ccdaacdf21b6e8254e20d709aafe09cdc3fb1299b351cff3ad430ebeaf"
   },
   "upstream": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "fe067901afc7240941c86fa2f110193594dbfbb60605166d8e5266cc50444e53"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "529e50d7efdfdb6a02abe0ce6975d60400875b7fcc3ce02e5fd2b32afa6b091f"
   },
   "wallet-builds": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "d6ded11a3443618d0103622f2987c747fe634bf78122a60cc3410157755b9009"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "2d64fb86ab67eb4f805010fb137a74ac877b4577b1bb4f0667c390e32799025e"
   },
   "watch": {
    "schema": 1,
-   "retrievedAt": "2027-01-01T06:57:18.750Z",
-   "sha256": "2560471960be2a50e549bd108b44334feaf4d43920618e4460408773406a42f0"
+   "retrievedAt": "2027-01-01T16:43:33.625Z",
+   "sha256": "585f2b899d64512ddc83aeec6bfd02b7972b86e37d99462c80ae36b4f5303028"
   }
  }
 }
