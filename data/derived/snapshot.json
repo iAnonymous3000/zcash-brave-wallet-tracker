@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T23:38:36.783Z",
+ "at": "2027-01-01T06:57:18.750Z",
  "rulesVersion": 20,
  "builds": {
   "brave/brave-browser#63279": {
@@ -11697,7 +11697,7 @@
    "name": "NU7",
    "id": "upgrade-nu7",
    "title": "25-second block target",
-   "checkedAt": "2026-12-31T23:38:36.783Z",
+   "checkedAt": "2027-01-01T06:57:18.750Z",
    "zip": "0259",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0259.md",
@@ -11721,7 +11721,7 @@
    "name": "NU8",
    "id": "upgrade-nu8",
    "title": "Bonsai, post-quantum transparent addresses and v7 transactions",
-   "checkedAt": "2026-12-31T23:38:36.783Z",
+   "checkedAt": "2027-01-01T06:57:18.750Z",
    "zip": "0280",
    "status": "Final",
    "document": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/zips/zip-0280.md",
@@ -11730,7 +11730,7 @@
     "basis": "settlement-index",
     "height": 3685000,
     "evidence": "https://github.com/zcash/zips/blob/bf9cffbe27eabd35c03b4531d01780c9ec398d71/README.rst",
-    "checkedAt": "2026-12-31T23:38:36.783Z",
+    "checkedAt": "2027-01-01T06:57:18.750Z",
     "activatedOn": "2026-12-17"
    },
    "testnet": {
@@ -11793,7 +11793,7 @@
   }
  ],
  "protocol": {
-  "checkedAt": "2026-12-31T23:38:36.783Z",
+  "checkedAt": "2027-01-01T06:57:18.750Z",
   "upstream": {
    "url": "https://github.com/zcash/lightwallet-protocol/blob/d55cc63862997b30783f5c668c4de3225c0119d9/walletrpc/service.proto",
    "fields": [
@@ -11802,7 +11802,7 @@
    ]
   },
   "brave": {
-   "url": "https://github.com/brave/brave-core/blob/2f9af3267a7fff2c81bacc4998241c7d263148db/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
+   "url": "https://github.com/brave/brave-core/blob/ee3f4559181dc725b552a1b95bb40cbac80e1eb7/components/services/brave_wallet/public/proto/zcash_grpc_data.proto",
    "fields": []
   }
  },
