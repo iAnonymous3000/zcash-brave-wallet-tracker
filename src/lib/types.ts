@@ -356,7 +356,7 @@ export interface RunRecord {
   id: string;
   startedAt: string;
   finishedAt: string;
-  trigger: string;  // schedule | workflow_dispatch | local | test
+  trigger: string;  // schedule | timer | workflow_dispatch | local | test
   outcome: 'success' | 'partial' | 'failed';
   sources: Record<string, SourceOutcome>;
   requests: number;

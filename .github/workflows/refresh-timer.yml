@@ -1,0 +1,56 @@
+name: refresh-timer
+
+# GitHub starts scheduled runs late and drops many of them. This workflow starts the next refresh
+# without waiting for the scheduler, in two ways that share one due check (scripts/refresh-due.ts):
+#   1. Each finished refresh dispatches this workflow. The `wait` job holds for the wait timer of the
+#      `refresh-timer` environment (115 minutes, set in repository settings, uses no runner), then
+#      the next refresh is dispatched. This needs the one-time setup in README.md.
+#   2. Each scheduled snapshot-age check runs the due check at once, so its start also counts and a
+#      broken chain is picked up again. This works without the setup.
+# Without the wait timer, path 1 finds the refresh too recent and stops, so it can never loop fast.
+# Only the built-in token is used: GitHub lets it start workflow_dispatch runs in this repository.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Published snapshot age']
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  wait:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment:
+      name: refresh-timer
+      deployment: false   # the wait timer still applies; no deployment record is created
+    steps:
+      - run: echo "Wait timer finished."
+
+  start-if-due:
+    needs: wait
+    if: ${{ !cancelled() && needs.wait.result != 'failure' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write   # read refresh runs and dispatch refresh.yml
+    concurrency:
+      group: refresh-timer-start
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            config
+            scripts
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.24.0'
+      - name: Start a refresh if one is due
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-due.ts

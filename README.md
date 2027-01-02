@@ -30,7 +30,7 @@ Individual records and the withdrawal ledger are available as `data/events.json`
 ## How it works
 
 ```
-GitHub Actions (cron every 2 h, built-in GITHUB_TOKEN)
+GitHub Actions (every 2 h by cron and a timer, built-in GITHUB_TOKEN)
   └─ check out + synchronize     adopt newer data only when the source tree is unchanged
   └─ npm run check               typecheck + tests before collection
   └─ node src/ingest/run.ts       collectors → data/sources/*.json (last good data kept per source)
@@ -195,13 +195,25 @@ do not commit what it produces.
 ## Refresh and deployment
 
 * Workflow: `.github/workflows/refresh.yml` — schedule `17 */2 * * *` plus manual "Run workflow".
-* Scheduled starts can be delayed or skipped by GitHub Actions. The Sources page reports actual run
-  intervals and data ages; the two-hour schedule is not a guarantee of two-hour freshness.
-* Permissions: `contents: write` (commit data), `pages: write`, `id-token: write` (Pages deploy).
+* Scheduled starts can be delayed or skipped by GitHub Actions. From 15 to 29 December 2026 it started
+  about 3.5 of the 12 planned refreshes a day, and about 4 of 24 for the hourly age check, so a more
+  frequent cron does not help. The Sources page reports actual run intervals and data ages; the two-hour
+  schedule is not a guarantee of two-hour freshness.
+* `.github/workflows/refresh-timer.yml` starts refreshes that the scheduler misses. Each finished refresh
+  sets a timer for the next one, and each scheduled age check starts a refresh when the latest is at least
+  110 minutes old. `scripts/refresh-due.ts` makes that decision, so extra wake-ups do not add refreshes.
+* **One-time setup for the timer:** Settings → Environments → New environment → name it `refresh-timer`,
+  select **Wait timer**, enter **115** and save. Waiting uses no runner. Without this setup only the age
+  checks start missed refreshes. The timer still depends on GitHub Actions being available.
+* To stop automatic refreshes, disable the `refresh` workflow in the Actions tab. To stop only the timer,
+  disable `refresh-timer`.
+* Permissions: `contents: write` (commit data), `pages: write`, `id-token: write` (Pages deploy). Separate
+  jobs that never read outside sources hold `actions: write` to start the timer and the next refresh.
 * Pages: Settings → Pages → Source: **GitHub Actions**.
 * `ci.yml` runs typecheck, tests and a build on code pushes (bot data commits do not trigger it).
 
-To change cadence, edit the cron and `SITE.refreshEveryMinutes` in `config/tracker.ts` together.
+To change cadence, edit the cron, `SITE.refreshEveryMinutes` in `config/tracker.ts` and the environment's
+wait timer (5 minutes under the cadence) together.
 
 ## Changing coverage
 

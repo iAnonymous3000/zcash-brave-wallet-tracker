@@ -515,12 +515,12 @@ export function docPublisher(url: string | null): string {
 }
 
 /**
- * How often refreshes actually run: the gaps between the starts of the most recent scheduled runs (newest first in
- * `runs`), in hours. GitHub Actions starts scheduled runs late or skips them, so the configured interval is a lower
- * bound. Null with fewer than three scheduled runs.
+ * How often refreshes actually run: the gaps between the starts of the most recent automatic runs (newest first in
+ * `runs`), in hours. GitHub Actions starts scheduled runs late or skips them, so refresh-timer.yml starts runs too.
+ * Runs that a person started are left out. Null with fewer than three automatic runs.
  */
 export function scheduledCadence(runs: readonly { trigger: string; startedAt: string }[], max = 12): { runs: number; minHours: number; maxHours: number; medianHours: number } | null {
-  const starts = runs.filter((r) => r.trigger === 'schedule').map((r) => Date.parse(r.startedAt)).filter(Number.isFinite).slice(0, max);
+  const starts = runs.filter((r) => r.trigger === 'schedule' || r.trigger === 'timer').map((r) => Date.parse(r.startedAt)).filter(Number.isFinite).slice(0, max);
   if (starts.length < 3) return null;
   const gaps = starts.slice(1).map((t, i) => (starts[i] - t) / 3_600_000).filter((h) => h > 0).sort((a, b) => a - b);
   if (gaps.length < 2) return null;

@@ -226,13 +226,13 @@ function sourceStatusCell(s: SourceStatus, at: number): SafeHtml {
   return html`<div class="src-cell"><span class="src-state src-${s.lastOutcome ?? 'never'}">${label}</span>${stale ? html` <span class="src-flag">Stale</span>` : ''}<span class="src-age"${lastComplete} data-stale-since="${s.staleSince ?? ''}">${age}</span></div>`;
 }
 
-/** The configured refresh interval, and how far apart scheduled runs actually started. */
+/** The configured refresh interval, and how far apart automatic runs actually started. */
 function cadenceText(everyMinutes: number, c: ReturnType<typeof scheduledCadence>): string {
   const h = (x: number) => (Math.round(x * 10) / 10).toString();
   const planned = `Refreshes are scheduled every ${h(everyMinutes / 60)} hours`;
   if (!c) return `${planned}; GitHub Actions can start scheduled runs late or skip them.`;
   const late = c.medianHours > (everyMinutes / 60) * 1.5;
-  return `${planned}${late ? ', but GitHub Actions starts scheduled runs late or skips them' : ''}: the last ${c.runs} scheduled runs started ${h(c.minHours)}–${h(c.maxHours)} hours apart (median ${h(c.medianHours)}).`;
+  return `${planned}${late ? ', but GitHub Actions starts scheduled runs late or skips them' : ''}: the last ${c.runs} automatic runs started ${h(c.minHours)}–${h(c.maxHours)} hours apart (median ${h(c.medianHours)}).`;
 }
 
 export function sourcesPage(data: SiteData, runs: RunRecord[], rate: Record<string, { remaining: number | null; limit: number | null; resetAt: string | null }>, statusSources?: SourceStatus[], lastRunAt?: string | null): SafeHtml {
